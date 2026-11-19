@@ -34,11 +34,14 @@ CloudflareDnsRecord _fromDnsRecord(
     );
   }
   return CloudflareDnsRecord(
-    content: dnsRecord.content,
+    content: type == 'TXT'
+        ? encodeDnsTxt(dnsRecord.content ?? '')
+        : dnsRecord.content,
     name: name,
     type: type,
     id: null,
     ttl: dnsRecord.ttl,
+    priority: dnsRecord.priority,
   );
 }
 
@@ -48,15 +51,17 @@ DnsRecord _toDnsRecord(
 ) {
   String? name = cloudflareRecord.name;
   if (name != null && name.endsWith('.$domainName')) {
-    // e.g. 'api.example.com -> [api] [example] [com] -> [api]'
-    name = name.split('.')[0];
+    name = name.substring(0, name.length - domainName.length - 1);
   }
 
   return DnsRecord(
-    content: cloudflareRecord.content,
+    content: cloudflareRecord.type == 'TXT'
+        ? decodeDnsTxt(cloudflareRecord.content ?? '')
+        : cloudflareRecord.content,
     type: cloudflareRecord.type,
     ttl: cloudflareRecord.ttl,
     name: name,
+    priority: cloudflareRecord.priority,
   );
 }
 

@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
+import 'package:selfprivacy/utils/dns_txt.dart';
 
 part 'cloudflare_dns_info.g.dart';
 part 'cloudflare_dns_adapter.dart';

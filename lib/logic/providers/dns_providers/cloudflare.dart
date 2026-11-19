@@ -261,7 +261,7 @@ class CloudflareDnsProvider extends DnsProvider {
     }
 
     if (recordsToDelete.isNotEmpty) {
-      await _adapter.api().removeSimilarRecords(
+      final removed = await _adapter.api().removeSimilarRecords(
         records: cloudflareRecords
             .where(
               (final record) => recordsToDelete.any(
@@ -273,6 +273,9 @@ class CloudflareDnsProvider extends DnsProvider {
             .toList(),
         zoneId: _adapter.cachedZoneId,
       );
+      if (!removed.success) {
+        return removed;
+      }
     }
 
     return _adapter.api().createMultipleDnsRecords(

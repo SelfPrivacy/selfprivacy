@@ -80,7 +80,7 @@ dev_dependencies:
   sp_vcr:
     git:
       url: https://git.selfprivacy.org/SelfPrivacy/sp_vcr.git
-      ref: 0.1.0
+      ref: 0.2.0
   widgetbook: 3.21.0
   widgetbook_annotation: 3.10.0
   widgetbook_generator: 3.21.0

@@ -9,9 +9,15 @@ RestApiClientFactory vcrRestApiClientFactory({
   required final Mode mode,
   required final CensorPolicy censorPolicy,
   final RestApiClientFactory? liveClientFactory,
+  final ReplayStrategy replayStrategy = ReplayStrategy.latest,
+  final MatchRules? matchRules,
 }) {
   final vcr = VCR(
-    advancedOptions: AdvancedOptions(censors: providerCensors(censorPolicy)),
+    advancedOptions: AdvancedOptions(
+      censors: providerCensors(censorPolicy),
+      replayStrategy: replayStrategy,
+      matchRules: matchRules,
+    ),
   )..insert(cassette);
 
   switch (mode) {

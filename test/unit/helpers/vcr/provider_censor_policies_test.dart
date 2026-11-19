@@ -4,6 +4,8 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:selfprivacy/config/get_it_config.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/porkbun/porkbun_api.dart';
 import 'package:sp_vcr/sp_vcr.dart';
 
 import '../../../cassettes/backups_providers/backblaze/censor_policy.dart';
@@ -14,6 +16,7 @@ import '../../../cassettes/dns_providers/porkbun/censor_policy.dart';
 import '../../../cassettes/provider_censors.dart';
 import '../../../cassettes/server_providers/digital_ocean/censor_policy.dart';
 import '../../../cassettes/server_providers/hetzner/censor_policy.dart';
+import '../../../helpers/vcr/vcr_rest_api_client_factory.dart';
 
 void main() {
   late Directory temporaryDirectory;
@@ -26,6 +29,29 @@ void main() {
 
   tearDown(() async {
     await temporaryDirectory.delete(recursive: true);
+    await getIt.reset();
+  });
+
+  test('real Porkbun client records neither credential header', () async {
+    getIt.registerSingleton<ConsoleModel>(ConsoleModel());
+    final factory = vcrRestApiClientFactory(
+      cassette: Cassette(temporaryDirectory.path, 'porkbun_client'),
+      mode: Mode.record,
+      censorPolicy: porkbunCensorPolicy,
+      liveClientFactory: (final options) => Dio(options)
+        ..httpClientAdapter = _ResponseAdapter('{"credentialsValid":true}', {}),
+    );
+    final result = await PorkbunApi(
+      clientFactory: factory,
+      isWithToken: false,
+    ).isApiTokenValid('secret-key-sentinel', 'api-key-sentinel');
+    expect(result.data, isTrue);
+    final raw = await File(
+      '${temporaryDirectory.path}/porkbun_client.json',
+    ).readAsString();
+    expect(raw, isNot(contains('secret-key-sentinel')));
+    expect(raw, isNot(contains('api-key-sentinel')));
+    expect(raw, contains('credentialsValid'));
   });
 
   test('censors provider authentication headers in raw cassettes', () async {

@@ -88,7 +88,7 @@
         flutterLockfile = ../pubspec.lock;
         flutterParsedLockfile = toNixFromYAML flutterLockfile;
         flutterGitHashes = {
-          sp_vcr = "sha256-n6yUpYglxB181UIkF6gc9NqsfC+ZOUeOEXPrNufFdLQ=";
+          sp_vcr = "sha256-l8BaLMCr+w1daAsbAcyfyTkJ0azkQAJtCZZT3PqWaLQ=";
         };
 
         androidGradleDeps = self'.packages.android-gradle-deps;

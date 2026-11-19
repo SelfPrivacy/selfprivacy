@@ -57,6 +57,88 @@ void main() {
   });
 
   test(
+    'sequential replay survives clients closing and never falls back',
+    () async {
+      final cassette = Cassette(temporaryDirectory.path, 'sequence');
+      var stage = 0;
+      final record = vcrRestApiClientFactory(
+        cassette: cassette,
+        mode: Mode.record,
+        censorPolicy: _censorPolicy,
+        liveClientFactory: (final options) =>
+            Dio(options)
+              ..httpClientAdapter = _ResponseAdapter('{"stage":${stage++}}'),
+      );
+      for (var i = 0; i < 2; i++) {
+        final client = record(BaseOptions(baseUrl: 'https://provider.example'));
+        await client.get<dynamic>('/records');
+        client.close();
+      }
+      final network = _ResponseAdapter('must not reach the network');
+      final replay = vcrRestApiClientFactory(
+        cassette: cassette,
+        mode: Mode.replay,
+        censorPolicy: _censorPolicy,
+        replayStrategy: ReplayStrategy.sequential,
+        liveClientFactory: (final options) =>
+            Dio(options)..httpClientAdapter = network,
+      );
+      for (final expected in [0, 1]) {
+        final client = replay(BaseOptions(baseUrl: 'https://provider.example'));
+        final response = await client.get<Map<String, dynamic>>('/records');
+        expect(response.data?['stage'], expected);
+        client.close();
+      }
+      final exhausted = replay(
+        BaseOptions(baseUrl: 'https://provider.example'),
+      );
+      await expectLater(
+        exhausted.get<dynamic>('/records'),
+        throwsA(isA<DioException>()),
+      );
+      exhausted.close();
+      expect(network.fetchCount, 0);
+    },
+  );
+
+  test(
+    'strict matching keeps distinct POST bodies in separate sequences',
+    () async {
+      final cassette = Cassette(temporaryDirectory.path, 'bodies');
+      var stage = 0;
+      final record = vcrRestApiClientFactory(
+        cassette: cassette,
+        mode: Mode.record,
+        censorPolicy: _censorPolicy,
+        liveClientFactory: (final options) =>
+            Dio(options)
+              ..httpClientAdapter = _ResponseAdapter('{"stage":${stage++}}'),
+      );
+      for (final name in ['api', 'auth']) {
+        final client = record(BaseOptions(baseUrl: 'https://provider.example'));
+        await client.post<dynamic>('/records', data: {'name': name});
+        client.close();
+      }
+      final replay = vcrRestApiClientFactory(
+        cassette: cassette,
+        mode: Mode.replay,
+        censorPolicy: _censorPolicy,
+        replayStrategy: ReplayStrategy.sequential,
+        matchRules: MatchRules().byMethod().byFullUrl().byBody(),
+      );
+      for (final entry in [('auth', 1), ('api', 0)]) {
+        final client = replay(BaseOptions(baseUrl: 'https://provider.example'));
+        final response = await client.post<Map<String, dynamic>>(
+          '/records',
+          data: {'name': entry.$1},
+        );
+        expect(response.data?['stage'], entry.$2);
+        client.close();
+      }
+    },
+  );
+
+  test(
     'records censored traffic and replays it without a live request',
     () async {
       final cassette = Cassette(temporaryDirectory.path, 'provider');

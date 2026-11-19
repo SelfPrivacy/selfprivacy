@@ -1286,11 +1286,11 @@ packages:
     dependency: "direct dev"
     description:
       path: "."
-      ref: "0.1.0"
-      resolved-ref: "41917521da7089221eac637e9bc0791dfd47a2e5"
+      ref: "0.2.0"
+      resolved-ref: "053e3d35b40d0f71c75d372326f05c57307d7eab"
       url: "https://git.selfprivacy.org/SelfPrivacy/sp_vcr.git"
     source: git
-    version: "0.1.0"
+    version: "0.2.0"
   stack_trace:
     dependency: transitive
     description:

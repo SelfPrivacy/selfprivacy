@@ -4,7 +4,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:pool/pool.dart';
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/pagination.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/porkbun/porkbun_dns_info.dart';
 
@@ -13,11 +15,42 @@ class PorkbunApi extends RestApiMap {
     this.token = '',
     this.tokenId = '',
     this.isWithToken = true,
-    super.clientFactory,
+    final RestApiClientFactory? clientFactory,
   }) : assert(
          !isWithToken || (token.isNotEmpty && tokenId.isNotEmpty),
          'Porkbun API requires both token and tokenId to be set when isWithToken is true.',
-       );
+       ),
+       super(clientFactory: rateLimitedClientFactory(clientFactory ?? Dio.new));
+
+  static const _requestInterval = Duration(seconds: 2);
+  static final _requestStarts = Pool(1);
+  static final _sinceLastRequest = Stopwatch();
+  static final _requestLimiter = InterceptorsWrapper(
+    onRequest: (final request, final handler) async {
+      await _requestStarts.withResource(() async {
+        if (_sinceLastRequest.isRunning) {
+          final remaining = _requestInterval - _sinceLastRequest.elapsed;
+          if (remaining > Duration.zero) {
+            await Future<void>.delayed(remaining);
+          }
+        }
+        _sinceLastRequest
+          ..reset()
+          ..start();
+        handler.next(request);
+      });
+    },
+  );
+
+  static RestApiClientFactory rateLimitedClientFactory(
+    final RestApiClientFactory createClient,
+  ) => (final options) {
+    final client = createClient(options);
+    if (!client.interceptors.contains(_requestLimiter)) {
+      client.interceptors.add(_requestLimiter);
+    }
+    return client;
+  };
 
   @override
   final bool isWithToken;
@@ -103,25 +136,33 @@ class PorkbunApi extends RestApiMap {
   Future<GenericResult<List<PorkbunDomain>>> getDomains() async {
     List<PorkbunDomain> domains = [];
 
-    late final Response response;
+    Response? response;
     final Dio client = await getClient();
     try {
-      response = await client.get(
-        '/domain/listAll',
-        queryParameters: {'start': 0, 'includeLabels': false},
-      );
-      domains = response.data['domains']!
-          .map<PorkbunDomain>(
-            // ignore: unnecessary_lambdas
-            (final e) => PorkbunDomain.fromJson(e),
-          )
-          .toList();
+      domains = await getAllPages((final page) async {
+        response = await client.get<dynamic>(
+          '/domain/listAll',
+          queryParameters: {'start': (page - 1) * 1000, 'includeLabels': false},
+        );
+        final raw =
+            (response!.data as Map<String, dynamic>)['domains']
+                as List<dynamic>;
+        return PaginatedPage(
+          items: raw
+              .map(
+                (final item) =>
+                    PorkbunDomain.fromJson(item as Map<String, dynamic>),
+              )
+              .toList(),
+          nextPage: raw.length == 1000 ? page + 1 : null,
+        );
+      });
     } catch (e) {
       return GenericResult(
         success: false,
         data: domains,
-        code: response.statusCode,
-        message: response.statusMessage ?? e.toString(),
+        code: response?.statusCode,
+        message: response?.statusMessage ?? e.toString(),
       );
     } finally {
       close(client);
@@ -130,8 +171,8 @@ class PorkbunApi extends RestApiMap {
     return GenericResult(
       success: true,
       data: domains,
-      code: response.statusCode,
-      message: response.statusMessage,
+      code: response?.statusCode,
+      message: response?.statusMessage,
     );
   }
 

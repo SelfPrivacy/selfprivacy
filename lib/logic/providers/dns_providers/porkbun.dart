@@ -44,6 +44,17 @@ class PorkbunDnsProvider extends DnsProvider {
 
   final ApiAdapter _adapter;
 
+  String _recordName(final PorkbunDnsRecord record, final ServerDomain domain) {
+    final name = record.name.toLowerCase().replaceFirst(RegExp(r'\.$'), '');
+    final zone = domain.domainName.toLowerCase();
+    if (name == zone) {
+      return '';
+    }
+    return name.endsWith('.$zone')
+        ? name.substring(0, name.length - zone.length - 1)
+        : name;
+  }
+
   @override
   bool get isAuthorized => _adapter.api().isWithToken;
 
@@ -105,13 +116,13 @@ class PorkbunDnsProvider extends DnsProvider {
     if (existingResult.success && existingResult.data.isNotEmpty) {
       final Set<String?> newARecordNames = porkbunRecords
           .where((final r) => r.type == 'A' || r.type == 'AAAA')
-          .map((final r) => r.name)
+          .map((final r) => r.name.toLowerCase())
           .toSet();
       final List<PorkbunDnsRecord> conflictsToRemove = existingResult.data
           .where(
             (final existing) =>
                 (existing.type == 'ALIAS' || existing.type == 'CNAME') &&
-                newARecordNames.contains(existing.name),
+                newARecordNames.contains(_recordName(existing, domain)),
           )
           .toList();
       if (conflictsToRemove.isNotEmpty) {
@@ -160,7 +171,8 @@ class PorkbunDnsProvider extends DnsProvider {
         (final porkbunRecord) => !selfprivacyRecords.any(
           (final selfprivacyRecord) =>
               selfprivacyRecord.type == porkbunRecord.type &&
-              selfprivacyRecord.name == porkbunRecord.name,
+              selfprivacyRecord.name.toLowerCase() ==
+                  _recordName(porkbunRecord, domain),
         ),
       );
 
@@ -211,7 +223,7 @@ class PorkbunDnsProvider extends DnsProvider {
           (final existing) => newSelfprivacyRecords.any(
             (final newRecord) =>
                 newRecord.type == existing.type &&
-                newRecord.name == existing.name,
+                newRecord.name.toLowerCase() == _recordName(existing, domain),
           ),
         )
         .toList();
@@ -223,12 +235,14 @@ class PorkbunDnsProvider extends DnsProvider {
               oldSelfprivacyRecords.any(
                 (final oldRecord) =>
                     oldRecord.type == existing.type &&
-                    oldRecord.name == existing.name,
+                    oldRecord.name.toLowerCase() ==
+                        _recordName(existing, domain),
               ) &&
               !newSelfprivacyRecords.any(
                 (final newRecord) =>
                     newRecord.type == existing.type &&
-                    newRecord.name == existing.name,
+                    newRecord.name.toLowerCase() ==
+                        _recordName(existing, domain),
               ),
         ),
       );
@@ -289,7 +303,8 @@ class PorkbunDnsProvider extends DnsProvider {
   ) async {
     final result = await _adapter.api().getDnsRecords(domainName: domainName);
     if (!result.success &&
-        (result.message?.startsWith('DOMAIN_IS_NOT_OPTED_IN') ?? false)) {
+        ((result.message?.startsWith('DOMAIN_IS_NOT_OPTED_IN') ?? false) ||
+            (result.message?.startsWith('API_ACCESS_DISABLED') ?? false))) {
       return GenericResult(
         success: false,
         data: false,

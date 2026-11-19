@@ -6,7 +6,10 @@ DigitalOceanDnsRecord _fromDnsRecord(
 ) {
   String convert(final String entry) => (entry == rootDomain) ? '@' : entry;
   final String name = convert(dnsRecord.name ?? '');
-  final String content = convert(dnsRecord.content ?? '');
+  final rawContent = dnsRecord.content ?? '';
+  final content = dnsRecord.type == 'MX'
+      ? (rawContent.endsWith('.') ? rawContent : '$rawContent.')
+      : convert(rawContent);
 
   if (dnsRecord.type == 'CAA') {
     // Split the content string into parts
@@ -44,7 +47,9 @@ DnsRecord _toDnsRecord(
   final String type = digitalOceanRecord.type;
   String? convert(final String? entry) => (entry == '@') ? rootDomain : entry;
   final String? name = convert(digitalOceanRecord.name);
-  final String? content = convert(digitalOceanRecord.data);
+  final content = type == 'MX'
+      ? digitalOceanRecord.data?.replaceFirst(RegExp(r'\.$'), '')
+      : convert(digitalOceanRecord.data);
   return DnsRecord(
     name: name,
     content: content,

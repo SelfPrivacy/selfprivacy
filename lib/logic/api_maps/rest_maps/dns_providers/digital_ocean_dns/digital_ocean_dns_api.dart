@@ -1,9 +1,8 @@
-// ignore_for_file: avoid_dynamic_calls
-
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/pagination.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/digital_ocean/digital_ocean_dns_info.dart';
 
@@ -97,13 +96,12 @@ class DigitalOceanDnsApi extends RestApiMap {
 
     final Dio client = await getClient();
     try {
-      final Response response = await client.get('/domains');
-      domains = response.data['domains']!
-          .map<DigitalOceanDomain>(
-            // ignore: unnecessary_lambdas
-            (final e) => DigitalOceanDomain.fromJson(e),
-          )
-          .toList();
+      domains = await _getAllPages(
+        client: client,
+        path: '/domains',
+        resourceKey: 'domains',
+        parse: DigitalOceanDomain.fromJson,
+      );
     } catch (e) {
       return GenericResult(
         data: domains,
@@ -167,33 +165,52 @@ class DigitalOceanDnsApi extends RestApiMap {
   Future<GenericResult<List<DigitalOceanDnsRecord>>> getDnsRecords(
     final String domainName,
   ) async {
-    Response response;
     List<DigitalOceanDnsRecord> allRecords = [];
-
-    /// Default amount is 20, but we will eventually overflow it,
-    /// so I hardcode it to the maximum available amount in advance just in case
-    ///
-    /// https://docs.digitalocean.com/reference/api/api-reference/#operation/domains_list_records
-    const int amountPerPage = 200;
-    final String url = '/domains/$domainName/records?per_page=$amountPerPage';
 
     final Dio client = await getClient();
     try {
-      response = await client.get(url);
-      allRecords =
-          response.data['domain_records']
-              .map<DigitalOceanDnsRecord>(
-                // ignore: unnecessary_lambdas
-                (final e) => DigitalOceanDnsRecord.fromJson(e),
-              )
-              .toList() ??
-          [];
+      allRecords = await _getAllPages(
+        client: client,
+        path: '/domains/$domainName/records',
+        resourceKey: 'domain_records',
+        parse: DigitalOceanDnsRecord.fromJson,
+      );
     } catch (e) {
-      GenericResult(data: allRecords, success: false, message: e.toString());
+      return GenericResult(data: [], success: false, message: e.toString());
     } finally {
       close(client);
     }
 
     return GenericResult(data: allRecords, success: true);
   }
+
+  Future<List<T>> _getAllPages<T>({
+    required final Dio client,
+    required final String path,
+    required final String resourceKey,
+    required final T Function(Map<String, dynamic>) parse,
+  }) => getAllPages((final page) async {
+    final response = await client.get<dynamic>(
+      path,
+      queryParameters: {'page': page, 'per_page': 200},
+    );
+    final data = response.data as Map<String, dynamic>;
+    final links = data['links'] as Map<String, dynamic>?;
+    final pages = links?['pages'] as Map<String, dynamic>?;
+    final next = pages?['next'];
+    final nextPage = next == null
+        ? null
+        : int.tryParse(Uri.parse(next as String).queryParameters['page'] ?? '');
+    if (next != null && nextPage == null) {
+      throw const FormatException(
+        'DigitalOcean returned an invalid next page.',
+      );
+    }
+    return PaginatedPage(
+      items: (data[resourceKey] as List<dynamic>)
+          .map((final item) => parse(item as Map<String, dynamic>))
+          .toList(),
+      nextPage: nextPage,
+    );
+  });
 }

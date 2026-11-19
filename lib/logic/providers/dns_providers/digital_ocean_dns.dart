@@ -161,35 +161,42 @@ class DigitalOceanDnsProvider extends DnsProvider {
 
     final List<DigitalOceanDnsRecord> oceanRecords = result.data;
 
-    final List<DigitalOceanDnsRecord> recordsToDelete = newSelfprivacyRecords
+    final List<DigitalOceanDnsRecord> recordsToDelete = oceanRecords
         .where(
-          (final newRecord) => oceanRecords.any(
-            (final oldRecord) =>
-                newRecord.type == oldRecord.type &&
-                newRecord.name == oldRecord.name,
+          (final existing) => newSelfprivacyRecords.any(
+            (final desired) =>
+                desired.type == existing.type && desired.name == existing.name,
           ),
         )
         .toList();
 
     if (oldSelfprivacyRecords != null) {
       recordsToDelete.addAll(
-        oldSelfprivacyRecords
+        oceanRecords
             .where(
-              (final oldRecord) => !newSelfprivacyRecords.any(
-                (final newRecord) =>
-                    newRecord.type == oldRecord.type &&
-                    newRecord.name == oldRecord.name,
-              ),
+              (final existing) =>
+                  oldSelfprivacyRecords.any(
+                    (final old) =>
+                        old.type == existing.type && old.name == existing.name,
+                  ) &&
+                  !newSelfprivacyRecords.any(
+                    (final desired) =>
+                        desired.type == existing.type &&
+                        desired.name == existing.name,
+                  ),
             )
             .toList(),
       );
     }
 
     if (recordsToDelete.isNotEmpty) {
-      await _adapter.api().removeSimilarRecords(
+      final removed = await _adapter.api().removeSimilarRecords(
         domainName: domain.domainName,
         records: recordsToDelete,
       );
+      if (!removed.success) {
+        return removed;
+      }
     }
 
     return _adapter.api().createMultipleDnsRecords(

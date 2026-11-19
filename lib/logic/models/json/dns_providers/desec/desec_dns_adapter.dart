@@ -13,8 +13,8 @@ DesecDnsRecord _fromDnsRecord(
   if (type == 'MX') {
     content = '${dnsRecord.priority} $content.';
   }
-  if (type == 'TXT' && content.isNotEmpty && !content.startsWith('"')) {
-    content = '"$content"';
+  if (type == 'TXT') {
+    content = encodeDnsTxt(content);
   }
 
   return DesecDnsRecord(
@@ -45,8 +45,8 @@ DnsRecord _toDnsRecord(
     }
     priority = int.parse(contentBulk[0]);
   }
-  if (type == 'TXT' && content.isNotEmpty && content.startsWith('"')) {
-    content = content.substring(1, content.length - 1); // cut away quotes
+  if (type == 'TXT') {
+    content = decodeDnsTxt(content);
   }
   if (name.isEmpty) {
     name = domainName;

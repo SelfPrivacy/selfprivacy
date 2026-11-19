@@ -130,7 +130,13 @@ class DesecDnsProvider extends DnsProvider {
     final List<DnsRecord>? oldRecords,
   }) async {
     if (oldRecords != null) {
-      await removeDomainRecords(records: oldRecords, domain: domain);
+      final removed = await removeDomainRecords(
+        records: oldRecords,
+        domain: domain,
+      );
+      if (!removed.success) {
+        return removed;
+      }
     }
 
     final List<DesecDnsRecord> bulkRecords = [];

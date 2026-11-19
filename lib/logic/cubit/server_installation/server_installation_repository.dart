@@ -22,6 +22,7 @@ import 'package:selfprivacy/logic/models/json/device_token.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/models/server_type.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
@@ -60,11 +61,14 @@ class ServerInstallationRepository {
   ServerInstallationRepository({
     final ServerApiFactory? serverApi,
     final DeviceNameProvider? deviceName,
+    final DnsProvider? dnsProvider,
   }) : _serverApi = serverApi ?? _createServerApi,
+       _dnsProvider = dnsProvider,
        _deviceName = deviceName ?? (() => PlatformAdapter.deviceName);
 
   final ServerApiFactory _serverApi;
   final DeviceNameProvider _deviceName;
+  final DnsProvider? _dnsProvider;
 
   Box box = Hive.box(BNames.serverInstallationBox);
 
@@ -272,7 +276,12 @@ class ServerInstallationRepository {
       await api.getDnsRecords() ?? [],
     )!;
 
-    await ProvidersController.currentDnsProvider!.setDnsRecord(record, domain);
+    final result =
+        await (_dnsProvider ?? ProvidersController.currentDnsProvider!)
+            .setDnsRecord(record, domain);
+    if (!result.success) {
+      throw StateError('DNS provider did not confirm DKIM creation.');
+    }
   }
 
   Future<bool> isHttpServerWorking() {

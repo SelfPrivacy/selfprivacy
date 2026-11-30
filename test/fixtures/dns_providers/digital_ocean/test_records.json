@@ -1,0 +1,5 @@
+{
+  "domain_records":[{"id":1,"type":"A","name":"api.sp-vcr","data":"192.0.2.10","priority":20,"port":null,"ttl":3600,"weight":null,"flags":null,"tag":null}],
+  "links":{},
+  "meta":{"total":1}
+}

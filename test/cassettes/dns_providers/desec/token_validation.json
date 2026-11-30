@@ -1,0 +1,41 @@
+{
+  "cassetteFormatVersion": 1,
+  "interactions": [
+    {
+      "duration": 291,
+      "recorded_at": "2026-11-18T01:53:18.329980",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "content-type": "application/json",
+          "Authorization": "******"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/?"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:14.896426Z\",\"published\":\"2026-11-17T20:11:16.407143Z\",\"name\":\"example.org\",\"minimum_ttl\":900,\"status\":{\"secure_since\":null,\"checked\":\"2026-11-17T20:19:56.918446Z\",\"nameserver_status\":\"correctly_delegated\",\"security_status\":\"insecure\",\"nameservers\":[\"ns1.example.net.\",\"ns2.example.net.\"]},\"touched\":\"2026-11-17T20:11:16.407143Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:18 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "360",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    }
+  ]
+}

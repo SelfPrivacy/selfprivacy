@@ -1,0 +1,2038 @@
+{
+  "cassetteFormatVersion": 1,
+  "interactions": [
+    {
+      "duration": 603,
+      "recorded_at": "2026-11-18T02:34:18.706222",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "content-type": "application/json",
+          "Authorization": "******"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/account"
+      },
+      "response": {
+        "body": "{\"account\":{\"droplet_limit\":0,\"floating_ip_limit\":0,\"reserved_ip_limit\":0,\"volume_limit\":0,\"email\":\"owner@example.org\",\"name\":\"Test account\",\"uuid\":\"00000000-0000-4000-8000-000000000001\",\"email_verified\":true,\"status\":\"active\",\"status_message\":\"\",\"team\":{\"uuid\":\"00000000-0000-4000-8000-000000000002\",\"name\":\"Test team\"}}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "do-upstream-service-time": "415",
+          "ratelimit-limit": "5000",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:18 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4947",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "x-envoy-upstream-service-time": "243",
+          "cf-ray": "******",
+          "x-runtime": "0.241903",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 313,
+      "recorded_at": "2026-11-18T02:34:19.055268",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domains\":[{\"name\":\"example.org\",\"ttl\":1800,\"zone_file\":\"******\"},{\"name\":\"unrelated1.example.net\",\"ttl\":1800,\"zone_file\":\"******\"}],\"links\":{},\"meta\":{\"total\":2}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "150",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:19 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4946",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 307,
+      "recorded_at": "2026-11-18T02:34:19.385023",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":4}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "148",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:19 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4945",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 487,
+      "recorded_at": "2026-11-18T02:34:19.900050",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"canary.sp-vcr\",\"type\":\"TXT\",\"ttl\":3600,\"data\":\"selfprivacy-dns-test-canary\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "133"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "333",
+          "date": "Tue, 17 Nov 2026 23:34:19 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4944",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "179",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 318,
+      "recorded_at": "2026-11-18T02:34:20.253859",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"data\":\"v=spf1 a mx ip4:192.0.2.99 -all\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "131"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1006,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.99 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "176",
+          "date": "Tue, 17 Nov 2026 23:34:20 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4943",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "177",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 459,
+      "recorded_at": "2026-11-18T02:34:20.391694",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.99\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "107"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1007,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.99\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "306",
+          "date": "Tue, 17 Nov 2026 23:34:20 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4942",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "153",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 300,
+      "recorded_at": "2026-11-18T02:34:20.698440",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1006,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.99 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1007,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.99\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":7}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "153",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:20 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4941",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 307,
+      "recorded_at": "2026-11-18T02:34:21.012125",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1006"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "165",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:20 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4940",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 366,
+      "recorded_at": "2026-11-18T02:34:21.071924",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1007"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "220",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4939",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 335,
+      "recorded_at": "2026-11-18T02:34:21.413293",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":5}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "180",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4938",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 348,
+      "recorded_at": "2026-11-18T02:34:21.774100",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"auth.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.10\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "112"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1008,\"type\":\"A\",\"name\":\"auth.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "175",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4936",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "158",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 365,
+      "recorded_at": "2026-11-18T02:34:21.792899",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"MX\",\"ttl\":3600,\"data\":\"sp-vcr.example.org.\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "117"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1009,\"type\":\"MX\",\"name\":\"sp-vcr\",\"data\":\"sp-vcr.example.org\",\"priority\":10,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "190",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4935",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "160",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 369,
+      "recorded_at": "2026-11-18T02:34:21.797678",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"_dmarc.sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"data\":\"v=DMARC1; p=none\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "123"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1010,\"type\":\"TXT\",\"name\":\"_dmarc.sp-vcr\",\"data\":\"v=DMARC1; p=none\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "183",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4933",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "169",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 374,
+      "recorded_at": "2026-11-18T02:34:21.801053",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"cloud.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.10\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "113"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1011,\"type\":\"A\",\"name\":\"cloud.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "190",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4932",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "159",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 402,
+      "recorded_at": "2026-11-18T02:34:21.826332",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.10\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "107"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1012,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "258",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4937",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "153",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 484,
+      "recorded_at": "2026-11-18T02:34:21.909119",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"api.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.10\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "111"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1013,\"type\":\"A\",\"name\":\"api.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "329",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4934",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "157",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 485,
+      "recorded_at": "2026-11-18T02:34:21.914330",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"data\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "131"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1014,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "298",
+          "date": "Tue, 17 Nov 2026 23:34:21 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4931",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "177",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 308,
+      "recorded_at": "2026-11-18T02:34:22.227647",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1008,\"type\":\"A\",\"name\":\"auth.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1009,\"type\":\"MX\",\"name\":\"sp-vcr\",\"data\":\"sp-vcr.example.org\",\"priority\":10,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1010,\"type\":\"TXT\",\"name\":\"_dmarc.sp-vcr\",\"data\":\"v=DMARC1; p=none\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1011,\"type\":\"A\",\"name\":\"cloud.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1012,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1013,\"type\":\"A\",\"name\":\"api.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1014,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":12}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "160",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:22 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4930",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 405,
+      "recorded_at": "2026-11-18T02:34:22.638569",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"selector._domainkey.sp-vcr\",\"type\":\"TXT\",\"ttl\":3600,\"data\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "185"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1015,\"type\":\"TXT\",\"name\":\"selector._domainkey.sp-vcr\",\"data\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "262",
+          "date": "Tue, 17 Nov 2026 23:34:22 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4929",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "231",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 422,
+      "recorded_at": "2026-11-18T02:34:23.066080",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1008,\"type\":\"A\",\"name\":\"auth.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1009,\"type\":\"MX\",\"name\":\"sp-vcr\",\"data\":\"sp-vcr.example.org\",\"priority\":10,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1010,\"type\":\"TXT\",\"name\":\"_dmarc.sp-vcr\",\"data\":\"v=DMARC1; p=none\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1011,\"type\":\"A\",\"name\":\"cloud.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1012,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1013,\"type\":\"A\",\"name\":\"api.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1014,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1015,\"type\":\"TXT\",\"name\":\"selector._domainkey.sp-vcr\",\"data\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":13}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "278",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4928",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 330,
+      "recorded_at": "2026-11-18T02:34:23.402626",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1008,\"type\":\"A\",\"name\":\"auth.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1009,\"type\":\"MX\",\"name\":\"sp-vcr\",\"data\":\"sp-vcr.example.org\",\"priority\":10,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1010,\"type\":\"TXT\",\"name\":\"_dmarc.sp-vcr\",\"data\":\"v=DMARC1; p=none\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1011,\"type\":\"A\",\"name\":\"cloud.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1012,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1013,\"type\":\"A\",\"name\":\"api.sp-vcr\",\"data\":\"192.0.2.10\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1014,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1015,\"type\":\"TXT\",\"name\":\"selector._domainkey.sp-vcr\",\"data\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":13}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "185",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4927",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 320,
+      "recorded_at": "2026-11-18T02:34:23.732331",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1008"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "162",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4926",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 342,
+      "recorded_at": "2026-11-18T02:34:23.756794",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1013"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "159",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4923",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 345,
+      "recorded_at": "2026-11-18T02:34:23.761023",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1011"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "171",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4924",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 354,
+      "recorded_at": "2026-11-18T02:34:23.767849",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1012"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "178",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4925",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 357,
+      "recorded_at": "2026-11-18T02:34:23.771094",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1010"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "180",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4921",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 427,
+      "recorded_at": "2026-11-18T02:34:23.840669",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1009"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "274",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4922",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 509,
+      "recorded_at": "2026-11-18T02:34:23.923661",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1014"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "326",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:23 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4920",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 317,
+      "recorded_at": "2026-11-18T02:34:24.250064",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"api.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.20\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "111"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1016,\"type\":\"A\",\"name\":\"api.sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "173",
+          "date": "Tue, 17 Nov 2026 23:34:24 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4919",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "157",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 333,
+      "recorded_at": "2026-11-18T02:34:24.267835",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"auth.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.20\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "112"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1017,\"type\":\"A\",\"name\":\"auth.sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "158",
+          "date": "Tue, 17 Nov 2026 23:34:24 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4916",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "158",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 341,
+      "recorded_at": "2026-11-18T02:34:24.276135",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"MX\",\"ttl\":3600,\"data\":\"sp-vcr.example.org.\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "117"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1018,\"type\":\"MX\",\"name\":\"sp-vcr\",\"data\":\"sp-vcr.example.org\",\"priority\":10,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "168",
+          "date": "Tue, 17 Nov 2026 23:34:24 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4917",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "160",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 359,
+      "recorded_at": "2026-11-18T02:34:24.295569",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"data\":\"v=spf1 a mx ip4:192.0.2.20 -all\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "131"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1019,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.20 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "171",
+          "date": "Tue, 17 Nov 2026 23:34:24 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4918",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "177",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 433,
+      "recorded_at": "2026-11-18T02:34:24.365552",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"data\":\"192.0.2.20\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "107"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1020,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "287",
+          "date": "Tue, 17 Nov 2026 23:34:24 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4915",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "153",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 464,
+      "recorded_at": "2026-11-18T02:34:24.400061",
+      "request": {
+        "body": "{\"id\":null,\"name\":\"_dmarc.sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"data\":\"v=DMARC1; p=none\",\"priority\":10,\"flags\":null,\"tag\":null}",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "123"
+        },
+        "method": "POST",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_record\":{\"id\":1021,\"type\":\"TXT\",\"name\":\"_dmarc.sp-vcr\",\"data\":\"v=DMARC1; p=none\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "289",
+          "date": "Tue, 17 Nov 2026 23:34:24 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4914",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "content-length": "169",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 317,
+      "recorded_at": "2026-11-18T02:34:24.724727",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1015,\"type\":\"TXT\",\"name\":\"selector._domainkey.sp-vcr\",\"data\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1016,\"type\":\"A\",\"name\":\"api.sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1017,\"type\":\"A\",\"name\":\"auth.sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1018,\"type\":\"MX\",\"name\":\"sp-vcr\",\"data\":\"sp-vcr.example.org\",\"priority\":10,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1019,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.20 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1020,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1021,\"type\":\"TXT\",\"name\":\"_dmarc.sp-vcr\",\"data\":\"v=DMARC1; p=none\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":12}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "175",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:24 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4913",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 302,
+      "recorded_at": "2026-11-18T02:34:25.033972",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1015,\"type\":\"TXT\",\"name\":\"selector._domainkey.sp-vcr\",\"data\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1016,\"type\":\"A\",\"name\":\"api.sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1017,\"type\":\"A\",\"name\":\"auth.sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1018,\"type\":\"MX\",\"name\":\"sp-vcr\",\"data\":\"sp-vcr.example.org\",\"priority\":10,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1019,\"type\":\"TXT\",\"name\":\"sp-vcr\",\"data\":\"v=spf1 a mx ip4:192.0.2.20 -all\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1020,\"type\":\"A\",\"name\":\"sp-vcr\",\"data\":\"192.0.2.20\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1021,\"type\":\"TXT\",\"name\":\"_dmarc.sp-vcr\",\"data\":\"v=DMARC1; p=none\",\"priority\":null,\"port\":null,\"ttl\":18000,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":12}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "155",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4912",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 325,
+      "recorded_at": "2026-11-18T02:34:25.367642",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1016"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "177",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4911",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 346,
+      "recorded_at": "2026-11-18T02:34:25.389882",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1020"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "165",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4908",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 354,
+      "recorded_at": "2026-11-18T02:34:25.398186",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1021"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "177",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4909",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 370,
+      "recorded_at": "2026-11-18T02:34:25.413042",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1017"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "191",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4907",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 374,
+      "recorded_at": "2026-11-18T02:34:25.418049",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1019"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "191",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4906",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 419,
+      "recorded_at": "2026-11-18T02:34:25.461335",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1015"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "276",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4910",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 472,
+      "recorded_at": "2026-11-18T02:34:25.515369",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1018"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "293",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4905",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 436,
+      "recorded_at": "2026-11-18T02:34:25.958535",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":5}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "292",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:25 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4904",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 298,
+      "recorded_at": "2026-11-18T02:34:26.262138",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":5}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "154",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:26 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4903",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 301,
+      "recorded_at": "2026-11-18T02:34:26.569742",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1005,\"type\":\"TXT\",\"name\":\"canary.sp-vcr\",\"data\":\"selfprivacy-dns-test-canary\",\"priority\":null,\"port\":null,\"ttl\":3600,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":5}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "158",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:26 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4902",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 443,
+      "recorded_at": "2026-11-18T02:34:27.018601",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "DELETE",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records/1005"
+      },
+      "response": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "ratelimit-limit": "5000",
+          "do-upstream-service-time": "294",
+          "set-cookie": "******",
+          "date": "Tue, 17 Nov 2026 23:34:27 GMT",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "ratelimit-remaining": "4901",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 204,
+          "message": "No Content"
+        }
+      }
+    },
+    {
+      "duration": 292,
+      "recorded_at": "2026-11-18T02:34:27.317554",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records?page=1&per_page=200"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":4}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "148",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:27 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4900",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 293,
+      "recorded_at": "2026-11-18T02:34:27.617725",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":4}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "149",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:27 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4899",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 322,
+      "recorded_at": "2026-11-18T02:34:27.947431",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.digitalocean.com/v2/domains/example.org/records"
+      },
+      "response": {
+        "body": "{\"domain_records\":[{\"id\":1001,\"type\":\"SOA\",\"name\":\"@\",\"data\":\"1800\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1002,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns1.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1003,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns2.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null},{\"id\":1004,\"type\":\"NS\",\"name\":\"@\",\"data\":\"ns3.example.net.\",\"priority\":null,\"port\":null,\"ttl\":1800,\"weight\":null,\"flags\":null,\"tag\":null}],\"links\":{},\"meta\":{\"total\":4}}",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "set-cookie": "******",
+          "ratelimit-limit": "5000",
+          "cache-control": "max-age=0, private, must-revalidate",
+          "do-upstream-service-time": "165",
+          "transfer-encoding": "chunked",
+          "date": "Tue, 17 Nov 2026 23:34:27 GMT",
+          "content-encoding": "gzip",
+          "x-gateway": "Edge-Gateway",
+          "cf-cache-status": "DYNAMIC",
+          "content-type": "application/json; charset=utf-8",
+          "ratelimit-remaining": "4898",
+          "x-response-from": "service",
+          "server": "cloudflare",
+          "x-request-id": "******",
+          "cf-ray": "******",
+          "ratelimit-reset": "1794960131",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    }
+  ]
+}

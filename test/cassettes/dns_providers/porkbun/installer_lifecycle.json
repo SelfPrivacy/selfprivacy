@@ -1,0 +1,2778 @@
+{
+  "cassetteFormatVersion": 1,
+  "interactions": [
+    {
+      "duration": 1139,
+      "recorded_at": "2026-11-19T16:14:05.748078",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "content-type": "application/json",
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/ping"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"yourIp\":\"192.0.2.1\",\"xForwardedFor\":\"192.0.2.1\",\"credentialsValid\":true,\"account\":\"test-account\",\"scopes\":[\"read\",\"dns\"],\"requestId\":\"00000000-0000-7000-8000-000000000001\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:05 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1062,
+      "recorded_at": "2026-11-19T16:14:07.662377",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/domain/listAll?start=0&includeLabels=false"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"count\":16,\"domains\":[{\"domain\":\"unrelated1.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2019-12-29 11:24:20\",\"addedDate\":\"2022-12-15 16:43:10\",\"expireDate\":\"2026-12-29 11:24:20\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated2.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2019-01-13 17:09:16\",\"addedDate\":\"2023-01-16 18:59:13\",\"expireDate\":\"2027-01-13 17:09:16\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated3.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2021-01-19 12:57:49\",\"addedDate\":\"2021-01-19 12:57:48\",\"expireDate\":\"2027-01-19 12:57:49\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":0,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated4.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2020-02-18 05:20:11\",\"addedDate\":\"2024-01-25 04:54:46\",\"expireDate\":\"2027-02-18 05:20:11\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":1,\"notLocal\":0},{\"domain\":\"unrelated5.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2026-04-08 12:36:31\",\"addedDate\":\"2026-04-08 12:36:31\",\"expireDate\":\"2027-04-08 12:36:31\",\"securityLock\":0,\"whoisPrivacy\":0,\"autoRenew\":0,\"apiAccess\":1,\"notLocal\":0},{\"domain\":\"unrelated6.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2022-04-10 17:05:23\",\"addedDate\":\"2022-04-10 17:05:27\",\"expireDate\":\"2027-04-10 23:59:59\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":0,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated7.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2022-04-21 13:28:51\",\"addedDate\":\"2022-04-21 13:28:55\",\"expireDate\":\"2027-04-21 23:59:59\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":0,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated8.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2025-04-22 13:52:46\",\"addedDate\":\"2025-04-22 13:52:47\",\"expireDate\":\"2027-04-22 13:52:46\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":0,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated9.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2026-05-01 15:16:30\",\"addedDate\":\"2026-05-01 15:16:29\",\"expireDate\":\"2027-05-01 15:16:30\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":1,\"notLocal\":0},{\"domain\":\"unrelated10.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2018-05-25 12:46:59\",\"addedDate\":\"2025-05-07 19:21:04\",\"expireDate\":\"2027-05-25 12:46:59\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated11.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2022-07-14 14:29:40\",\"addedDate\":\"2022-07-14 14:29:39\",\"expireDate\":\"2027-07-14 14:29:40\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated12.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2022-07-14 14:29:32\",\"addedDate\":\"2022-07-14 14:29:36\",\"expireDate\":\"2027-07-14 23:59:59\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated13.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2022-07-14 16:05:25\",\"addedDate\":\"2022-07-14 16:05:29\",\"expireDate\":\"2027-07-14 23:59:59\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":0,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"example.org\",\"status\":\"ACTIVE\",\"tld\":\"org\",\"createDate\":\"2021-11-11 07:50:34\",\"addedDate\":\"2021-11-11 07:50:38\",\"expireDate\":\"2027-11-11 23:59:59\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":0,\"apiAccess\":1,\"notLocal\":0},{\"domain\":\"unrelated14.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2026-01-02 07:21:58\",\"addedDate\":\"2026-01-02 07:21:58\",\"expireDate\":\"2028-01-02 07:21:58\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":0,\"notLocal\":0},{\"domain\":\"unrelated15.example.net\",\"status\":\"ACTIVE\",\"tld\":\"net\",\"createDate\":\"2021-01-04 17:00:47\",\"addedDate\":\"2021-01-04 17:00:47\",\"expireDate\":\"2028-01-04 17:00:47\",\"securityLock\":1,\"whoisPrivacy\":1,\"autoRenew\":1,\"apiAccess\":1,\"notLocal\":0}],\"requestId\":\"00000000-0000-7000-8000-000000000002\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:07 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1090,
+      "recorded_at": "2026-11-19T16:14:09.690",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000003\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:09 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1065,
+      "recorded_at": "2026-11-19T16:14:11.665190",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000004\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:11 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1173,
+      "recorded_at": "2026-11-19T16:14:13.776661",
+      "request": {
+        "body": "{\"content\":\"selfprivacy-dns-test-canary\",\"id\":null,\"name\":\"canary.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"TXT\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "151"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1009,\"requestId\":\"00000000-0000-7000-8000-000000000005\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:13 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1077,
+      "recorded_at": "2026-11-19T16:14:15.677335",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000006\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:15 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1084,
+      "recorded_at": "2026-11-19T16:14:17.684612",
+      "request": {
+        "body": "{\"content\":\"192.0.2.99\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "125"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1010,\"requestId\":\"00000000-0000-7000-8000-000000000007\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:17 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 489,
+      "recorded_at": "2026-11-19T16:14:19.089280",
+      "request": {
+        "body": "{\"content\":\"v=spf1 a mx ip4:192.0.2.99 -all\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"18000\",\"type\":\"TXT\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "149"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1011,\"requestId\":\"00000000-0000-7000-8000-000000000008\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:18 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1095,
+      "recorded_at": "2026-11-19T16:14:21.695122",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1010\",\"name\":\"sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.99\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1011\",\"name\":\"sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=spf1 a mx ip4:192.0.2.99 -all\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"}],\"requestId\":\"00000000-0000-7000-8000-000000000009\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:21 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1076,
+      "recorded_at": "2026-11-19T16:14:23.676391",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1010"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000000a\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:23 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 487,
+      "recorded_at": "2026-11-19T16:14:25.087231",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1011"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000000b\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:24 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1094,
+      "recorded_at": "2026-11-19T16:14:27.694058",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-00000000000c\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:27 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1120,
+      "recorded_at": "2026-11-19T16:14:29.719808",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-00000000000d\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:29 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1090,
+      "recorded_at": "2026-11-19T16:14:31.690412",
+      "request": {
+        "body": "{\"content\":\"192.0.2.10\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "125"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1012,\"requestId\":\"00000000-0000-7000-8000-00000000000e\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:31 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 486,
+      "recorded_at": "2026-11-19T16:14:33.086714",
+      "request": {
+        "body": "{\"content\":\"192.0.2.10\",\"id\":null,\"name\":\"api.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "129"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1013,\"requestId\":\"00000000-0000-7000-8000-00000000000f\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:32 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 498,
+      "recorded_at": "2026-11-19T16:14:35.098652",
+      "request": {
+        "body": "{\"content\":\"192.0.2.10\",\"id\":null,\"name\":\"auth.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "130"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1014,\"requestId\":\"00000000-0000-7000-8000-000000000010\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:34 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 492,
+      "recorded_at": "2026-11-19T16:14:37.092587",
+      "request": {
+        "body": "{\"content\":\"192.0.2.10\",\"id\":null,\"name\":\"cloud.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "131"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1015,\"requestId\":\"00000000-0000-7000-8000-000000000011\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:36 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 480,
+      "recorded_at": "2026-11-19T16:14:39.079836",
+      "request": {
+        "body": "{\"content\":\"sp-vcr.example.org\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"MX\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "134"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1016,\"requestId\":\"00000000-0000-7000-8000-000000000012\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:38 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 481,
+      "recorded_at": "2026-11-19T16:14:41.081654",
+      "request": {
+        "body": "{\"content\":\"v=DMARC1; p=none\",\"id\":null,\"name\":\"_dmarc.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"18000\",\"type\":\"TXT\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "141"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1017,\"requestId\":\"00000000-0000-7000-8000-000000000013\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:40 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 498,
+      "recorded_at": "2026-11-19T16:14:43.098546",
+      "request": {
+        "body": "{\"content\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"18000\",\"type\":\"TXT\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "149"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1018,\"requestId\":\"00000000-0000-7000-8000-000000000014\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:42 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1085,
+      "recorded_at": "2026-11-19T16:14:45.685360",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1013\",\"name\":\"api.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1014\",\"name\":\"auth.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1015\",\"name\":\"cloud.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1012\",\"name\":\"sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1016\",\"name\":\"sp-vcr.example.org\",\"type\":\"MX\",\"content\":\"sp-vcr.example.org\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1018\",\"name\":\"sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1017\",\"name\":\"_dmarc.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DMARC1; p=none\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"}],\"requestId\":\"00000000-0000-7000-8000-000000000015\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:45 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1194,
+      "recorded_at": "2026-11-19T16:14:47.795626",
+      "request": {
+        "body": "{\"content\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"id\":null,\"name\":\"selector._domainkey.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"TXT\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "203"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1019,\"requestId\":\"00000000-0000-7000-8000-000000000016\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:47 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1078,
+      "recorded_at": "2026-11-19T16:14:49.678407",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1013\",\"name\":\"api.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1014\",\"name\":\"auth.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1015\",\"name\":\"cloud.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1012\",\"name\":\"sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1016\",\"name\":\"sp-vcr.example.org\",\"type\":\"MX\",\"content\":\"sp-vcr.example.org\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1019\",\"name\":\"selector._domainkey.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1018\",\"name\":\"sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1017\",\"name\":\"_dmarc.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DMARC1; p=none\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"}],\"requestId\":\"00000000-0000-7000-8000-000000000017\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:49 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1075,
+      "recorded_at": "2026-11-19T16:14:51.675649",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1013\",\"name\":\"api.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1014\",\"name\":\"auth.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1015\",\"name\":\"cloud.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1012\",\"name\":\"sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.10\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1016\",\"name\":\"sp-vcr.example.org\",\"type\":\"MX\",\"content\":\"sp-vcr.example.org\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1019\",\"name\":\"selector._domainkey.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1018\",\"name\":\"sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=spf1 a mx ip4:192.0.2.10 -all\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1017\",\"name\":\"_dmarc.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DMARC1; p=none\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"}],\"requestId\":\"00000000-0000-7000-8000-000000000018\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:51 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1082,
+      "recorded_at": "2026-11-19T16:14:53.682374",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1013"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-000000000019\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:53 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 485,
+      "recorded_at": "2026-11-19T16:14:55.086367",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1014"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000001a\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:54 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 487,
+      "recorded_at": "2026-11-19T16:14:57.088374",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1012"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000001b\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:56 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 485,
+      "recorded_at": "2026-11-19T16:14:59.085526",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1016"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000001c\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:14:58 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 532,
+      "recorded_at": "2026-11-19T16:15:01.133252",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1018"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000001d\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:01 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 2017,
+      "recorded_at": "2026-11-19T16:15:04.618329",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1017"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000001e\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:04 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 2701,
+      "recorded_at": "2026-11-19T16:15:07.301595",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1015"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000001f\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:07 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1707,
+      "recorded_at": "2026-11-19T16:15:09.015645",
+      "request": {
+        "body": "{\"content\":\"192.0.2.20\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "125"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1020,\"requestId\":\"00000000-0000-7000-8000-000000000020\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:08 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 675,
+      "recorded_at": "2026-11-19T16:15:09.983805",
+      "request": {
+        "body": "{\"content\":\"192.0.2.20\",\"id\":null,\"name\":\"api.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "129"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1021,\"requestId\":\"00000000-0000-7000-8000-000000000021\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:09 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "18",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 474,
+      "recorded_at": "2026-11-19T16:15:11.783243",
+      "request": {
+        "body": "{\"content\":\"192.0.2.20\",\"id\":null,\"name\":\"auth.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"A\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "130"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1022,\"requestId\":\"00000000-0000-7000-8000-000000000022\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:11 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 504,
+      "recorded_at": "2026-11-19T16:15:13.813130",
+      "request": {
+        "body": "{\"content\":\"sp-vcr.example.org\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"3600\",\"type\":\"MX\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "134"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1023,\"requestId\":\"00000000-0000-7000-8000-000000000023\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:13 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 496,
+      "recorded_at": "2026-11-19T16:15:15.805027",
+      "request": {
+        "body": "{\"content\":\"v=DMARC1; p=none\",\"id\":null,\"name\":\"_dmarc.sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"18000\",\"type\":\"TXT\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "141"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1024,\"requestId\":\"00000000-0000-7000-8000-000000000024\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:15 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 543,
+      "recorded_at": "2026-11-19T16:15:17.852056",
+      "request": {
+        "body": "{\"content\":\"v=spf1 a mx ip4:192.0.2.20 -all\",\"id\":null,\"name\":\"sp-vcr\",\"notes\":\"Generated by SelfPrivacy app\",\"prio\":\"10\",\"ttl\":\"18000\",\"type\":\"TXT\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json",
+          "content-length": "149"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/create/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"id\":1025,\"requestId\":\"00000000-0000-7000-8000-000000000025\",\"warnings\":[\"Redacted provider warning 1\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:17 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1088,
+      "recorded_at": "2026-11-19T16:15:20.396723",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1021\",\"name\":\"api.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.20\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1022\",\"name\":\"auth.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.20\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1020\",\"name\":\"sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.20\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1023\",\"name\":\"sp-vcr.example.org\",\"type\":\"MX\",\"content\":\"sp-vcr.example.org\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1019\",\"name\":\"selector._domainkey.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1025\",\"name\":\"sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=spf1 a mx ip4:192.0.2.20 -all\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1024\",\"name\":\"_dmarc.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DMARC1; p=none\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"}],\"requestId\":\"00000000-0000-7000-8000-000000000026\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:20 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1143,
+      "recorded_at": "2026-11-19T16:15:22.452020",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1021\",\"name\":\"api.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.20\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1022\",\"name\":\"auth.sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.20\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1020\",\"name\":\"sp-vcr.example.org\",\"type\":\"A\",\"content\":\"192.0.2.20\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1023\",\"name\":\"sp-vcr.example.org\",\"type\":\"MX\",\"content\":\"sp-vcr.example.org\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1019\",\"name\":\"selector._domainkey.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1025\",\"name\":\"sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=spf1 a mx ip4:192.0.2.20 -all\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1024\",\"name\":\"_dmarc.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"v=DMARC1; p=none\",\"ttl\":\"18000\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"}],\"requestId\":\"00000000-0000-7000-8000-000000000027\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:22 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1083,
+      "recorded_at": "2026-11-19T16:15:24.391680",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1021"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-000000000028\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:24 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 477,
+      "recorded_at": "2026-11-19T16:15:25.785852",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1022"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-000000000029\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:25 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "18",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 480,
+      "recorded_at": "2026-11-19T16:15:27.788583",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1020"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000002a\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:27 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 488,
+      "recorded_at": "2026-11-19T16:15:29.796980",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1023"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000002b\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:29 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 486,
+      "recorded_at": "2026-11-19T16:15:31.794988",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1019"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000002c\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:31 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 480,
+      "recorded_at": "2026-11-19T16:15:33.788686",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1025"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000002d\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:33 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 471,
+      "recorded_at": "2026-11-19T16:15:35.779546",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1024"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-00000000002e\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:35 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "1",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1095,
+      "recorded_at": "2026-11-19T16:15:38.403862",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-00000000002f\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:38 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1067,
+      "recorded_at": "2026-11-19T16:15:40.375604",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000030\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:40 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1065,
+      "recorded_at": "2026-11-19T16:15:42.374052",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1009\",\"name\":\"canary.sp-vcr.example.org\",\"type\":\"TXT\",\"content\":\"selfprivacy-dns-test-canary\",\"ttl\":\"3600\",\"prio\":\"10\",\"notes\":\"Generated by SelfPrivacy app\"},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000031\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:42 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1106,
+      "recorded_at": "2026-11-19T16:15:44.415326",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "POST",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/delete/example.org/1009"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"requestId\":\"00000000-0000-7000-8000-000000000032\",\"warnings\":[\"Redacted provider warning 2\"]}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:44 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1069,
+      "recorded_at": "2026-11-19T16:15:46.377967",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000033\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:46 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1079,
+      "recorded_at": "2026-11-19T16:15:48.387280",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000034\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:48 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 1077,
+      "recorded_at": "2026-11-19T16:15:50.385879",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "X-API-Key": "******",
+          "X-Secret-API-Key": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://api.porkbun.com/api/json/v3/dns/retrieve/example.org"
+      },
+      "response": {
+        "body": "{\"status\":\"SUCCESS\",\"cloudflare\":\"disabled\",\"records\":[{\"id\":\"1001\",\"name\":\"example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1002\",\"name\":\"unrelated-record1.example.org\",\"type\":\"ALIAS\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1003\",\"name\":\"*.example.org\",\"type\":\"CNAME\",\"content\":\"target1.example.net\",\"ttl\":\"600\",\"prio\":null,\"notes\":null},{\"id\":\"1004\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target2.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1005\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target3.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1006\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target4.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1007\",\"name\":\"example.org\",\"type\":\"NS\",\"content\":\"target5.example.net\",\"ttl\":\"86400\",\"prio\":null,\"notes\":null},{\"id\":\"1008\",\"name\":\"example.org\",\"type\":\"TXT\",\"content\":\"Unrelated test record\",\"ttl\":\"600\",\"prio\":null,\"notes\":null}],\"requestId\":\"00000000-0000-7000-8000-000000000035\"}",
+        "bodyEncoding": "text",
+        "headers": {
+          "set-cookie": "******",
+          "x-ratelimit-limit": "20",
+          "date": "Thu, 19 Nov 2026 13:15:50 GMT",
+          "transfer-encoding": "chunked",
+          "x-ratelimit-reset": "2",
+          "x-ratelimit-mode": "observe",
+          "x-ratelimit-remaining": "19",
+          "pragma": "no-cache",
+          "server": "openresty",
+          "x-ratelimit-window": "2",
+          "x-request-id": "******",
+          "x-frame-options": "sameorigin",
+          "connection": "keep-alive",
+          "cache-control": "no-store, no-cache, must-revalidate",
+          "access-control-allow-origin": "*",
+          "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+          "referrer-policy": "origin",
+          "content-type": "application/json",
+          "x-xss-protection": "1; mode=block",
+          "content-language": "en-US, en",
+          "x-api-version": "3.107",
+          "link": "<https://porkbun.com/api/json/v3/spec>; rel=\"describedby\"",
+          "access-control-allow-headers": "Content-Type, Authorization, X-API-Key, X-Secret-API-Key, Sig",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
+          "x-content-type-options": "nosniff",
+          "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    }
+  ]
+}

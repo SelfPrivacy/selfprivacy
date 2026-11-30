@@ -1,0 +1,1 @@
+{"rrsets":[{"created":"2026-11-17T00:00:00Z","domain":"example.org","subname":"api.sp-vcr","name":"api.sp-vcr.example.org.","type":"A","records":["192.0.2.10"],"ttl":3600,"touched":"2026-11-17T00:00:00Z"}]}

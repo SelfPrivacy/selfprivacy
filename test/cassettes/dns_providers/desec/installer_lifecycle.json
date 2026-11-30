@@ -1,0 +1,1094 @@
+{
+  "cassetteFormatVersion": 1,
+  "interactions": [
+    {
+      "duration": 291,
+      "recorded_at": "2026-11-18T01:53:18.329980",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "content-type": "application/json",
+          "Authorization": "******"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/?"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:14.896426Z\",\"published\":\"2026-11-17T20:11:16.407143Z\",\"name\":\"example.org\",\"minimum_ttl\":900,\"status\":{\"secure_since\":null,\"checked\":\"2026-11-17T20:19:56.918446Z\",\"nameserver_status\":\"correctly_delegated\",\"security_status\":\"insecure\",\"nameservers\":[\"ns1.example.net.\",\"ns2.example.net.\"]},\"touched\":\"2026-11-17T20:11:16.407143Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:18 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "360",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 240,
+      "recorded_at": "2026-11-18T01:53:20.601704",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:14.896426Z\",\"published\":\"2026-11-17T20:11:16.407143Z\",\"name\":\"example.org\",\"minimum_ttl\":900,\"status\":{\"secure_since\":null,\"checked\":\"2026-11-17T20:19:56.918446Z\",\"nameserver_status\":\"correctly_delegated\",\"security_status\":\"insecure\",\"nameservers\":[\"ns1.example.net.\",\"ns2.example.net.\"]},\"touched\":\"2026-11-17T20:11:16.407143Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:20 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "360",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 241,
+      "recorded_at": "2026-11-18T01:53:22.858943",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:22 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "214",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 224,
+      "recorded_at": "2026-11-18T01:53:24.097120",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:24 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "214",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 308,
+      "recorded_at": "2026-11-18T01:53:25.413501",
+      "request": {
+        "body": "[{\"subname\":\"canary.sp-vcr\",\"type\":\"TXT\",\"ttl\":3600,\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "99"
+        },
+        "method": "POST",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:25 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "238",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 244,
+      "recorded_at": "2026-11-18T01:53:27.669360",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:27 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "451",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 316,
+      "recorded_at": "2026-11-18T01:53:28.992586",
+      "request": {
+        "body": "[{\"subname\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.99\"]},{\"subname\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.99 -all\\\"\"]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "165"
+        },
+        "method": "POST",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:28.886300Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.99\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:28.893142Z\"},{\"created\":\"2026-11-17T22:53:28.895804Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.99 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:28.900694Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:28 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "429",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 244,
+      "recorded_at": "2026-11-18T01:53:31.244345",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:28.895804Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.99 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:28.900694Z\"},{\"created\":\"2026-11-17T22:53:28.886300Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.99\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:28.893142Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:31 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "879",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 311,
+      "recorded_at": "2026-11-18T01:53:32.561801",
+      "request": {
+        "body": "[{\"subname\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"api.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"auth.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"cloud.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"sp-vcr\",\"type\":\"MX\",\"ttl\":3600,\"records\":[]},{\"subname\":\"_dmarc.sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[]},{\"subname\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[]},{\"subname\":\"selector._domainkey.sp-vcr\",\"type\":\"TXT\",\"ttl\":3600,\"records\":[]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "500"
+        },
+        "method": "PUT",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:32 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 226,
+      "recorded_at": "2026-11-18T01:53:34.795438",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:34 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "451",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 226,
+      "recorded_at": "2026-11-18T01:53:37.031964",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:37 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "451",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 485,
+      "recorded_at": "2026-11-18T01:53:38.522245",
+      "request": {
+        "body": "[{\"subname\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.10\"]},{\"subname\":\"api.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.10\"]},{\"subname\":\"auth.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.10\"]},{\"subname\":\"cloud.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.10\"]},{\"subname\":\"sp-vcr\",\"type\":\"MX\",\"ttl\":3600,\"records\":[\"10 sp-vcr.example.org.\"]},{\"subname\":\"_dmarc.sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[\"\\\"v=DMARC1; p=none\\\"\"]},{\"subname\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.10 -all\\\"\"]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "553"
+        },
+        "method": "POST",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:38.271152Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.277634Z\"},{\"created\":\"2026-11-17T22:53:38.281069Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.287461Z\"},{\"created\":\"2026-11-17T22:53:38.290776Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.296977Z\"},{\"created\":\"2026-11-17T22:53:38.300202Z\",\"domain\":\"example.org\",\"subname\":\"cloud.sp-vcr\",\"name\":\"cloud.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.305614Z\"},{\"created\":\"2026-11-17T22:53:38.308965Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:38.316167Z\"},{\"created\":\"2026-11-17T22:53:38.319072Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.325161Z\"},{\"created\":\"2026-11-17T22:53:38.328781Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.10 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.336106Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:38 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "1499",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 245,
+      "recorded_at": "2026-11-18T01:53:40.775358",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:38.328781Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.10 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.336106Z\"},{\"created\":\"2026-11-17T22:53:38.319072Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.325161Z\"},{\"created\":\"2026-11-17T22:53:38.308965Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:38.316167Z\"},{\"created\":\"2026-11-17T22:53:38.300202Z\",\"domain\":\"example.org\",\"subname\":\"cloud.sp-vcr\",\"name\":\"cloud.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.305614Z\"},{\"created\":\"2026-11-17T22:53:38.290776Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.296977Z\"},{\"created\":\"2026-11-17T22:53:38.281069Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.287461Z\"},{\"created\":\"2026-11-17T22:53:38.271152Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.277634Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:40 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "1949",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 289,
+      "recorded_at": "2026-11-18T01:53:43.075193",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:38.328781Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.10 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.336106Z\"},{\"created\":\"2026-11-17T22:53:38.319072Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.325161Z\"},{\"created\":\"2026-11-17T22:53:38.308965Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:38.316167Z\"},{\"created\":\"2026-11-17T22:53:38.300202Z\",\"domain\":\"example.org\",\"subname\":\"cloud.sp-vcr\",\"name\":\"cloud.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.305614Z\"},{\"created\":\"2026-11-17T22:53:38.290776Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.296977Z\"},{\"created\":\"2026-11-17T22:53:38.281069Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.287461Z\"},{\"created\":\"2026-11-17T22:53:38.271152Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.277634Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:43 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "1949",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 350,
+      "recorded_at": "2026-11-18T01:53:44.430917",
+      "request": {
+        "body": "[{\"subname\":\"selector._domainkey.sp-vcr\",\"type\":\"TXT\",\"ttl\":3600,\"records\":[\"\\\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\\\"\"]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "151"
+        },
+        "method": "POST",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:44.291368Z\",\"domain\":\"example.org\",\"subname\":\"selector._domainkey.sp-vcr\",\"name\":\"selector._domainkey.sp-vcr.example.org.\",\"records\":[\"\\\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:44.301440Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:44 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "303",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 201,
+          "message": "Created"
+        }
+      }
+    },
+    {
+      "duration": 245,
+      "recorded_at": "2026-11-18T01:53:46.684346",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:44.291368Z\",\"domain\":\"example.org\",\"subname\":\"selector._domainkey.sp-vcr\",\"name\":\"selector._domainkey.sp-vcr.example.org.\",\"records\":[\"\\\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:44.301440Z\"},{\"created\":\"2026-11-17T22:53:38.328781Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.10 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.336106Z\"},{\"created\":\"2026-11-17T22:53:38.319072Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.325161Z\"},{\"created\":\"2026-11-17T22:53:38.308965Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:38.316167Z\"},{\"created\":\"2026-11-17T22:53:38.300202Z\",\"domain\":\"example.org\",\"subname\":\"cloud.sp-vcr\",\"name\":\"cloud.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.305614Z\"},{\"created\":\"2026-11-17T22:53:38.290776Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.296977Z\"},{\"created\":\"2026-11-17T22:53:38.281069Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.287461Z\"},{\"created\":\"2026-11-17T22:53:38.271152Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.277634Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:46 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2251",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 288,
+      "recorded_at": "2026-11-18T01:53:48.993027",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:44.291368Z\",\"domain\":\"example.org\",\"subname\":\"selector._domainkey.sp-vcr\",\"name\":\"selector._domainkey.sp-vcr.example.org.\",\"records\":[\"\\\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:44.301440Z\"},{\"created\":\"2026-11-17T22:53:38.328781Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.10 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.336106Z\"},{\"created\":\"2026-11-17T22:53:38.319072Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:38.325161Z\"},{\"created\":\"2026-11-17T22:53:38.308965Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:38.316167Z\"},{\"created\":\"2026-11-17T22:53:38.300202Z\",\"domain\":\"example.org\",\"subname\":\"cloud.sp-vcr\",\"name\":\"cloud.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.305614Z\"},{\"created\":\"2026-11-17T22:53:38.290776Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.296977Z\"},{\"created\":\"2026-11-17T22:53:38.281069Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.287461Z\"},{\"created\":\"2026-11-17T22:53:38.271152Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.10\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:38.277634Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:48 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2251",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 378,
+      "recorded_at": "2026-11-18T01:53:50.377167",
+      "request": {
+        "body": "[{\"subname\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"api.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"auth.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"cloud.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"sp-vcr\",\"type\":\"MX\",\"ttl\":3600,\"records\":[]},{\"subname\":\"_dmarc.sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[]},{\"subname\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "422"
+        },
+        "method": "PUT",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:50 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 236,
+      "recorded_at": "2026-11-18T01:53:52.621380",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:44.291368Z\",\"domain\":\"example.org\",\"subname\":\"selector._domainkey.sp-vcr\",\"name\":\"selector._domainkey.sp-vcr.example.org.\",\"records\":[\"\\\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:44.301440Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:52 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "753",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 422,
+      "recorded_at": "2026-11-18T01:53:54.049725",
+      "request": {
+        "body": "[{\"subname\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.20\"]},{\"subname\":\"api.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.20\"]},{\"subname\":\"auth.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[\"192.0.2.20\"]},{\"subname\":\"sp-vcr\",\"type\":\"MX\",\"ttl\":3600,\"records\":[\"10 sp-vcr.example.org.\"]},{\"subname\":\"_dmarc.sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[\"\\\"v=DMARC1; p=none\\\"\"]},{\"subname\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.20 -all\\\"\"]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "479"
+        },
+        "method": "PUT",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:53.860001Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:53.866824Z\"},{\"created\":\"2026-11-17T22:53:53.869524Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.874951Z\"},{\"created\":\"2026-11-17T22:53:53.877451Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:53.882410Z\"},{\"created\":\"2026-11-17T22:53:53.885099Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.889774Z\"},{\"created\":\"2026-11-17T22:53:53.892415Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.898134Z\"},{\"created\":\"2026-11-17T22:53:53.900603Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.20 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:53.905904Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:54 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "1287",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 261,
+      "recorded_at": "2026-11-18T01:53:56.317890",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:53.900603Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.20 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:53.905904Z\"},{\"created\":\"2026-11-17T22:53:53.892415Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.898134Z\"},{\"created\":\"2026-11-17T22:53:53.885099Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.889774Z\"},{\"created\":\"2026-11-17T22:53:53.877451Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:53.882410Z\"},{\"created\":\"2026-11-17T22:53:53.869524Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.874951Z\"},{\"created\":\"2026-11-17T22:53:53.860001Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:53.866824Z\"},{\"created\":\"2026-11-17T22:53:44.291368Z\",\"domain\":\"example.org\",\"subname\":\"selector._domainkey.sp-vcr\",\"name\":\"selector._domainkey.sp-vcr.example.org.\",\"records\":[\"\\\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:44.301440Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:56 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2039",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 247,
+      "recorded_at": "2026-11-18T01:53:58.583520",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:53.900603Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"\\\"v=spf1 a mx ip4:192.0.2.20 -all\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:53.905904Z\"},{\"created\":\"2026-11-17T22:53:53.892415Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.898134Z\"},{\"created\":\"2026-11-17T22:53:53.885099Z\",\"domain\":\"example.org\",\"subname\":\"auth.sp-vcr\",\"name\":\"auth.sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.889774Z\"},{\"created\":\"2026-11-17T22:53:53.877451Z\",\"domain\":\"example.org\",\"subname\":\"_dmarc.sp-vcr\",\"name\":\"_dmarc.sp-vcr.example.org.\",\"records\":[\"\\\"v=DMARC1; p=none\\\"\"],\"ttl\":18000,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:53.882410Z\"},{\"created\":\"2026-11-17T22:53:53.869524Z\",\"domain\":\"example.org\",\"subname\":\"api.sp-vcr\",\"name\":\"api.sp-vcr.example.org.\",\"records\":[\"192.0.2.20\"],\"ttl\":3600,\"type\":\"A\",\"touched\":\"2026-11-17T22:53:53.874951Z\"},{\"created\":\"2026-11-17T22:53:53.860001Z\",\"domain\":\"example.org\",\"subname\":\"sp-vcr\",\"name\":\"sp-vcr.example.org.\",\"records\":[\"10 sp-vcr.example.org.\"],\"ttl\":3600,\"type\":\"MX\",\"touched\":\"2026-11-17T22:53:53.866824Z\"},{\"created\":\"2026-11-17T22:53:44.291368Z\",\"domain\":\"example.org\",\"subname\":\"selector._domainkey.sp-vcr\",\"name\":\"selector._domainkey.sp-vcr.example.org.\",\"records\":[\"\\\"v=DKIM1; k=ed25519; p=11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:44.301440Z\"},{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:58 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2039",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 333,
+      "recorded_at": "2026-11-18T01:53:59.923421",
+      "request": {
+        "body": "[{\"subname\":\"sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"api.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"auth.sp-vcr\",\"type\":\"A\",\"ttl\":3600,\"records\":[]},{\"subname\":\"sp-vcr\",\"type\":\"MX\",\"ttl\":3600,\"records\":[]},{\"subname\":\"_dmarc.sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[]},{\"subname\":\"sp-vcr\",\"type\":\"TXT\",\"ttl\":18000,\"records\":[]},{\"subname\":\"selector._domainkey.sp-vcr\",\"type\":\"TXT\",\"ttl\":3600,\"records\":[]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "438"
+        },
+        "method": "PUT",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:53:59 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 228,
+      "recorded_at": "2026-11-18T01:54:02.159343",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:54:02 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "451",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 282,
+      "recorded_at": "2026-11-18T01:54:04.450705",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:54:04 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "451",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 278,
+      "recorded_at": "2026-11-18T01:54:06.736915",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T22:53:25.306780Z\",\"domain\":\"example.org\",\"subname\":\"canary.sp-vcr\",\"name\":\"canary.sp-vcr.example.org.\",\"records\":[\"\\\"selfprivacy-dns-test-canary\\\"\"],\"ttl\":3600,\"type\":\"TXT\",\"touched\":\"2026-11-17T22:53:25.313396Z\"},{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:54:06 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "451",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 294,
+      "recorded_at": "2026-11-18T01:54:08.036886",
+      "request": {
+        "body": "[{\"subname\":\"canary.sp-vcr\",\"type\":\"TXT\",\"ttl\":3600,\"records\":[]}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json",
+          "content-length": "66"
+        },
+        "method": "PUT",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?"
+      },
+      "response": {
+        "body": "[]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:54:08 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "2",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 236,
+      "recorded_at": "2026-11-18T01:54:10.281315",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:54:10 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "214",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 225,
+      "recorded_at": "2026-11-18T01:54:12.514825",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:54:12 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "214",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    },
+    {
+      "duration": 232,
+      "recorded_at": "2026-11-18T01:54:13.761443",
+      "request": {
+        "body": "",
+        "bodyEncoding": "text",
+        "headers": {
+          "Authorization": "******",
+          "content-type": "application/json"
+        },
+        "method": "GET",
+        "uri": "https://desec.io/api/v1/domains/example.org/rrsets/?cursor"
+      },
+      "response": {
+        "body": "[{\"created\":\"2026-11-17T20:11:16.370675Z\",\"domain\":\"example.org\",\"subname\":\"\",\"name\":\"example.org.\",\"records\":[\"ns1.example.net.\",\"ns2.example.net.\"],\"ttl\":3600,\"type\":\"NS\",\"touched\":\"2026-11-17T20:11:16.378338Z\"}]",
+        "bodyEncoding": "text",
+        "headers": {
+          "connection": "keep-alive",
+          "alt-svc": "h3=\":443\"; ma=86400",
+          "cache-control": "no-cache",
+          "date": "Tue, 17 Nov 2026 22:54:13 GMT",
+          "vary": "origin",
+          "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+          "content-length": "214",
+          "content-type": "application/json",
+          "server": "nginx",
+          "allow": "GET, POST, PUT, PATCH, HEAD, OPTIONS",
+          "expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+          "X-Via-SpVcr-Recording": "true"
+        },
+        "status": {
+          "code": 200,
+          "message": "OK"
+        }
+      }
+    }
+  ]
+}

@@ -7,7 +7,9 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.da
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_repository.dart';
+import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 
 import '../../../../helpers/fixtures/credential_fixtures.dart';
@@ -18,6 +20,8 @@ class _Navigation extends Mock implements NavigationService {}
 class _MockRepository extends Mock implements ServerInstallationRepository {}
 
 class _ServerProvider extends Mock implements ServerProvider {}
+
+class _DnsProvider extends Mock implements DnsProvider {}
 
 ServerInstallationNotFinished _stateAfterServerStarted({
   final bool isCertificateVerified = false,
@@ -40,6 +44,8 @@ void main() {
   setUpAll(() {
     registerFallbackValue(aProvisioningRequest());
     registerFallbackValue(aServerHostingDetails());
+    registerFallbackValue(aServerDomain());
+    registerFallbackValue(<DnsRecord>[]);
   });
   late _MockRepository repository;
   late ServerInstallationCubit cubit;
@@ -99,6 +105,81 @@ void main() {
       );
       await cubit.load();
     });
+
+    test(
+      'DNS conflicts are removed before publishing the exact installer records',
+      () async {
+        final dns = _DnsProvider();
+        await cubit.close();
+        cubit = ServerInstallationCubit(
+          repository: repository,
+          serverProvider: provider,
+          dnsProvider: dns,
+        );
+        await cubit.load();
+        when(
+          () => repository.saveServerDetails(any()),
+        ).thenAnswer((_) async {});
+        final removalStarted = Completer<void>();
+        final allowCreation = Completer<GenericResult<void>>();
+        List<DnsRecord>? removed;
+        List<DnsRecord>? created;
+        when(
+          () => dns.removeDomainRecords(
+            records: any(named: 'records'),
+            domain: any(named: 'domain'),
+          ),
+        ).thenAnswer((final invocation) {
+          removed = invocation.namedArguments[#records] as List<DnsRecord>;
+          removalStarted.complete();
+          return allowCreation.future;
+        });
+        when(
+          () => dns.createDomainRecords(
+            records: any(named: 'records'),
+            domain: any(named: 'domain'),
+          ),
+        ).thenAnswer((final invocation) async {
+          created = invocation.namedArguments[#records] as List<DnsRecord>;
+          return GenericResult(success: true, data: null);
+        });
+        final pending = cubit.createServerAndSetDnsRecords();
+        response.complete(
+          ProvisioningCompleted(
+            details: aServerHostingDetails(),
+            resources: [],
+          ),
+        );
+        await removalStarted.future;
+        expect(created, isNull);
+        expect(removed!.map((final r) => (r.name, r.type)), [
+          ('example.org', 'A'),
+          ('api', 'A'),
+          ('auth', 'A'),
+          ('cloud', 'A'),
+          ('@', 'MX'),
+          ('_dmarc', 'TXT'),
+          ('example.org', 'TXT'),
+          ('selector._domainkey', 'TXT'),
+        ]);
+        allowCreation.complete(GenericResult(success: true, data: null));
+        await pending;
+        expect(created!.map((final r) => (r.name, r.type)), [
+          ('example.org', 'A'),
+          ('api', 'A'),
+          ('auth', 'A'),
+          ('cloud', 'A'),
+          ('@', 'MX'),
+          ('_dmarc', 'TXT'),
+          ('example.org', 'TXT'),
+        ]);
+        expect(
+          created!.singleWhere((final r) => r.type == 'MX').content,
+          'example.org',
+        );
+        expect(created!.last.content, 'v=spf1 a mx ip4:203.0.113.10 -all');
+      },
+    );
 
     test('double submission creates only one attempt', () async {
       final first = cubit.createServerAndSetDnsRecords();

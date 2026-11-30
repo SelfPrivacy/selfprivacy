@@ -1,0 +1,5 @@
+{
+  "status":"SUCCESS",
+  "cloudflare":"disabled",
+  "records":[{"id":"1","name":"api.sp-vcr.example.org","type":"A","content":"192.0.2.10","ttl":"3600","prio":"20","notes":"Created by SelfPrivacy test"}]
+}

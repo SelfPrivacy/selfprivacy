@@ -1,0 +1,7 @@
+{
+  "success": true,
+  "errors": [],
+  "messages": [],
+  "result": [{"id":"record-1","type":"A","name":"api.sp-vcr.example.org","content":"192.0.2.10","ttl":3600,"proxied":false,"priority":20,"comment":"Created by SelfPrivacy test"}],
+  "result_info":{"page":1,"per_page":100,"count":1,"total_count":1,"total_pages":1}
+}

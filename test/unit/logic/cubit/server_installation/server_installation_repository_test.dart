@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:mocktail/mocktail.dart';
@@ -13,14 +14,28 @@ import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/wizards_data/server_installation_wizard_data.dart';
 import 'package:selfprivacy/logic/models/json/device_token.dart';
+import 'package:selfprivacy/logic/models/json/dns_records.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
+import 'package:selfprivacy/logic/providers/provider_settings.dart';
 
 import '../../../../fakes/hive/in_memory_hive.dart';
+import '../../../../helpers/dns/scripted_dns_transport.dart';
+import '../../../../helpers/fixtures/dns_record_fixtures.dart';
+import '../../../../helpers/fixtures/dns_txt_values.dart';
+import '../../../../helpers/fixtures/json_fixture.dart';
 import '../../../../helpers/fixtures/server_fixtures.dart';
 
 class _MockServerApi extends Mock implements ServerApi {}
 
+class _MockDnsProvider extends Mock implements DnsProvider {}
+
 class _FixedIpRepository extends ServerInstallationRepository {
-  _FixedIpRepository({required super.serverApi, required super.deviceName});
+  _FixedIpRepository({
+    required super.serverApi,
+    required super.deviceName,
+    super.dnsProvider,
+  });
 
   @override
   Future<String> getServerIpFromDomain(final ServerDomain serverDomain) async =>
@@ -30,11 +45,14 @@ class _FixedIpRepository extends ServerInstallationRepository {
 void main() {
   setUpAll(() async {
     registerFallbackValue(DeviceToken(device: 'device', token: 'token'));
+    registerFallbackValue(aDnsRecord());
+    registerFallbackValue(aServerDomain());
     await setUpInMemoryHive();
   });
   tearDownAll(tearDownInMemoryHive);
 
   late _MockServerApi api;
+  late _MockDnsProvider dns;
   late ServerInstallationRepository repository;
   late Map<String, Object?> lastFactoryCall;
 
@@ -48,8 +66,10 @@ void main() {
     getIt.registerSingleton<WizardDataModel>(wizard);
 
     api = _MockServerApi();
+    dns = _MockDnsProvider();
     lastFactoryCall = {};
     repository = _FixedIpRepository(
+      dnsProvider: dns,
       deviceName: () async => 'Test device',
       serverApi:
           ({
@@ -122,6 +142,88 @@ void main() {
     expect(lastFactoryCall['token'], 'api-token');
     expect(lastFactoryCall['domain'], 'example.org');
   });
+
+  for (final type in [
+    DnsProviderType.cloudflare,
+    DnsProviderType.digitalOcean,
+    DnsProviderType.porkbun,
+    DnsProviderType.desec,
+  ]) {
+    test(
+      'a rejected ${type.name} DKIM write cannot look successful to the installer',
+      () async {
+        getIt.registerSingleton<ConsoleModel>(ConsoleModel());
+        when(api.getDnsRecords).thenAnswer(
+          (_) async => [
+            aDnsRecord(
+              name: 'selector._domainkey',
+              type: 'TXT',
+              content: 'test-public-key',
+            ),
+          ],
+        );
+        final transport = ScriptedDnsTransport((final request) async {
+          if (request.uri.path.endsWith('/zones')) {
+            final zones = loadJsonFixture(
+              'dns_providers/cloudflare/zones.json',
+            );
+            ((zones['result'] as List).single as Map)['name'] = 'example.org';
+            return DnsReply(zones);
+          }
+          return const DnsReply({}, status: 503);
+        });
+        final provider = DnsProviderFactory.createDnsProviderInterface(
+          DnsProviderSettings(
+            provider: type,
+            token: 'synthetic-token',
+            tokenId: 'synthetic-id',
+            isAuthorized: true,
+          ),
+          clientFactory: transport.call,
+        );
+        final subject = _FixedIpRepository(
+          deviceName: () async => 'test',
+          dnsProvider: provider,
+          serverApi: ({required final domainProvider, final tokenProvider}) =>
+              api,
+        );
+        await expectLater(
+          subject.createDkimRecord(aServerDomain()),
+          throwsA(
+            type == DnsProviderType.desec
+                ? isA<StateError>()
+                : isA<DioException>(),
+          ),
+        );
+      },
+    );
+  }
+
+  test(
+    'createDkimRecord submits the server DKIM value and selected domain',
+    () async {
+      when(api.getDnsRecords).thenAnswer(
+        (_) async => [
+          aDnsRecord(name: 'api'),
+          aDnsRecord(
+            name: 'selector._domainkey',
+            type: 'TXT',
+            content: dnsTestDkim,
+          ),
+        ],
+      );
+      when(
+        () => dns.setDnsRecord(any(), any()),
+      ).thenAnswer((_) async => GenericResult(success: true, data: null));
+      await repository.createDkimRecord(aServerDomain());
+      final captured = verify(
+        () => dns.setDnsRecord(captureAny(), captureAny()),
+      ).captured;
+      expect((captured.first as DnsRecord).name, 'selector._domainkey');
+      expect((captured.first as DnsRecord).content, dnsTestDkim);
+      expect((captured.last as ServerDomain).domainName, 'example.org');
+    },
+  );
 
   group('restart', () {
     test(

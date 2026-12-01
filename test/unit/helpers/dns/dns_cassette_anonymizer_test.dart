@@ -63,8 +63,9 @@ void main() {
       provider: 'desec',
       zone: _zone,
     );
-    final records =
-        _body((output['interactions'] as List).single)[0]['records'] as List;
+    final rrsets = _body((output['interactions'] as List).single) as List;
+    final rrset = rrsets.single as Map<String, Object?>;
+    final records = (rrset['records']! as List).cast<String>();
     expect(records.take(3), values.take(3));
     expect(records.last, isNot(contains('192.0.2.42')));
   });

@@ -34,6 +34,7 @@ jobs:
       - run: nix build .#linux-flatpak -o artifact-flatpak
       - run: nix build .#linux-appimage-portable -o artifact-appimage-portable
       - run: nix build .#linux-archive-portable -o artifact-archive-portable
+      - run: nix build .#linux-archive-solo -o artifact-archive-solo
       - run: nix build .#linux-nfpm-rpm -o artifact-rpm
       - run: nix build .#linux-nfpm-deb -o artifact-deb
       - run: nix build .#linux-nfpm-archlinux -o artifact-archlinux

@@ -92,6 +92,14 @@ jobs:
           name: linux-archive-portable
           path: result/*
 
+  build-linux-solo:
+    runs-on:
+      - x64
+
+    steps:
+      - uses: actions/checkout@v6
+      - run: nix build .#linux-archive-solo
+
   # Android targets
   build-android-nightly-fdroid:
     runs-on:

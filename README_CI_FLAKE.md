@@ -47,6 +47,8 @@ Use `nix build .#<name>` to build a package and `nix run .#<name>` if it support
 | linux-appimage-portable |                                                                                                                                                    |
 | linux-archive-generic   |                                                                                                                                                    |
 | linux-archive-portable  |                                                                                                                                                    |
+| linux-solo              | Experimental x86_64 SoLo launcher, packed from `linux-generic`                                                                                     |
+| linux-archive-solo      |                                                                                                                                                    |
 | android-\$1-\$2-\$3     | Cartesian product of {apk,aab}-{release,debug}{production,fdroid,nightly}                                                                          |
 | macos                   |                                                                                                                                                    |
 
@@ -224,6 +226,10 @@ Until we adopt the idiomatic Nix way to cache dependencies, in the meantime we j
 ### Linux Generic Target
 
 It's greatly more preferable to just copy binaries from Nix store and patch their rpath using `patchelf`, but for not obvious reasons the resulting binary can't render graphics on non-Nix systems, even though their rpath doesn't mention Nix store at all. Because of this, we build the generic artifact separately, in the same Nix store, but without Nix-specific wrapping. For some reason, this works, and copying the nixpkgs version doesn't.
+
+### Experimental SoLo Archive
+
+`nix build .#linux-archive-solo` packages `linux-generic` with SoLo launcher. The launcher includes the GTK libraries and a GLVND fallback, using the host's EGL/GL stack when available.
 
 ### Why Not Use Nix for Flatpak and AppImage?
 

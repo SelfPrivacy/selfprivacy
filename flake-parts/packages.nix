@@ -4,8 +4,10 @@
     {
       pkgs,
       sp,
+      self',
       inputs',
       lib,
+      system,
       ...
     }:
     {
@@ -42,6 +44,16 @@
 
           #ios = callPackage ./packages/ios.nix { inherit sp; };
           ios-cocoa-deps = callPackage ./packages/ios-cocoa-deps.nix { inherit sp; };
+        }
+        // lib.optionalAttrs (system == "x86_64-linux") {
+          linux-solo = callPackage ./packages/linux-solo.nix {
+            inherit sp;
+            solo = callPackage ./packages/solo.nix { };
+          };
+          linux-archive-solo = callPackage ./packages/linux-archive-solo.nix {
+            inherit sp;
+            inherit (self'.packages) linux-solo;
+          };
         }
         // (
           let

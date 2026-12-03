@@ -23,6 +23,7 @@ import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/models/server_type.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
@@ -238,30 +239,33 @@ class ServerInstallationRepository {
     final DnsProviderCredential credential,
     final String domain,
   ) async {
-    final result = await ProvidersController.currentDnsProvider!
-        .tryInitApiByToken(credential);
-    if (!result.success) {
+    final provider =
+        _dnsProvider ??
+        DnsProviderFactory.createDnsProviderInterface(
+          DnsProviderSettings(
+            provider: credential.provider,
+            token: credential.token,
+            tokenId: credential.tokenId,
+            url: credential.url,
+            tenant: credential.tenant,
+            secondaryToken: credential.secondaryToken,
+            isAuthorized: true,
+          ),
+        );
+    final result = await provider.tryInitApiByToken(credential);
+    if (!result.success || !result.data) {
       return result;
     }
-    await setDnsApiToken(credential);
-    final domainResult = await ProvidersController.currentDnsProvider!
-        .domainList();
-    if (!domainResult.success || domainResult.data.isEmpty) {
-      return GenericResult(
-        success: false,
-        data: false,
-        message: domainResult.message,
-      );
-    }
-    await getIt<ResourcesModel>().removeDnsProviderToken(
-      getIt<ResourcesModel>().dnsProviderCredentials.first,
-    );
-
+    final domainResult = await provider.domainList();
     return GenericResult(
-      success: true,
-      data: domainResult.data.any(
-        (final serverDomain) => serverDomain.domainName == domain,
-      ),
+      success: domainResult.success,
+      data:
+          domainResult.success &&
+          domainResult.data.any(
+            (final serverDomain) => serverDomain.domainName == domain,
+          ),
+      code: domainResult.code,
+      message: domainResult.success ? null : domainResult.message,
     );
   }
 

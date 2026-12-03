@@ -21,6 +21,7 @@ import 'package:selfprivacy/logic/providers/provider_settings.dart';
 
 import '../../../../fakes/hive/in_memory_hive.dart';
 import '../../../../helpers/dns/scripted_dns_transport.dart';
+import '../../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../../helpers/fixtures/dns_record_fixtures.dart';
 import '../../../../helpers/fixtures/dns_txt_values.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
@@ -129,6 +130,46 @@ void main() {
       );
     });
   });
+
+  for (final (token, zoneName, expected) in [
+    ('other-zone-token', 'other.example', false),
+    ('server-zone-token', 'example.org', true),
+  ]) {
+    test('validates access with a Cloudflare token for $zoneName', () async {
+      getIt.registerSingleton<ConsoleModel>(ConsoleModel());
+      final transport = ScriptedDnsTransport((final request) async {
+        expect(request.headers['Authorization'], 'Bearer $token');
+        if (request.uri.path.endsWith('/user/tokens/verify')) {
+          return const DnsReply({'success': true});
+        }
+        expect(request.uri.path, endsWith('/zones'));
+        final zones = loadJsonFixture('dns_providers/cloudflare/zones.json');
+        ((zones['result'] as List).single as Map)['name'] = zoneName;
+        return DnsReply(zones);
+      });
+      final provider = DnsProviderFactory.createDnsProviderInterface(
+        DnsProviderSettings(
+          provider: DnsProviderType.cloudflare,
+          token: token,
+          isAuthorized: true,
+        ),
+        clientFactory: transport.call,
+      );
+      final subject = ServerInstallationRepository(dnsProvider: provider);
+
+      final result = await subject.validateDnsToken(
+        aDnsProviderCredential(token: token),
+        'example.org',
+      );
+
+      expect(result.success, isTrue);
+      expect(result.data, expected);
+      expect(
+        getIt<WizardDataModel>().serverInstallation!.dnsProviderCredential,
+        isNull,
+      );
+    });
+  }
 
   test('createDkimRecord uses the wizard server connection', () async {
     when(api.getDnsRecords).thenAnswer((_) async => []);

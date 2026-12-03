@@ -5,6 +5,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/connection/server_connection_hub.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_repository.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
@@ -22,6 +23,8 @@ class _MockRepository extends Mock implements ServerInstallationRepository {}
 class _ServerProvider extends Mock implements ServerProvider {}
 
 class _DnsProvider extends Mock implements DnsProvider {}
+
+class _ConnectionHub extends Mock implements ServerConnectionHub {}
 
 ServerInstallationNotFinished _stateAfterServerStarted({
   final bool isCertificateVerified = false,
@@ -72,6 +75,60 @@ void main() {
     await cubit.close();
     await getIt.reset();
   });
+
+  test(
+    'recovery only saves a DNS token that can access the server domain',
+    () async {
+      final domain = aServerDomain();
+      final denied = aDnsProviderCredential(token: 'other-zone');
+      final allowed = aDnsProviderCredential(token: 'server-zone');
+      final hub = _ConnectionHub();
+      getIt.registerSingleton<ServerConnectionHub>(hub);
+      final dnsStep = ServerInstallationRecovery(
+        currentStep: RecoveryStep.dnsProviderToken,
+        recoveryCapabilities: ServerRecoveryCapabilities.legacy,
+        serverDomain: domain,
+        serverDetails: aServerHostingDetails(),
+      );
+      when(repository.load).thenAnswer((_) async => dnsStep);
+      when(
+        () => repository.validateDnsToken(denied, domain.domainName),
+      ).thenAnswer((_) async => GenericResult(success: true, data: false));
+      when(
+        () => repository.validateDnsToken(allowed, domain.domainName),
+      ).thenAnswer((_) async => GenericResult(success: true, data: true));
+      when(() => repository.setDnsApiToken(allowed)).thenAnswer((_) async {});
+      when(
+        () => repository.saveIsServerStarted(serverStarted: true),
+      ).thenAnswer((_) async {});
+      when(
+        () => repository.saveIsRecoveringServer(isRecoveringServer: false),
+      ).thenAnswer((_) async {});
+      when(
+        () => repository.saveHasFinalChecked(finalCheckCompleted: true),
+      ).thenAnswer((_) async {});
+
+      await cubit.load();
+      await cubit.setDnsApiCredential(denied);
+
+      expect(cubit.state, same(dnsStep));
+      verifyNever(() => repository.setDnsApiToken(denied));
+      verify(
+        () => getIt<NavigationService>().showSnackBar(
+          'recovering.domain_not_available_on_token',
+        ),
+      ).called(1);
+      verifyNever(hub.resume);
+
+      await cubit.setDnsApiCredential(allowed);
+
+      expect(cubit.state, isA<ServerInstallationFinished>());
+      expect(cubit.state.dnsApiCredential, same(allowed));
+      expect(cubit.state.serverDomain, same(domain));
+      verify(() => repository.setDnsApiToken(allowed)).called(1);
+      verify(hub.resume).called(1);
+    },
+  );
 
   group('provisioning', () {
     late _ServerProvider provider;

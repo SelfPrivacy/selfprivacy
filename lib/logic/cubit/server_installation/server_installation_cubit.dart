@@ -808,23 +808,16 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
       credential,
       serverDomain.domainName,
     );
-    if (!isTokenValidResult.success) {
+    if (isClosed || !identical(state, dataState)) {
+      return;
+    }
+    if (!isTokenValidResult.success || !isTokenValidResult.data) {
       getIt<NavigationService>().showSnackBar(
         isTokenValidResult.message ??
             'recovering.domain_not_available_on_token'.tr(),
       );
       return;
     }
-    final dnsProviderType = await _serverApi(
-      domainProvider: () => serverDomain.domainName,
-      tokenProvider: () => dataState.serverDetails!.apiToken,
-    ).getDnsProviderType();
-    await repository.saveDomain(
-      ServerDomain(
-        domainName: serverDomain.domainName,
-        provider: dnsProviderType,
-      ),
-    );
     await repository.setDnsApiToken(credential);
 
     await repository.saveIsServerStarted(serverStarted: true);
@@ -843,10 +836,6 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     }
     await repository.saveHasFinalChecked(finalCheckCompleted: true);
     final ServerInstallationRecovery updatedState = dataState.copyWith(
-      serverDomain: ServerDomain(
-        domainName: serverDomain.domainName,
-        provider: dnsProviderType,
-      ),
       dnsApiCredential: credential,
       serverTypeIdentificator: serverType?.data?.identifier,
     );

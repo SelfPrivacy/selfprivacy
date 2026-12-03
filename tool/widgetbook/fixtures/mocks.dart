@@ -36,11 +36,13 @@ class ActionMock extends Mock {
       record!(
         '$name ${invocation.positionalArguments.map((final a) => a.runtimeType).join(', ')}',
       );
+      if (name == 'Symbol("remove")') {
+        return Future<bool>.value(true);
+      }
       if ([
         'applyAll',
         'rebootServer',
         'upgradeServer',
-        'remove',
         'changePeriod',
       ].any((final method) => name == 'Symbol("$method")')) {
         return Future<void>.value();

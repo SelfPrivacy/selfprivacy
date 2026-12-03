@@ -20,6 +20,13 @@ class ServerJobCard extends StatelessWidget {
 
     final String? statusString =
         serverJob.error ?? serverJob.result ?? serverJob.statusText;
+    final progress = serverJob.progress ?? 0;
+    final indeterminate =
+        (serverJob.typeId == 'system.nixos.rebuild' ||
+            serverJob.typeId == 'system.nixos.upgrade') &&
+        serverJob.status == JobStatusEnum.running &&
+        progress == 0;
+    final trackColor = Theme.of(context).colorScheme.surfaceContainerHighest;
 
     return GestureDetector(
       child: Card(
@@ -60,16 +67,20 @@ class ServerJobCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              BrandLinearIndicator(
-                value: serverJob.progress == null
-                    ? 0.0
-                    : serverJob.progress! / 100.0,
-                color: color,
-                backgroundColor: Theme.of(
-                  context,
-                ).colorScheme.surfaceContainerHighest,
-                height: 8,
-              ),
+              if (indeterminate)
+                LinearProgressIndicator(
+                  color: color,
+                  backgroundColor: trackColor,
+                  minHeight: 8,
+                  borderRadius: BorderRadius.circular(8),
+                )
+              else
+                BrandLinearIndicator(
+                  value: progress / 100.0,
+                  color: color,
+                  backgroundColor: trackColor,
+                  height: 8,
+                ),
               const SizedBox(height: 8),
               if (statusString != null)
                 Text(

@@ -58,81 +58,96 @@ class _JobsContentState extends State<JobsContent> {
       (final job) => !grouped.contains(job.uid),
     );
     final busy = history.hasPendingConfiguration;
+    Widget inset(final Widget child) =>
+        Padding(padding: paddingH16V0, child: child);
     return ListView(
       controller: widget.controller,
-      padding: paddingH16V0,
+      padding: EdgeInsets.zero,
       children: [
         const Gap(16),
-        Center(
-          child: Text(
-            'jobs.title'.tr(),
-            style: Theme.of(context).textTheme.headlineSmall,
+        inset(
+          Center(
+            child: Text(
+              'jobs.title'.tr(),
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
           ),
         ),
         if (draft.isNotEmpty) ...[
           const Gap(16),
           Padding(
-            padding: const EdgeInsets.all(8),
+            padding: paddingH16V0.add(const EdgeInsets.all(8)),
             child: Text(
               'operations.drafts'.tr(),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
           for (final job in draft)
-            Card(
-              child: ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                title: Text(job.title),
-                trailing: IconButton(
-                  tooltip: 'basis.remove'.tr(),
-                  icon: const Icon(Icons.close),
-                  onPressed: () => context.read<JobsCubit>().removeJob(job.id),
+            inset(
+              Card(
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                  title: Text(job.title),
+                  trailing: IconButton(
+                    tooltip: 'basis.remove'.tr(),
+                    icon: const Icon(Icons.close),
+                    onPressed: () =>
+                        context.read<JobsCubit>().removeJob(job.id),
+                  ),
                 ),
               ),
             ),
           const Gap(16),
-          BrandButton.filled(
-            title: 'jobs.start'.tr(),
-            onPressed: busy || jobs.hasJobsBlockingRebuild
-                ? null
-                : () => context.read<JobsCubit>().applyAll(),
+          inset(
+            BrandButton.filled(
+              title: 'jobs.start'.tr(),
+              onPressed: busy || jobs.hasJobsBlockingRebuild
+                  ? null
+                  : () => context.read<JobsCubit>().applyAll(),
+            ),
           ),
         ],
         if (operations.isNotEmpty) ...[
           const Gap(16),
           Padding(
-            padding: const EdgeInsets.all(8),
+            padding: paddingH16V0.add(const EdgeInsets.all(8)),
             child: Text(
               'operations.title'.tr(),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
           for (final operation in operations)
-            KeyedSubtree(
-              key: history.focusId == operation.id
-                  ? _focusedCard
-                  : ValueKey(operation.id),
-              child: OperationCard(
-                key: ValueKey(
-                  '${operation.id}/${history.focusId == operation.id}',
+            _DismissibleHistoryCard(
+              key: ValueKey(operation.id),
+              enabled:
+                  !operation.status.isPending &&
+                  !history.removing.contains(operation.id),
+              remove: () =>
+                  context.read<OperationsCubit>().remove(operation.id),
+              child: KeyedSubtree(
+                key: history.focusId == operation.id ? _focusedCard : null,
+                child: OperationCard(
+                  key: ValueKey(
+                    '${operation.id}/${history.focusId == operation.id}',
+                  ),
+                  operation: operation,
+                  expanded: history.focusId == operation.id,
+                  removing: history.removing.contains(operation.id),
+                  jobs: jobs.serverJobList
+                      .where((final job) => operation.jobIds.contains(job.uid))
+                      .toList(),
+                  onCancel: () =>
+                      context.read<OperationsCubit>().cancel(operation.id),
+                  onRemove: () =>
+                      context.read<OperationsCubit>().remove(operation.id),
                 ),
-                operation: operation,
-                expanded: history.focusId == operation.id,
-                removing: history.removing.contains(operation.id),
-                jobs: jobs.serverJobList
-                    .where((final job) => operation.jobIds.contains(job.uid))
-                    .toList(),
-                onCancel: () =>
-                    context.read<OperationsCubit>().cancel(operation.id),
-                onRemove: () =>
-                    context.read<OperationsCubit>().remove(operation.id),
               ),
             ),
         ],
         if (standalone.isNotEmpty) ...[
           const Gap(16),
           Padding(
-            padding: const EdgeInsets.all(8),
+            padding: paddingH16V0.add(const EdgeInsets.all(8)),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -148,8 +163,8 @@ class _JobsContentState extends State<JobsContent> {
                   onPressed: standalone.any(_finished)
                       ? () {
                           for (final job in standalone.where(_finished)) {
-                            context.read<ServerJobsBloc>().add(
-                              RemoveServerJob(job.uid),
+                            unawaited(
+                              context.read<ServerJobsBloc>().remove(job.uid),
                             );
                           }
                         }
@@ -159,61 +174,130 @@ class _JobsContentState extends State<JobsContent> {
             ),
           ),
           for (final job in standalone)
-            Dismissible(
+            _DismissibleHistoryCard(
               key: ValueKey(job.uid),
-              direction: _finished(job)
-                  ? DismissDirection.endToStart
-                  : DismissDirection.none,
-              background: Container(
-                alignment: AlignmentDirectional.centerEnd,
-                padding: const EdgeInsets.all(24),
-                color: Theme.of(context).colorScheme.errorContainer,
-                child: Icon(
-                  Icons.delete_outline,
-                  color: Theme.of(context).colorScheme.onErrorContainer,
-                ),
-              ),
-              confirmDismiss: (_) async {
-                context.read<ServerJobsBloc>().add(RemoveServerJob(job.uid));
-                return false;
-              },
+              enabled: _finished(job),
+              remove: () => context.read<ServerJobsBloc>().remove(job.uid),
               child: ServerJobCard(
                 serverJob: job,
                 onRemove: _finished(job)
-                    ? () => context.read<ServerJobsBloc>().add(
-                        RemoveServerJob(job.uid),
-                      )
+                    ? () => context.read<ServerJobsBloc>().remove(job.uid)
                     : null,
               ),
             ),
         ],
         if (draft.isEmpty && operations.isEmpty && standalone.isEmpty) ...[
           const Gap(64),
-          Center(child: Text('jobs.empty'.tr())),
+          inset(Center(child: Text('jobs.empty'.tr()))),
           const Gap(64),
         ],
         if (draft.isEmpty &&
             !busy &&
             context.watch<AppReadinessCubit>().state is ServerConfigured) ...[
           const Gap(16),
-          BrandButton.filled(
-            onPressed: () => context.read<JobsCubit>().upgradeServer(),
-            title: 'jobs.upgrade_server'.tr(),
+          inset(
+            BrandButton.filled(
+              onPressed: () => context.read<JobsCubit>().upgradeServer(),
+              title: 'jobs.upgrade_server'.tr(),
+            ),
           ),
           const Gap(8),
-          BrandButton.text(
-            title: 'jobs.reboot_server'.tr(),
-            onPressed: () => _rebootConfirmation = showPopUpAlert(
-              context: context,
-              alertTitle: 'jobs.reboot_server'.tr(),
-              description: 'modals.are_you_sure'.tr(),
-              actionButtonTitle: 'modals.reboot'.tr(),
-              actionButtonOnPressed: () =>
-                  context.read<JobsCubit>().rebootServer(),
+          inset(
+            BrandButton.text(
+              title: 'jobs.reboot_server'.tr(),
+              onPressed: () => _rebootConfirmation = showPopUpAlert(
+                context: context,
+                alertTitle: 'jobs.reboot_server'.tr(),
+                description: 'modals.are_you_sure'.tr(),
+                actionButtonTitle: 'modals.reboot'.tr(),
+                actionButtonOnPressed: () =>
+                    context.read<JobsCubit>().rebootServer(),
+              ),
             ),
           ),
         ],
         const Gap(24),
+      ],
+    );
+  }
+}
+
+class _DismissibleHistoryCard extends StatefulWidget {
+  const _DismissibleHistoryCard({
+    required this.enabled,
+    required this.remove,
+    required this.child,
+    required super.key,
+  });
+
+  final bool enabled;
+  final Future<bool> Function() remove;
+  final Widget child;
+
+  @override
+  State<_DismissibleHistoryCard> createState() =>
+      _DismissibleHistoryCardState();
+}
+
+class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
+    with AutomaticKeepAliveClientMixin {
+  bool _dismissed = false;
+  DismissUpdateDetails? _swipe;
+
+  @override
+  bool get wantKeepAlive => _dismissed;
+
+  Future<void> _dismiss() async {
+    setState(() {
+      _dismissed = true;
+      _swipe = null;
+    });
+    updateKeepAlive();
+    final removed = await widget.remove();
+    if (mounted && !removed) {
+      setState(() => _dismissed = false);
+      updateKeepAlive();
+    }
+  }
+
+  @override
+  Widget build(final BuildContext context) {
+    super.build(context);
+    if (_dismissed) {
+      return const SizedBox.shrink();
+    }
+    final swipe = _swipe;
+    final reveal = Curves.easeOut.transform(swipe?.progress ?? 0);
+
+    return Stack(
+      children: [
+        if (swipe != null && reveal > 0)
+          Positioned.fill(
+            child: ColoredBox(
+              color: Theme.of(context).colorScheme.errorContainer.withValues(alpha: reveal),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Align(
+                  alignment: swipe.direction == DismissDirection.startToEnd
+                      ? AlignmentDirectional.centerStart
+                      : AlignmentDirectional.centerEnd,
+                  child: Icon(
+                    Icons.delete_outline,
+                    color: Theme.of(context).colorScheme.onErrorContainer,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        Dismissible(
+          key: widget.key!,
+          direction: widget.enabled
+              ? DismissDirection.horizontal
+              : DismissDirection.none,
+          onUpdate: (final details) => setState(() => _swipe = details),
+          onDismissed: (_) => unawaited(_dismiss()),
+          child: Padding(padding: paddingH16V0, child: widget.child),
+        ),
       ],
     );
   }

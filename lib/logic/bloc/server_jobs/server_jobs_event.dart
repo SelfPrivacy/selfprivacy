@@ -17,12 +17,13 @@ class _JobsObserved extends ServerJobsEvent {
 }
 
 class RemoveServerJob extends ServerJobsEvent {
-  const RemoveServerJob(this.uid);
+  const RemoveServerJob(this.uid, {this.result});
 
   final String uid;
+  final Completer<bool>? result;
 
   @override
-  List<Object?> get props => [uid];
+  List<Object?> get props => [uid, result];
 }
 
 class RemoveAllFinishedJobs extends ServerJobsEvent {}

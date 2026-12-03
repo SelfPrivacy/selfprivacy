@@ -88,9 +88,9 @@ class OperationsCubit extends Cubit<OperationsState> {
 
   void cancel(final int id) => _queue.cancel(id);
 
-  Future<void> remove(final int id) async {
+  Future<bool> remove(final int id) async {
     if (state.removing.contains(id)) {
-      return;
+      return false;
     }
     emit(
       OperationsState(
@@ -106,7 +106,7 @@ class OperationsCubit extends Cubit<OperationsState> {
       removed = false;
     }
     if (isClosed) {
-      return;
+      return removed;
     }
     emit(
       OperationsState(
@@ -118,6 +118,7 @@ class OperationsCubit extends Cubit<OperationsState> {
     if (!removed) {
       _showMessage('operations.cleanup_failed'.tr());
     }
+    return removed;
   }
 
   @override

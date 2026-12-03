@@ -105,6 +105,23 @@ void main() {
     expect(removals, 0);
   });
 
+  test(
+    'overlapping removals share the outcome of one server request',
+    () async {
+      source.add(
+        JobsSnapshot(
+          value: const CachedValue(data: []),
+          jobs: const [],
+        ),
+      );
+      final first = bloc.remove('job');
+      final second = bloc.remove('job');
+      expect(await first, isFalse);
+      expect(await second, isFalse);
+      expect(removals, 1);
+    },
+  );
+
   test('a closed scope cannot submit migration choices', () async {
     final snapshot = JobsSnapshot(
       value: const CachedValue(data: []),

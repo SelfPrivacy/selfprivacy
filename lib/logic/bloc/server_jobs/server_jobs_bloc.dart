@@ -50,6 +50,7 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
   final Future<ServerMutationResult<ServerJob>?> Function(Map<String, String>)
   _migrate;
   final void Function(String, {SnackBarBehavior? behavior}) _showMessage;
+  final _pendingRemovals = <String, Future<bool>>{};
   late final StreamSubscription<JobsSnapshot?> _subscription;
   JobsSnapshot? _latest;
 
@@ -86,13 +87,22 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
     final Emitter<ServerJobsState> emit,
   ) async {
     if (!_isActive) {
+      if (action case RemoveServerJob(:final result)) {
+        result?.complete(false);
+      }
       return;
     }
     switch (action) {
-      case RemoveServerJob(:final uid):
-        final result = await _removeJob(uid);
-        if (_isActive) {
-          _report(result);
+      case RemoveServerJob(:final uid, :final result):
+        var removed = false;
+        try {
+          final outcome = await _removeJob(uid);
+          removed = outcome?.outcome == ServerMutationOutcome.confirmed;
+          if (_isActive) {
+            _report(outcome);
+          }
+        } finally {
+          result?.complete(removed);
         }
       case RemoveAllFinishedJobs():
         final results = await _removeFinished();
@@ -107,6 +117,19 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
       case _:
         throw StateError('Unsupported jobs action');
     }
+  }
+
+  Future<bool> remove(final String uid) {
+    if (isClosed) {
+      return Future.value(false);
+    }
+    return _pendingRemovals.putIfAbsent(uid, () {
+      final result = Completer<bool>();
+      add(RemoveServerJob(uid, result: result));
+      return result.future.whenComplete(() {
+        unawaited(_pendingRemovals.remove(uid));
+      });
+    });
   }
 
   void _report<T>(

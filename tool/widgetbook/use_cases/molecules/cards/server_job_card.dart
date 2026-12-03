@@ -28,6 +28,30 @@ Widget serverJobCardRunning(final BuildContext context) => CatalogCase(
       ServerJobCard(serverJob: demoJob(JobStatusEnum.running)),
 );
 
+@UseCase(name: 'rebuilding', type: ServerJobCard, path: '[Molecules]/cards')
+Widget serverJobCardRebuilding(final BuildContext context) => CatalogCase(
+  key: const ValueKey('ServerJobCard/rebuilding'),
+  id: 'ServerJobCard/rebuilding',
+  variant: 'rebuilding',
+  host: PreviewHost.content,
+  width: 560,
+  height: 250,
+  builder: (final context, final fixtures, final controller, final update) =>
+      ServerJobCard(
+        serverJob: ServerJob(
+          name: 'Upgrade system',
+          description: 'Upgrading the system to the latest version.',
+          status: JobStatusEnum.running,
+          uid: 'catalog-upgrade',
+          typeId: 'system.nixos.upgrade',
+          updatedAt: referenceTime,
+          createdAt: referenceTime,
+          progress: 0,
+          statusText: 'Starting the system rebuild...',
+        ),
+      ),
+);
+
 @UseCase(name: 'finished', type: ServerJobCard, path: '[Molecules]/cards')
 Widget serverJobCardFinished(final BuildContext context) => CatalogCase(
   key: const ValueKey('ServerJobCard/finished'),

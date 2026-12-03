@@ -1871,6 +1871,12 @@ final directories = <_widgetbook.WidgetbookNode>[
                         .serverJobCardFinished,
               ),
               _widgetbook.WidgetbookUseCase(
+                name: 'rebuilding',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_server_job_card
+                        .serverJobCardRebuilding,
+              ),
+              _widgetbook.WidgetbookUseCase(
                 name: 'running',
                 builder:
                     _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_server_job_card

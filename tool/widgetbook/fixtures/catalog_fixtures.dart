@@ -66,9 +66,11 @@ class CatalogFixtures {
     when(
       () => serverJobsState.busyServices,
     ).thenReturn(variant == 'Busy' ? ['nextcloud'] : []);
-    when(
-      () => serverJobsState.serverJobList,
-    ).thenReturn(variant == 'Empty' ? [] : [demoJob(JobStatusEnum.running)]);
+    when(() => serverJobsState.serverJobList).thenReturn(switch (variant) {
+      'Empty' => [],
+      'Finished' => [demoJob(JobStatusEnum.finished)],
+      _ => [demoJob(JobStatusEnum.running)],
+    });
     when(
       () => serverJobsState.hasJobsBlockingRebuild,
     ).thenReturn(variant == 'Blocked');

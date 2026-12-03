@@ -10,6 +10,7 @@ import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 import '../../../../helpers/fixtures/dns_record_fixtures.dart';
+import '../../../../helpers/fixtures/dns_txt_values.dart';
 import '../../../../helpers/fixtures/server_fixtures.dart';
 
 class _Api extends Mock implements ServerApi {}
@@ -46,6 +47,44 @@ void main() {
     expect(result.data.single.isSatisfied, isTrue);
     verify(() => provider.getDnsRecords(domain: domain)).called(1);
   });
+
+  for (final (description, providerContent, satisfied)
+      in <(String, String?, bool)>[
+        ('missing from an empty zone', null, false),
+        ('present with a different key', 'v=DKIM1; k=ed25519; p=other', false),
+        (
+          'matching despite whitespace',
+          dnsTestDkim.replaceAll('; ', ';\t'),
+          true,
+        ),
+      ]) {
+    test('validates DKIM when $description', () async {
+      const dkim = DnsRecord(
+        name: 'selector._domainkey',
+        type: 'TXT',
+        content: dnsTestDkim,
+      );
+      when(api.getDnsRecords).thenAnswer((_) async => [dkim]);
+      when(() => provider.getDnsRecords(domain: domain)).thenAnswer(
+        (_) async => GenericResult(
+          success: true,
+          data: [
+            if (providerContent != null)
+              aDnsRecord(
+                name: 'selector._domainkey',
+                type: 'TXT',
+                content: providerContent,
+              ),
+          ],
+        ),
+      );
+
+      final result = await repository.read();
+      expect(result.success, isTrue);
+      expect(result.data.single.name, dkim.name);
+      expect(result.data.single.isSatisfied, satisfied);
+    });
+  }
 
   test('IPv4 and IPv6 address records belong to services', () async {
     const records = [

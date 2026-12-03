@@ -93,7 +93,7 @@ class DnsRecordsRepository {
   ) async {
     final result = await _provider!.getDnsRecords(domain: _domain);
     _requireCurrent();
-    if (result.data.isEmpty || !result.success) {
+    if (!result.success) {
       return GenericResult(
         success: result.success,
         data: [],
@@ -104,58 +104,36 @@ class DnsRecordsRepository {
 
     final List<DnsRecord> providerDnsRecords = result.data;
     final List<DesiredDnsRecord> foundRecords = [];
+    final whitespace = RegExp(r'\s+');
     try {
       for (final DnsRecord pendingDnsRecord in pendingDnsRecords) {
         if (pendingDnsRecord.type == 'AAAA' &&
             (pendingDnsRecord.content?.startsWith('fe80::') ?? false)) {
           continue;
         }
-        if (pendingDnsRecord.name == 'selector._domainkey') {
-          final foundRecord = providerDnsRecords.firstWhere(
-            (final r) =>
-                (r.name == pendingDnsRecord.name) &&
-                r.type == pendingDnsRecord.type,
-            orElse: () => DnsRecord(
-              displayName: pendingDnsRecord.displayName,
-              name: pendingDnsRecord.name,
-              type: pendingDnsRecord.type,
-              content: pendingDnsRecord.content,
-              ttl: pendingDnsRecord.ttl,
-            ),
-          );
-          final String foundContent = foundRecord.content!
-              .replaceAll(RegExp(r'\s+'), '')
-              .trim();
-          final String desiredContent = pendingDnsRecord.content!
-              .replaceAll(RegExp(r'\s+'), '')
-              .trim();
-          final isSatisfied = (desiredContent == foundContent);
-          foundRecords.add(
-            DesiredDnsRecord(
-              name: pendingDnsRecord.name!,
-              displayName: pendingDnsRecord.displayName,
-              content: pendingDnsRecord.content!,
-              isSatisfied: isSatisfied,
-              type: pendingDnsRecord.type,
-            ),
-          );
-        } else {
-          final foundMatch = providerDnsRecords.any(
-            (final r) =>
-                r.name == pendingDnsRecord.name &&
-                r.type == pendingDnsRecord.type &&
-                r.content == pendingDnsRecord.content,
-          );
-          foundRecords.add(
-            DesiredDnsRecord(
-              name: pendingDnsRecord.name!,
-              displayName: pendingDnsRecord.displayName,
-              content: pendingDnsRecord.content!,
-              isSatisfied: foundMatch,
-              type: pendingDnsRecord.type,
-            ),
-          );
-        }
+        final content = pendingDnsRecord.content!;
+        final isDkim =
+            pendingDnsRecord.type == 'TXT' &&
+            pendingDnsRecord.name == 'selector._domainkey';
+        final expected = isDkim ? content.replaceAll(whitespace, '') : content;
+        final foundMatch = providerDnsRecords.any(
+          (final record) =>
+              record.name == pendingDnsRecord.name &&
+              record.type == pendingDnsRecord.type &&
+              (isDkim
+                      ? record.content?.replaceAll(whitespace, '')
+                      : record.content) ==
+                  expected,
+        );
+        foundRecords.add(
+          DesiredDnsRecord(
+            name: pendingDnsRecord.name!,
+            displayName: pendingDnsRecord.displayName,
+            content: content,
+            isSatisfied: foundMatch,
+            type: pendingDnsRecord.type,
+          ),
+        );
       }
     } catch (_) {
       return GenericResult(

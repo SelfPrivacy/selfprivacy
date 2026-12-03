@@ -232,7 +232,7 @@
             "attested_passkey_hint": "Require a passkey from an approved authenticator.",
             "unknown": "Policy not recognized by this app",
             "unknown_hint": "The server uses a policy this app cannot display. Choose a known policy only if you intend to replace it.",
-            "warning": "This policy affects all Kanidm users. Users need suitable credentials to sign in.",
+            "warning": "This policy affects new credentials. Users that already have weaker credentials set will still be able to use them until they change their credentials.",
             "error": "Could not load the credential policy"
         },
         "telemetry": {

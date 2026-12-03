@@ -30,12 +30,6 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
         .state;
     final bool isReady = appReadinessState is ServerConfigured;
     final String domain = appReadinessState.domain;
-    final DnsRecordsState dnsCubit = context.watch<DnsRecordsCubit>().state;
-    final List<DesiredDnsRecord> dnsRecords = context
-        .watch<DnsRecordsCubit>()
-        .state
-        .dnsRecords;
-
     if (!isReady) {
       return BrandHeroScreen(
         hasBackButton: true,
@@ -46,11 +40,14 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
       );
     }
 
+    final cubit = context.watch<DnsRecordsCubit>();
+    final state = cubit.state;
+    final dnsRecords = state.dnsRecords;
     final recordsToShow = dnsRecords.isEmpty
         ? FakeSelfPrivacyData.desiredDnsRecords
         : dnsRecords;
-    final refreshing =
-        dnsCubit.dnsState == DnsRecordsStatus.refreshing || dnsRecords.isEmpty;
+    final checking = state.dnsState == DnsRecordsStatus.refreshing;
+    final refreshing = checking || dnsRecords.isEmpty;
 
     List<Widget> recordsSection(
       final String title,
@@ -72,18 +69,22 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
           ),
     ];
 
-    return BrandHeroScreen(
+    final screen = BrandHeroScreen(
       hasBackButton: true,
       heroSubtitle: domain,
       heroIcon: BrandIcons.globe,
       heroTitle: 'domain.screen_title'.tr(),
-      children: <Widget>[
-        DnsStateCard(
-          dnsState: dnsCubit.dnsState,
-          fixCallback: () async {
-            await context.read<DnsRecordsCubit>().fix();
-          },
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.refresh),
+          tooltip: MaterialLocalizations.of(
+            context,
+          ).refreshIndicatorSemanticLabel,
+          onPressed: checking ? null : cubit.refresh,
         ),
+      ],
+      children: <Widget>[
+        DnsStateCard(dnsState: state.dnsState, fixCallback: cubit.fix),
         const Gap(8),
         ...recordsSection(
           'domain.services_title'.tr(),
@@ -103,6 +104,18 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
           DnsRecordsCategory.other,
         ),
       ],
+    );
+    final scrollBehavior = ScrollConfiguration.of(context);
+    return RefreshIndicator(
+      onRefresh: cubit.refresh,
+      child: ScrollConfiguration(
+        behavior: scrollBehavior.copyWith(
+          physics: AlwaysScrollableScrollPhysics(
+            parent: scrollBehavior.getScrollPhysics(context),
+          ),
+        ),
+        child: screen,
+      ),
     );
   }
 }

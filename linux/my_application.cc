@@ -14,6 +14,63 @@ struct _MyApplication {
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
+static void configure_compact_header_bar(GtkHeaderBar* header_bar) {
+  //don't reserve space for subtitle.
+  gtk_header_bar_set_has_subtitle(header_bar, FALSE);
+  gtk_style_context_add_class(
+      gtk_widget_get_style_context(GTK_WIDGET(header_bar)),
+      "selfprivacy-compact-header");
+
+  constexpr char css[] =
+      "headerbar.selfprivacy-compact-header {"
+      "  min-height: 28px; padding-top: 2px; padding-bottom: 2px;"
+      "}"
+      "headerbar.selfprivacy-compact-header button.titlebutton {"
+      "  min-height: 24px; padding-top: 0; padding-bottom: 0;"
+      "}";
+  g_autoptr(GtkCssProvider) provider = gtk_css_provider_new();
+  g_autoptr(GError) error = nullptr;
+  if (!gtk_css_provider_load_from_data(provider, css, -1, &error)) {
+    g_warning("(SelfPrivacy) Failed to load compact header bar CSS: %s", error->message);
+    return;
+  }
+
+  gtk_style_context_add_provider_for_screen(
+      gtk_widget_get_screen(GTK_WIDGET(header_bar)),
+      GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
+}
+
+static void handle_window_theme(FlMethodChannel*, FlMethodCall* call,
+                                gpointer user_data) {
+  if (g_strcmp0(fl_method_call_get_name(call), "setDark") != 0) {
+    fl_method_call_respond_not_implemented(call, nullptr);
+    return;
+  }
+  FlValue* args = fl_method_call_get_args(call);
+  if (args == nullptr || fl_value_get_type(args) != FL_VALUE_TYPE_BOOL) {
+    fl_method_call_respond_error(call, "invalid-argument", "Expected a boolean",
+                                 nullptr, nullptr);
+    return;
+  }
+
+  if (user_data != nullptr) {
+    g_object_set(user_data, "gtk-application-prefer-dark-theme",
+                 fl_value_get_bool(args), nullptr);
+  }
+  fl_method_call_respond_success(call, nullptr, nullptr);
+}
+
+static void register_window_theme(FlView* view, GtkSettings* settings) {
+  g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
+  g_autoptr(FlMethodChannel) channel = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)),
+      "org.selfprivacy.app/window_theme", FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(
+      channel, handle_window_theme,
+      settings != nullptr ? g_object_ref(settings) : nullptr,
+      settings != nullptr ? g_object_unref : nullptr);
+}
+
 // Implements GApplication::activate.
 static void my_application_activate(GApplication* application) {
   MyApplication* self = MY_APPLICATION(application);
@@ -39,26 +96,30 @@ static void my_application_activate(GApplication* application) {
 #endif
   if (use_header_bar) {
     GtkHeaderBar* header_bar = GTK_HEADER_BAR(gtk_header_bar_new());
-    gtk_widget_show(GTK_WIDGET(header_bar));
     gtk_header_bar_set_title(header_bar, "selfprivacy");
     gtk_header_bar_set_show_close_button(header_bar, TRUE);
     gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
+    configure_compact_header_bar(header_bar);
+    gtk_widget_show(GTK_WIDGET(header_bar));
   } else {
     gtk_window_set_title(window, "selfprivacy");
   }
 
   gtk_window_set_default_size(window, 1280, 720);
-  gtk_widget_show(GTK_WIDGET(window));
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
 
   FlView* view = fl_view_new(project);
+  GtkSettings* settings =
+      use_header_bar ? gtk_widget_get_settings(GTK_WIDGET(window)) : nullptr;
+  register_window_theme(view, settings);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 
+  gtk_widget_show(GTK_WIDGET(window));
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
 

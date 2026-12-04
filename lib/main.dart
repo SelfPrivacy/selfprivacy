@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -95,6 +98,24 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
   final appKey = UniqueKey();
   final _appRouter = RootRouter(getIt.get<NavigationService>().navigatorKey);
 
+  static const _windowThemeChannel = MethodChannel(
+    'org.selfprivacy.app/window_theme',
+  );
+  Brightness? _windowBrightness;
+
+  Future<void> _syncWindowTheme(final Brightness brightness) async {
+    try {
+      await _windowThemeChannel.invokeMethod<void>(
+        'setDark',
+        brightness == Brightness.dark,
+      );
+    } on MissingPluginException {
+      // if there's no Linux embedder just do not do anything
+    } on PlatformException catch (e) {
+      debugPrint('Could not update the GTK window theme: $e');
+    }
+  }
+
   @override
   Widget build(final BuildContext context) {
     final appController = InheritedAppController.of(context);
@@ -128,6 +149,18 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
   }
 
   Widget _builder(final BuildContext context, final Widget? widget) {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.linux) {
+      final brightness = Theme.of(context).brightness;
+      if (brightness != _windowBrightness) {
+        _windowBrightness = brightness;
+        WidgetsBinding.instance.addPostFrameCallback((final _) {
+          if (mounted && brightness == _windowBrightness) {
+            unawaited(_syncWindowTheme(brightness));
+          }
+        });
+      }
+    }
+
     Widget error = const Center(child: Text('...rendering error...'));
     if (widget is Scaffold || widget is Navigator) {
       error = Scaffold(body: error);

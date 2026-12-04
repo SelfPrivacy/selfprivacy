@@ -41,14 +41,16 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
   Widget _content(final BuildContext context) => BrandHeroScreen(
     hasBackButton: true,
     hasFlashButton: false,
-    heroTitle: 'developer_settings.title'.tr(),
-    heroSubtitle: 'developer_settings.subtitle'.tr(),
+    heroTitle: context.tr('developer_settings.title'),
+    heroSubtitle: context.tr('developer_settings.subtitle'),
     heroIcon: Icons.developer_mode_outlined,
     children: [
-      SectionTitle(title: 'developer_settings.server_setup'.tr()),
+      SectionTitle(title: context.tr('developer_settings.server_setup')),
       SwitchListTile.adaptive(
-        title: Text('developer_settings.use_staging_acme'.tr()),
-        subtitle: Text('developer_settings.use_staging_acme_description'.tr()),
+        title: Text(context.tr('developer_settings.use_staging_acme')),
+        subtitle: Text(
+          context.tr('developer_settings.use_staging_acme_description'),
+        ),
         value: _settings.stagingAcme,
         onChanged: (final bool value) async {
           await _settings.setStagingAcme(enabled: value);
@@ -58,8 +60,8 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
         },
       ),
       SwitchListTile.adaptive(
-        title: Text('developer_settings.ignore_tls'.tr()),
-        subtitle: Text('developer_settings.ignore_tls_description'.tr()),
+        title: Text(context.tr('developer_settings.ignore_tls')),
+        subtitle: Text(context.tr('developer_settings.ignore_tls_description')),
         value: _apiHost != null && _settings.unverifiedTlsHost == _apiHost,
         onChanged: _apiHost == null
             ? null
@@ -68,17 +70,17 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
               ),
       ),
       SwitchListTile.adaptive(
-        title: Text('developer_settings.allow_ssh_key_at_setup'.tr()),
+        title: Text(context.tr('developer_settings.allow_ssh_key_at_setup')),
         subtitle: Text(
-          'developer_settings.allow_ssh_key_at_setup_description'.tr(),
+          context.tr('developer_settings.allow_ssh_key_at_setup_description'),
         ),
         value: _settings.allowCustomSshKeyDuringSetup,
         onChanged: (final bool value) =>
             setState(() => _settings.allowCustomSshKeyDuringSetup = value),
       ),
-      SectionTitle(title: 'developer_settings.server_connection'.tr()),
+      SectionTitle(title: context.tr('developer_settings.server_connection')),
       SwitchListTile.adaptive(
-        title: Text('developer_settings.automatic_token_renewal'.tr()),
+        title: Text(context.tr('developer_settings.automatic_token_renewal')),
         subtitle: TokenRenewalSubtitle(resourcesModel: getIt<ResourcesModel>()),
         value: _settings.automaticGraphqlTokenRefresh,
         onChanged: (final bool value) async {
@@ -88,11 +90,11 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
           }
         },
       ),
-      SectionTitle(title: 'troubleshooting.title'.tr()),
+      SectionTitle(title: context.tr('troubleshooting.title')),
       ListTile(
-        title: Text('troubleshooting.configuration_switch_logs'.tr()),
+        title: Text(context.tr('troubleshooting.configuration_switch_logs')),
         subtitle: Text(
-          'troubleshooting.configuration_switch_logs_description'.tr(),
+          context.tr('troubleshooting.configuration_switch_logs_description'),
         ),
         enabled: _hub.active != null,
         onTap: () => context.navigateTo(
@@ -105,36 +107,38 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
           ),
         ),
       ),
-      SectionTitle(title: 'developer_settings.routing'.tr()),
+      SectionTitle(title: context.tr('developer_settings.routing')),
       ListTile(
-        title: Text('developer_settings.reset_onboarding'.tr()),
-        subtitle: Text('developer_settings.reset_onboarding_description'.tr()),
+        title: Text(context.tr('developer_settings.reset_onboarding')),
+        subtitle: Text(
+          context.tr('developer_settings.reset_onboarding_description'),
+        ),
         enabled: !InheritedAppController.of(context).shouldShowOnboarding,
         onTap: () => InheritedAppController.of(
           context,
         ).setShouldShowOnboarding(shouldOnboard: true),
       ),
       ListTile(
-        title: Text('storage.start_migration_button'.tr()),
-        subtitle: Text('storage.data_migration_notice'.tr()),
+        title: Text(context.tr('storage.start_migration_button')),
+        subtitle: Text(context.tr('storage.data_migration_notice')),
         enabled: _hub.active != null,
         onTap: () => context.navigateTo(
           RootRoute(children: [ServicesMigrationRoute(isMigration: true)]),
         ),
       ),
-      SectionTitle(title: 'developer_settings.cubit_statuses'.tr()),
+      SectionTitle(title: context.tr('developer_settings.cubit_statuses')),
       StreamBuilder<ReachabilityStatus?>(
         stream: _reachability,
         builder: (final context, final snapshot) => ListTile(
-          title: Text('developer_settings.connection_reachability'.tr()),
+          title: Text(context.tr('developer_settings.connection_reachability')),
           subtitle: Text(snapshot.data?.name ?? '—'),
         ),
       ),
-      SectionTitle(title: 'developer_settings.servers'.tr()),
+      SectionTitle(title: context.tr('developer_settings.servers')),
       ...getIt<ResourcesModel>().servers.map(
         (final server) => ListTile(
           title: Text(server.domain.domainName),
-          subtitle: Text('developer_settings.tap_for_more_info'.tr()),
+          subtitle: Text(context.tr('developer_settings.tap_for_more_info')),
           onTap: () async {
             await showModalBottomSheet(
               context: context,
@@ -149,60 +153,66 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
                   controller: scrollController,
                   children: [
                     ListTile(
-                      title: Text('server.server_id'.tr()),
+                      title: Text(context.tr('server.server_id')),
                       subtitle: Text(
                         server.hostingDetails.providerId ?? 'manual',
                       ),
                     ),
                     ListTile(
-                      title: Text('server.location'.tr()),
+                      title: Text(context.tr('server.location')),
                       subtitle: Text(
                         server.hostingDetails.serverLocation ??
-                            'developer_settings.unknown'.tr(),
+                            context.tr('developer_settings.unknown'),
                       ),
                     ),
                     ListTile(
-                      title: Text('server.server_provider'.tr()),
+                      title: Text(context.tr('server.server_provider')),
                       subtitle: Text(
                         server.hostingDetails.provider.displayName,
                       ),
                     ),
                     ListTile(
-                      title: Text('developer_settings.server_type'.tr()),
+                      title: Text(context.tr('developer_settings.server_type')),
                       subtitle: Text(
                         server.hostingDetails.serverType ??
-                            'developer_settings.unknown'.tr(),
+                            context.tr('developer_settings.unknown'),
                       ),
                     ),
                     ListTile(
-                      title: Text('developer_settings.server_volume_name'.tr()),
+                      title: Text(
+                        context.tr('developer_settings.server_volume_name'),
+                      ),
                       subtitle: Text(server.hostingDetails.volume.name),
                     ),
                     ListTile(
-                      title: Text('developer_settings.server_volume_size'.tr()),
+                      title: Text(
+                        context.tr('developer_settings.server_volume_size'),
+                      ),
                       subtitle: Text(
                         server.hostingDetails.volume.sizeByte.toString(),
                       ),
                     ),
                     ListTile(
                       title: Text(
-                        'developer_settings.server_volume_location'.tr(),
+                        context.tr('developer_settings.server_volume_location'),
                       ),
                       subtitle: Text(
                         server.hostingDetails.volume.location ??
-                            'developer_settings.unknown'.tr(),
+                            context.tr('developer_settings.unknown'),
                       ),
                     ),
                     ListTile(
-                      title: Text('developer_settings.server_ip'.tr()),
+                      title: Text(context.tr('developer_settings.server_ip')),
                       subtitle: Text(server.hostingDetails.ip4),
                     ),
                     ListTile(
-                      title: Text('developer_settings.server_domain'.tr()),
+                      title: Text(
+                        context.tr('developer_settings.server_domain'),
+                      ),
                       subtitle: Text(server.domain.domainName),
                     ),
                     ListTile(
-                      title: Text('server.dns_provider'.tr()),
+                      title: Text(context.tr('server.dns_provider')),
                       subtitle: Text(server.domain.provider.displayName),
                     ),
                   ],

@@ -33,7 +33,7 @@ class ServerSettingsView extends StatelessWidget {
   @override
   Widget build(final BuildContext context) {
     if (state is ServerSettingsDetached) {
-      return Text('basis.no_data'.tr());
+      return Text(context.tr('basis.no_data'));
     }
     final data = state.settings.data;
     final staleSnapshots =
@@ -71,31 +71,33 @@ class ServerSettingsView extends StatelessWidget {
     }) => settingsRow(
       value == null
           ? ListTile(
-              title: Text(title.tr()),
-              subtitle: Text(hint.tr()),
-              trailing: Text('basis.no_data'.tr()),
+              title: Text(title.tr(context: context)),
+              subtitle: Text(hint.tr(context: context)),
+              trailing: Text(context.tr('basis.no_data')),
               enabled: false,
             )
           : SwitchListTile.adaptive(
               value: value,
-              title: Text(title.tr()),
-              subtitle: subtitle(hint.tr(), modified: modified),
+              title: Text(title.tr(context: context)),
+              subtitle: subtitle(hint.tr(context: context), modified: modified),
               onChanged: state.canEditSettings && enabled ? onChanged : null,
             ),
     );
-    Widget section(final String key) => SectionTitle(title: key.tr());
+    Widget section(final String key) =>
+        SectionTitle(title: key.tr(context: context));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (state is ServerSettingsApplying)
           StatusCard(
             icon: Icons.pending_actions_outlined,
-            message: 'data_status.applying'.tr(),
+            message: context.tr('data_status.applying'),
             onTap: onShowOperation,
             isNavigation: true,
           ),
         if (staleSnapshots.isNotEmpty)
           StatusCard.stale(
+            context: context,
             onRefresh: onRefresh,
             refreshing: staleSnapshots.any(
               (final snapshot) => snapshot.isRefreshing,
@@ -103,8 +105,8 @@ class ServerSettingsView extends StatelessWidget {
           ),
         _SettingsStatus(
           snapshot: state.settings,
-          title: 'server.settings'.tr(),
-          errorTitle: 'server.settings_status.load_error'.tr(),
+          title: context.tr('server.settings'),
+          errorTitle: context.tr('server.settings_status.load_error'),
           onRefresh: onRefresh,
         ),
         section('server.settings_sections.updates'),
@@ -113,9 +115,9 @@ class ServerSettingsView extends StatelessWidget {
             enabled:
                 state.channels.data == null && state.channels.lastError == null,
             child: ListTile(
-              title: Text('server.update_channel.title'.tr()),
+              title: Text(context.tr('server.update_channel.title')),
               subtitle: subtitle(
-                state.channelName ?? 'basis.no_data'.tr(),
+                state.channelName ?? context.tr('basis.no_data'),
                 modified: state.pending<ChangeUpdateChannelJob>() != null,
               ),
               trailing: const Icon(Icons.chevron_right),
@@ -125,8 +127,8 @@ class ServerSettingsView extends StatelessWidget {
           ),
           _SettingsStatus(
             snapshot: state.channels,
-            title: 'server.update_channel.title'.tr(),
-            errorTitle: 'server.update_channel.error'.tr(),
+            title: context.tr('server.update_channel.title'),
+            errorTitle: context.tr('server.update_channel.error'),
             onRefresh: onRefresh,
           ),
         ],
@@ -157,10 +159,10 @@ class ServerSettingsView extends StatelessWidget {
             enabled:
                 state.policy.data == null && state.policy.lastError == null,
             child: ListTile(
-              title: Text('server.credential_policy.title'.tr()),
+              title: Text(context.tr('server.credential_policy.title')),
               subtitle: subtitle(
-                state.credentialPolicy?.translationKey.tr() ??
-                    'basis.no_data'.tr(),
+                state.credentialPolicy?.translationKey.tr(context: context) ??
+                    context.tr('basis.no_data'),
                 modified: state.pending<ChangeCredentialPolicyJob>() != null,
               ),
               trailing: const Icon(Icons.chevron_right),
@@ -170,8 +172,8 @@ class ServerSettingsView extends StatelessWidget {
           ),
           _SettingsStatus(
             snapshot: state.policy,
-            title: 'server.credential_policy.title'.tr(),
-            errorTitle: 'server.credential_policy.error'.tr(),
+            title: context.tr('server.credential_policy.title'),
+            errorTitle: context.tr('server.credential_policy.error'),
             onRefresh: onRefresh,
           ),
         ],
@@ -186,9 +188,9 @@ class ServerSettingsView extends StatelessWidget {
         section('server.settings_sections.system'),
         settingsRow(
           ListTile(
-            title: Text('server.server_timezone'.tr()),
+            title: Text(context.tr('server.server_timezone')),
             subtitle: subtitle(
-              state.timezone ?? 'basis.no_data'.tr(),
+              state.timezone ?? context.tr('basis.no_data'),
               modified: state.pending<ChangeServerTimezoneJob>() != null,
             ),
             trailing: const Icon(Icons.chevron_right),
@@ -203,10 +205,10 @@ class ServerSettingsView extends StatelessWidget {
                 state.telemetry.data == null &&
                 state.telemetry.lastError == null,
             child: ListTile(
-              title: Text('server.telemetry.title'.tr()),
+              title: Text(context.tr('server.telemetry.title')),
               subtitle: subtitle(
                 state.telemetry.data == null
-                    ? 'basis.no_data'.tr()
+                    ? context.tr('basis.no_data')
                     : ((state
                                       .pending<ChangeTelemetrySettingsJob>()
                                       ?.settings
@@ -214,7 +216,7 @@ class ServerSettingsView extends StatelessWidget {
                                   state.telemetry.data!.enable)
                               ? 'server.telemetry.status.enabled'
                               : 'server.telemetry.status.disabled')
-                          .tr(),
+                          .tr(context: context),
                 modified: state.pending<ChangeTelemetrySettingsJob>() != null,
               ),
               trailing: const Icon(Icons.chevron_right),
@@ -224,8 +226,8 @@ class ServerSettingsView extends StatelessWidget {
           ),
           _SettingsStatus(
             snapshot: state.telemetry,
-            title: 'server.telemetry.title'.tr(),
-            errorTitle: 'server.telemetry.error'.tr(),
+            title: context.tr('server.telemetry.title'),
+            errorTitle: context.tr('server.telemetry.error'),
             onRefresh: onRefresh,
           ),
         ],
@@ -252,11 +254,12 @@ class _SettingsStatus extends StatelessWidget {
       return StatusCard(
         icon: Icons.info_outline,
         title: title,
-        message: 'basis.feature_unsupported'.tr(),
+        message: context.tr('basis.feature_unsupported'),
       );
     }
     if (snapshot.data == null && snapshot.lastError != null) {
       return StatusCard.loadError(
+        context: context,
         title: errorTitle,
         onRetry: onRefresh,
         retrying: snapshot.isRefreshing,

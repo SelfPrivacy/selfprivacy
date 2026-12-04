@@ -35,40 +35,44 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
         context.read<BackupsBloc>().state.autobackupQuotas ?? selectedQuotas;
   }
 
-  String generateSubtitle(final int value, final QuotaUnits unit) {
+  String _generateSubtitle(
+    final BuildContext context,
+    final int value,
+    final QuotaUnits unit,
+  ) {
     switch (unit) {
       case QuotaUnits.last:
         return value == -1
-            ? 'backup.quota_subtitles.last_infinite'.tr()
-            : 'backup.quota_subtitles.last'.plural(value);
+            ? context.tr('backup.quota_subtitles.last_infinite')
+            : context.plural('backup.quota_subtitles.last', value);
       case QuotaUnits.daily:
         if (selectedQuotas.last == -1) {
-          return 'backup.quota_subtitles.no_effect'.tr();
+          return context.tr('backup.quota_subtitles.no_effect');
         }
         return value == -1
-            ? 'backup.quota_subtitles.daily_infinite'.tr()
-            : 'backup.quota_subtitles.daily'.plural(value);
+            ? context.tr('backup.quota_subtitles.daily_infinite')
+            : context.plural('backup.quota_subtitles.daily', value);
       case QuotaUnits.weekly:
         if (selectedQuotas.last == -1 || selectedQuotas.daily == -1) {
-          return 'backup.quota_subtitles.no_effect'.tr();
+          return context.tr('backup.quota_subtitles.no_effect');
         }
         return value == -1
-            ? 'backup.quota_subtitles.weekly_infinite'.tr()
-            : 'backup.quota_subtitles.weekly'.plural(value);
+            ? context.tr('backup.quota_subtitles.weekly_infinite')
+            : context.plural('backup.quota_subtitles.weekly', value);
       case QuotaUnits.monthly:
         if (selectedQuotas.last == -1 || selectedQuotas.daily == -1) {
-          return 'backup.quota_subtitles.no_effect'.tr();
+          return context.tr('backup.quota_subtitles.no_effect');
         }
         return value == -1
-            ? 'backup.quota_subtitles.monthly_infinite'.tr()
-            : 'backup.quota_subtitles.monthly'.plural(value);
+            ? context.tr('backup.quota_subtitles.monthly_infinite')
+            : context.plural('backup.quota_subtitles.monthly', value);
       case QuotaUnits.yearly:
         if (selectedQuotas.last == -1 || selectedQuotas.daily == -1) {
-          return 'backup.quota_subtitles.no_effect'.tr();
+          return context.tr('backup.quota_subtitles.no_effect');
         }
         return value == -1
-            ? 'backup.quota_subtitles.yearly_infinite'.tr()
-            : 'backup.quota_subtitles.yearly'.plural(value);
+            ? context.tr('backup.quota_subtitles.yearly_infinite')
+            : context.plural('backup.quota_subtitles.yearly', value);
     }
   }
 
@@ -84,13 +88,13 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
       children: [
         const SizedBox(height: 16),
         Text(
-          'backup.rotation_quotas_title'.tr(),
+          context.tr('backup.rotation_quotas_title'),
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         Text(
-          'backup.quotas_only_applied_to_autobackups'.tr(),
+          context.tr('backup.quotas_only_applied_to_autobackups'),
           style: Theme.of(context).textTheme.bodyMedium,
           textAlign: TextAlign.center,
         ),
@@ -98,8 +102,12 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
         // Accordions for each quota type. When tapped allows to enter a new int value
         // for the quota.
         QuotaSelectionTile(
-          title: 'backup.quota_titles.last'.tr(),
-          subtitle: generateSubtitle(selectedQuotas.last, QuotaUnits.last),
+          title: context.tr('backup.quota_titles.last'),
+          subtitle: _generateSubtitle(
+            context,
+            selectedQuotas.last,
+            QuotaUnits.last,
+          ),
           value: selectedQuotas.last,
           min: 1,
           max: 30,
@@ -114,8 +122,12 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           },
         ),
         QuotaSelectionTile(
-          title: 'backup.quota_titles.daily'.tr(),
-          subtitle: generateSubtitle(selectedQuotas.daily, QuotaUnits.daily),
+          title: context.tr('backup.quota_titles.daily'),
+          subtitle: _generateSubtitle(
+            context,
+            selectedQuotas.daily,
+            QuotaUnits.daily,
+          ),
           value: selectedQuotas.daily,
           min: 0,
           max: 30,
@@ -130,8 +142,12 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           },
         ),
         QuotaSelectionTile(
-          title: 'backup.quota_titles.weekly'.tr(),
-          subtitle: generateSubtitle(selectedQuotas.weekly, QuotaUnits.weekly),
+          title: context.tr('backup.quota_titles.weekly'),
+          subtitle: _generateSubtitle(
+            context,
+            selectedQuotas.weekly,
+            QuotaUnits.weekly,
+          ),
           value: selectedQuotas.weekly,
           min: 0,
           max: 15,
@@ -146,8 +162,9 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           },
         ),
         QuotaSelectionTile(
-          title: 'backup.quota_titles.monthly'.tr(),
-          subtitle: generateSubtitle(
+          title: context.tr('backup.quota_titles.monthly'),
+          subtitle: _generateSubtitle(
+            context,
             selectedQuotas.monthly,
             QuotaUnits.monthly,
           ),
@@ -165,8 +182,12 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           },
         ),
         QuotaSelectionTile(
-          title: 'backup.quota_titles.yearly'.tr(),
-          subtitle: generateSubtitle(selectedQuotas.yearly, QuotaUnits.yearly),
+          title: context.tr('backup.quota_titles.yearly'),
+          subtitle: _generateSubtitle(
+            context,
+            selectedQuotas.yearly,
+            QuotaUnits.yearly,
+          ),
           value: selectedQuotas.yearly,
           min: 0,
           max: 5,
@@ -190,7 +211,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
                   );
                   Navigator.of(context).pop();
                 },
-          child: Text('backup.set_rotation_quotas'.tr()),
+          child: Text(context.tr('backup.set_rotation_quotas')),
         ),
       ],
     );

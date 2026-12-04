@@ -59,8 +59,10 @@ class _RecoveryServerProviderConnectedState
 
     if (appConfig.state.serverDetails?.provider == ServerProviderType.unknown) {
       return BrandHeroScreen(
-        heroTitle: 'recovering.server_provider_unknown'.tr(),
-        heroSubtitle: 'recovering.server_provider_unknown_description'.tr(),
+        heroTitle: context.tr('recovering.server_provider_unknown'),
+        heroSubtitle: context.tr(
+          'recovering.server_provider_unknown_description',
+        ),
         hasBackButton: true,
         hasFlashButton: false,
         ignoreBreakpoints: true,
@@ -69,7 +71,7 @@ class _RecoveryServerProviderConnectedState
         },
         children: [
           BrandButton.filled(
-            title: 'basis.continue'.tr(),
+            title: context.tr('basis.continue'),
             onPressed: () => context
                 .read<ServerInstallationCubit>()
                 .skipSettingServerProviderKey(),
@@ -79,8 +81,12 @@ class _RecoveryServerProviderConnectedState
     }
 
     return BrandHeroScreen(
-      heroTitle: 'recovering.provider_connected'.tr(args: [displayName]),
-      heroSubtitle: 'recovering.provider_connected_description'.tr(
+      heroTitle: context.tr(
+        'recovering.provider_connected',
+        args: [displayName],
+      ),
+      heroSubtitle: context.tr(
+        'recovering.provider_connected_description',
         args: [appConfig.state.serverDomain?.domainName ?? 'your domain'],
       ),
       hasBackButton: true,
@@ -93,15 +99,16 @@ class _RecoveryServerProviderConnectedState
       children: [
         ServerProviderFormView(
           serverProviderForm: serverProviderForm,
-          fieldLabel: 'recovering.provider_connected_placeholder'.tr(
+          fieldLabel: context.tr(
+            'recovering.provider_connected_placeholder',
             args: [displayName],
           ),
-          submitLabel: 'basis.continue'.tr(),
+          submitLabel: context.tr('basis.continue'),
         ),
         const Gap(16),
         Builder(
           builder: (final context) => BrandButton.text(
-            title: 'initializing.how'.tr(),
+            title: context.tr('initializing.how'),
             onPressed: () => context.read<SupportSystemCubit>().showArticle(
               article: supportArticle,
               context: context,
@@ -110,7 +117,7 @@ class _RecoveryServerProviderConnectedState
         ),
         const Gap(16),
         BrandButton.text(
-          title: 'recovering.login_later'.tr(),
+          title: context.tr('recovering.login_later'),
           onPressed: () => context
               .read<ServerInstallationCubit>()
               .skipSettingServerProviderKey(),

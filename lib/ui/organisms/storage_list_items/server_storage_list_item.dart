@@ -17,8 +17,9 @@ class ServerStorageListItem extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => ConsumptionListItem(
-    title: 'storage.disk_usage'.tr(args: [volume.sizeUsed.toString()]),
-    subtitle: 'storage.disk_total'.tr(
+    title: context.tr('storage.disk_usage', args: [volume.sizeUsed.toString()]),
+    subtitle: context.tr(
+      'storage.disk_total',
       namedArgs: {
         'sizeTotal': volume.sizeTotal.toString(),
         'displayName': volume.displayName,

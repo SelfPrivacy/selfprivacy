@@ -22,12 +22,13 @@ class ServicesCatalogPage extends StatelessWidget {
     final state = context.watch<ServicesBloc>().state;
 
     return BrandHeroScreen(
-      heroTitle: 'services_catalog.title'.tr(),
+      heroTitle: context.tr('services_catalog.title'),
       heroIcon: Icons.menu_book_outlined,
       children: [
         if (state is ServicesError)
           StatusCard.loadError(
-            title: 'services_catalog.load_error'.tr(),
+            context: context,
+            title: context.tr('services_catalog.load_error'),
             onRetry: () =>
                 context.read<ServicesBloc>().add(const ServicesReload()),
           )
@@ -35,7 +36,7 @@ class ServicesCatalogPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 64),
             child: EmptyPagePlaceholder(
-              title: 'basis.feature_unsupported'.tr(),
+              title: context.tr('basis.feature_unsupported'),
               iconData: Icons.info_outline,
             ),
           )
@@ -43,7 +44,7 @@ class ServicesCatalogPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 64),
             child: EmptyPagePlaceholder(
-              title: 'basis.loading'.tr(),
+              title: context.tr('basis.loading'),
               iconData: Icons.hourglass_empty,
             ),
           )
@@ -51,8 +52,8 @@ class ServicesCatalogPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 64),
             child: EmptyPagePlaceholder(
-              title: 'services_catalog.empty_title'.tr(),
-              description: 'services_catalog.empty_subtitle'.tr(),
+              title: context.tr('services_catalog.empty_title'),
+              description: context.tr('services_catalog.empty_subtitle'),
               iconData: Icons.widgets_outlined,
             ),
           )

@@ -81,14 +81,14 @@ class _BrandFabState extends State<BrandFab>
       child: widget.extended
           ? FloatingActionButton.extended(
               onPressed: widget.onPressed ?? openJobs,
-              tooltip: 'operations.title'.tr(),
+              tooltip: context.tr('operations.title'),
               elevation: widget.elevation,
               icon: icon,
-              label: Text('operations.title'.tr()),
+              label: Text(context.tr('operations.title')),
             )
           : FloatingActionButton(
               onPressed: widget.onPressed ?? openJobs,
-              tooltip: 'operations.title'.tr(),
+              tooltip: context.tr('operations.title'),
               elevation: widget.elevation,
               child: icon,
             ),

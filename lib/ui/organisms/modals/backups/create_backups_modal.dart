@@ -52,7 +52,7 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
       children: [
         const SizedBox(height: 16),
         Text(
-          'backup.create_new_select_heading'.tr(),
+          context.tr('backup.create_new_select_heading'),
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
@@ -76,7 +76,7 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
               }
             });
           },
-          title: Text('backup.select_all'.tr()),
+          title: Text(context.tr('backup.select_all')),
           secondary: const Icon(Icons.checklist_outlined),
           value:
               selectedServices.length >=
@@ -114,7 +114,7 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
                   );
                   Navigator.of(context).pop();
                 },
-          child: Text('backup.start'.tr()),
+          child: Text(context.tr('backup.start')),
         ),
       ],
     );

@@ -46,7 +46,7 @@ class ServiceStatusCard extends StatelessWidget {
       tertiary: true,
       child: ListTile(
         leading: Icon(icon, size: 24),
-        title: Text(buttonTitle.tr()),
+        title: Text(buttonTitle.tr(context: context)),
       ),
     );
   }

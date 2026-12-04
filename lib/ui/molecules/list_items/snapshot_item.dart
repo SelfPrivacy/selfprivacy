@@ -55,9 +55,9 @@ class SnapshotItem extends StatelessWidget {
           : () {
               showPopUpAlert(
                 context: context,
-                alertTitle: 'backup.forget_snapshot'.tr(),
-                description: 'backup.forget_snapshot_alert'.tr(),
-                actionButtonTitle: 'backup.forget_snapshot'.tr(),
+                alertTitle: context.tr('backup.forget_snapshot'),
+                description: context.tr('backup.forget_snapshot_alert'),
+                actionButtonTitle: context.tr('backup.forget_snapshot'),
                 actionButtonOnPressed: () =>
                     context.read<BackupsBloc>().add(ForgetSnapshot(backup.id)),
               );

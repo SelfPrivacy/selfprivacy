@@ -23,19 +23,22 @@ class RecoveryDeviceFormView extends StatelessWidget {
           decoration: InputDecoration(
             border: const OutlineInputBorder(),
             labelText: switch (recoveryDeviceForm.tokenType) {
-              RecoveryDeviceTokenType.recoveryKey =>
-                'recovery_key.key_main_header'.tr(),
-              RecoveryDeviceTokenType.newDeviceKey =>
-                'recovering.new_device_key_input_placeholder'.tr(),
-              RecoveryDeviceTokenType.oldToken =>
-                'recovering.method_device_input_placeholder'.tr(),
+              RecoveryDeviceTokenType.recoveryKey => context.tr(
+                'recovery_key.key_main_header',
+              ),
+              RecoveryDeviceTokenType.newDeviceKey => context.tr(
+                'recovering.new_device_key_input_placeholder',
+              ),
+              RecoveryDeviceTokenType.oldToken => context.tr(
+                'recovering.method_device_input_placeholder',
+              ),
             },
           ),
           validationMessages: {
             ValidationMessage.required: (final _) =>
-                'validations.required'.tr(),
+                context.tr('validations.required'),
             RecoveryDeviceForm.errInvalidMnemonic: (final _) =>
-                _invalidMnemonicMessage,
+                _invalidMnemonicMessage(context),
           },
         ),
         const Gap(16),
@@ -44,15 +47,15 @@ class RecoveryDeviceFormView extends StatelessWidget {
           builder: (final context, final isSubmitting, final _) =>
               BrandButton.filled(
                 onPressed: isSubmitting ? null : recoveryDeviceForm.submit,
-                child: Text('basis.continue'.tr()),
+                child: Text(context.tr('basis.continue')),
               ),
         ),
       ],
     ),
   );
 
-  String get _invalidMnemonicMessage =>
+  String _invalidMnemonicMessage(final BuildContext context) =>
       recoveryDeviceForm.tokenType == RecoveryDeviceTokenType.recoveryKey
-      ? 'recovering.invalid_recovery_key_format'.tr()
-      : 'recovering.invalid_new_device_key_format'.tr();
+      ? context.tr('recovering.invalid_recovery_key_format')
+      : context.tr('recovering.invalid_new_device_key_format');
 }

@@ -45,7 +45,8 @@ class _AddBackupsTokenPageState extends State<AddBackupsTokenPage> {
 
   @override
   Widget build(final BuildContext context) => BrandHeroScreen(
-    heroTitle: 'initializing.connect_to_server_provider'.tr(
+    heroTitle: context.tr(
+      'initializing.connect_to_server_provider',
       namedArgs: {'provider': 'Backblaze'},
     ),
     hasBackButton: true,
@@ -63,7 +64,7 @@ class _AddBackupsTokenPageState extends State<AddBackupsTokenPage> {
           );
           Scaffold.of(context).openEndDrawer();
         },
-        title: 'initializing.how'.tr(),
+        title: context.tr('initializing.how'),
       ),
     ],
   );

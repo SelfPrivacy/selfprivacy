@@ -36,7 +36,7 @@ class MemoryChart extends GenericLineChart {
 
     final label = labelKey.tr(
       namedArgs: {
-        'period': 'resource_chart.${period.name}'.tr(),
+        'period': context.tr('resource_chart.${period.name}'),
         'lastValue': lastValue.toStringAsFixed(1),
         'averageUsage': averageUsage.toStringAsFixed(1),
         'maxUsage': maxUsage.toStringAsFixed(1),
@@ -45,6 +45,7 @@ class MemoryChart extends GenericLineChart {
           context.locale.languageCode,
         ).format(maxUsageTime),
       },
+      context: context,
     );
 
     return label;

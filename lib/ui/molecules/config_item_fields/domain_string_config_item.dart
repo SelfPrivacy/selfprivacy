@@ -88,7 +88,7 @@ class _DomainStringConfigItemState extends State<DomainStringConfigItem> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Text(
-                          'service_page.modified'.tr(),
+                          context.tr('service_page.modified'),
                           style: Theme.of(context).textTheme.labelSmall
                               ?.copyWith(
                                 color: Theme.of(context).colorScheme.primary,
@@ -105,7 +105,9 @@ class _DomainStringConfigItemState extends State<DomainStringConfigItem> {
                   )
                 : Text(' ', style: Theme.of(context).textTheme.labelSmall),
             border: const OutlineInputBorder(),
-            errorText: _isValid ? null : 'service_page.invalid_input'.tr(),
+            errorText: _isValid
+                ? null
+                : context.tr('service_page.invalid_input'),
           ),
         ),
       ],

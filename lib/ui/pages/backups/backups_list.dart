@@ -26,11 +26,11 @@ class BackupsListPage extends StatelessWidget {
         .state
         .preventActions;
     return BrandHeroScreen(
-      heroTitle: 'backup.snapshots_title'.tr(),
+      heroTitle: context.tr('backup.snapshots_title'),
       hasFlashButton: true,
       children: [
         if (backups.isEmpty)
-          Center(child: Text('backup.no_backups'.tr()))
+          Center(child: Text(context.tr('backup.no_backups')))
         else
           ...backups.map(
             (final Backup backup) =>

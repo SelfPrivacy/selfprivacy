@@ -31,9 +31,9 @@ class PeriodSelector extends StatelessWidget {
       }
     },
     titles: [
-      'resource_chart.month'.tr(),
-      'resource_chart.day'.tr(),
-      'resource_chart.hour'.tr(),
+      context.tr('resource_chart.month'),
+      context.tr('resource_chart.day'),
+      context.tr('resource_chart.hour'),
     ],
   );
 }

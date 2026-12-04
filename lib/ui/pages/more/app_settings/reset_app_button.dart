@@ -5,8 +5,8 @@ class _ResetAppTile extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => ListTile(
-    title: Text('application_settings.reset_config_title'.tr()),
-    subtitle: Text('application_settings.reset_config_description'.tr()),
+    title: Text(context.tr('application_settings.reset_config_title')),
+    subtitle: Text(context.tr('application_settings.reset_config_description')),
     onTap: () => showDialog(
       context: context,
       builder: (final context) => const _ResetAppDialog(),
@@ -19,11 +19,11 @@ class _ResetAppDialog extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => AlertDialog(
-    title: Text('modals.are_you_sure'.tr()),
-    content: Text('modals.purge_all_keys'.tr()),
+    title: Text(context.tr('modals.are_you_sure')),
+    content: Text(context.tr('modals.purge_all_keys')),
     actions: [
       DialogActionButton(
-        text: 'modals.purge_all_keys_confirm'.tr(),
+        text: context.tr('modals.purge_all_keys_confirm'),
         isRed: true,
         onPressed: () async {
           unawaited(context.read<ServerInstallationCubit>().clearAppConfig());
@@ -32,7 +32,7 @@ class _ResetAppDialog extends StatelessWidget {
           await context.resetLocale();
         },
       ),
-      DialogActionButton(text: 'basis.cancel'.tr()),
+      DialogActionButton(text: context.tr('basis.cancel')),
     ],
   );
 }

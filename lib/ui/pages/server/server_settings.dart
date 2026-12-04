@@ -39,7 +39,7 @@ class ServerSettingsPage extends StatelessWidget {
         child: BrandHeroScreen(
           hasFlashButton: true,
           heroIcon: Icons.settings_outlined,
-          heroTitle: 'server.settings'.tr(),
+          heroTitle: context.tr('server.settings'),
           children: [
             ServerSettingsView(
               state: context.watch<ServerSettingsBloc>().state,

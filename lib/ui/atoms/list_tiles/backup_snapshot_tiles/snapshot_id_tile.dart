@@ -18,7 +18,7 @@ class SnapshotIdTile extends StatelessWidget {
       Icons.numbers_outlined,
       color: Theme.of(context).colorScheme.onSurface,
     ),
-    title: Text('backup.snapshot_id_title'.tr()),
+    title: Text(context.tr('backup.snapshot_id_title')),
     subtitle: Text(snapshotId),
   );
 }

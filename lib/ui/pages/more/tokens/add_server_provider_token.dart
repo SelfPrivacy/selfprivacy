@@ -79,8 +79,8 @@ class _AddServerProviderTokenPageState
 
     if (widget.server.hostingDetails.provider == ServerProviderType.unknown) {
       return BrandHeroScreen(
-        heroTitle: 'tokens.server_provider_unknown'.tr(),
-        heroSubtitle: 'tokens.server_provider_unknown_description'.tr(),
+        heroTitle: context.tr('tokens.server_provider_unknown'),
+        heroSubtitle: context.tr('tokens.server_provider_unknown_description'),
         hasBackButton: true,
         hasFlashButton: false,
         ignoreBreakpoints: true,
@@ -89,7 +89,7 @@ class _AddServerProviderTokenPageState
         },
         children: [
           BrandButton.filled(
-            title: 'basis.close'.tr(),
+            title: context.tr('basis.close'),
             onPressed: () =>
                 Navigator.of(context).popUntil((final route) => route.isFirst),
           ),
@@ -115,10 +115,12 @@ class _TokenProviderInput extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => BrandHeroScreen(
-    heroTitle: 'recovering.provider_connected'.tr(
+    heroTitle: context.tr(
+      'recovering.provider_connected',
       args: [server.hostingDetails.provider.displayName],
     ),
-    heroSubtitle: 'recovering.provider_connected_description'.tr(
+    heroSubtitle: context.tr(
+      'recovering.provider_connected_description',
       args: [server.domain.domainName],
     ),
     hasBackButton: true,
@@ -130,15 +132,16 @@ class _TokenProviderInput extends StatelessWidget {
     children: [
       ServerProviderFormView(
         serverProviderForm: serverProviderForm,
-        fieldLabel: 'recovering.provider_connected_placeholder'.tr(
+        fieldLabel: context.tr(
+          'recovering.provider_connected_placeholder',
           args: [server.hostingDetails.provider.displayName],
         ),
-        submitLabel: 'basis.continue'.tr(),
+        submitLabel: context.tr('basis.continue'),
       ),
       const Gap(16),
       Builder(
         builder: (final context) => BrandButton.text(
-          title: 'initializing.how'.tr(),
+          title: context.tr('initializing.how'),
           onPressed: () => context.read<SupportSystemCubit>().showArticle(
             article: server.hostingDetails.provider.supportArticle,
             context: context,

@@ -30,7 +30,7 @@ class BackblazeFormView extends StatelessWidget {
             ),
             validationMessages: {
               ValidationMessage.required: (final _) =>
-                  'validations.required'.tr(),
+                  context.tr('validations.required'),
             },
           ),
           const Gap(16),
@@ -43,14 +43,16 @@ class BackblazeFormView extends StatelessWidget {
             ),
             validationMessages: {
               ValidationMessage.required: (final _) =>
-                  'validations.required'.tr(),
+                  context.tr('validations.required'),
             },
           ),
           if (checkState case CredentialCheckFailed(:final failure)) ...[
             const Gap(16),
             CredentialCheckError(
               failure: failure,
-              rejectedMessage: 'initializing.backblaze_bad_key_error'.tr(),
+              rejectedMessage: context.tr(
+                'initializing.backblaze_bad_key_error',
+              ),
             ),
           ],
           const Gap(16),
@@ -59,7 +61,7 @@ class BackblazeFormView extends StatelessWidget {
               onPressed: form.valid && checkState is! CredentialCheckRunning
                   ? backblazeForm.submit
                   : null,
-              title: 'basis.connect'.tr(),
+              title: context.tr('basis.connect'),
             ),
           ),
         ],

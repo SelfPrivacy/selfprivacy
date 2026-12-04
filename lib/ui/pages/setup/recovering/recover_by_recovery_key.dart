@@ -34,8 +34,8 @@ class _RecoverByRecoveryKeyState extends State<RecoverByRecoveryKey> {
 
   @override
   Widget build(final BuildContext context) => BrandHeroScreen(
-    heroTitle: 'recovering.recovery_main_header'.tr(),
-    heroSubtitle: 'recovering.method_recovery_input_description'.tr(),
+    heroTitle: context.tr('recovering.recovery_main_header'),
+    heroSubtitle: context.tr('recovering.method_recovery_input_description'),
     hasBackButton: true,
     hasFlashButton: false,
     ignoreBreakpoints: true,

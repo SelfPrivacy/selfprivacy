@@ -41,7 +41,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
         ),
         child: BrandHeroScreen(
           heroIcon: Icons.system_update_alt,
-          heroTitle: 'server.update_channel.title'.tr(),
+          heroTitle: context.tr('server.update_channel.title'),
           children: [
             UpdateChannelSelection(
               snapshot: state.channels,

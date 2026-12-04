@@ -48,7 +48,7 @@ class BrokenDomainOutlinedCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodyLarge,
                     ),
-                    Text('initializing.domain_critical_error'.tr()),
+                    Text(context.tr('initializing.domain_critical_error')),
                   ],
                 ),
               ),

@@ -14,23 +14,29 @@ class StatusCard extends StatelessWidget {
   });
 
   factory StatusCard.stale({
+    required final BuildContext context,
     required final VoidCallback onRefresh,
     final bool refreshing = false,
   }) => StatusCard(
     icon: Icons.history_outlined,
-    title: 'data_status.stale_title'.tr(),
-    message: (refreshing ? 'data_status.refreshing' : 'data_status.stale').tr(),
+    title: context.tr('data_status.stale_title'),
+    message: (refreshing ? 'data_status.refreshing' : 'data_status.stale').tr(
+      context: context,
+    ),
     onTap: refreshing ? null : onRefresh,
   );
 
   factory StatusCard.loadError({
+    required final BuildContext context,
     required final String title,
     required final VoidCallback onRetry,
     final bool retrying = false,
   }) => StatusCard(
     icon: Icons.cloud_off_outlined,
     title: title,
-    message: (retrying ? 'data_status.retrying' : 'data_status.retry').tr(),
+    message: (retrying ? 'data_status.retrying' : 'data_status.retry').tr(
+      context: context,
+    ),
     isError: true,
     onTap: retrying ? null : onRetry,
   );

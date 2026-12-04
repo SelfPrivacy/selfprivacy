@@ -34,19 +34,19 @@ class ServerCharts extends StatelessWidget {
     if (state is MetricsLoaded || state is MetricsLoading) {
       charts = [
         ChartCard(
-          title: 'resource_chart.cpu_title'.tr(),
+          title: context.tr('resource_chart.cpu_title'),
           chart: ServerCpuChart(state: metricsLoaded ? state : null),
           isLoading: !metricsLoaded,
         ),
         const Gap(8),
         if (!(metricsLoaded && state.memoryMetrics == null)) ...[
           ChartCard(
-            title: 'resource_chart.memory'.tr(),
+            title: context.tr('resource_chart.memory'),
             chart: ServerMemoryChart(state: metricsLoaded ? state : null),
             isLoading: !metricsLoaded,
             trailing: [
               ListTile(
-                title: Text('resource_chart.view_usage_by_service'.tr()),
+                title: Text(context.tr('resource_chart.view_usage_by_service')),
                 leading: Icon(
                   Icons.area_chart_outlined,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -62,24 +62,24 @@ class ServerCharts extends StatelessWidget {
         ],
         if (!(metricsLoaded && state.memoryMetrics == null)) ...[
           ChartCard(
-            title: 'resource_chart.swap_usage'.tr(),
+            title: context.tr('resource_chart.swap_usage'),
             chart: ServerSwapChart(state: metricsLoaded ? state : null),
             isLoading: !metricsLoaded,
           ),
           const Gap(8),
         ],
         ChartCard(
-          title: 'resource_chart.network_title'.tr(),
+          title: context.tr('resource_chart.network_title'),
           chart: ServerBandwidthChart(state: metricsLoaded ? state : null),
           isLoading: !metricsLoaded,
           legendItems: [
             Legend(
               color: Theme.of(context).colorScheme.primary,
-              text: 'resource_chart.in'.tr(),
+              text: context.tr('resource_chart.in'),
             ),
             Legend(
               color: Theme.of(context).colorScheme.tertiary,
-              text: 'resource_chart.out'.tr(),
+              text: context.tr('resource_chart.out'),
             ),
           ],
         ),
@@ -118,7 +118,7 @@ class ServerCharts extends StatelessWidget {
               final disksGraphData = getDisksGraphData(context);
 
               return ChartCard(
-                title: 'resource_chart.disk_title'.tr(),
+                title: context.tr('resource_chart.disk_title'),
                 isLoading: !metricsLoaded,
                 chart: ServerDiskChart(
                   state: metricsLoaded ? state : null,
@@ -146,7 +146,7 @@ class ServerCharts extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'resource_chart.unsupported'.tr(),
+                  context.tr('resource_chart.unsupported'),
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),

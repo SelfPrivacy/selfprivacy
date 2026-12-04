@@ -29,7 +29,7 @@ class DeviceItem extends StatelessWidget {
     trailing: rotationStatus == RotationStatus.waiting
         ? TextButton(
             onPressed: onCancelRotation,
-            child: Text('basis.cancel'.tr()),
+            child: Text(context.tr('basis.cancel')),
           )
         : pending || rotationStatus == RotationStatus.rotating
         ? SizedBox.square(
@@ -37,17 +37,21 @@ class DeviceItem extends StatelessWidget {
             child: CircularProgressIndicator(
               strokeWidth: 2,
               semanticsLabel: rotationStatus == RotationStatus.rotating
-                  ? 'devices.rotation.running'.tr()
-                  : 'devices.main_screen.revoking'.tr(args: [device.name]),
+                  ? context.tr('devices.rotation.running')
+                  : context.tr(
+                      'devices.main_screen.revoking',
+                      args: [device.name],
+                    ),
             ),
           )
         : null,
     title: Text(device.name),
     subtitle: Text(switch (rotationStatus) {
-      RotationStatus.waiting => 'devices.rotation.waiting'.tr(),
-      RotationStatus.rotating => 'devices.rotation.running'.tr(),
-      RotationStatus.suppressed => 'devices.rotation.suppressed'.tr(),
-      RotationStatus.idle => 'devices.main_screen.access_granted_on'.tr(
+      RotationStatus.waiting => context.tr('devices.rotation.waiting'),
+      RotationStatus.rotating => context.tr('devices.rotation.running'),
+      RotationStatus.suppressed => context.tr('devices.rotation.suppressed'),
+      RotationStatus.idle => context.tr(
+        'devices.main_screen.access_granted_on',
         args: [DateFormat.yMMMMd().format(device.date)],
       ),
     }),
@@ -73,7 +77,7 @@ class DeviceItem extends StatelessWidget {
           const Icon(Icons.link_off_outlined),
           const SizedBox(height: 16),
           Text(
-            'devices.revoke_device_alert.header'.tr(),
+            context.tr('devices.revoke_device_alert.header'),
             style: Theme.of(context).textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
@@ -84,21 +88,24 @@ class DeviceItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            'devices.revoke_device_alert.description'.tr(args: [device.name]),
+            context.tr(
+              'devices.revoke_device_alert.description',
+              args: [device.name],
+            ),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ],
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('devices.revoke_device_alert.no'.tr()),
+          child: Text(context.tr('devices.revoke_device_alert.no')),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         TextButton(
           child: Text(
-            'devices.revoke_device_alert.yes'.tr(),
+            context.tr('devices.revoke_device_alert.yes'),
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
               color: Theme.of(context).colorScheme.error,
             ),
@@ -125,7 +132,7 @@ class DeviceItem extends StatelessWidget {
           const Icon(Icons.update_outlined),
           const SizedBox(height: 16),
           Text(
-            'devices.refresh_token_alert.header'.tr(),
+            context.tr('devices.refresh_token_alert.header'),
             style: Theme.of(context).textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
@@ -136,20 +143,23 @@ class DeviceItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            'devices.refresh_token_alert.description'.tr(args: [device.name]),
+            context.tr(
+              'devices.refresh_token_alert.description',
+              args: [device.name],
+            ),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ],
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('devices.refresh_token_alert.no'.tr()),
+          child: Text(context.tr('devices.refresh_token_alert.no')),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         TextButton(
-          child: Text('devices.refresh_token_alert.yes'.tr()),
+          child: Text(context.tr('devices.refresh_token_alert.yes')),
           onPressed: () {
             onRotate?.call();
             Navigator.of(context).pop();

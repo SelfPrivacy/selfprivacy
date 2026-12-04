@@ -83,13 +83,13 @@ class _ServicesPageState extends State<ServicesPage> {
 
     return Scaffold(
       appBar: Breakpoints.small.isActive(context)
-          ? BrandHeader(title: 'basis.services'.tr())
+          ? BrandHeader(title: context.tr('basis.services'))
           : null,
       body: !isReady
           ? EmptyPagePlaceholder(
               showReadyCard: true,
-              title: 'service_page.nothing_here'.tr(),
-              description: 'basis.please_connect'.tr(),
+              title: context.tr('service_page.nothing_here'),
+              description: context.tr('basis.please_connect'),
               iconData: BrandIcons.box,
             )
           : RefreshIndicator(
@@ -110,7 +110,7 @@ class _ServicesPageState extends State<ServicesPage> {
                     const Gap(16),
                   ],
                   Text(
-                    'basis.services_title'.tr(),
+                    context.tr('basis.services_title'),
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   const Gap(16),
@@ -124,7 +124,7 @@ class _ServicesPageState extends State<ServicesPage> {
                         children: [
                           const Icon(Icons.add_box_outlined, size: 18),
                           const Gap(8),
-                          Text('services_catalog.title'.tr()),
+                          Text(context.tr('services_catalog.title')),
                         ],
                       ),
                       onPressed: () async {
@@ -200,8 +200,12 @@ class _ServicesPageState extends State<ServicesPage> {
                           const Gap(8),
                           Text(
                             _showSystemServices
-                                ? 'service_page.hide_system_services'.tr()
-                                : 'service_page.show_system_services'.tr(),
+                                ? context.tr(
+                                    'service_page.hide_system_services',
+                                  )
+                                : context.tr(
+                                    'service_page.show_system_services',
+                                  ),
                           ),
                         ],
                       ),

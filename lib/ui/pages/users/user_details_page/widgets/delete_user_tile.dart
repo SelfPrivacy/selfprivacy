@@ -19,20 +19,22 @@ class DeleteUserTile extends StatelessWidget {
         context: context,
         useRootNavigator: false,
         builder: (final BuildContext context) => AlertDialog(
-          title: Text('basis.confirmation'.tr()),
+          title: Text(context.tr('basis.confirmation')),
           content: SingleChildScrollView(
             child: ListBody(
-              children: <Widget>[Text('users.delete_confirm_question'.tr())],
+              children: <Widget>[
+                Text(context.tr('users.delete_confirm_question')),
+              ],
             ),
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('basis.cancel'.tr()),
+              child: Text(context.tr('basis.cancel')),
               onPressed: () => Navigator.of(context).pop(false),
             ),
             TextButton(
               child: Text(
-                'basis.delete'.tr(),
+                context.tr('basis.delete'),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
               onPressed: () => Navigator.of(context).pop(true),
@@ -47,6 +49,6 @@ class DeleteUserTile extends StatelessWidget {
       await context.router.maybePop();
     },
     leading: const Icon(Icons.person_remove_outlined),
-    title: Text('users.delete_user'.tr()),
+    title: Text(context.tr('users.delete_user')),
   );
 }

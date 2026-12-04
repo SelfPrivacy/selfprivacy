@@ -42,13 +42,13 @@ class _CopyEncryptionKeyModalState extends State<CopyEncryptionKeyModal> {
         children: [
           const SizedBox(height: 16),
           Text(
-            'backup.backups_encryption_key'.tr(),
+            context.tr('backup.backups_encryption_key'),
             style: Theme.of(context).textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           InfoBox(
-            text: 'backup.backups_encryption_key_not_found'.tr(),
+            text: context.tr('backup.backups_encryption_key_not_found'),
             isWarning: true,
           ),
         ],
@@ -60,19 +60,19 @@ class _CopyEncryptionKeyModalState extends State<CopyEncryptionKeyModal> {
       children: [
         const SizedBox(height: 16),
         Text(
-          'backup.backups_encryption_key'.tr(),
+          context.tr('backup.backups_encryption_key'),
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         Text(
-          'backup.backups_encryption_key_description'.tr(),
+          context.tr('backup.backups_encryption_key_description'),
           style: Theme.of(context).textTheme.bodyMedium,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         AnimatedHiddenContentCard(
-          buttonText: 'backup.backups_encryption_key_show'.tr(),
+          buttonText: context.tr('backup.backups_encryption_key_show'),
           hiddenText: encryptionKey,
         ),
         const SizedBox(height: 16),
@@ -94,8 +94,8 @@ class _CopyEncryptionKeyModalState extends State<CopyEncryptionKeyModal> {
           icon: const Icon(Icons.copy_all_outlined, size: 18),
           label: Text(
             copiedToClipboard
-                ? 'basis.copied_to_clipboard'.tr()
-                : 'backup.backups_encryption_key_copy'.tr(),
+                ? context.tr('basis.copied_to_clipboard')
+                : context.tr('backup.backups_encryption_key_copy'),
           ),
         ),
       ],

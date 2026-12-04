@@ -11,17 +11,21 @@ class _ThemePicker extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SwitchListTile.adaptive(
-          title: Text('application_settings.system_theme_mode_title'.tr()),
+          title: Text(
+            context.tr('application_settings.system_theme_mode_title'),
+          ),
           subtitle: Text(
-            'application_settings.system_theme_mode_description'.tr(),
+            context.tr('application_settings.system_theme_mode_description'),
           ),
           value: appController.systemThemeModeActive,
           onChanged: (final newValue) =>
               appController.setSystemThemeModeFlag(useSystem: newValue),
         ),
         SwitchListTile.adaptive(
-          title: Text('application_settings.dark_theme_title'.tr()),
-          subtitle: Text('application_settings.change_application_theme'.tr()),
+          title: Text(context.tr('application_settings.dark_theme_title')),
+          subtitle: Text(
+            context.tr('application_settings.change_application_theme'),
+          ),
           value: appController.darkThemeModeActive,
           onChanged: appController.systemThemeModeActive
               ? null

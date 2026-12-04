@@ -53,8 +53,8 @@ class _ServerDetailsPageState extends State<ServerDetailsPage>
     if (!isReady) {
       return BrandHeroScreen(
         heroIcon: BrandIcons.server,
-        heroTitle: 'server.card_title'.tr(),
-        heroSubtitle: 'not_ready_card.in_menu'.tr(),
+        heroTitle: context.tr('server.card_title'),
+        heroSubtitle: context.tr('not_ready_card.in_menu'),
         children: const [],
       );
     }
@@ -62,8 +62,8 @@ class _ServerDetailsPageState extends State<ServerDetailsPage>
     return BrandHeroScreen(
       hasFlashButton: true,
       heroIcon: BrandIcons.server,
-      heroTitle: 'server.card_title'.tr(),
-      heroSubtitle: 'server.description'.tr(),
+      heroTitle: context.tr('server.card_title'),
+      heroSubtitle: context.tr('server.description'),
       children: [
         if (context.watch<VolumesBloc>().state case VolumesUnavailable(
           :final isUnsupported,
@@ -72,7 +72,7 @@ class _ServerDetailsPageState extends State<ServerDetailsPage>
             (isUnsupported
                     ? 'basis.feature_unsupported'
                     : 'basis.network_error')
-                .tr(),
+                .tr(context: context),
           )
         else
           StorageCard(
@@ -80,17 +80,17 @@ class _ServerDetailsPageState extends State<ServerDetailsPage>
           ),
         const SizedBox(height: 16),
         ListTile(
-          title: Text('server.settings'.tr()),
+          title: Text(context.tr('server.settings')),
           leading: const Icon(Icons.settings_outlined),
           onTap: () => context.pushRoute(const ServerSettingsRoute()),
         ),
         ListTile(
-          title: Text('server.logs'.tr()),
+          title: Text(context.tr('server.logs')),
           leading: const Icon(Icons.manage_search_outlined),
           onTap: () => context.pushRoute(ServerLogsRoute()),
         ),
         const Divider(height: 32),
-        SectionHeadline(title: 'server.resource_usage'.tr()),
+        SectionHeadline(title: context.tr('server.resource_usage')),
         const SizedBox(height: 8),
         BlocProvider(
           create: (final context) => createMetricsCubit(

@@ -28,7 +28,7 @@ class _BasicBoolConfigItemState extends State<BasicBoolConfigItem> {
         subtitle:
             (widget.newValue != null &&
                 widget.newValue != widget.configItem.value)
-            ? Text('service_page.modified'.tr())
+            ? Text(context.tr('service_page.modified'))
             : null,
         value: widget.newValue ?? widget.configItem.value,
         onChanged: (final bool value) {

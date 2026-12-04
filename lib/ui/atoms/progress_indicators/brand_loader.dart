@@ -13,7 +13,7 @@ class HorizontalLoader extends StatelessWidget {
   Widget build(final BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Text('basis.wait'.tr()),
+      Text(context.tr('basis.wait')),
       const SizedBox(height: 10),
       const LinearProgressIndicator(minHeight: 3),
     ],

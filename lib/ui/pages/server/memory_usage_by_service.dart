@@ -51,8 +51,10 @@ class _MemoryUsageByServiceContents extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 32),
             child: EmptyPagePlaceholder(
-              title: 'basis.error'.tr(),
-              description: 'resource_chart.failed_to_load_memory_metrics'.tr(),
+              title: context.tr('basis.error'),
+              description: context.tr(
+                'resource_chart.failed_to_load_memory_metrics',
+              ),
               iconData: Icons.error_outline_outlined,
             ),
           ),
@@ -111,7 +113,7 @@ class _MemoryUsageByServiceContents extends StatelessWidget {
     }
 
     return BrandHeroScreen(
-      heroTitle: 'resource_chart.memory'.tr(),
+      heroTitle: context.tr('resource_chart.memory'),
       children: [
         PeriodSelector(period: period, onChange: cubit.changePeriod),
         ...children,
@@ -146,10 +148,10 @@ class ServiceMemoryConsumptionTile extends StatelessWidget {
     Function()? onTap;
 
     if (slice == 'system') {
-      serviceName = 'resource_chart.system'.tr();
+      serviceName = context.tr('resource_chart.system');
       icon = const Icon(BrandIcons.server);
     } else if (slice == 'user') {
-      serviceName = 'resource_chart.ssh_users'.tr();
+      serviceName = context.tr('resource_chart.ssh_users');
       icon = const Icon(BrandIcons.terminal);
     } else {
       final service = context.read<ServicesBloc>().state.getServiceById(
@@ -181,7 +183,8 @@ class ServiceMemoryConsumptionTile extends StatelessWidget {
     return ListTile(
       title: Text(serviceName),
       subtitle: Text(
-        'resource_chart.ram_usage'.tr(
+        context.tr(
+          'resource_chart.ram_usage',
           namedArgs: {
             'average': averageUsage.toString(),
             'max': maxUsage.toString(),

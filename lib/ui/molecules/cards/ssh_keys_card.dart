@@ -28,7 +28,7 @@ class SshKeysCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              'ssh.title'.tr(),
+              context.tr('ssh.title'),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(
                 color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
@@ -36,7 +36,7 @@ class SshKeysCard extends StatelessWidget {
           ),
           const Divider(height: 0),
           ListTileOnSurfaceVariant(
-            title: 'ssh.create'.tr(),
+            title: context.tr('ssh.create'),
             leadingIcon: Icons.add_circle_outline,
             onTap: () async {
               await showModalBottomSheet(
@@ -65,7 +65,7 @@ class SshKeysCard extends StatelessWidget {
               final publicKey = keyParts.length > 1 ? keyParts[1] : fullKey;
               final keyName = keyParts.length > 2
                   ? keyParts[2]
-                  : 'ssh.no_key_name'.tr();
+                  : context.tr('ssh.no_key_name');
 
               return ListTileOnSurfaceVariant(
                 title: '$keyName ($keyType)',
@@ -96,7 +96,7 @@ class SshKeysCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(8),
                   child: InfoBox(
-                    text: 'ssh.ssh_disabled_warning'.tr(),
+                    text: context.tr('ssh.ssh_disabled_warning'),
                     isWarning: true,
                   ),
                 ),
@@ -131,7 +131,7 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
         const Icon(Icons.link_off_outlined),
         const SizedBox(height: 16),
         Text(
-          'ssh.delete'.tr(),
+          context.tr('ssh.delete'),
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
@@ -141,7 +141,7 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
       child: ListBody(
         children: <Widget>[
           Text(
-            'ssh.delete_confirm_question'.tr(),
+            context.tr('ssh.delete_confirm_question'),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const Gap(8),
@@ -157,14 +157,14 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
     ),
     actions: <Widget>[
       TextButton(
-        child: Text('basis.cancel'.tr()),
+        child: Text(context.tr('basis.cancel')),
         onPressed: () {
           Navigator.of(context).pop();
         },
       ),
       TextButton(
         child: Text(
-          'basis.delete'.tr(),
+          context.tr('basis.delete'),
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
             color: Theme.of(context).colorScheme.error,
           ),

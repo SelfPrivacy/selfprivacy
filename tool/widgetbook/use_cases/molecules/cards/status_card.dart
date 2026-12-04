@@ -25,16 +25,18 @@ CatalogCase _example(final String variant) => CatalogCase(
       switch (variant) {
         'Applying' => StatusCard(
           icon: Icons.pending_actions_outlined,
-          message: 'data_status.applying'.tr(),
+          message: context.tr('data_status.applying'),
           onTap: () => catalogActions.record('Show operation'),
           isNavigation: true,
         ),
         'Error' || 'Retrying' => StatusCard.loadError(
-          title: 'data_status.load_error'.tr(),
+          context: context,
+          title: context.tr('data_status.load_error'),
           onRetry: () => catalogActions.record('Refresh'),
           retrying: variant == 'Retrying',
         ),
         _ => StatusCard.stale(
+          context: context,
           onRefresh: () => catalogActions.record('Refresh'),
         ),
       },

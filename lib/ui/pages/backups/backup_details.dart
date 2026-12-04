@@ -59,8 +59,8 @@ class BackupDetailsPage extends StatelessWidget {
     if (!isReady) {
       return BrandHeroScreen(
         heroIcon: BrandIcons.save,
-        heroTitle: 'backup.card_title'.tr(),
-        heroSubtitle: 'not_ready_card.in_menu'.tr(),
+        heroTitle: context.tr('backup.card_title'),
+        heroSubtitle: context.tr('not_ready_card.in_menu'),
         children: const [],
       );
     }
@@ -68,13 +68,13 @@ class BackupDetailsPage extends StatelessWidget {
     if (backupsState is BackupsUnavailable) {
       return BrandHeroScreen(
         heroIcon: BrandIcons.save,
-        heroTitle: 'backup.card_title'.tr(),
+        heroTitle: context.tr('backup.card_title'),
         children: [
           Text(
             (backupsState.isUnsupported
                     ? 'basis.feature_unsupported'
                     : 'basis.network_error')
-                .tr(),
+                .tr(context: context),
           ),
         ],
       );
@@ -83,8 +83,8 @@ class BackupDetailsPage extends StatelessWidget {
     if (!isBackupInitialized) {
       return BrandHeroScreen(
         heroIcon: BrandIcons.save,
-        heroTitle: 'backup.card_title'.tr(),
-        heroSubtitle: 'backup.description'.tr(),
+        heroTitle: context.tr('backup.card_title'),
+        heroSubtitle: context.tr('backup.description'),
         children: [
           if (preventActions)
             const Center(
@@ -108,7 +108,7 @@ class BackupDetailsPage extends StatelessWidget {
                       }
                       if (credentials.length != 1) {
                         getIt<NavigationService>().showSnackBar(
-                          'backup.ambiguous_credentials'.tr(),
+                          context.tr('backup.ambiguous_credentials'),
                         );
                         return;
                       }
@@ -117,8 +117,8 @@ class BackupDetailsPage extends StatelessWidget {
                       );
                     },
               title: tokensState.backupsCredentials.isEmpty
-                  ? 'tokens.add_backups_token'.tr()
-                  : 'backup.initialize'.tr(),
+                  ? context.tr('tokens.add_backups_token')
+                  : context.tr('backup.initialize'),
             ),
         ],
       );
@@ -130,8 +130,8 @@ class BackupDetailsPage extends StatelessWidget {
 
     return BrandHeroScreen(
       heroIcon: BrandIcons.save,
-      heroTitle: 'backup.card_title'.tr(),
-      heroSubtitle: 'backup.description'.tr(),
+      heroTitle: context.tr('backup.card_title'),
+      heroSubtitle: context.tr('backup.description'),
       children: [
         ListTile(
           onTap: preventActions
@@ -157,7 +157,7 @@ class BackupDetailsPage extends StatelessWidget {
                 },
           leading: Icon(Icons.add_circle_outline_rounded, color: overrideColor),
           title: Text(
-            'backup.create_new'.tr(),
+            context.tr('backup.create_new'),
             style: TextStyle(color: overrideColor),
           ),
         ),
@@ -184,18 +184,19 @@ class BackupDetailsPage extends StatelessWidget {
                 },
           leading: Icon(Icons.manage_history_outlined, color: overrideColor),
           title: Text(
-            'backup.autobackup_period_title'.tr(),
+            context.tr('backup.autobackup_period_title'),
             style: TextStyle(color: overrideColor),
           ),
           subtitle: Text(
             style: TextStyle(color: overrideColor),
             autobackupPeriod != null
-                ? 'backup.autobackup_period_subtitle'.tr(
+                ? context.tr(
+                    'backup.autobackup_period_subtitle',
                     namedArgs: {
                       'period': autobackupPeriod.toPrettyString(context.locale),
                     },
                   )
-                : 'backup.autobackup_period_never'.tr(),
+                : context.tr('backup.autobackup_period_never'),
           ),
         ),
         ListTile(
@@ -221,7 +222,7 @@ class BackupDetailsPage extends StatelessWidget {
                 },
           leading: Icon(Icons.auto_delete_outlined, color: overrideColor),
           title: Text(
-            'backup.rotation_quotas_title'.tr(),
+            context.tr('backup.rotation_quotas_title'),
             style: TextStyle(color: overrideColor),
           ),
         ),
@@ -248,11 +249,11 @@ class BackupDetailsPage extends StatelessWidget {
                 },
           leading: Icon(Icons.key_outlined, color: overrideColor),
           title: Text(
-            'backup.backups_encryption_key'.tr(),
+            context.tr('backup.backups_encryption_key'),
             style: TextStyle(color: overrideColor),
           ),
           subtitle: Text(
-            'backup.backups_encryption_key_subtitle'.tr(),
+            context.tr('backup.backups_encryption_key_subtitle'),
             style: TextStyle(color: overrideColor),
           ),
         ),
@@ -263,7 +264,7 @@ class BackupDetailsPage extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SectionHeadline(title: 'backup.pending_jobs'.tr()),
+              SectionHeadline(title: context.tr('backup.pending_jobs')),
               for (final job in backupJobs)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -276,14 +277,14 @@ class BackupDetailsPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SectionHeadline(
-                title: 'backup.latest_snapshots'.tr(),
-                subtitle: 'backup.latest_snapshots_subtitle'.tr(),
+                title: context.tr('backup.latest_snapshots'),
+                subtitle: context.tr('backup.latest_snapshots_subtitle'),
               ),
               if (backups.isEmpty)
                 ListTile(
                   leading: Icon(Icons.error_outline, color: overrideColor),
                   title: Text(
-                    'backup.no_backups'.tr(),
+                    context.tr('backup.no_backups'),
                     style: TextStyle(color: overrideColor),
                   ),
                 ),
@@ -302,7 +303,7 @@ class BackupDetailsPage extends StatelessWidget {
                 ),
               if (backups.isNotEmpty && backups.length > 15)
                 ListTile(
-                  title: Text('backup.show_more'.tr()),
+                  title: Text(context.tr('backup.show_more')),
                   leading: const Icon(Icons.arrow_drop_down),
                   onTap: () =>
                       context.pushRoute(BackupsListRoute(service: null)),
@@ -317,11 +318,11 @@ class BackupDetailsPage extends StatelessWidget {
             children: [
               ListTile(
                 title: Text(
-                  'backup.refetch_backups'.tr(),
+                  context.tr('backup.refetch_backups'),
                   style: TextStyle(color: overrideColor),
                 ),
                 subtitle: Text(
-                  'backup.refetch_backups_subtitle'.tr(),
+                  context.tr('backup.refetch_backups_subtitle'),
                   style: TextStyle(color: overrideColor),
                 ),
                 leading: Icon(Icons.cached_outlined, color: overrideColor),
@@ -334,7 +335,7 @@ class BackupDetailsPage extends StatelessWidget {
               ),
               ListTile(
                 title: Text(
-                  'backup.detach_repository'.tr(),
+                  context.tr('backup.detach_repository'),
                   style: TextStyle(
                     color: preventActions
                         ? Theme.of(context).colorScheme.secondary
@@ -342,7 +343,7 @@ class BackupDetailsPage extends StatelessWidget {
                   ),
                 ),
                 subtitle: Text(
-                  'backup.detach_repository_subtitle'.tr(),
+                  context.tr('backup.detach_repository_subtitle'),
                   style: TextStyle(color: overrideColor),
                 ),
                 leading: Icon(
@@ -357,10 +358,13 @@ class BackupDetailsPage extends StatelessWidget {
                     : () {
                         showPopUpAlert(
                           context: context,
-                          alertTitle: 'backup.detach_repository'.tr(),
-                          description: 'backup.detach_repository_confirm'.tr(),
-                          actionButtonTitle: 'backup.detach_repository_button'
-                              .tr(),
+                          alertTitle: context.tr('backup.detach_repository'),
+                          description: context.tr(
+                            'backup.detach_repository_confirm',
+                          ),
+                          actionButtonTitle: context.tr(
+                            'backup.detach_repository_button',
+                          ),
                           actionButtonOnPressed: () {
                             context.read<BackupsBloc>().add(
                               const RemoveBackupsRepository(),

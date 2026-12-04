@@ -35,7 +35,11 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
   @override
   Widget build(final BuildContext context) => Scaffold(
     appBar: Breakpoints.mediumAndUp.isActive(context)
-        ? _RootAppBar(title: getRouteTitle(context.router.current.name).tr())
+        ? _RootAppBar(
+            title: getRouteTitle(
+              context.router.current.name,
+            ).tr(context: context),
+          )
         : null,
     endDrawer: const SupportDrawer(),
     endDrawerEnableOpenDragGesture: false,

@@ -29,8 +29,8 @@ class _NewDevicePageState extends State<NewDevicePage> {
 
   @override
   Widget build(final BuildContext context) => BrandHeroScreen(
-    heroTitle: 'devices.add_new_device_screen.header'.tr(),
-    heroSubtitle: 'devices.add_new_device_screen.description'.tr(),
+    heroTitle: context.tr('devices.add_new_device_screen.header'),
+    heroSubtitle: context.tr('devices.add_new_device_screen.description'),
     hasBackButton: true,
     hasFlashButton: false,
     children: [
@@ -45,10 +45,10 @@ class _NewDevicePageState extends State<NewDevicePage> {
                 return KeyDisplay(
                   keyToDisplay: snapshot.data.toString(),
                   canCopy: true,
-                  infoboxText: 'devices.add_new_device_screen.tip'.tr(),
+                  infoboxText: context.tr('devices.add_new_device_screen.tip'),
                 );
               } else if (snapshot.connectionState == ConnectionState.done) {
-                return Text('basis.no_data'.tr());
+                return Text(context.tr('basis.no_data'));
               } else {
                 return const Center(
                   child: CircularProgressIndicator.adaptive(),

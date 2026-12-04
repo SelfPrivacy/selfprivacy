@@ -17,11 +17,14 @@ class CredentialCheckError extends StatelessWidget {
   Widget build(final BuildContext context) {
     final error = switch (failure) {
       CredentialValidationRejected() => rejectedMessage,
-      CredentialValidationUnavailable() =>
-        'initializing.could_not_connect'.tr(),
+      CredentialValidationUnavailable() => context.tr(
+        'initializing.could_not_connect',
+      ),
     };
     final providerMessage = switch (failure.providerMessage) {
-      final message? when message.startsWith('initializing.') => message.tr(),
+      final message? when message.startsWith('initializing.') => message.tr(
+        context: context,
+      ),
       final message? => message,
       null => null,
     };

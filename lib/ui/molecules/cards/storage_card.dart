@@ -76,15 +76,15 @@ class StorageCard extends StatelessWidget {
                         children: [
                           Skeleton.shade(
                             child: Text(
-                              'storage.card_title'.tr(),
+                              context.tr('storage.card_title'),
                               style: Theme.of(context).textTheme.titleLarge,
                             ),
                           ),
                           if (state != StateType.uninitialized)
                             Text(
                               diskStatus.isDiskOkay
-                                  ? 'storage.status_ok'.tr()
-                                  : 'storage.status_error'.tr(),
+                                  ? context.tr('storage.status_ok')
+                                  : context.tr('storage.status_error'),
                               style: Theme.of(context).textTheme.bodyLarge,
                             ),
                         ],

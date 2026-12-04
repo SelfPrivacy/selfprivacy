@@ -34,8 +34,8 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
       return BrandHeroScreen(
         hasBackButton: true,
         heroIcon: BrandIcons.globe,
-        heroTitle: 'domain.screen_title'.tr(),
-        heroSubtitle: 'not_ready_card.in_menu'.tr(),
+        heroTitle: context.tr('domain.screen_title'),
+        heroSubtitle: context.tr('not_ready_card.in_menu'),
         children: const [],
       );
     }
@@ -73,7 +73,7 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
       hasBackButton: true,
       heroSubtitle: domain,
       heroIcon: BrandIcons.globe,
-      heroTitle: 'domain.screen_title'.tr(),
+      heroTitle: context.tr('domain.screen_title'),
       actions: [
         IconButton(
           icon: const Icon(Icons.refresh),
@@ -87,20 +87,20 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
         DnsStateCard(dnsState: state.dnsState, fixCallback: cubit.fix),
         const Gap(8),
         ...recordsSection(
-          'domain.services_title'.tr(),
-          'domain.services_subtitle'.tr(),
+          context.tr('domain.services_title'),
+          context.tr('domain.services_subtitle'),
           DnsRecordsCategory.services,
         ),
         const Gap(8),
         ...recordsSection(
-          'domain.email_title'.tr(),
-          'domain.email_subtitle'.tr(),
+          context.tr('domain.email_title'),
+          context.tr('domain.email_subtitle'),
           DnsRecordsCategory.email,
         ),
         const Gap(8),
         ...recordsSection(
-          'domain.other_title'.tr(),
-          'domain.other_subtitle'.tr(),
+          context.tr('domain.other_title'),
+          context.tr('domain.other_subtitle'),
           DnsRecordsCategory.other,
         ),
       ],

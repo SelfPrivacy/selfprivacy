@@ -21,7 +21,7 @@ class MorePage extends StatelessWidget {
 
     return Scaffold(
       appBar: Breakpoints.small.isActive(context)
-          ? BrandHeader(title: 'basis.more'.tr())
+          ? BrandHeader(title: context.tr('basis.more'))
           : null,
       body: ListView(
         children: [
@@ -31,15 +31,15 @@ class MorePage extends StatelessWidget {
               children: [
                 if (!isReady)
                   MoreMenuItem(
-                    title: 'more_page.configuration_wizard'.tr(),
+                    title: context.tr('more_page.configuration_wizard'),
                     iconData: Icons.change_history_outlined,
                     goTo: () => const InitializingRoute(),
-                    subtitle: 'not_ready_card.in_menu'.tr(),
+                    subtitle: context.tr('not_ready_card.in_menu'),
                     accent: true,
                   ),
                 if (isReady)
                   MoreMenuItem(
-                    title: 'more_page.create_ssh_key'.tr(),
+                    title: context.tr('more_page.create_ssh_key'),
                     iconData: Icons.key_outlined,
                     goTo: () => UserDetailsRoute(login: 'root'),
                   ),
@@ -47,38 +47,38 @@ class MorePage extends StatelessWidget {
                   MoreMenuItem(
                     iconData: Icons.password_outlined,
                     goTo: () => const RecoveryKeyRoute(),
-                    title: 'recovery_key.key_main_header'.tr(),
+                    title: context.tr('recovery_key.key_main_header'),
                   ),
                 if (isReady)
                   MoreMenuItem(
                     iconData: Icons.devices_outlined,
                     goTo: () => const DevicesRoute(),
-                    title: 'devices.main_screen.header'.tr(),
+                    title: context.tr('devices.main_screen.header'),
                   ),
                 MoreMenuItem(
                   iconData: Icons.token_outlined,
-                  title: 'tokens.title'.tr(),
+                  title: context.tr('tokens.title'),
                   goTo: () => const TokensRoute(),
                 ),
                 MoreMenuItem(
-                  title: 'application_settings.title'.tr(),
+                  title: context.tr('application_settings.title'),
                   iconData: Icons.settings_outlined,
                   goTo: () => const AppSettingsRoute(),
                 ),
                 MoreMenuItem(
-                  title: 'about_application_page.title'.tr(),
+                  title: context.tr('about_application_page.title'),
                   iconData: Icons.info_outline,
                   goTo: () => const AboutApplicationRoute(),
                   longGoTo: const DeveloperSettingsRoute(),
                 ),
                 if (!isReady)
                   MoreMenuItem(
-                    title: 'more_page.onboarding'.tr(),
+                    title: context.tr('more_page.onboarding'),
                     iconData: Icons.play_circle_outlined,
                     goTo: () => const OnboardingRoute(),
                   ),
                 MoreMenuItem(
-                  title: 'console_page.title'.tr(),
+                  title: context.tr('console_page.title'),
                   iconData: BrandIcons.terminal,
                   goTo: () => const ConsoleRoute(),
                 ),

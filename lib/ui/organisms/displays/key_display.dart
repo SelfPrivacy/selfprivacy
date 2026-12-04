@@ -45,7 +45,7 @@ class KeyDisplay extends StatelessWidget {
       InfoBox(text: infoboxText),
       const SizedBox(height: 16),
       BrandButton.filled(
-        child: Text('basis.done'.tr()),
+        child: Text(context.tr('basis.done')),
         onPressed: () {
           Navigator.of(context).popUntil((final route) => route.isFirst);
         },

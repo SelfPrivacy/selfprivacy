@@ -30,8 +30,8 @@ class UsersPage extends StatelessWidget {
     if (!isReady) {
       child = EmptyPagePlaceholder(
         showReadyCard: true,
-        title: 'users.nobody_here'.tr(),
-        description: 'basis.please_connect'.tr(),
+        title: context.tr('users.nobody_here'),
+        description: context.tr('basis.please_connect'),
         iconData: BrandIcons.users,
       );
     } else {
@@ -86,7 +86,7 @@ class UsersPage extends StatelessWidget {
                         children: [
                           const Icon(Icons.person_add_outlined, size: 18),
                           const SizedBox(width: 8),
-                          Text('users.new_user'.tr()),
+                          Text(context.tr('users.new_user')),
                         ],
                       ),
                       onPressed: () async {
@@ -124,7 +124,7 @@ class UsersPage extends StatelessWidget {
 
     return Scaffold(
       appBar: Breakpoints.small.isActive(context)
-          ? BrandHeader(title: 'basis.users'.tr())
+          ? BrandHeader(title: context.tr('basis.users'))
           : null,
       body: child,
     );
@@ -146,8 +146,8 @@ class _UsersNotLoaded extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             EmptyPagePlaceholder(
-              title: 'users.could_not_fetch_users'.tr(),
-              description: 'users.could_not_fetch_description'.tr(),
+              title: context.tr('users.could_not_fetch_users'),
+              description: context.tr('users.could_not_fetch_description'),
               iconData: BrandIcons.users,
             ),
             const SizedBox(height: 16),
@@ -155,7 +155,7 @@ class _UsersNotLoaded extends StatelessWidget {
               onPressed: () async {
                 await context.read<UsersBloc>().refresh();
               },
-              title: 'users.refresh_users'.tr(),
+              title: context.tr('users.refresh_users'),
             ),
           ],
         ),
@@ -175,7 +175,7 @@ class _NoUsers extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           EmptyPagePlaceholder(
-            title: 'users.nobody_here'.tr(),
+            title: context.tr('users.nobody_here'),
             iconData: BrandIcons.users,
           ),
           const SizedBox(height: 16),
@@ -183,7 +183,7 @@ class _NoUsers extends StatelessWidget {
             onPressed: () async {
               await context.pushRoute(NewUserRoute());
             },
-            title: 'users.add_new_user'.tr(),
+            title: context.tr('users.add_new_user'),
           ),
         ],
       ),

@@ -14,6 +14,6 @@ class EditUserTile extends StatelessWidget {
     iconColor: Theme.of(context).colorScheme.onSurface,
     onTap: () => context.pushRoute(NewUserRoute(user: user)),
     leading: const Icon(Icons.edit_outlined),
-    title: Text('users.edit_user'.tr()),
+    title: Text(context.tr('users.edit_user')),
   );
 }

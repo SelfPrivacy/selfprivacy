@@ -46,7 +46,7 @@ class ProgressDrawer extends StatelessWidget {
                       ...steps.map((final step) {
                         final index = steps.indexOf(step);
                         return _StepIndicator(
-                          title: step.tr(),
+                          title: step.tr(context: context),
                           isCurrent: index == currentStep,
                           isCompleted: index < currentStep,
                         );

@@ -25,7 +25,7 @@ class RecoverByOldTokenInstruction extends StatelessWidget {
           }
         },
         child: BrandHeroScreen(
-          heroTitle: 'recovering.recovery_main_header'.tr(),
+          heroTitle: context.tr('recovering.recovery_main_header'),
           hasBackButton: true,
           hasFlashButton: false,
           ignoreBreakpoints: true,
@@ -36,7 +36,7 @@ class RecoverByOldTokenInstruction extends StatelessWidget {
             BrandMarkdown(fileName: instructionFilename),
             const SizedBox(height: 16),
             BrandButton.filled(
-              child: Text('recovering.method_device_button'.tr()),
+              child: Text(context.tr('recovering.method_device_button')),
               onPressed: () => context
                   .read<ServerInstallationCubit>()
                   .selectRecoveryMethod(ServerRecoveryMethods.oldToken),
@@ -77,8 +77,8 @@ class _RecoverByOldTokenState extends State<RecoverByOldToken> {
 
   @override
   Widget build(final BuildContext context) => BrandHeroScreen(
-    heroTitle: 'recovering.recovery_main_header'.tr(),
-    heroSubtitle: 'recovering.method_device_input_description'.tr(),
+    heroTitle: context.tr('recovering.recovery_main_header'),
+    heroSubtitle: context.tr('recovering.method_device_input_description'),
     hasBackButton: true,
     hasFlashButton: false,
     ignoreBreakpoints: true,

@@ -18,8 +18,9 @@ class DiskChart extends GenericLineChart {
   String screenReaderDescription(final BuildContext context) {
     final buffer = StringBuffer()
       ..write(
-        'resource_chart.disk_chart_screen_reader_explanation.beginning'.tr(
-          namedArgs: {'period': 'resource_chart.${period.name}'.tr()},
+        context.tr(
+          'resource_chart.disk_chart_screen_reader_explanation.beginning',
+          namedArgs: {'period': context.tr('resource_chart.${period.name}')},
         ),
       );
 
@@ -31,7 +32,8 @@ class DiskChart extends GenericLineChart {
       final firstValue = firstData.value;
 
       buffer.write(
-        'resource_chart.disk_chart_screen_reader_explanation.disk'.tr(
+        context.tr(
+          'resource_chart.disk_chart_screen_reader_explanation.disk',
           namedArgs: {
             'disk': disk.volume.displayName,
             'beginningValue': firstValue.toStringAsFixed(1),

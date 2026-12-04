@@ -78,7 +78,7 @@ class _ProvidersPageState extends State<ProvidersPage> {
 
     return Scaffold(
       appBar: Breakpoints.small.isActive(context)
-          ? BrandHeader(title: 'basis.providers_title'.tr())
+          ? BrandHeader(title: context.tr('basis.providers_title'))
           : null,
       body: ListView(
         padding: paddingH16V0,
@@ -96,10 +96,10 @@ class _ProvidersPageState extends State<ProvidersPage> {
           ProvidersPageCard(
             state: getServerStatus(),
             icon: BrandIcons.server,
-            title: 'server.card_title'.tr(),
+            title: context.tr('server.card_title'),
             subtitle: (diskStatus?.isDiskOkay ?? true)
-                ? 'storage.status_ok'.tr()
-                : 'storage.status_error'.tr(),
+                ? context.tr('storage.status_ok')
+                : context.tr('storage.status_error'),
             onTap: isClickable()
                 ? () => context.pushRoute(const ServerDetailsRoute())
                 : null,
@@ -111,7 +111,7 @@ class _ProvidersPageState extends State<ProvidersPage> {
             child: ProvidersPageCard(
               state: getDnsStatus(),
               icon: BrandIcons.globe,
-              title: 'domain.screen_title'.tr(),
+              title: context.tr('domain.screen_title'),
               subtitle: appReadinessState.domain,
               onTap: isClickable()
                   ? () => context.pushRoute(const DnsDetailsRoute())
@@ -132,8 +132,8 @@ class _ProvidersPageState extends State<ProvidersPage> {
                   ? StateType.error
                   : StateType.uninitialized,
               icon: BrandIcons.save,
-              title: 'backup.card_title'.tr(),
-              subtitle: _backupsCardSubtitle(backupsState),
+              title: context.tr('backup.card_title'),
+              subtitle: _backupsCardSubtitle(context, backupsState),
               onTap: isClickable()
                   ? () => context.pushRoute(const BackupDetailsRoute())
                   : null,
@@ -144,12 +144,15 @@ class _ProvidersPageState extends State<ProvidersPage> {
     );
   }
 
-  String _backupsCardSubtitle(final BackupsState? backupsState) {
+  String _backupsCardSubtitle(
+    final BuildContext context,
+    final BackupsState? backupsState,
+  ) {
     if (backupsState is BackupsUnavailable) {
       return (backupsState.isUnsupported
               ? 'basis.feature_unsupported'
               : 'basis.network_error')
-          .tr();
+          .tr(context: context);
     } else if (backupsState is BackupsInitialized) {
       final timeSince = backupsState.timeSinceLastBackup();
       if (timeSince == null) {
@@ -157,21 +160,22 @@ class _ProvidersPageState extends State<ProvidersPage> {
       }
 
       int numericValue = 0;
-      String measurement = 'backup.measurement.seconds'.tr();
+      String measurement = context.tr('backup.measurement.seconds');
       if (timeSince.inMinutes < 1) {
         numericValue = timeSince.inSeconds;
       } else if (timeSince.inHours < 1) {
         numericValue = timeSince.inMinutes;
-        measurement = 'backup.measurement.minutes'.tr();
+        measurement = context.tr('backup.measurement.minutes');
       } else if (timeSince.inDays < 1) {
         numericValue = timeSince.inHours;
-        measurement = 'backup.measurement.hours'.tr();
+        measurement = context.tr('backup.measurement.hours');
       } else {
         numericValue = timeSince.inDays;
-        measurement = 'backup.measurement.days'.tr();
+        measurement = context.tr('backup.measurement.days');
       }
 
-      return 'backup.card_subtitle'.tr(
+      return context.tr(
+        'backup.card_subtitle',
         namedArgs: {
           'numericValue': numericValue.toString(),
           'measurement': measurement,
@@ -179,7 +183,7 @@ class _ProvidersPageState extends State<ProvidersPage> {
       );
     } else if (backupsState is BackupsLoading ||
         backupsState is BackupsInitial) {
-      return 'basis.loading'.tr();
+      return context.tr('basis.loading');
     } else {
       return '';
     }

@@ -45,10 +45,12 @@ class _RecoveryConfirmDnsState extends State<RecoveryConfirmDns> {
     final String providerDisplayName = providerType.displayName;
     final String providerSupportArticle = providerType.supportArticle;
     return BrandHeroScreen(
-      heroTitle: 'recovering.provider_connected'.tr(
+      heroTitle: context.tr(
+        'recovering.provider_connected',
         args: [providerDisplayName],
       ),
-      heroSubtitle: 'recovering.provider_connected_description'.tr(
+      heroSubtitle: context.tr(
+        'recovering.provider_connected_description',
         args: [appConfig.state.serverDomain?.domainName ?? 'your domain'],
       ),
       hasBackButton: true,
@@ -61,10 +63,11 @@ class _RecoveryConfirmDnsState extends State<RecoveryConfirmDns> {
       children: [
         DnsProviderFormView(
           dnsProviderForm: dnsProviderForm,
-          tokenLabel: 'recovering.provider_connected_placeholder'.tr(
+          tokenLabel: context.tr(
+            'recovering.provider_connected_placeholder',
             args: [providerDisplayName],
           ),
-          submitLabel: 'basis.connect'.tr(),
+          submitLabel: context.tr('basis.connect'),
         ),
         const SizedBox(height: 16),
         Builder(
@@ -73,7 +76,7 @@ class _RecoveryConfirmDnsState extends State<RecoveryConfirmDns> {
               article: providerSupportArticle,
               context: context,
             ),
-            title: 'initializing.how'.tr(),
+            title: context.tr('initializing.how'),
           ),
         ),
       ],

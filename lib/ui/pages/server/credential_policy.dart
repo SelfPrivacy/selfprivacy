@@ -40,7 +40,7 @@ class _CredentialPolicyPageState extends State<CredentialPolicyPage> {
         ),
         child: BrandHeroScreen(
           heroIcon: Icons.security_outlined,
-          heroTitle: 'server.credential_policy.title'.tr(),
+          heroTitle: context.tr('server.credential_policy.title'),
           children: [
             CredentialPolicySelection(
               snapshot: state.policy,

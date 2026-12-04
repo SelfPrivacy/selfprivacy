@@ -48,9 +48,9 @@ class _BasicEnumConfigItemState extends State<BasicEnumConfigItem> {
           subtitle:
               (widget.newValue != null &&
                   widget.newValue != widget.configItem.value)
-              ? Text('service_page.modified'.tr())
+              ? Text(context.tr('service_page.modified'))
               : (!widget.configItem.options.contains(widget.configItem.value))
-              ? Text('service_page.invalid_value_detected'.tr())
+              ? Text(context.tr('service_page.invalid_value_detected'))
               : null,
           trailing: DropdownButton<String>(
             value: widget.newValue ?? widget.configItem.value,

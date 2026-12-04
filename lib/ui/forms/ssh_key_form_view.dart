@@ -21,16 +21,16 @@ class SshKeyFormView extends StatelessWidget {
           formControlName: 'key',
           autofocus: true,
           decoration: InputDecoration(
-            labelText: 'ssh.input_label'.tr(),
+            labelText: context.tr('ssh.input_label'),
             filled: true,
           ),
           validationMessages: {
             SshKeyForm.errDuplicateSshKey: (final error) =>
-                'validations.already_exist'.tr(),
+                context.tr('validations.already_exist'),
             SshKeyForm.errInvalidSshKey: (final error) =>
-                'validations.invalid_format_ssh'.tr(),
+                context.tr('validations.invalid_format_ssh'),
             ValidationMessage.required: (final error) =>
-                'validations.required'.tr(),
+                context.tr('validations.required'),
           },
         ),
         const Gap(16),
@@ -38,7 +38,7 @@ class SshKeyFormView extends StatelessWidget {
           builder: (final context, final form, final child) =>
               BrandButton.filled(
                 onPressed: form.valid ? sshKeyForm.submit : null,
-                title: 'ssh.create'.tr(),
+                title: context.tr('ssh.create'),
               ),
         ),
       ],

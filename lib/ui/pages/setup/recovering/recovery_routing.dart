@@ -105,8 +105,8 @@ class _SelectDomainToRecoverState extends State<SelectDomainToRecover> {
           }
         },
         child: BrandHeroScreen(
-          heroTitle: 'recovering.recovery_main_header'.tr(),
-          heroSubtitle: 'recovering.domain_recovery_description'.tr(),
+          heroTitle: context.tr('recovering.recovery_main_header'),
+          heroSubtitle: context.tr('recovering.domain_recovery_description'),
           hasBackButton: true,
           hasFlashButton: false,
           ignoreBreakpoints: true,

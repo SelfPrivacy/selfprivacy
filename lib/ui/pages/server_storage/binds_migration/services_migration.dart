@@ -133,7 +133,7 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
         child: Column(
           children: [
             BrandHeader(
-              title: 'storage.data_migration_title'.tr(),
+              title: context.tr('storage.data_migration_title'),
               hasBackButton: true,
             ),
             Padding(
@@ -184,14 +184,14 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
           Padding(
             padding: const EdgeInsets.all(8),
             child: InfoBox(
-              text: 'storage.data_migration_notice'.tr(),
+              text: context.tr('storage.data_migration_notice'),
               isWarning: true,
             ),
           ),
           const SizedBox(height: 16),
           if (widget.isMigration || (!widget.isMigration && isVolumePicked))
             BrandButton.filled(
-              child: Text('storage.start_migration_button'.tr()),
+              child: Text(context.tr('storage.start_migration_button')),
               onPressed: () {
                 if (widget.isMigration) {
                   unawaited(

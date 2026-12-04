@@ -76,19 +76,19 @@ class _CredentialPolicySelectionState extends State<CredentialPolicySelection> {
     if (snapshot.support == DomainSupport.unsupported) {
       return StatusCard(
         icon: Icons.info_outline,
-        message: 'basis.feature_unsupported'.tr(),
+        message: context.tr('basis.feature_unsupported'),
       );
     }
     final current = snapshot.data;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('server.credential_policy.hint'.tr()),
+        Text(context.tr('server.credential_policy.hint')),
         const SizedBox(height: 16),
         if (widget.applying)
           StatusCard(
             icon: Icons.pending_actions_outlined,
-            message: 'data_status.applying'.tr(),
+            message: context.tr('data_status.applying'),
             onTap: widget.onShowOperation,
             isNavigation: true,
           ),
@@ -96,20 +96,22 @@ class _CredentialPolicySelectionState extends State<CredentialPolicySelection> {
             (snapshot.freshness == Freshness.stale ||
                 snapshot.lastError != null))
           StatusCard.stale(
+            context: context,
             onRefresh: widget.onRefresh,
             refreshing: snapshot.isRefreshing,
           ),
         if (current == null && snapshot.lastError != null)
           StatusCard.loadError(
-            title: 'server.credential_policy.error'.tr(),
+            context: context,
+            title: context.tr('server.credential_policy.error'),
             onRetry: widget.onRefresh,
             retrying: snapshot.isRefreshing,
           ),
         if (current == CredentialPolicy.unknown)
           StatusCard(
             icon: Icons.info_outline,
-            title: 'server.credential_policy.unknown'.tr(),
-            message: 'server.credential_policy.unknown_hint'.tr(),
+            title: context.tr('server.credential_policy.unknown'),
+            message: context.tr('server.credential_policy.unknown_hint'),
           ),
         if (widget.pendingPolicy != null)
           const Padding(
@@ -128,8 +130,8 @@ class _CredentialPolicySelectionState extends State<CredentialPolicySelection> {
                           current == CredentialPolicy.attestedPasskey),
                 ))
                   RadioSelectionCard(
-                    title: policy.translationKey.tr(),
-                    subtitle: '${policy.translationKey}_hint'.tr(),
+                    title: policy.translationKey.tr(context: context),
+                    subtitle: context.tr('${policy.translationKey}_hint'),
                     isSelected: _selection == policy,
                     onTap: widget.enabled && current != null
                         ? () => setState(() => _selected = policy)
@@ -141,10 +143,13 @@ class _CredentialPolicySelectionState extends State<CredentialPolicySelection> {
         const SizedBox(height: 24),
         FilledButton(
           onPressed: _canQueue ? _queue : null,
-          child: Text(_actionKey.tr()),
+          child: Text(_actionKey.tr(context: context)),
         ),
         const SizedBox(height: 24),
-        InfoBox(text: 'server.credential_policy.warning'.tr(), isWarning: true),
+        InfoBox(
+          text: context.tr('server.credential_policy.warning'),
+          isWarning: true,
+        ),
       ],
     );
   }

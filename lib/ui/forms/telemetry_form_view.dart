@@ -60,18 +60,18 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
     if (snapshot.support == DomainSupport.unsupported) {
       return StatusCard(
         icon: Icons.info_outline,
-        message: 'basis.feature_unsupported'.tr(),
+        message: context.tr('basis.feature_unsupported'),
       );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('server.telemetry.hint'.tr()),
+        Text(context.tr('server.telemetry.hint')),
         const SizedBox(height: 16),
         if (widget.applying)
           StatusCard(
             icon: Icons.pending_actions_outlined,
-            message: 'data_status.applying'.tr(),
+            message: context.tr('data_status.applying'),
             onTap: widget.onShowOperation,
             isNavigation: true,
           ),
@@ -79,12 +79,14 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
             (snapshot.freshness == Freshness.stale ||
                 snapshot.lastError != null))
           StatusCard.stale(
+            context: context,
             onRefresh: widget.onRefresh,
             refreshing: snapshot.isRefreshing,
           ),
         if (snapshot.data == null && snapshot.lastError != null)
           StatusCard.loadError(
-            title: 'server.telemetry.error'.tr(),
+            context: context,
+            title: context.tr('server.telemetry.error'),
             onRetry: widget.onRefresh,
             retrying: snapshot.isRefreshing,
           ),
@@ -108,8 +110,8 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
               children: [
                 for (final key in ['enable', 'endpoint', 'logs', 'metrics'])
                   ListTile(
-                    title: Text('server.telemetry.fields.$key'.tr()),
-                    subtitle: Text('basis.loading'.tr()),
+                    title: Text(context.tr('server.telemetry.fields.$key')),
+                    subtitle: Text(context.tr('basis.loading')),
                   ),
               ],
             ),
@@ -119,6 +121,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
   }
 
   Widget _error(
+    final BuildContext context,
     final TelemetryForm form,
     final String error,
     final String key,
@@ -126,7 +129,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
       ? Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
           child: Text(
-            key.tr(),
+            key.tr(context: context),
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
         )
@@ -142,7 +145,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
         ReactiveSwitchListTile.adaptive(
           key: const ValueKey('telemetry_enable'),
           formControlName: 'enable',
-          title: Text('server.telemetry.fields.enable'.tr()),
+          title: Text(context.tr('server.telemetry.fields.enable')),
         ),
         FilledCard(
           key: const ValueKey('telemetry_privacy_warning'),
@@ -158,7 +161,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
                     const SizedBox(width: 16),
                     Expanded(
                       child: Text(
-                        'server.telemetry.warning.title'.tr(),
+                        context.tr('server.telemetry.warning.title'),
                         style: theme.textTheme.titleMedium?.copyWith(
                           color: warningColor,
                         ),
@@ -168,7 +171,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'server.telemetry.warning.description'.tr(),
+                  context.tr('server.telemetry.warning.description'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: warningColor,
                   ),
@@ -177,12 +180,14 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
             ),
           ),
         ),
-        SectionTitle(title: 'server.telemetry.sections.data'.tr()),
+        SectionTitle(title: context.tr('server.telemetry.sections.data')),
         ListTile(
           key: const ValueKey('telemetry_api_traces'),
           leading: const Icon(Icons.account_tree_outlined),
-          title: Text('server.telemetry.fields.api_traces'.tr()),
-          subtitle: Text('server.telemetry.fields.api_traces_description'.tr()),
+          title: Text(context.tr('server.telemetry.fields.api_traces')),
+          subtitle: Text(
+            context.tr('server.telemetry.fields.api_traces_description'),
+          ),
           enabled: dependent,
           trailing: Switch.adaptive(
             value: form.form.control('enable').value == true,
@@ -192,29 +197,33 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
         ReactiveSwitchListTile.adaptive(
           formControlName: 'logs',
           secondary: const Icon(Icons.article_outlined),
-          title: Text('server.telemetry.fields.logs'.tr()),
-          subtitle: Text('server.telemetry.fields.logs_description'.tr()),
+          title: Text(context.tr('server.telemetry.fields.logs')),
+          subtitle: Text(
+            context.tr('server.telemetry.fields.logs_description'),
+          ),
         ),
         ReactiveSwitchListTile.adaptive(
           formControlName: 'metrics',
           secondary: const Icon(Icons.analytics_outlined),
-          title: Text('server.telemetry.fields.metrics'.tr()),
-          subtitle: Text('server.telemetry.fields.metrics_description'.tr()),
+          title: Text(context.tr('server.telemetry.fields.metrics')),
+          subtitle: Text(
+            context.tr('server.telemetry.fields.metrics_description'),
+          ),
         ),
         ListTile(
           key: const ValueKey('telemetry_memory_tracing'),
           leading: const Icon(Icons.memory_outlined),
-          title: Text('server.telemetry.fields.memory_tracing'.tr()),
+          title: Text(context.tr('server.telemetry.fields.memory_tracing')),
           enabled: dependent,
           trailing: Switch.adaptive(
             value: widget.snapshot.data?.memoryTracingEnabled ?? false,
             onChanged: null,
           ),
           subtitle: Text(
-            'server.telemetry.fields.memory_tracing_description'.tr(),
+            context.tr('server.telemetry.fields.memory_tracing_description'),
           ),
         ),
-        SectionTitle(title: 'server.telemetry.sections.connection'.tr()),
+        SectionTitle(title: context.tr('server.telemetry.sections.connection')),
         const SizedBox(height: 16),
         ReactiveTextField<String>(
           formControlName: 'endpoint',
@@ -223,25 +232,28 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
           keyboardType: TextInputType.url,
           decoration: InputDecoration(
             border: const OutlineInputBorder(),
-            labelText: 'server.telemetry.fields.endpoint'.tr(),
-            helperText: 'server.telemetry.fields.endpoint_hint'.tr(),
+            labelText: context.tr('server.telemetry.fields.endpoint'),
+            helperText: context.tr('server.telemetry.fields.endpoint_hint'),
             helperMaxLines: 3,
           ),
         ),
         _error(
+          context,
           form,
           TelemetryForm.invalidEndpoint,
           'server.telemetry.validation.invalid_endpoint',
         ),
         const SizedBox(height: 16),
         for (var index = 0; index < form.headers.length; index++)
-          _header(form, index, dependent),
+          _header(context, form, index, dependent),
         _error(
+          context,
           form,
           TelemetryForm.invalidHeaderName,
           'server.telemetry.validation.invalid_header_name',
         ),
         _error(
+          context,
           form,
           TelemetryForm.invalidHeaderValue,
           'server.telemetry.validation.invalid_header_value',
@@ -249,7 +261,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
         OutlinedButton.icon(
           onPressed: dependent ? () => setState(form.addHeader) : null,
           icon: const Icon(Icons.add),
-          label: Text('server.telemetry.headers.add'.tr()),
+          label: Text(context.tr('server.telemetry.headers.add')),
         ),
         const SizedBox(height: 24),
         FilledButton(
@@ -260,7 +272,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
             (widget.pending
                     ? 'service_page.update_job'
                     : 'service_page.create_job')
-                .tr(),
+                .tr(context: context),
           ),
         ),
       ],
@@ -268,6 +280,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
   }
 
   Widget _header(
+    final BuildContext context,
     final TelemetryForm form,
     final int index,
     final bool enabled,
@@ -307,7 +320,9 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
                             enableSuggestions: false,
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
-                              labelText: 'server.telemetry.headers.name'.tr(),
+                              labelText: context.tr(
+                                'server.telemetry.headers.name',
+                              ),
                             ),
                           ),
                   ),
@@ -323,7 +338,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
                         (removed
                                 ? 'server.telemetry.headers.undo_remove'
                                 : 'server.telemetry.headers.remove')
-                            .tr(),
+                            .tr(context: context),
                     icon: Icon(
                       removed
                           ? Icons.undo
@@ -335,7 +350,7 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
                 ],
               ),
               if (removed)
-                Text('server.telemetry.headers.pending_removal'.tr())
+                Text(context.tr('server.telemetry.headers.pending_removal'))
               else ...[
                 const SizedBox(height: 16),
                 ReactiveTextField<String>(
@@ -345,10 +360,10 @@ class _TelemetryFormViewState extends State<TelemetryFormView> {
                   enableSuggestions: false,
                   decoration: InputDecoration(
                     border: const OutlineInputBorder(),
-                    labelText: 'server.telemetry.headers.value'.tr(),
+                    labelText: context.tr('server.telemetry.headers.value'),
                     floatingLabelBehavior: FloatingLabelBehavior.always,
                     hintText: existing
-                        ? 'server.telemetry.headers.keep'.tr()
+                        ? context.tr('server.telemetry.headers.keep')
                         : null,
                   ),
                 ),

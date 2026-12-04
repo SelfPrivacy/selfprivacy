@@ -22,7 +22,7 @@ class PermissionsCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.all(16),
           child: Text(
-            'users.permissions'.tr(),
+            context.tr('users.permissions'),
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
@@ -65,8 +65,8 @@ class ExplicitPermissionTile extends StatelessWidget {
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
         textColor: Theme.of(context).colorScheme.onSurfaceVariant,
-        title: Text('users.groups_full_user_title'.tr()),
-        subtitle: Text('users.groups_full_user_short_description'.tr()),
+        title: Text(context.tr('users.groups_full_user_title')),
+        subtitle: Text(context.tr('users.groups_full_user_short_description')),
       );
     }
     if (group == 'sp.admins') {
@@ -76,8 +76,8 @@ class ExplicitPermissionTile extends StatelessWidget {
           color: Theme.of(context).colorScheme.primary,
         ),
         textColor: Theme.of(context).colorScheme.primary,
-        title: Text('users.groups_admin_title'.tr()),
-        subtitle: Text('users.groups_admin_short_description'.tr()),
+        title: Text(context.tr('users.groups_admin_title')),
+        subtitle: Text(context.tr('users.groups_admin_short_description')),
       );
     }
     if (group == 'sp.only_email') {
@@ -87,8 +87,8 @@ class ExplicitPermissionTile extends StatelessWidget {
           color: Theme.of(context).colorScheme.onSurfaceVariant,
         ),
         textColor: Theme.of(context).colorScheme.onSurfaceVariant,
-        title: Text('users.groups_only_email_title'.tr()),
-        subtitle: Text('users.groups_only_email_short_description'.tr()),
+        title: Text(context.tr('users.groups_only_email_title')),
+        subtitle: Text(context.tr('users.groups_only_email_short_description')),
       );
     }
 
@@ -115,7 +115,11 @@ class ExplicitPermissionTile extends StatelessWidget {
         textColor: Theme.of(context).colorScheme.onSurfaceVariant,
         title: Text(
           service != null
-              ? UiHelpers.permissionTitle(parts[2], service.displayName)
+              ? UiHelpers.permissionTitle(
+                  context,
+                  parts[2],
+                  service.displayName,
+                )
               : group,
         ),
       );

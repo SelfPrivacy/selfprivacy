@@ -26,7 +26,7 @@ class SupportDrawer extends StatelessWidget {
                   const Icon(Icons.help_outline),
                   const SizedBox(width: 16),
                   Text(
-                    'support.title'.tr(),
+                    context.tr('support.title'),
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   const Spacer(),

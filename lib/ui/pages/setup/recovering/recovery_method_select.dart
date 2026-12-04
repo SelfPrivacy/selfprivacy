@@ -13,8 +13,8 @@ class RecoveryMethodSelect extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => BrandHeroScreen(
-    heroTitle: 'recovering.recovery_main_header'.tr(),
-    heroSubtitle: 'recovering.method_select_description'.tr(),
+    heroTitle: context.tr('recovering.recovery_main_header'),
+    heroSubtitle: context.tr('recovering.method_select_description'),
     hasBackButton: true,
     hasFlashButton: false,
     ignoreBreakpoints: true,
@@ -25,7 +25,7 @@ class RecoveryMethodSelect extends StatelessWidget {
       OutlinedCard(
         child: ListTile(
           title: Text(
-            'recovering.method_select_other_device'.tr(),
+            context.tr('recovering.method_select_other_device'),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           leading: const Icon(Icons.offline_share_outlined),
@@ -38,7 +38,7 @@ class RecoveryMethodSelect extends StatelessWidget {
       OutlinedCard(
         child: ListTile(
           title: Text(
-            'recovering.method_select_recovery_key'.tr(),
+            context.tr('recovering.method_select_recovery_key'),
             style: Theme.of(context).textTheme.titleMedium,
           ),
           leading: const Icon(Icons.password_outlined),
@@ -49,7 +49,7 @@ class RecoveryMethodSelect extends StatelessWidget {
       ),
       const SizedBox(height: 16),
       BrandButton.text(
-        title: 'recovering.method_select_nothing'.tr(),
+        title: context.tr('recovering.method_select_nothing'),
         onPressed: () => Navigator.of(
           context,
         ).push(materialRoute(const RecoveryFallbackMethodSelect())),
@@ -73,8 +73,8 @@ class RecoveryFallbackMethodSelect extends StatelessWidget {
           }
         },
         child: BrandHeroScreen(
-          heroTitle: 'recovering.recovery_main_header'.tr(),
-          heroSubtitle: 'recovering.fallback_select_description'.tr(),
+          heroTitle: context.tr('recovering.recovery_main_header'),
+          heroSubtitle: context.tr('recovering.fallback_select_description'),
           hasBackButton: true,
           hasFlashButton: false,
           ignoreBreakpoints: true,
@@ -82,7 +82,7 @@ class RecoveryFallbackMethodSelect extends StatelessWidget {
             OutlinedCard(
               child: ListTile(
                 title: Text(
-                  'recovering.fallback_select_token_copy'.tr(),
+                  context.tr('recovering.fallback_select_token_copy'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 leading: const Icon(Icons.vpn_key),
@@ -99,7 +99,7 @@ class RecoveryFallbackMethodSelect extends StatelessWidget {
             OutlinedCard(
               child: ListTile(
                 title: Text(
-                  'recovering.fallback_select_root_ssh'.tr(),
+                  context.tr('recovering.fallback_select_root_ssh'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 leading: const Icon(Icons.terminal),
@@ -116,11 +116,13 @@ class RecoveryFallbackMethodSelect extends StatelessWidget {
             OutlinedCard(
               child: ListTile(
                 title: Text(
-                  'recovering.fallback_select_provider_console'.tr(),
+                  context.tr('recovering.fallback_select_provider_console'),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 subtitle: Text(
-                  'recovering.fallback_select_provider_console_hint'.tr(),
+                  context.tr(
+                    'recovering.fallback_select_provider_console_hint',
+                  ),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 leading: const Icon(Icons.web),

@@ -26,7 +26,7 @@ class SnapshotServiceTile extends StatelessWidget {
             ),
           )
         : const Icon(Icons.question_mark_outlined),
-    title: Text('backup.snapshot_service_title'.tr()),
+    title: Text(context.tr('backup.snapshot_service_title')),
     subtitle: Text(service?.displayName ?? fallbackServiceName),
   );
 }

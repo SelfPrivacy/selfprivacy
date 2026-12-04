@@ -90,7 +90,7 @@ class _ServicePageState extends State<ServicePage> {
           const Gap(8),
         if (!service.isInstalled) ...[
           BrandButton.filled(
-            title: 'services_catalog.install'.tr(),
+            title: context.tr('services_catalog.install'),
             onPressed: () => context.pushRoute(
               ServiceSettingsRoute(serviceId: service.id, isInstalling: true),
             ),
@@ -111,7 +111,7 @@ class _ServicePageState extends State<ServicePage> {
               },
               leading: const Icon(Icons.open_in_browser),
               title: Text(
-                'service_page.open_in_browser'.tr(),
+                context.tr('service_page.open_in_browser'),
                 style: enabledTitleStyle,
               ),
               subtitle: Text(
@@ -129,7 +129,7 @@ class _ServicePageState extends State<ServicePage> {
                 context.read<ServicesBloc>().add(ServiceRestart(service)),
             leading: const Icon(Icons.restart_alt_outlined),
             title: Text(
-              'service_page.restart'.tr(),
+              context.tr('service_page.restart'),
               style: isRestartingEnabled
                   ? enabledTitleStyle
                   : disabledTitleStyle,
@@ -148,8 +148,8 @@ class _ServicePageState extends State<ServicePage> {
               leading: const Icon(Icons.power_settings_new),
               title: Text(
                 serviceDisabled
-                    ? 'service_page.enable'.tr()
-                    : 'service_page.disable'.tr(),
+                    ? context.tr('service_page.enable')
+                    : context.tr('service_page.disable'),
                 style: !serviceLocked ? enabledTitleStyle : disabledTitleStyle,
               ),
               enabled: !serviceLocked,
@@ -162,7 +162,7 @@ class _ServicePageState extends State<ServicePage> {
               ),
               leading: const Icon(Icons.settings_outlined),
               title: Text(
-                'service_page.settings'.tr(),
+                context.tr('service_page.settings'),
                 style: enabledTitleStyle,
               ),
             ),
@@ -179,11 +179,12 @@ class _ServicePageState extends State<ServicePage> {
               ),
               leading: const Icon(Icons.drive_file_move_outlined),
               title: Text(
-                'service_page.move'.tr(),
+                context.tr('service_page.move'),
                 style: isMovingEnabled ? enabledTitleStyle : disabledTitleStyle,
               ),
               subtitle: Text(
-                'service_page.uses'.tr(
+                context.tr(
+                  'service_page.uses',
                   namedArgs: {
                     'usage': service.storageUsage.used.toString(),
                     'volume': context
@@ -207,7 +208,7 @@ class _ServicePageState extends State<ServicePage> {
                   context.pushRoute(BackupsListRoute(service: service)),
               leading: const Icon(Icons.settings_backup_restore_outlined),
               title: Text(
-                'service_page.snapshots'.tr(),
+                context.tr('service_page.snapshots'),
                 style: enabledTitleStyle,
               ),
             ),
@@ -216,7 +217,10 @@ class _ServicePageState extends State<ServicePage> {
             onTap: () =>
                 context.pushRoute(ServerLogsRoute(serviceId: service.id)),
             leading: const Icon(Icons.manage_search_outlined),
-            title: Text('service_page.logs'.tr(), style: enabledTitleStyle),
+            title: Text(
+              context.tr('service_page.logs'),
+              style: enabledTitleStyle,
+            ),
           ),
           const SizedBox(height: 8),
           const Divider(),
@@ -224,21 +228,21 @@ class _ServicePageState extends State<ServicePage> {
         const SizedBox(height: 8),
         if (service.homepage != null)
           LinkListTile(
-            title: 'service_page.homepage'.tr(),
+            title: context.tr('service_page.homepage'),
             subtitle: service.homepage!.replaceFirst('https://', ''),
             uri: service.homepage,
             icon: Icons.language_outlined,
           ),
         if (service.sourcePage != null)
           LinkListTile(
-            title: 'service_page.source_code'.tr(),
+            title: context.tr('service_page.source_code'),
             subtitle: service.sourcePage!.replaceFirst('https://', ''),
             uri: service.sourcePage,
             icon: Icons.code_outlined,
           ),
         ...service.license.map(
           (final license) => LinkListTile(
-            title: 'service_page.license'.tr(),
+            title: context.tr('service_page.license'),
             subtitle: license.fullName,
             uri: license.url,
             icon: Icons.copyright_outlined,

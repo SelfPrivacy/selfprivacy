@@ -60,7 +60,7 @@ class ServerJobCard extends StatelessWidget {
                   ),
                   if (onRemove != null)
                     IconButton(
-                      tooltip: 'basis.remove'.tr(),
+                      tooltip: context.tr('basis.remove'),
                       onPressed: onRemove,
                       icon: const Icon(Icons.close),
                     ),

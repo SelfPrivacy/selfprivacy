@@ -28,8 +28,8 @@ class _DevicesPageState extends State<DevicesPage> {
         await context.read<DevicesBloc>().refresh();
       },
       child: BrandHeroScreen(
-        heroTitle: 'devices.main_screen.header'.tr(),
-        heroSubtitle: 'devices.main_screen.description'.tr(),
+        heroTitle: context.tr('devices.main_screen.header'),
+        heroSubtitle: context.tr('devices.main_screen.description'),
         heroIcon: Icons.devices_outlined,
         hasBackButton: true,
         hasFlashButton: false,
@@ -41,7 +41,7 @@ class _DevicesPageState extends State<DevicesPage> {
             ),
           ],
           if (devicesStatus.hasError) ...[
-            InfoBox(text: 'devices.main_screen.load_error'.tr()),
+            InfoBox(text: context.tr('devices.main_screen.load_error')),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
@@ -50,7 +50,7 @@ class _DevicesPageState extends State<DevicesPage> {
                         devicesStatus.pendingDeviceName != null
                     ? null
                     : () => context.read<DevicesBloc>().refresh(),
-                child: Text('devices.main_screen.retry'.tr()),
+                child: Text(context.tr('devices.main_screen.retry')),
               ),
             ),
           ],
@@ -59,12 +59,14 @@ class _DevicesPageState extends State<DevicesPage> {
             const SizedBox(height: 16),
             OutlinedButton(
               onPressed: () => context.pushRoute(const NewDeviceRoute()),
-              child: Text('devices.main_screen.authorize_new_device'.tr()),
+              child: Text(
+                context.tr('devices.main_screen.authorize_new_device'),
+              ),
             ),
             const SizedBox(height: 16),
             const Divider(height: 1),
             const SizedBox(height: 16),
-            InfoBox(text: 'devices.main_screen.tip'.tr()),
+            InfoBox(text: context.tr('devices.main_screen.tip')),
           ],
           const SizedBox(height: 24),
         ],
@@ -84,7 +86,7 @@ class _DevicesInfo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(title: 'devices.main_screen.this_device'.tr()),
+        SectionTitle(title: context.tr('devices.main_screen.this_device')),
         if (devicesStatus.thisDevice case final device?)
           StreamBuilder<RotationStatus>(
             stream: context.read<DevicesBloc>().rotationChanges,
@@ -102,11 +104,11 @@ class _DevicesInfo extends StatelessWidget {
         const SizedBox(height: 8),
         const Divider(height: 1),
         const SizedBox(height: 8),
-        SectionTitle(title: 'devices.main_screen.other_devices'.tr()),
+        SectionTitle(title: context.tr('devices.main_screen.other_devices')),
         if (devicesStatus.otherDevices.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Text('devices.main_screen.no_other_devices'.tr()),
+            child: Text(context.tr('devices.main_screen.no_other_devices')),
           ),
         ...devicesStatus.otherDevices.map(
           (final device) => DeviceItem(

@@ -47,10 +47,10 @@ class InitializingPage extends StatelessWidget {
           () => _stepDnsProviderToken(cubit),
           () => _stepDomain(cubit),
           () => _stepServer(cubit),
-          () => _stepCheck(cubit),
-          () => _stepCheck(cubit),
-          () => _stepCheck(cubit),
-          () => _stepCheck(cubit),
+          () => _stepCheck(context, cubit),
+          () => _stepCheck(context, cubit),
+          () => _stepCheck(context, cubit),
+          () => _stepCheck(context, cubit),
         ][cubit.state.progress.index]();
       }
 
@@ -88,7 +88,7 @@ class InitializingPage extends StatelessWidget {
                       ),
                     const SizedBox.shrink(),
                   ],
-                  title: Text('more_page.configuration_wizard'.tr()),
+                  title: Text(context.tr('more_page.configuration_wizard')),
                   bottom: PreferredSize(
                     preferredSize: const Size.fromHeight(28),
                     child: Padding(
@@ -107,7 +107,7 @@ class InitializingPage extends StatelessWidget {
                   ProgressDrawer(
                     steps: steps,
                     currentStep: cubit.state.progress.index,
-                    title: 'more_page.configuration_wizard'.tr(),
+                    title: context.tr('more_page.configuration_wizard'),
                     constraints: constraints,
                     trailing: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -119,7 +119,7 @@ class InitializingPage extends StatelessWidget {
                           Container(
                             alignment: Alignment.center,
                             child: BrandButton.filled(
-                              title: 'basis.connect_to_existing'.tr(),
+                              title: context.tr('basis.connect_to_existing'),
                               onPressed: () async {
                                 await context.router.replace(
                                   const RecoveryRoutingRoute(),
@@ -131,8 +131,8 @@ class InitializingPage extends StatelessWidget {
                         BrandOutlinedButton(
                           child: Text(
                             cubit.state is ServerInstallationFinished
-                                ? 'basis.close'.tr()
-                                : 'basis.later'.tr(),
+                                ? context.tr('basis.close')
+                                : context.tr('basis.later'),
                           ),
                           onPressed: () {
                             context.router.popUntilRoot();
@@ -168,8 +168,8 @@ class InitializingPage extends StatelessWidget {
                                 child: BrandButton.text(
                                   title:
                                       cubit.state is ServerInstallationFinished
-                                      ? 'basis.close'.tr()
-                                      : 'basis.later'.tr(),
+                                      ? context.tr('basis.close')
+                                      : context.tr('basis.later'),
                                   onPressed: () {
                                     context.router.popUntilRoot();
                                   },
@@ -180,7 +180,9 @@ class InitializingPage extends StatelessWidget {
                                 Container(
                                   alignment: Alignment.center,
                                   child: BrandButton.text(
-                                    title: 'basis.connect_to_existing'.tr(),
+                                    title: context.tr(
+                                      'basis.connect_to_existing',
+                                    ),
                                     onPressed: () async {
                                       await context.router.replace(
                                         const RecoveryRoutingRoute(),
@@ -236,12 +238,12 @@ class InitializingPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'initializing.final'.tr(),
+              context.tr('initializing.final'),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
             const SizedBox(height: 16),
             Text(
-              'initializing.create_server'.tr(),
+              context.tr('initializing.create_server'),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
           ],
@@ -253,18 +255,18 @@ class InitializingPage extends StatelessWidget {
                   ? null
                   : appConfigCubit.createServerAndSetDnsRecords,
               title: isLoading
-                  ? 'basis.loading'.tr()
-                  : 'initializing.create_server'.tr(),
+                  ? context.tr('basis.loading')
+                  : context.tr('initializing.create_server'),
             ),
             const SizedBox(height: 16),
             if (getIt<DeveloperSettingsModel>().allowCustomSshKeyDuringSetup)
               Column(
                 children: [
-                  Text('developer_settings.title'.tr()),
+                  Text(context.tr('developer_settings.title')),
                   BrandOutlinedButton(
                     title: hasSshKey
-                        ? 'developer_settings.root_ssh_key_added'.tr()
-                        : 'developer_settings.add_root_ssh_key'.tr(),
+                        ? context.tr('developer_settings.root_ssh_key_added')
+                        : context.tr('developer_settings.add_root_ssh_key'),
                     onPressed: () async {
                       await showModalBottomSheet<String?>(
                         context: context,
@@ -285,7 +287,10 @@ class InitializingPage extends StatelessWidget {
     );
   }
 
-  Widget _stepCheck(final ServerInstallationCubit appConfigCubit) {
+  Widget _stepCheck(
+    final BuildContext context,
+    final ServerInstallationCubit appConfigCubit,
+  ) {
     assert(
       appConfigCubit.state is ServerInstallationNotFinished,
       'wrong state',
@@ -294,19 +299,19 @@ class InitializingPage extends StatelessWidget {
     late int doneCount;
     late String? text;
     if (state.isServerRebooted) {
-      text = 'initializing.server_rebooted'.tr();
+      text = context.tr('initializing.server_rebooted');
       doneCount = 3;
     } else if (state.isCertificateVerified) {
-      text = 'initializing.certificate_issued'.tr();
+      text = context.tr('initializing.certificate_issued');
       doneCount = 2;
     } else if (state.isWaitingForCertificate) {
-      text = 'initializing.waiting_for_certificate'.tr();
+      text = context.tr('initializing.waiting_for_certificate');
       doneCount = 1;
     } else if (state.isServerStarted) {
-      text = 'initializing.server_started'.tr();
+      text = context.tr('initializing.server_started');
       doneCount = 1;
     } else if (state.isServerCreated) {
-      text = 'initializing.server_created'.tr();
+      text = context.tr('initializing.server_created');
       doneCount = 0;
     }
     return Builder(
@@ -317,7 +322,8 @@ class InitializingPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'initializing.checks'.tr(
+                context.tr(
+                  'initializing.checks',
                   namedArgs: {'done': doneCount.toString(), 'total': '4'},
                 ),
                 style: Theme.of(context).textTheme.headlineSmall,
@@ -360,7 +366,7 @@ class InitializingPage extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      'initializing.until_the_next_check'.tr(),
+                      context.tr('initializing.until_the_next_check'),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     BrandTimer(
@@ -371,7 +377,7 @@ class InitializingPage extends StatelessWidget {
                 ),
               if (state.isLoading)
                 Text(
-                  'initializing.check'.tr(),
+                  context.tr('initializing.check'),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
             ],

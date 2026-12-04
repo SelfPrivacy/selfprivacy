@@ -33,9 +33,12 @@ extension on ConsoleLog {
     (final GraphQlRequestConsoleLog log) => [
       const _SectionRow('console_page.operation'),
       if (log.operation != null) ...[
-        _KeyValueRow('console_page.operation_type'.tr(), log.operationType),
         _KeyValueRow(
-          'console_page.operation_name'.tr(),
+          context.tr('console_page.operation_type'),
+          log.operationType,
+        ),
+        _KeyValueRow(
+          context.tr('console_page.operation_name'),
           log.operation?.operationName,
         ),
         const Divider(),
@@ -60,16 +63,19 @@ extension on ConsoleLog {
       if (log.errors?.isNotEmpty ?? false) ...[
         const _SectionRow('console_page.errors'),
         for (final entry in log.errors!) ...[
-          _KeyValueRow('${'console_page.error'.tr()}: ', entry.message),
-          _KeyValueRow('${'console_page.error_path'.tr()}: ', '${entry.path}'),
+          _KeyValueRow('${context.tr('console_page.error')}: ', entry.message),
+          _KeyValueRow(
+            '${context.tr('console_page.error_path')}: ',
+            '${entry.path}',
+          ),
           if (entry.locations?.isNotEmpty ?? false)
             _KeyValueRow(
-              '${'console_page.error_locations'.tr()}: ',
+              '${context.tr('console_page.error_locations')}: ',
               '${entry.locations}',
             ),
           if (entry.extensions?.isNotEmpty ?? false)
             _KeyValueRow(
-              '${'console_page.error_extensions'.tr()}: ',
+              '${context.tr('console_page.error_extensions')}: ',
               '${entry.extensions}',
             ),
           const Divider(),
@@ -102,7 +108,7 @@ class ConsoleItemDialog extends StatelessWidget {
               style: DefaultTextStyle.of(context).style,
               children: <TextSpan>[
                 TextSpan(
-                  text: '${'console_page.logged_at'.tr()}: ',
+                  text: '${context.tr('console_page.logged_at')}: ',
                   style: const TextStyle(),
                 ),
                 TextSpan(
@@ -126,18 +132,18 @@ class ConsoleItemDialog extends StatelessWidget {
           onPressed: () => PlatformAdapter.setClipboard(
             (log as LogWithRawResponse).rawResponse,
           ),
-          child: Text('console_page.copy_raw'.tr()),
+          child: Text(context.tr('console_page.copy_raw')),
         ),
       // A button to copy the request to the clipboard
       if (log.shareableData?.isNotEmpty ?? false)
         TextButton(
           onPressed: () => PlatformAdapter.setClipboard(log.shareableData!),
-          child: Text('console_page.copy'.tr()),
+          child: Text(context.tr('console_page.copy')),
         ),
       // close dialog
       TextButton(
         onPressed: () => Navigator.of(context).pop(),
-        child: Text('basis.close'.tr()),
+        child: Text(context.tr('basis.close')),
       ),
     ],
   );
@@ -162,7 +168,7 @@ class _SectionRow extends StatelessWidget {
         ),
       ),
       child: SelectableText(
-        title.tr(),
+        title.tr(context: context),
         style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
       ),
     ),

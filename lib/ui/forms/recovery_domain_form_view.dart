@@ -22,14 +22,14 @@ class RecoveryDomainFormView extends StatelessWidget {
           autofocus: true,
           decoration: InputDecoration(
             border: const OutlineInputBorder(),
-            labelText: 'recovering.domain_recover_placeholder'.tr(),
+            labelText: context.tr('recovering.domain_recover_placeholder'),
           ),
           onChanged: (final _) => recoveryDomainForm.clearDomainNotFoundError(),
           validationMessages: {
             ValidationMessage.required: (final _) =>
-                'validations.required'.tr(),
+                context.tr('validations.required'),
             RecoveryDomainForm.errDomainNotFound: (final _) =>
-                'recovering.domain_recover_error'.tr(),
+                context.tr('recovering.domain_recover_error'),
           },
         ),
         const Gap(16),
@@ -38,7 +38,7 @@ class RecoveryDomainFormView extends StatelessWidget {
           builder: (final context, final isSubmitting, final _) =>
               BrandButton.filled(
                 onPressed: isSubmitting ? null : recoveryDomainForm.submit,
-                child: Text('basis.continue'.tr()),
+                child: Text(context.tr('basis.continue')),
               ),
         ),
       ],

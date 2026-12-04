@@ -115,14 +115,15 @@ class ProviderInputDataPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'initializing.connect_to_server_provider'.tr(
+          context.tr(
+            'initializing.connect_to_server_provider',
             namedArgs: {'provider': providerInfo.providerType.displayName},
           ),
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 16),
         Text(
-          'initializing.connect_to_server_provider_text'.tr(),
+          context.tr('initializing.connect_to_server_provider_text'),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],
@@ -133,11 +134,11 @@ class ProviderInputDataPage extends StatelessWidget {
         ServerProviderFormView(
           serverProviderForm: serverProviderForm,
           fieldLabel: 'Provider API Token',
-          submitLabel: 'basis.connect'.tr(),
+          submitLabel: context.tr('basis.connect'),
         ),
         const SizedBox(height: 10),
         BrandOutlinedButton(
-          child: Text('initializing.how'.tr()),
+          child: Text(context.tr('initializing.how')),
           onPressed: () {
             context.read<SupportSystemCubit>().showArticle(
               article: providerInfo.pathToHow,
@@ -168,12 +169,12 @@ class ProviderSelectionPage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'initializing.connect_to_server'.tr(),
+            context.tr('initializing.connect_to_server'),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 10),
           Text(
-            'initializing.select_provider'.tr(),
+            context.tr('initializing.select_provider'),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ],
@@ -209,39 +210,45 @@ class ProviderSelectionPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.select_provider_countries_title'.tr(),
+                    context.tr('initializing.select_provider_countries_title'),
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   Text(
-                    'initializing.select_provider_countries_text_hetzner'.tr(),
+                    context.tr(
+                      'initializing.select_provider_countries_text_hetzner',
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.select_provider_price_title'.tr(),
+                    context.tr('initializing.select_provider_price_title'),
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   Text(
-                    'initializing.select_provider_price_text_hetzner'.tr(),
+                    context.tr(
+                      'initializing.select_provider_price_text_hetzner',
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.select_provider_payment_title'.tr(),
+                    context.tr('initializing.select_provider_payment_title'),
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   Text(
-                    'initializing.select_provider_payment_text_hetzner'.tr(),
+                    context.tr(
+                      'initializing.select_provider_payment_text_hetzner',
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.select_provider_email_notice'.tr(),
+                    context.tr('initializing.select_provider_email_notice'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   BrandButton.filled(
-                    child: Text('basis.select'.tr()),
+                    child: Text(context.tr('basis.select')),
                     onPressed: () async {
                       await serverInstallationCubit.setServerProviderType(
                         ServerProviderType.hetzner,
@@ -252,7 +259,9 @@ class ProviderSelectionPage extends StatelessWidget {
                   // Outlined button that will open website
                   BrandOutlinedButton(
                     onPressed: () => launchURL('https://www.hetzner.com/cloud'),
-                    title: 'initializing.select_provider_site_button'.tr(),
+                    title: context.tr(
+                      'initializing.select_provider_site_button',
+                    ),
                   ),
                 ],
               ),
@@ -288,39 +297,43 @@ class ProviderSelectionPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.select_provider_countries_title'.tr(),
+                    context.tr('initializing.select_provider_countries_title'),
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   Text(
-                    'initializing.select_provider_countries_text_do'.tr(),
+                    context.tr(
+                      'initializing.select_provider_countries_text_do',
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.select_provider_price_title'.tr(),
+                    context.tr('initializing.select_provider_price_title'),
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   Text(
-                    'initializing.select_provider_price_text_do'.tr(),
+                    context.tr('initializing.select_provider_price_text_do'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.select_provider_payment_title'.tr(),
+                    context.tr('initializing.select_provider_payment_title'),
                     style: Theme.of(context).textTheme.bodyLarge,
                   ),
                   Text(
-                    'initializing.select_provider_payment_text_do'.tr(),
+                    context.tr('initializing.select_provider_payment_text_do'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'initializing.server_provider_email_unavailable'.tr(),
+                    context.tr(
+                      'initializing.server_provider_email_unavailable',
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 16),
                   BrandButton.filled(
-                    child: Text('basis.select'.tr()),
+                    child: Text(context.tr('basis.select')),
                     onPressed: () async {
                       await serverInstallationCubit.setServerProviderType(
                         ServerProviderType.digitalOcean,
@@ -331,7 +344,9 @@ class ProviderSelectionPage extends StatelessWidget {
                   // Outlined button that will open website
                   BrandOutlinedButton(
                     onPressed: () => launchURL('https://www.digitalocean.com'),
-                    title: 'initializing.select_provider_site_button'.tr(),
+                    title: context.tr(
+                      'initializing.select_provider_site_button',
+                    ),
                   ),
                 ],
               ),
@@ -340,7 +355,7 @@ class ProviderSelectionPage extends StatelessWidget {
         ],
       ),
       secondaryColumn: InfoBox(
-        text: 'initializing.select_provider_notice'.tr(),
+        text: context.tr('initializing.select_provider_notice'),
       ),
     ),
   );

@@ -196,13 +196,13 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
           ),
         ),
         heroTitle: service.displayName,
-        heroSubtitle: 'service_page.settings'.tr(),
+        heroSubtitle: context.tr('service_page.settings'),
         children: [
           Center(
             child: Column(
               children: [
                 Text(
-                  'service_page.wait_for_jobs'.tr(),
+                  context.tr('service_page.wait_for_jobs'),
                   textAlign: TextAlign.center,
                 ),
                 const Gap(16),
@@ -229,7 +229,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
         ),
       ),
       heroTitle: service.displayName,
-      heroSubtitle: 'service_page.settings'.tr(),
+      heroSubtitle: context.tr('service_page.settings'),
       children: [
         ...service.configuration.map(
           (final ServiceConfigItem configItem) => Padding(
@@ -263,8 +263,8 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
                 : null,
             child: Text(
               isJobAlreadyExists
-                  ? 'service_page.update_job'.tr()
-                  : 'service_page.create_job'.tr(),
+                  ? context.tr('service_page.update_job')
+                  : context.tr('service_page.create_job'),
             ),
           ),
         ),

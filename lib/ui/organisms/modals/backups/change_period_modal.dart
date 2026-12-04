@@ -49,7 +49,7 @@ class _ChangeAutobackupsPeriodModalState
       children: [
         const SizedBox(height: 16),
         Text(
-          'backup.autobackup_period_title'.tr(),
+          context.tr('backup.autobackup_period_title'),
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
@@ -65,14 +65,15 @@ class _ChangeAutobackupsPeriodModalState
           child: Column(
             children: [
               RadioListTile<Duration?>.adaptive(
-                title: Text('backup.autobackup_period_disable'.tr()),
+                title: Text(context.tr('backup.autobackup_period_disable')),
                 value: null,
               ),
               const Divider(height: 1),
               ...autobackupPeriods.map(
                 (final Duration period) => RadioListTile<Duration?>.adaptive(
                   title: Text(
-                    'backup.autobackup_period_every'.tr(
+                    context.tr(
+                      'backup.autobackup_period_every',
                       namedArgs: {
                         'period': period.toPrettyString(context.locale),
                       },
@@ -95,7 +96,7 @@ class _ChangeAutobackupsPeriodModalState
                   );
                   Navigator.of(context).pop();
                 },
-          child: Text('backup.autobackup_set_period'.tr()),
+          child: Text(context.tr('backup.autobackup_set_period')),
         ),
       ],
     );

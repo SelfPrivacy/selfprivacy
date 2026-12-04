@@ -41,9 +41,9 @@ class NewUserPage extends StatelessWidget {
     if (user != null && editing == null) {
       return BrandHeroScreen(
         heroTitle: user == null
-            ? 'users.new_user'.tr()
-            : 'users.edit_user'.tr(),
-        children: [Text('basis.loading'.tr())],
+            ? context.tr('users.new_user')
+            : context.tr('users.edit_user'),
+        children: [Text(context.tr('basis.loading'))],
       );
     }
     return _UserEditor(user: editing);
@@ -84,7 +84,9 @@ class _UserEditorState extends State<_UserEditor> {
     final domainName = context.watch<AppReadinessCubit>().state.domain;
     final user = widget.user;
     return BrandHeroScreen(
-      heroTitle: user != null ? 'users.edit_user'.tr() : 'users.new_user'.tr(),
+      heroTitle: user != null
+          ? context.tr('users.edit_user')
+          : context.tr('users.new_user'),
       heroIcon: user != null ? null : Icons.person_add_outlined,
       heroIconWidget: user != null
           ? CircleAvatar(child: Text(user.login[0].toUpperCase()))
@@ -192,12 +194,12 @@ class _GroupsSelectorState extends State<GroupsSelector> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionTitle(title: 'users.group'.tr()),
+        SectionTitle(title: context.tr('users.group')),
         const Gap(8),
         RadioSelectionCard(
           isSelected: primaryGroup == '',
-          title: 'users.groups_only_email_title'.tr(),
-          subtitle: 'users.groups_only_email_subtitle'.tr(),
+          title: context.tr('users.groups_only_email_title'),
+          subtitle: context.tr('users.groups_only_email_subtitle'),
           onTap: () {
             setState(() {
               primaryGroup = '';
@@ -208,8 +210,8 @@ class _GroupsSelectorState extends State<GroupsSelector> {
         const Gap(8),
         RadioSelectionCard(
           isSelected: primaryGroup == 'sp.full_users',
-          title: 'users.groups_full_user_title'.tr(),
-          subtitle: 'users.groups_full_user_subtitle'.tr(),
+          title: context.tr('users.groups_full_user_title'),
+          subtitle: context.tr('users.groups_full_user_subtitle'),
           onTap: () {
             setState(() {
               primaryGroup = 'sp.full_users';
@@ -220,8 +222,8 @@ class _GroupsSelectorState extends State<GroupsSelector> {
         const Gap(16),
         RadioSelectionCard(
           isSelected: primaryGroup == 'sp.admins',
-          title: 'users.groups_admin_title'.tr(),
-          subtitle: 'users.groups_admin_subtitle'.tr(),
+          title: context.tr('users.groups_admin_title'),
+          subtitle: context.tr('users.groups_admin_subtitle'),
           onTap: () {
             setState(() {
               primaryGroup = 'sp.admins';
@@ -235,8 +237,8 @@ class _GroupsSelectorState extends State<GroupsSelector> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ListTileOnSurfaceVariant(
-                title: 'users.explicit_permissions_title'.tr(),
-                subtitle: 'users.explicit_permissions_subtitle'.tr(),
+                title: context.tr('users.explicit_permissions_title'),
+                subtitle: context.tr('users.explicit_permissions_subtitle'),
               ),
               const Divider(height: 0),
               if (isGroupsEmpty)
@@ -244,7 +246,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: EmptyPagePlaceholder(
-                      title: 'basis.network_error'.tr(),
+                      title: context.tr('basis.network_error'),
                       iconData: Icons.error_outline_outlined,
                     ),
                   ),
@@ -255,8 +257,8 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: EmptyPagePlaceholder(
-                      title: 'users.no_groups'.tr(),
-                      description: 'users.no_groups_subtitle'.tr(),
+                      title: context.tr('users.no_groups'),
+                      description: context.tr('users.no_groups_subtitle'),
                       iconData: Icons.group_remove_outlined,
                     ),
                   ),
@@ -292,6 +294,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                         value: explicitGroups.contains(permissionEntry.value),
                         title: Text(
                           UiHelpers.permissionTitle(
+                            context,
                             permissionEntry.key,
                             serviceEntry.key,
                           ),
@@ -317,7 +320,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                     Icons.group_outlined,
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
-                  title: Text('users.other_groups'.tr()),
+                  title: Text(context.tr('users.other_groups')),
                 ),
               ...unrecognizedGroups.map(
                 (final String group) => CheckboxListTile.adaptive(

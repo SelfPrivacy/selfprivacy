@@ -45,9 +45,10 @@ class NetworkChart extends GenericLineChart {
         .firstWhere((final e) => e.value == maxUsageOut)
         .time;
 
-    final label = 'resource_chart.network_chart_screen_reader_explanation'.tr(
+    final label = context.tr(
+      'resource_chart.network_chart_screen_reader_explanation',
       namedArgs: {
-        'period': 'resource_chart.${period.name}'.tr(),
+        'period': context.tr('resource_chart.${period.name}'),
         'lastValueIn': DiskSize(byte: lastValueIn.toInt()).toString(),
         'lastValueOut': DiskSize(byte: lastValueOut.toInt()).toString(),
         'averageUsageIn': DiskSize(byte: averageUsageIn.toInt()).toString(),
@@ -86,7 +87,7 @@ class NetworkChart extends GenericLineChart {
     required final LineBarSpot spot,
     required final BuildContext context,
   }) => LineTooltipItem(
-    '${timeShown ? '' : DateFormat('HH:mm dd.MM.yyyy').format(date)} ${spot.barIndex == 0 ? 'resource_chart.in'.tr() : 'resource_chart.out'.tr()} ${DiskSize(byte: value.toInt())}',
+    '${timeShown ? '' : DateFormat('HH:mm dd.MM.yyyy').format(date)} ${spot.barIndex == 0 ? context.tr('resource_chart.in') : context.tr('resource_chart.out')} ${DiskSize(byte: value.toInt())}',
     TextStyle(
       color: Theme.of(context).colorScheme.onSurface,
       fontWeight: FontWeight.bold,

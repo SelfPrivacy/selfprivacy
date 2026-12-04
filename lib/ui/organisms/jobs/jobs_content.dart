@@ -68,7 +68,7 @@ class _JobsContentState extends State<JobsContent> {
         inset(
           Center(
             child: Text(
-              'jobs.title'.tr(),
+              context.tr('jobs.title'),
               style: Theme.of(context).textTheme.headlineSmall,
             ),
           ),
@@ -78,7 +78,7 @@ class _JobsContentState extends State<JobsContent> {
           Padding(
             padding: paddingH16V0.add(const EdgeInsets.all(8)),
             child: Text(
-              'operations.drafts'.tr(),
+              context.tr('operations.drafts'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
@@ -89,7 +89,7 @@ class _JobsContentState extends State<JobsContent> {
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16),
                   title: Text(job.title),
                   trailing: IconButton(
-                    tooltip: 'basis.remove'.tr(),
+                    tooltip: context.tr('basis.remove'),
                     icon: const Icon(Icons.close),
                     onPressed: () =>
                         context.read<JobsCubit>().removeJob(job.id),
@@ -100,7 +100,7 @@ class _JobsContentState extends State<JobsContent> {
           const Gap(16),
           inset(
             BrandButton.filled(
-              title: 'jobs.start'.tr(),
+              title: context.tr('jobs.start'),
               onPressed: busy || jobs.hasJobsBlockingRebuild
                   ? null
                   : () => context.read<JobsCubit>().applyAll(),
@@ -112,7 +112,7 @@ class _JobsContentState extends State<JobsContent> {
           Padding(
             padding: paddingH16V0.add(const EdgeInsets.all(8)),
             child: Text(
-              'operations.title'.tr(),
+              context.tr('operations.title'),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
@@ -153,12 +153,12 @@ class _JobsContentState extends State<JobsContent> {
               children: [
                 Expanded(
                   child: Text(
-                    'jobs.server_jobs'.tr(),
+                    context.tr('jobs.server_jobs'),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
                 IconButton(
-                  tooltip: 'operations.remove_finished_jobs'.tr(),
+                  tooltip: context.tr('operations.remove_finished_jobs'),
                   icon: const Icon(Icons.clear_all),
                   onPressed: standalone.any(_finished)
                       ? () {
@@ -188,7 +188,7 @@ class _JobsContentState extends State<JobsContent> {
         ],
         if (draft.isEmpty && operations.isEmpty && standalone.isEmpty) ...[
           const Gap(64),
-          inset(Center(child: Text('jobs.empty'.tr()))),
+          inset(Center(child: Text(context.tr('jobs.empty')))),
           const Gap(64),
         ],
         if (draft.isEmpty &&
@@ -198,13 +198,13 @@ class _JobsContentState extends State<JobsContent> {
           inset(
             BrandButton.filled(
               onPressed: () => context.read<JobsCubit>().upgradeServer(),
-              title: 'jobs.upgrade_server'.tr(),
+              title: context.tr('jobs.upgrade_server'),
             ),
           ),
           const Gap(8),
           inset(
             BrandButton.text(
-              title: 'jobs.reboot_server'.tr(),
+              title: context.tr('jobs.reboot_server'),
               onPressed: () => _rebootConfirmation = showPopUpAlert(
                 context: context,
                 alertTitle: 'jobs.reboot_server'.tr(),
@@ -274,7 +274,9 @@ class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
         if (swipe != null && reveal > 0)
           Positioned.fill(
             child: ColoredBox(
-              color: Theme.of(context).colorScheme.errorContainer.withValues(alpha: reveal),
+              color: Theme.of(
+                context,
+              ).colorScheme.errorContainer.withValues(alpha: reveal),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Align(

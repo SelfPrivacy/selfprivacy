@@ -101,19 +101,22 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
         builder: (final dialogContext) => AlertDialog(
           constraints: const BoxConstraints(maxWidth: 560),
           title: Text(
-            'server.update_channel.confirm_switch'.tr(
+            dialogContext.tr(
+              'server.update_channel.confirm_switch',
               namedArgs: {'channel': selected.name},
             ),
           ),
-          content: Text('server.update_channel.custom_warning'.tr()),
+          content: Text(
+            dialogContext.tr('server.update_channel.custom_warning'),
+          ),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text('basis.cancel'.tr()),
+              child: Text(dialogContext.tr('basis.cancel')),
             ),
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text('service_page.create_job'.tr()),
+              child: Text(dialogContext.tr('service_page.create_job')),
             ),
           ],
         ),
@@ -139,7 +142,7 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
     if (snapshot?.support == DomainSupport.unsupported) {
       return StatusCard(
         icon: Icons.info_outline,
-        message: 'basis.feature_unsupported'.tr(),
+        message: context.tr('basis.feature_unsupported'),
       );
     }
     final error = snapshot?.lastError != null;
@@ -152,13 +155,13 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (!noAlternatives) ...[
-          Text('server.update_channel.hint'.tr()),
+          Text(context.tr('server.update_channel.hint')),
           const SizedBox(height: 16),
         ],
         if (widget.applying)
           StatusCard(
             icon: Icons.pending_actions_outlined,
-            message: 'data_status.applying'.tr(),
+            message: context.tr('data_status.applying'),
             onTap: widget.onShowOperation,
             isNavigation: true,
           ),
@@ -181,12 +184,14 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
           ),
         if (error && data == null)
           StatusCard.loadError(
-            title: 'server.update_channel.error'.tr(),
+            context: context,
+            title: context.tr('server.update_channel.error'),
             onRetry: widget.onRefresh,
             retrying: snapshot?.isRefreshing ?? false,
           ),
         if (data != null && (snapshot?.freshness == Freshness.stale || error))
           StatusCard.stale(
+            context: context,
             onRefresh: widget.onRefresh,
             refreshing: snapshot?.isRefreshing ?? false,
           ),
@@ -200,7 +205,7 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
             !data.channels.any((final channel) => channel.id == _selectedId))
           StatusCard(
             icon: Icons.warning_amber_outlined,
-            message: 'server.update_channel.unavailable'.tr(),
+            message: context.tr('server.update_channel.unavailable'),
           ),
         for (final channel in [
           if (data != null &&
@@ -213,7 +218,7 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
           RadioSelectionCard(
             isSelected: _selectedId == channel.id,
             title: channel.id == 'custom'
-                ? 'server.update_channel.custom'.tr()
+                ? context.tr('server.update_channel.custom')
                 : channel.name,
             subtitle: channel.id == 'custom'
                 ? channel.updateUrl
@@ -228,7 +233,7 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
         ],
         const SizedBox(height: 24),
         if (noAlternatives)
-          InfoBox(text: 'server.update_channel.empty'.tr())
+          InfoBox(text: context.tr('server.update_channel.empty'))
         else
           FilledButton(
             onPressed: _selection == null || _confirming ? null : _add,
@@ -236,7 +241,7 @@ class _UpdateChannelSelectionState extends State<UpdateChannelSelection> {
               (widget.pendingChannelId == null
                       ? 'service_page.create_job'
                       : 'service_page.update_job')
-                  .tr(),
+                  .tr(context: context),
             ),
           ),
       ],

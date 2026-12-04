@@ -46,7 +46,7 @@ class _ConsolePageState extends State<ConsolePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('console_page.title'.tr()),
+        title: Text(context.tr('console_page.title')),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).maybePop(),
@@ -75,7 +75,7 @@ class _ConsoleViewEmpty extends StatelessWidget {
   @override
   Widget build(final BuildContext context) => Align(
     alignment: Alignment.topCenter,
-    child: Text('console_page.history_empty'.tr()),
+    child: Text(context.tr('console_page.history_empty')),
   );
 }
 

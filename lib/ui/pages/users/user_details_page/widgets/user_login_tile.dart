@@ -31,7 +31,7 @@ class UserEmailLoginCard extends StatelessWidget {
               );
             },
             title: email,
-            subtitle: 'users.email_login'.tr(),
+            subtitle: context.tr('users.email_login'),
             leadingIcon: Icons.alternate_email_outlined,
           ),
         ],

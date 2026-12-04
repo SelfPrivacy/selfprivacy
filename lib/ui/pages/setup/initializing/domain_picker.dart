@@ -17,15 +17,19 @@ void _showDomainAccessDeniedDialog(
       context: context,
       builder: (final dialogContext) => AlertDialog(
         // Temporary porkbun hardcode, as the installer will be refactored in the future
-        title: Text('initializing.porkbun_domain_not_opted_in_title'.tr()),
-        content: Text('initializing.porkbun_domain_not_opted_in'.tr()),
+        title: Text(
+          dialogContext.tr('initializing.porkbun_domain_not_opted_in_title'),
+        ),
+        content: Text(
+          dialogContext.tr('initializing.porkbun_domain_not_opted_in'),
+        ),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(dialogContext).pop();
               unawaited(context.read<DomainSetupCubit>().load());
             },
-            child: Text('basis.got_it'.tr()),
+            child: Text(dialogContext.tr('basis.got_it')),
           ),
         ],
       ),
@@ -63,15 +67,15 @@ class _DomainPickerState extends State<DomainPicker> {
       children: [
         Text(
           (state is MoreThenOne)
-              ? 'initializing.multiple_domains_found'.tr()
-              : 'initializing.use_this_domain'.tr(),
+              ? context.tr('initializing.multiple_domains_found')
+              : context.tr('initializing.use_this_domain'),
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 16),
         Text(
           (state is MoreThenOne)
-              ? 'initializing.multiple_domains_found_text'.tr()
-              : 'initializing.use_this_domain_text'.tr(),
+              ? context.tr('initializing.multiple_domains_found_text')
+              : context.tr('initializing.use_this_domain_text'),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],
@@ -81,14 +85,14 @@ class _DomainPickerState extends State<DomainPicker> {
       children: [
         if (state is Empty)
           Text(
-            'initializing.no_connected_domains'.tr(),
+            context.tr('initializing.no_connected_domains'),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         if (state is Loading)
           Text(
             state.type == LoadingTypes.loadingDomain
-                ? 'initializing.loading_domain_list'.tr()
-                : 'basis.saving'.tr(),
+                ? context.tr('initializing.loading_domain_list')
+                : context.tr('basis.saving'),
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         if (state is MoreThenOne)
@@ -155,7 +159,7 @@ class _DomainPickerState extends State<DomainPicker> {
                     selectedDomain!,
                   )
                 : null,
-            child: Text('initializing.use_this_domain'.tr()),
+            child: Text(context.tr('initializing.use_this_domain')),
           ),
         if (state is Loaded) ...[
           Row(
@@ -187,7 +191,7 @@ class _DomainPickerState extends State<DomainPicker> {
                 const Icon(Icons.refresh, color: Colors.white),
                 const SizedBox(width: 10),
                 Text(
-                  'domain.update_list'.tr(),
+                  context.tr('domain.update_list'),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ],
@@ -199,7 +203,7 @@ class _DomainPickerState extends State<DomainPicker> {
           BrandButton.filled(
             onPressed: () =>
                 context.read<DomainSetupCubit>().saveDomain(state.domain),
-            title: 'initializing.save_domain'.tr(),
+            title: context.tr('initializing.save_domain'),
           ),
         ],
       ],

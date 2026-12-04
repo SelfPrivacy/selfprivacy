@@ -18,7 +18,8 @@ class ServerOutdatedCard extends StatelessWidget {
     child: ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       title: Text(
-        'basis.server_is_outdated'.tr(
+        context.tr(
+          'basis.server_is_outdated',
           namedArgs: {
             'versionConstraint': requiredVersion,
             'currentVersion': currentVersion,

@@ -22,7 +22,7 @@ class SupportLevelChip extends StatelessWidget {
         return ActionChip(
           avatar: const Icon(Icons.check_circle_outline_outlined),
           label: Text(
-            'service_page.support_levels.normal'.tr(),
+            context.tr('service_page.support_levels.normal'),
             style: baseTextTheme,
           ),
           onPressed: () async {
@@ -30,9 +30,10 @@ class SupportLevelChip extends StatelessWidget {
               context: context,
               builder: (final BuildContext context) => _SupportLevelDialog(
                 icon: Icons.check_circle_outline_outlined,
-                title: 'service_page.support_levels.normal'.tr(),
-                description: 'service_page.support_levels.normal_description'
-                    .tr(),
+                title: context.tr('service_page.support_levels.normal'),
+                description: context.tr(
+                  'service_page.support_levels.normal_description',
+                ),
               ),
             );
           },
@@ -47,7 +48,7 @@ class SupportLevelChip extends StatelessWidget {
             color: Theme.of(context).colorScheme.onSecondaryContainer,
           ),
           label: Text(
-            'service_page.support_levels.experimental'.tr(),
+            context.tr('service_page.support_levels.experimental'),
             style: baseTextTheme?.copyWith(
               color: Theme.of(context).colorScheme.onSecondaryContainer,
             ),
@@ -57,9 +58,10 @@ class SupportLevelChip extends StatelessWidget {
               context: context,
               builder: (final BuildContext context) => _SupportLevelDialog(
                 icon: Icons.science_outlined,
-                title: 'service_page.support_levels.experimental'.tr(),
-                description:
-                    'service_page.support_levels.experimental_description'.tr(),
+                title: context.tr('service_page.support_levels.experimental'),
+                description: context.tr(
+                  'service_page.support_levels.experimental_description',
+                ),
               ),
             );
           },
@@ -74,7 +76,7 @@ class SupportLevelChip extends StatelessWidget {
             color: Theme.of(context).colorScheme.onErrorContainer,
           ),
           label: Text(
-            'service_page.support_levels.deprecated'.tr(),
+            context.tr('service_page.support_levels.deprecated'),
             style: baseTextTheme?.copyWith(
               color: Theme.of(context).colorScheme.onErrorContainer,
             ),
@@ -84,9 +86,10 @@ class SupportLevelChip extends StatelessWidget {
               context: context,
               builder: (final BuildContext context) => _SupportLevelDialog(
                 icon: Icons.wb_twilight_outlined,
-                title: 'service_page.support_levels.deprecated'.tr(),
-                description:
-                    'service_page.support_levels.deprecated_description'.tr(),
+                title: context.tr('service_page.support_levels.deprecated'),
+                description: context.tr(
+                  'service_page.support_levels.deprecated_description',
+                ),
               ),
             );
           },
@@ -101,7 +104,7 @@ class SupportLevelChip extends StatelessWidget {
             color: Theme.of(context).colorScheme.onTertiaryContainer,
           ),
           label: Text(
-            'service_page.support_levels.community'.tr(),
+            context.tr('service_page.support_levels.community'),
             style: baseTextTheme?.copyWith(
               color: Theme.of(context).colorScheme.onTertiaryContainer,
             ),
@@ -111,9 +114,10 @@ class SupportLevelChip extends StatelessWidget {
               context: context,
               builder: (final BuildContext context) => _SupportLevelDialog(
                 icon: Icons.people_alt_outlined,
-                title: 'service_page.support_levels.community'.tr(),
-                description: 'service_page.support_levels.community_description'
-                    .tr(),
+                title: context.tr('service_page.support_levels.community'),
+                description: context.tr(
+                  'service_page.support_levels.community_description',
+                ),
               ),
             );
           },
@@ -128,7 +132,7 @@ class SupportLevelChip extends StatelessWidget {
             color: Theme.of(context).colorScheme.onErrorContainer,
           ),
           label: Text(
-            'service_page.support_levels.unknown'.tr(),
+            context.tr('service_page.support_levels.unknown'),
             style: baseTextTheme?.copyWith(
               color: Theme.of(context).colorScheme.onErrorContainer,
             ),
@@ -138,9 +142,10 @@ class SupportLevelChip extends StatelessWidget {
               context: context,
               builder: (final BuildContext context) => _SupportLevelDialog(
                 icon: Icons.question_mark_outlined,
-                title: 'service_page.support_levels.unknown'.tr(),
-                description: 'service_page.support_levels.unknown_description'
-                    .tr(),
+                title: context.tr('service_page.support_levels.unknown'),
+                description: context.tr(
+                  'service_page.support_levels.unknown_description',
+                ),
               ),
             );
           },
@@ -165,7 +170,7 @@ class SystemServiceChip extends StatelessWidget {
     return ActionChip(
       avatar: const Icon(Icons.miscellaneous_services_outlined),
       label: Text(
-        'service_page.support_levels.system'.tr(),
+        context.tr('service_page.support_levels.system'),
         style: baseTextTheme,
       ),
       onPressed: () async {
@@ -173,8 +178,10 @@ class SystemServiceChip extends StatelessWidget {
           context: context,
           builder: (final BuildContext context) => _SupportLevelDialog(
             icon: Icons.miscellaneous_services_outlined,
-            title: 'service_page.support_levels.system'.tr(),
-            description: 'service_page.support_levels.system_description'.tr(),
+            title: context.tr('service_page.support_levels.system'),
+            description: context.tr(
+              'service_page.support_levels.system_description',
+            ),
           ),
         );
       },
@@ -221,7 +228,7 @@ class _SupportLevelDialog extends StatelessWidget {
         onPressed: () {
           Navigator.of(context).pop();
         },
-        child: Text('basis.close'.tr()),
+        child: Text(context.tr('basis.close')),
       ),
     ],
   );

@@ -15,8 +15,8 @@ DialogRoute<void> showPopUpAlert({
 }) {
   final route = DialogRoute<void>(
     context: context,
-    builder: (_) => AlertDialog(
-      title: Text(alertTitle ?? 'basis.alert'.tr()),
+    builder: (final context) => AlertDialog(
+      title: Text(alertTitle ?? context.tr('basis.alert')),
       content: Text(description),
       actions: [
         if (actionButtonTitle != null)
@@ -26,7 +26,7 @@ DialogRoute<void> showPopUpAlert({
             onPressed: actionButtonOnPressed,
           ),
         DialogActionButton(
-          text: cancelButtonTitle ?? 'basis.cancel'.tr(),
+          text: cancelButtonTitle ?? context.tr('basis.cancel'),
           onPressed: cancelButtonOnPressed,
         ),
       ],

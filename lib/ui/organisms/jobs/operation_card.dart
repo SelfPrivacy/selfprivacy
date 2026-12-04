@@ -38,15 +38,16 @@ class OperationCard extends StatelessWidget {
         tilePadding: const EdgeInsetsDirectional.fromSTEB(16, 8, 28, 8),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         leading: Icon(_icon(status), color: _color(status, theme.colorScheme)),
-        title: Text(operation.kind.translationKey.tr()),
+        title: Text(operation.kind.translationKey.tr(context: context)),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${DateFormat.Hm(context.locale.toString()).format(operation.events.first.at.toLocal())} · ${status.translationKey.tr()}',
+              '${DateFormat.Hm(context.locale.toString()).format(operation.events.first.at.toLocal())} · ${status.translationKey.tr(context: context)}',
             ),
-            if (reason != null) Text(reason.translationKey.tr()),
-            if (unverified) Text('operations.resize_unverified'.tr()),
+            if (reason != null)
+              Text(reason.translationKey.tr(context: context)),
+            if (unverified) Text(context.tr('operations.resize_unverified')),
           ],
         ),
         children: [
@@ -57,9 +58,11 @@ class OperationCard extends StatelessWidget {
                 _icon(step.status),
                 color: _color(step.status, theme.colorScheme),
               ),
-              title: Text(_stepTitle(step)),
+              title: Text(_stepTitle(context, step)),
               subtitle: Text(
-                (step.messageKey ?? step.status.translationKey).tr(),
+                (step.messageKey ?? step.status.translationKey).tr(
+                  context: context,
+                ),
               ),
             ),
           for (final job in jobs) ServerJobCard(serverJob: job),
@@ -81,7 +84,7 @@ class OperationCard extends StatelessWidget {
                           (operation.canCancel
                                   ? 'basis.cancel'
                                   : 'operations.remove_history')
-                              .tr(),
+                              .tr(context: context),
                       onPressed: operation.canCancel ? onCancel : onRemove,
                       icon: Icon(
                         operation.canCancel
@@ -95,14 +98,19 @@ class OperationCard extends StatelessWidget {
     );
   }
 
-  String _stepTitle(final OperationStep step) => switch (step.titleKey) {
-    'jobs.create_ssh_key' ||
-    'jobs.delete_ssh_key' ||
-    'jobs.change_service_settings' => step.titleKey.tr(
-      args: [step.target ?? ''],
-    ),
-    _ => [step.titleKey.tr(), if (step.target != null) step.target!].join(' '),
-  };
+  String _stepTitle(final BuildContext context, final OperationStep step) =>
+      switch (step.titleKey) {
+        'jobs.create_ssh_key' ||
+        'jobs.delete_ssh_key' ||
+        'jobs.change_service_settings' => step.titleKey.tr(
+          args: [step.target ?? ''],
+          context: context,
+        ),
+        _ => [
+          step.titleKey.tr(context: context),
+          if (step.target != null) step.target!,
+        ].join(' '),
+      };
 
   IconData _icon(final OperationStatus status) => switch (status) {
     OperationStatus.queued => Icons.schedule,

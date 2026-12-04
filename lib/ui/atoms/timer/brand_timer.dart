@@ -22,7 +22,7 @@ class BrandTimer extends StatefulWidget {
 }
 
 class _BrandTimerState extends State<BrandTimer> {
-  String? _timeString;
+  late String _seconds;
   late Timer timer;
 
   @override
@@ -32,7 +32,7 @@ class _BrandTimerState extends State<BrandTimer> {
   }
 
   void _timerStart() {
-    _timeString = differenceFromStart;
+    _seconds = _secondsRemaining;
     timer = Timer.periodic(const Duration(seconds: 1), (final Timer t) {
       final Duration timePassed = widget.now().difference(widget.startDateTime);
       if (timePassed > widget.duration) {
@@ -54,7 +54,7 @@ class _BrandTimerState extends State<BrandTimer> {
 
   @override
   Widget build(final BuildContext context) => Text(
-    _timeString ?? '',
+    context.tr('timer.sec', args: [_seconds]),
     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
       fontWeight: NamedFontWeight.demiBold,
       color: Theme.of(context).colorScheme.onSurface,
@@ -63,19 +63,13 @@ class _BrandTimerState extends State<BrandTimer> {
 
   void _getTime() {
     setState(() {
-      _timeString = differenceFromStart;
+      _seconds = _secondsRemaining;
     });
   }
 
-  String get differenceFromStart =>
-      _durationToString(widget.now().difference(widget.startDateTime));
-
-  String _durationToString(final Duration duration) {
-    final Duration timeLeft = widget.duration - duration;
-    String twoDigits(final int n) => n.toString().padLeft(2, '0');
-    final String twoDigitSeconds = twoDigits(timeLeft.inSeconds);
-
-    return 'timer.sec'.tr(args: [twoDigitSeconds]);
+  String get _secondsRemaining {
+    final elapsed = widget.now().difference(widget.startDateTime);
+    return (widget.duration - elapsed).inSeconds.toString().padLeft(2, '0');
   }
 
   @override

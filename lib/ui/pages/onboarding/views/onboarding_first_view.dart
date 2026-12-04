@@ -25,12 +25,12 @@ class OnboardingFirstView extends StatelessWidget {
     onProceed: onProceed,
     children: [
       Text(
-        'onboarding.page1_title'.tr(),
+        context.tr('onboarding.page1_title'),
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       const Gap(15),
       Text(
-        'onboarding.page1_text'.tr(),
+        context.tr('onboarding.page1_text'),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
       const Gap(30),

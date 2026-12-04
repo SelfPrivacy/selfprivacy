@@ -69,8 +69,8 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
           if (!snapshot.hasData) {
             return BrandHeroScreen(
               hasBackButton: true,
-              heroTitle: 'storage.extending_volume_title'.tr(),
-              heroSubtitle: 'storage.extending_volume_description'.tr(),
+              heroTitle: context.tr('storage.extending_volume_title'),
+              heroSubtitle: context.tr('storage.extending_volume_description'),
               children: const [
                 SizedBox(height: 16),
                 Center(child: CircularProgressIndicator.adaptive()),
@@ -102,8 +102,8 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
 
           return BrandHeroScreen(
             hasBackButton: true,
-            heroTitle: 'storage.extending_volume_title'.tr(),
-            heroSubtitle: 'storage.extending_volume_description'.tr(),
+            heroTitle: context.tr('storage.extending_volume_title'),
+            heroSubtitle: context.tr('storage.extending_volume_description'),
             children: [
               const SizedBox(height: 16),
               Row(
@@ -127,10 +127,10 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
                       ],
                       controller: _sizeController,
                       decoration: InputDecoration(
-                        suffixText: 'storage.gb'.tr(args: ['']),
+                        suffixText: context.tr('storage.gb', args: ['']),
                         border: const OutlineInputBorder(),
                         errorText: _isError ? ' ' : null,
-                        labelText: 'storage.size'.tr(),
+                        labelText: context.tr('storage.size'),
                       ),
                       onChanged: (final text) {
                         setState(() {
@@ -160,7 +160,7 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
                         suffixText: price.currency.shortcode,
                         border: const OutlineInputBorder(),
                         errorText: _isError ? ' ' : null,
-                        labelText: 'storage.price'.tr(),
+                        labelText: context.tr('storage.price'),
                       ),
                     ),
                   ),
@@ -185,20 +185,23 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
                     : () {
                         showPopUpAlert(
                           context: context,
-                          alertTitle: 'storage.extending_volume_title'.tr(),
-                          description:
-                              'storage.extending_volume_modal_description'.tr(
-                                namedArgs: {
-                                  'size': 'storage.gb'.tr(
-                                    args: [currentSizeValue],
-                                  ),
-                                  'price':
-                                      '${_priceController.text}'
-                                      ' '
-                                      '${price.currency.shortcode}',
-                                },
+                          alertTitle: context.tr(
+                            'storage.extending_volume_title',
+                          ),
+                          description: context.tr(
+                            'storage.extending_volume_modal_description',
+                            namedArgs: {
+                              'size': context.tr(
+                                'storage.gb',
+                                args: [currentSizeValue],
                               ),
-                          actionButtonTitle: 'basis.continue'.tr(),
+                              'price':
+                                  '${_priceController.text}'
+                                  ' '
+                                  '${price.currency.shortcode}',
+                            },
+                          ),
+                          actionButtonTitle: context.tr('basis.continue'),
                           actionButtonOnPressed: () {
                             context.read<VolumesBloc>().add(
                               VolumeResize(
@@ -212,13 +215,13 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
                           },
                         );
                       },
-                child: Text('storage.extend_volume_button'.tr()),
+                child: Text(context.tr('storage.extend_volume_button')),
               ),
               const SizedBox(height: 16),
               const Divider(height: 1),
               const SizedBox(height: 16),
               InfoBox(
-                text: 'storage.extending_volume_price_info'.tr(),
+                text: context.tr('storage.extending_volume_price_info'),
                 isWarning: false,
               ),
               const SizedBox(height: 16),

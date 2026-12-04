@@ -82,7 +82,7 @@ class _GraphLoadingCardContent extends StatelessWidget {
   Widget build(final BuildContext context) => SizedBox(
     height: 200,
     child: Semantics(
-      label: 'resource_chart.loading'.tr(),
+      label: context.tr('resource_chart.loading'),
       child: const Center(child: CircularProgressIndicator.adaptive()),
     ),
   );

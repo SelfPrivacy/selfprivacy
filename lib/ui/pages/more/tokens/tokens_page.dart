@@ -21,20 +21,20 @@ class TokensPage extends StatelessWidget {
   Widget build(final BuildContext context) {
     final TokensState state = context.watch<TokensBloc>().state;
     return BrandHeroScreen(
-      heroTitle: 'tokens.title'.tr(),
-      heroSubtitle: 'tokens.description'.tr(),
+      heroTitle: context.tr('tokens.title'),
+      heroSubtitle: context.tr('tokens.description'),
       heroIcon: Icons.token_outlined,
       children: [
         FilledCard(
           child: Column(
             children: [
               ListTileOnSurfaceVariant(
-                title: 'tokens.server_provider_tokens'.tr(),
+                title: context.tr('tokens.server_provider_tokens'),
               ),
               const Divider(height: 0),
               if (state.serverProviderCredentials.isEmpty)
                 ListTileOnSurfaceVariant(
-                  title: 'tokens.no_tokens'.tr(),
+                  title: context.tr('tokens.no_tokens'),
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
@@ -55,7 +55,8 @@ class TokensPage extends StatelessWidget {
                       children: state.serversWithoutProviderCredentials
                           .map(
                             (final server) => ListTileOnSurfaceVariant(
-                              title: 'tokens.server_without_token'.tr(
+                              title: context.tr(
+                                'tokens.server_without_token',
                                 namedArgs: {
                                   'server_domain': server.domain.domainName,
                                   'provider': server
@@ -64,7 +65,7 @@ class TokensPage extends StatelessWidget {
                                       .displayName,
                                 },
                               ),
-                              subtitle: 'tokens.tap_to_add_token'.tr(),
+                              subtitle: context.tr('tokens.tap_to_add_token'),
                               leadingIcon: Icons.add_circle_outline,
                               onTap: () => context.router.push(
                                 AddServerProviderTokenRoute(server: server),
@@ -83,12 +84,12 @@ class TokensPage extends StatelessWidget {
           child: Column(
             children: [
               ListTileOnSurfaceVariant(
-                title: 'tokens.dns_provider_tokens'.tr(),
+                title: context.tr('tokens.dns_provider_tokens'),
               ),
               const Divider(height: 0),
               if (state.dnsProviderCredentials.isEmpty)
                 ListTileOnSurfaceVariant(
-                  title: 'tokens.no_tokens'.tr(),
+                  title: context.tr('tokens.no_tokens'),
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
@@ -108,12 +109,12 @@ class TokensPage extends StatelessWidget {
           child: Column(
             children: [
               ListTileOnSurfaceVariant(
-                title: 'tokens.backup_provider_tokens'.tr(),
+                title: context.tr('tokens.backup_provider_tokens'),
               ),
               const Divider(height: 0),
               if (state.backupsCredentials.isEmpty)
                 ListTileOnSurfaceVariant(
-                  title: 'tokens.no_tokens'.tr(),
+                  title: context.tr('tokens.no_tokens'),
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
@@ -128,7 +129,7 @@ class TokensPage extends StatelessWidget {
               ),
               if (state.backupsCredentials.isEmpty)
                 ListTileOnSurfaceVariant(
-                  title: 'tokens.tap_to_add_token'.tr(),
+                  title: context.tr('tokens.tap_to_add_token'),
                   leadingIcon: Icons.add_circle_outline,
                   onTap: () =>
                       context.router.push(const AddBackupsTokenRoute()),
@@ -138,7 +139,7 @@ class TokensPage extends StatelessWidget {
         ),
         const Gap(16),
         ListTile(
-          title: Text('tokens.check_again'.tr()),
+          title: Text(context.tr('tokens.check_again')),
           onTap: (state is TokensInitial)
               ? null
               : () => context.read<TokensBloc>().add(const RevalidateTokens()),
@@ -157,7 +158,7 @@ class _ServerProviderListItem extends StatelessWidget {
 
   String getSubtitle(final BuildContext context) {
     String subtitle = '';
-    subtitle += serverProviderCredential.status.statusText;
+    subtitle += serverProviderCredential.status.statusText(context);
     if (serverProviderCredential.data.associatedServerUuids.isNotEmpty) {
       final String serverDomains = serverProviderCredential
           .data
@@ -172,7 +173,7 @@ class _ServerProviderListItem extends StatelessWidget {
           )
           .join(', ');
       subtitle +=
-          '. ${'tokens.used_by'.tr(namedArgs: {'servers': serverDomains})}';
+          '. ${context.tr('tokens.used_by', namedArgs: {'servers': serverDomains})}';
     }
     return subtitle;
   }
@@ -197,14 +198,14 @@ class _DnsProviderListItem extends StatelessWidget {
 
   String getSubtitle(final BuildContext context) {
     String subtitle = '';
-    subtitle += dnsProviderCredential.status.statusText;
+    subtitle += dnsProviderCredential.status.statusText(context);
     if (dnsProviderCredential.data.associatedDomainNames.isNotEmpty) {
       final String serverDomains = dnsProviderCredential
           .data
           .associatedDomainNames
           .join(', ');
       subtitle +=
-          '. ${'tokens.used_by'.tr(namedArgs: {'servers': serverDomains})}';
+          '. ${context.tr('tokens.used_by', namedArgs: {'servers': serverDomains})}';
     }
     return subtitle;
   }
@@ -229,7 +230,7 @@ class _BackupProviderListItem extends StatelessWidget {
 
   String getSubtitle(final BuildContext context) {
     String subtitle = '';
-    return subtitle += backupProviderCredential.status.statusText;
+    return subtitle += backupProviderCredential.status.statusText(context);
   }
 
   Future _showConfirmationDialog(
@@ -244,7 +245,7 @@ class _BackupProviderListItem extends StatelessWidget {
           const Icon(Icons.link_off_outlined),
           const SizedBox(height: 16),
           Text(
-            'tokens.remove_backup_token_alert.title'.tr(),
+            context.tr('tokens.remove_backup_token_alert.title'),
             style: Theme.of(context).textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
@@ -255,7 +256,8 @@ class _BackupProviderListItem extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            'tokens.remove_backup_token_alert.description'.tr(
+            context.tr(
+              'tokens.remove_backup_token_alert.description',
               args: [credential.provider.name],
             ),
             style: Theme.of(context).textTheme.bodyMedium,
@@ -264,14 +266,14 @@ class _BackupProviderListItem extends StatelessWidget {
       ),
       actions: <Widget>[
         TextButton(
-          child: Text('tokens.remove_backup_token_alert.no'.tr()),
+          child: Text(context.tr('tokens.remove_backup_token_alert.no')),
           onPressed: () {
             Navigator.of(context).pop();
           },
         ),
         TextButton(
           child: Text(
-            'tokens.remove_backup_token_alert.yes'.tr(),
+            context.tr('tokens.remove_backup_token_alert.yes'),
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
               color: Theme.of(context).colorScheme.error,
             ),
@@ -303,16 +305,16 @@ class _BackupProviderListItem extends StatelessWidget {
 }
 
 extension on TokenStatus {
-  String get statusText {
+  String statusText(final BuildContext context) {
     switch (this) {
       case TokenStatus.valid:
-        return 'tokens.valid'.tr();
+        return context.tr('tokens.valid');
       case TokenStatus.invalid:
-        return 'tokens.invalid'.tr();
+        return context.tr('tokens.invalid');
       case TokenStatus.noAccess:
-        return 'tokens.no_access'.tr();
+        return context.tr('tokens.no_access');
       case TokenStatus.loading:
-        return 'tokens.loading'.tr();
+        return context.tr('tokens.loading');
     }
   }
 

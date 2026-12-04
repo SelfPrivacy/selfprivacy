@@ -14,6 +14,6 @@ class ResetPasswordTile extends StatelessWidget {
     iconColor: Theme.of(context).colorScheme.onSurface,
     onTap: () => context.pushRoute(ResetPasswordRoute(user: user)),
     leading: const Icon(Icons.lock_reset_outlined),
-    title: Text('users.request_password_reset_link'.tr()),
+    title: Text(context.tr('users.request_password_reset_link')),
   );
 }

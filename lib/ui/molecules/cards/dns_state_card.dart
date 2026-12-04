@@ -21,20 +21,20 @@ class DnsStateCard extends StatelessWidget {
     bool isError = false;
     switch (dnsState) {
       case DnsRecordsStatus.uninitialized:
-        description = 'domain.uninitialized'.tr();
+        description = context.tr('domain.uninitialized');
         icon = const Icon(Icons.refresh, size: 24);
         isError = false;
       case DnsRecordsStatus.refreshing:
-        description = 'domain.refreshing'.tr();
+        description = context.tr('domain.refreshing');
         icon = const Icon(Icons.refresh, size: 24);
         isError = false;
       case DnsRecordsStatus.good:
-        description = 'domain.ok'.tr();
+        description = context.tr('domain.ok');
         icon = const Icon(Icons.check_circle_outline, size: 24);
         isError = false;
       case DnsRecordsStatus.error:
-        description = 'domain.error'.tr();
-        subtitle = 'domain.error_subtitle'.tr();
+        description = context.tr('domain.error');
+        subtitle = context.tr('domain.error_subtitle');
         icon = const Icon(Icons.error_outline, size: 24);
         isError = true;
     }

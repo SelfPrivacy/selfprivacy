@@ -30,11 +30,15 @@ class StalledCertificateCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'initializing.certificate_stalled_title'.tr(),
+                        context.tr('initializing.certificate_stalled_title'),
                         style: Theme.of(context).textTheme.bodyLarge,
                       ),
                       const SizedBox(height: 4),
-                      Text('initializing.certificate_stalled_description'.tr()),
+                      Text(
+                        context.tr(
+                          'initializing.certificate_stalled_description',
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -48,7 +52,9 @@ class StalledCertificateCard extends StatelessWidget {
                     builder: (final _) => const AboutApplicationPage(),
                   ),
                 ),
-                child: Text('initializing.certificate_stalled_support'.tr()),
+                child: Text(
+                  context.tr('initializing.certificate_stalled_support'),
+                ),
               ),
             ),
           ],

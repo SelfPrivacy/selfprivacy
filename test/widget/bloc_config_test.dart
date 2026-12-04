@@ -36,6 +36,7 @@ import 'package:selfprivacy/logic/models/update_channels.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:selfprivacy/ui/organisms/jobs/jobs_content.dart';
 import 'package:selfprivacy/ui/pages/more/about_application.dart';
+import 'package:selfprivacy/ui/pages/more/app_settings/app_settings.dart';
 import 'package:selfprivacy/ui/pages/more/console/console_page.dart';
 import 'package:selfprivacy/ui/pages/more/more.dart';
 import 'package:selfprivacy/ui/pages/providers/providers.dart';
@@ -103,12 +104,13 @@ void main() {
 
   Future<void> pumpApp(
     final WidgetTester tester,
-    final RootRouter router,
-  ) async {
+    final RootRouter router, {
+    final List<Locale> supportedLocales = const [Locale('en')],
+  }) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         EasyLocalization(
-          supportedLocales: const [Locale('en')],
+          supportedLocales: supportedLocales,
           path: 'assets/translations',
           saveLocale: false,
           child: InheritedPreferencesRepository(
@@ -734,6 +736,87 @@ void main() {
     } finally {
       pending.complete(0);
       await tester.runAsync(() => resetting);
+      await tester.pumpWidget(const SizedBox.shrink());
+      router.dispose();
+    }
+  });
+
+  testWidgets('open application settings follow language changes', (
+    final tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final router = RootRouter(getIt<NavigationService>().navigatorKey);
+    try {
+      await pumpApp(
+        tester,
+        router,
+        supportedLocales: const [Locale('en'), Locale('ru')],
+      );
+      await tester.runAsync(() async {
+        await resources.addServer(aServer());
+        await pumpEventQueue();
+      });
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      unawaited(serverRouter.push(const AppSettingsRoute()));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final page = find.byType(AppSettingsPage);
+      await waitForContent(
+        tester,
+        () => page.evaluate().isNotEmpty,
+        'The application settings route must open',
+      );
+      final app = InheritedAppController.of(tester.element(page));
+      const english = [
+        'Application settings',
+        'System default theme',
+        'Dark theme',
+        'Language',
+        'Tap to choose a language',
+        'Dangerous settings',
+        'Clear saved app data',
+      ];
+      const russian = [
+        'Настройки приложения',
+        'Системная тема',
+        'Тёмная тема',
+        'Язык',
+        'Нажмите, чтобы выбрать язык',
+        'Опасные настройки',
+        'Очистить сохранённые данные приложения',
+      ];
+      for (final (locale, currentLabels, previousLabels) in [
+        (const Locale('ru'), russian, english),
+        (const Locale('en'), english, russian),
+      ]) {
+        await tester.runAsync(() => app.setLocale(locale));
+        await waitForContent(
+          tester,
+          () => Localizations.localeOf(tester.element(page)) == locale,
+          'The settings page must receive the new locale',
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        for (final label in currentLabels) {
+          expect(
+            find.descendant(of: page, matching: find.text(label)),
+            findsOneWidget,
+          );
+        }
+        for (final label in previousLabels) {
+          expect(
+            find.descendant(of: page, matching: find.text(label)),
+            findsNothing,
+          );
+        }
+      }
+    } finally {
       await tester.pumpWidget(const SizedBox.shrink());
       router.dispose();
     }

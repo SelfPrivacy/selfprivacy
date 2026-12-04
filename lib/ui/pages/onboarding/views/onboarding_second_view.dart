@@ -14,42 +14,42 @@ class OnboardingSecondView extends StatelessWidget {
     onProceed: onProceed,
     children: [
       Text(
-        'onboarding.page2_title'.tr(),
+        context.tr('onboarding.page2_title'),
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       const Gap(16),
       Text(
-        'onboarding.page2_text'.tr(),
+        context.tr('onboarding.page2_text'),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
       const Gap(16),
       Text(
-        'onboarding.page2_server_provider_title'.tr(),
+        context.tr('onboarding.page2_server_provider_title'),
         style: Theme.of(context).textTheme.titleLarge,
       ),
       const Gap(16),
       Text(
-        'onboarding.page2_server_provider_text'.tr(),
+        context.tr('onboarding.page2_server_provider_text'),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
       const Gap(16),
       Text(
-        'onboarding.page2_dns_provider_title'.tr(),
+        context.tr('onboarding.page2_dns_provider_title'),
         style: Theme.of(context).textTheme.titleLarge,
       ),
       const Gap(16),
       Text(
-        'onboarding.page2_dns_provider_text'.tr(),
+        context.tr('onboarding.page2_dns_provider_text'),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
       const Gap(16),
       Text(
-        'onboarding.page2_backup_provider_title'.tr(),
+        context.tr('onboarding.page2_backup_provider_title'),
         style: Theme.of(context).textTheme.titleLarge,
       ),
       const Gap(16),
       Text(
-        'onboarding.page2_backup_provider_text'.tr(),
+        context.tr('onboarding.page2_backup_provider_text'),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
     ],

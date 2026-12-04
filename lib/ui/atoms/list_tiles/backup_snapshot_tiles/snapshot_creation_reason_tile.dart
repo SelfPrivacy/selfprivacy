@@ -12,7 +12,7 @@ class SnapshotCreationReasonTile extends StatelessWidget {
       Icons.info_outline,
       color: Theme.of(context).colorScheme.onSurface,
     ),
-    title: Text('backup.snapshot_reason_title'.tr()),
+    title: Text(context.tr('backup.snapshot_reason_title')),
     subtitle: Text(reason),
   );
 }

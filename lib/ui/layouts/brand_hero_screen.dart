@@ -192,7 +192,7 @@ class _HeroSliverAppBarState extends State<HeroSliverAppBar> {
               color: isJobsListEmpty
                   ? Theme.of(context).colorScheme.onSurface
                   : Theme.of(context).colorScheme.primary,
-              tooltip: 'operations.title'.tr(),
+              tooltip: context.tr('operations.title'),
             ),
           ),
         const SizedBox.shrink(),

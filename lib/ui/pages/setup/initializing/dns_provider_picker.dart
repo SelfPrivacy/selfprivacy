@@ -123,23 +123,23 @@ class _ProviderInputDataPageState extends State<ProviderInputDataPage> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        'initializing.connect_to_dns'.tr(),
+        context.tr('initializing.connect_to_dns'),
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       const SizedBox(height: 16),
       Text(
-        'initializing.connect_to_server_provider_text'.tr(),
+        context.tr('initializing.connect_to_server_provider_text'),
         style: Theme.of(context).textTheme.bodyMedium,
       ),
       const SizedBox(height: 32),
       DnsProviderFormView(
         dnsProviderForm: dnsProviderForm,
         tokenLabel: 'Provider API Token',
-        submitLabel: 'basis.connect'.tr(),
+        submitLabel: context.tr('basis.connect'),
       ),
       const SizedBox(height: 10),
       BrandOutlinedButton(
-        child: Text('initializing.how'.tr()),
+        child: Text(context.tr('initializing.how')),
         onPressed: () => context.read<SupportSystemCubit>().showArticle(
           article: widget.providerInfo.pathToHow,
           context: context,
@@ -168,12 +168,12 @@ class ProviderSelectionPage extends StatelessWidget {
       // TODO(NaiJi): Remove obvious repetition
       children: [
         Text(
-          'initializing.select_dns'.tr(),
+          context.tr('initializing.select_dns'),
           style: Theme.of(context).textTheme.headlineSmall,
         ),
         const SizedBox(height: 10),
         Text(
-          'initializing.select_provider'.tr(),
+          context.tr('initializing.select_provider'),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 10),
@@ -204,16 +204,16 @@ class ProviderSelectionPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'initializing.select_provider_price_title'.tr(),
+                  context.tr('initializing.select_provider_price_title'),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 Text(
-                  'initializing.select_provider_price_free'.tr(),
+                  context.tr('initializing.select_provider_price_free'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
                 BrandButton.filled(
-                  title: 'basis.select'.tr(),
+                  title: context.tr('basis.select'),
                   onPressed: () async {
                     await serverInstallationCubit.setDnsProviderType(
                       DnsProviderType.desec,
@@ -224,7 +224,7 @@ class ProviderSelectionPage extends StatelessWidget {
                 // Outlined button that will open website
                 BrandOutlinedButton(
                   onPressed: () => launchUrlString('https://desec.io/'),
-                  title: 'initializing.select_provider_site_button'.tr(),
+                  title: context.tr('initializing.select_provider_site_button'),
                 ),
               ],
             ),
@@ -260,16 +260,16 @@ class ProviderSelectionPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'initializing.select_provider_price_title'.tr(),
+                  context.tr('initializing.select_provider_price_title'),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 Text(
-                  'initializing.select_provider_price_free'.tr(),
+                  context.tr('initializing.select_provider_price_free'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
                 BrandButton.filled(
-                  title: 'basis.select'.tr(),
+                  title: context.tr('basis.select'),
                   onPressed: () async {
                     await serverInstallationCubit.setDnsProviderType(
                       DnsProviderType.cloudflare,
@@ -281,7 +281,7 @@ class ProviderSelectionPage extends StatelessWidget {
                 BrandOutlinedButton(
                   onPressed: () =>
                       launchUrlString('https://dash.cloudflare.com/'),
-                  title: 'initializing.select_provider_site_button'.tr(),
+                  title: context.tr('initializing.select_provider_site_button'),
                 ),
               ],
             ),
@@ -317,16 +317,16 @@ class ProviderSelectionPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'initializing.select_provider_price_title'.tr(),
+                  context.tr('initializing.select_provider_price_title'),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 Text(
-                  'initializing.select_provider_price_free'.tr(),
+                  context.tr('initializing.select_provider_price_free'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
                 BrandButton.filled(
-                  title: 'basis.select'.tr(),
+                  title: context.tr('basis.select'),
                   onPressed: () async {
                     await serverInstallationCubit.setDnsProviderType(
                       DnsProviderType.digitalOcean,
@@ -338,7 +338,7 @@ class ProviderSelectionPage extends StatelessWidget {
                 BrandOutlinedButton(
                   onPressed: () =>
                       launchUrlString('https://cloud.digitalocean.com/'),
-                  title: 'initializing.select_provider_site_button'.tr(),
+                  title: context.tr('initializing.select_provider_site_button'),
                 ),
               ],
             ),
@@ -374,16 +374,18 @@ class ProviderSelectionPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  'initializing.select_provider_price_title'.tr(),
+                  context.tr('initializing.select_provider_price_title'),
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 Text(
-                  'initializing.select_provider_price_text_registrar'.tr(),
+                  context.tr(
+                    'initializing.select_provider_price_text_registrar',
+                  ),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 16),
                 BrandButton.filled(
-                  title: 'basis.select'.tr(),
+                  title: context.tr('basis.select'),
                   onPressed: () async {
                     await serverInstallationCubit.setDnsProviderType(
                       DnsProviderType.porkbun,
@@ -394,7 +396,7 @@ class ProviderSelectionPage extends StatelessWidget {
                 // Outlined button that will open website
                 BrandOutlinedButton(
                   onPressed: () => launchUrlString('https://porkbun.com/'),
-                  title: 'initializing.select_provider_site_button'.tr(),
+                  title: context.tr('initializing.select_provider_site_button'),
                 ),
               ],
             ),

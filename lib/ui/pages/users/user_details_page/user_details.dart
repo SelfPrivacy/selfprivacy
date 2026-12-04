@@ -33,13 +33,13 @@ class UserDetailsPage extends StatelessWidget {
       return BrandHeroScreen(
         hasBackButton: true,
         hasFlashButton: true,
-        heroTitle: 'basis.error'.tr(),
+        heroTitle: context.tr('basis.error'),
         children: [
           Center(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 32),
               child: EmptyPagePlaceholder(
-                title: 'users.could_not_load_user'.tr(),
+                title: context.tr('users.could_not_load_user'),
                 iconData: Icons.error_outline_outlined,
               ),
             ),
@@ -52,8 +52,8 @@ class UserDetailsPage extends StatelessWidget {
       return BrandHeroScreen(
         hasBackButton: true,
         hasFlashButton: true,
-        heroTitle: 'ssh.root_title'.tr(),
-        heroSubtitle: 'ssh.root_subtitle'.tr(),
+        heroTitle: context.tr('ssh.root_title'),
+        heroSubtitle: context.tr('ssh.root_subtitle'),
         children: [SshKeysCard(user: user)],
       );
     }

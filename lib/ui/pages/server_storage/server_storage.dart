@@ -37,20 +37,20 @@ class _ServerStoragePageState extends State<ServerStoragePage> {
     if (!isReady) {
       return BrandHeroScreen(
         hasBackButton: true,
-        heroTitle: 'storage.card_title'.tr(),
+        heroTitle: context.tr('storage.card_title'),
         children: const [],
       );
     }
 
     if (volumeState is VolumesUnavailable) {
       return BrandHeroScreen(
-        heroTitle: 'storage.card_title'.tr(),
+        heroTitle: context.tr('storage.card_title'),
         children: [
           Text(
             (volumeState.isUnsupported
                     ? 'basis.feature_unsupported'
                     : 'basis.network_error')
-                .tr(),
+                .tr(context: context),
           ),
         ],
       );
@@ -58,7 +58,7 @@ class _ServerStoragePageState extends State<ServerStoragePage> {
 
     return BrandHeroScreen(
       hasBackButton: true,
-      heroTitle: 'storage.card_title'.tr(),
+      heroTitle: context.tr('storage.card_title'),
       bodyPadding: const EdgeInsets.symmetric(vertical: 16),
       hasFlashButton: true,
       children: [
@@ -70,7 +70,7 @@ class _ServerStoragePageState extends State<ServerStoragePage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: BrandOutlinedButton(
-            title: 'jobs.collect_nix_garbage'.tr(),
+            title: context.tr('jobs.collect_nix_garbage'),
             onPressed: () async {
               unawaited(context.read<JobsCubit>().collectNixGarbage());
               await showModalJobsSheet(context: context);
@@ -152,7 +152,7 @@ class ServerStorageSection extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: BrandOutlinedButton(
-            title: 'storage.extend_volume_button'.tr(),
+            title: context.tr('storage.extend_volume_button'),
             onPressed: () => context.pushRoute(
               ExtendingVolumeRoute(
                 diskVolumeToResize: volume,

@@ -68,7 +68,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
           ),
           child: BrandHeroScreen(
             heroIcon: Icons.monitor_heart_outlined,
-            heroTitle: 'server.telemetry.title'.tr(),
+            heroTitle: context.tr('server.telemetry.title'),
             children: [
               TelemetryFormView(
                 form: _form,

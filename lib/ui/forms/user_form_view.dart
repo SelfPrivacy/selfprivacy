@@ -32,13 +32,13 @@ class UserFormView extends StatelessWidget {
                   : Theme.of(context).colorScheme.onSurface,
             ),
             decoration: InputDecoration(
-              labelText: 'users.login'.tr(),
+              labelText: context.tr('users.login'),
               suffixText: '@$domainName',
               border: const OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
             ),
-            validationMessages: _validationMessages,
+            validationMessages: _validationMessages(context),
           ),
         ),
         const Gap(24),
@@ -46,12 +46,12 @@ class UserFormView extends StatelessWidget {
           child: ReactiveTextField<String>(
             formControlName: UserForm.displayNameControlName,
             decoration: InputDecoration(
-              labelText: 'users.display_name'.tr(),
+              labelText: context.tr('users.display_name'),
               border: const OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
             ),
-            validationMessages: _validationMessages,
+            validationMessages: _validationMessages(context),
           ),
         ),
         const Gap(16),
@@ -63,8 +63,8 @@ class UserFormView extends StatelessWidget {
               BrandButton.filled(
                 onPressed: isSubmitting ? null : userForm.submit,
                 title: userForm.isEdit
-                    ? 'basis.apply'.tr()
-                    : 'basis.create'.tr(),
+                    ? context.tr('basis.apply')
+                    : context.tr('basis.create'),
               ),
         ),
         const SizedBox(height: 24),
@@ -72,9 +72,13 @@ class UserFormView extends StatelessWidget {
     ),
   );
 
-  static String _maxLengthMessage(final Object? error) {
+  static String _maxLengthMessage(
+    final BuildContext context,
+    final Object? error,
+  ) {
     final details = error! as Map<String, dynamic>;
-    return 'validations.length_longer'.tr(
+    return context.tr(
+      'validations.length_longer',
       namedArgs: {
         'actualLength': details['actualLength'].toString(),
         'maxLength': details['requiredLength'].toString(),
@@ -82,11 +86,16 @@ class UserFormView extends StatelessWidget {
     );
   }
 
-  static final _validationMessages = <String, String Function(Object?)>{
-    ValidationMessage.required: (final _) => 'validations.required'.tr(),
-    ValidationMessage.maxLength: _maxLengthMessage,
-    ValidationMessage.pattern: (final _) => 'validations.invalid_format'.tr(),
-    UserForm.errReservedLogin: (final _) => 'validations.root_name'.tr(),
-    UserForm.errLoginTaken: (final _) => 'validations.already_exist'.tr(),
+  static Map<String, String Function(Object?)> _validationMessages(
+    final BuildContext context,
+  ) => {
+    ValidationMessage.required: (final _) => context.tr('validations.required'),
+    ValidationMessage.maxLength: (final error) =>
+        _maxLengthMessage(context, error),
+    ValidationMessage.pattern: (final _) =>
+        context.tr('validations.invalid_format'),
+    UserForm.errReservedLogin: (final _) => context.tr('validations.root_name'),
+    UserForm.errLoginTaken: (final _) =>
+        context.tr('validations.already_exist'),
   };
 }

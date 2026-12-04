@@ -69,7 +69,9 @@ class DnsProviderFormView extends StatelessWidget {
             const Gap(16),
             CredentialCheckError(
               failure: failure,
-              rejectedMessage: 'initializing.dns_provider_bad_key_error'.tr(),
+              rejectedMessage: context.tr(
+                'initializing.dns_provider_bad_key_error',
+              ),
             ),
           ],
           const Gap(32),
@@ -103,7 +105,8 @@ class _CredentialField extends StatelessWidget {
       labelText: label,
     ),
     validationMessages: {
-      ValidationMessage.required: (final _) => 'validations.required'.tr(),
+      ValidationMessage.required: (final _) =>
+          context.tr('validations.required'),
     },
   );
 }

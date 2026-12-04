@@ -20,9 +20,9 @@ class ServerTextDetailsCard extends StatelessWidget {
         details is ServerMetadataLoading && details.metadata.isEmpty;
 
     if (details is ServerMetadataFailed && details.metadata.isEmpty) {
-      return _TempMessage(message: 'basis.network_error'.tr());
+      return _TempMessage(message: context.tr('basis.network_error'));
     } else if (details is ServerMetadataDetached) {
-      return _TempMessage(message: 'basis.no_data'.tr());
+      return _TempMessage(message: context.tr('basis.no_data'));
     } else {
       return Skeletonizer(
         enabled: isLoading,
@@ -36,7 +36,7 @@ class ServerTextDetailsCard extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 child: Skeleton.keep(
                   child: Text(
-                    'server.general_information'.tr(),
+                    context.tr('server.general_information'),
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
@@ -70,7 +70,7 @@ class _ServerTextDetailTile extends StatelessWidget {
   @override
   Widget build(final BuildContext context) => ListTileOnSurfaceVariant(
     leadingIcon: metadata.type.icon,
-    title: metadata.trId.tr(),
+    title: metadata.trId.tr(context: context),
     subtitle: metadata.value,
   );
 }

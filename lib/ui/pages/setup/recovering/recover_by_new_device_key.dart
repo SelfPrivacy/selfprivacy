@@ -13,8 +13,8 @@ class RecoverByNewDeviceKeyInstruction extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => BrandHeroScreen(
-    heroTitle: 'recovering.recovery_main_header'.tr(),
-    heroSubtitle: 'recovering.method_device_description'.tr(),
+    heroTitle: context.tr('recovering.recovery_main_header'),
+    heroSubtitle: context.tr('recovering.method_device_description'),
     hasBackButton: true,
     hasFlashButton: false,
     ignoreBreakpoints: true,
@@ -23,7 +23,7 @@ class RecoverByNewDeviceKeyInstruction extends StatelessWidget {
         .revertRecoveryStep,
     children: [
       BrandButton.filled(
-        child: Text('recovering.new_device_key_button'.tr()),
+        child: Text(context.tr('recovering.new_device_key_button')),
         onPressed: () => Navigator.of(
           context,
         ).push(materialRoute(const RecoverByNewDeviceKeyInput())),
@@ -72,8 +72,10 @@ class _RecoverByNewDeviceKeyInputState
               }
             },
         child: BrandHeroScreen(
-          heroTitle: 'recovering.recovery_main_header'.tr(),
-          heroSubtitle: 'recovering.new_device_key_input_description'.tr(),
+          heroTitle: context.tr('recovering.recovery_main_header'),
+          heroSubtitle: context.tr(
+            'recovering.new_device_key_input_description',
+          ),
           hasBackButton: true,
           hasFlashButton: false,
           ignoreBreakpoints: true,

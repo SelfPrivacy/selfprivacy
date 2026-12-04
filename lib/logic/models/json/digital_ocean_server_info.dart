@@ -37,54 +37,30 @@ class DigitalOceanLocation {
   static DigitalOceanLocation fromJson(final Map<String, dynamic> json) =>
       _$DigitalOceanLocationFromJson(json);
 
-  String get flag {
-    String emoji = '';
+  static const _unitedStates = (name: 'united_states', flag: '🇺🇸');
 
-    switch (slug.substring(0, 3)) {
-      case 'fra':
-        emoji = '🇩🇪';
-
-      case 'ams':
-        emoji = '🇳🇱';
-
-      case 'sgp':
-        emoji = '🇸🇬';
-
-      case 'lon':
-        emoji = '🇬🇧';
-
-      case 'tor':
-        emoji = '🇨🇦';
-
-      case 'blr':
-        emoji = '🇮🇳';
-
-      case 'syd':
-        emoji = '🇦🇺';
-
-      case 'nyc':
-      case 'sfo':
-        emoji = '🇺🇸';
-    }
-    return emoji;
-  }
-
-  static const _townPrefixToCountryMap = {
-    'fra': 'germany',
-    'ams': 'netherlands',
-    'sgp': 'singapore',
-    'lon': 'united_kingdom',
-    'tor': 'canada',
-    'blr': 'india',
-    'syd': 'australia',
-    'nyc': 'united_states',
-    'sfo': 'united_states',
+  static const _countriesByRegionPrefix = {
+    'fra': (name: 'germany', flag: '🇩🇪'),
+    'ams': (name: 'netherlands', flag: '🇳🇱'),
+    'sgp': (name: 'singapore', flag: '🇸🇬'),
+    'lon': (name: 'united_kingdom', flag: '🇬🇧'),
+    'tor': (name: 'canada', flag: '🇨🇦'),
+    'blr': (name: 'india', flag: '🇮🇳'),
+    'syd': (name: 'australia', flag: '🇦🇺'),
+    'nyc': _unitedStates,
+    'sfo': _unitedStates,
+    'atl': _unitedStates,
+    'ric': _unitedStates,
+    'mkc': _unitedStates,
+    'mem': _unitedStates,
   };
 
-  String get countryDisplayKey {
-    final countryName = _townPrefixToCountryMap[slug.substring(0, 3)] ?? slug;
-    return 'countries.$countryName';
-  }
+  ({String name, String flag})? get _country =>
+      _countriesByRegionPrefix[slug.substring(0, 3)];
+
+  String get flag => _country?.flag ?? '';
+
+  String get countryDisplayKey => 'countries.${_country?.name ?? slug}';
 }
 
 @JsonSerializable()

@@ -4,6 +4,18 @@ import 'package:selfprivacy/logic/models/json/digital_ocean_server_info.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
 
 void main() {
+  test('new US regions use the existing country translation and flag', () {
+    for (final slug in ['atl1', 'ric1', 'mkc1', 'mem1']) {
+      final location = DigitalOceanLocation(slug, slug);
+      expect(
+        location.countryDisplayKey,
+        'countries.united_states',
+        reason: slug,
+      );
+      expect(location.flag, '🇺🇸', reason: slug);
+    }
+  });
+
   test('parses DigitalOcean volumes with optional fields omitted', () {
     final completeVolume = loadJsonFixtureItem(
       'server_providers/digital_ocean/volumes.json',

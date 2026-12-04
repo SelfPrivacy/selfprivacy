@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:selfprivacy/config/app_controller/inherited_app_controller.dart';
@@ -190,14 +192,22 @@ class SelectTypePage extends StatelessWidget {
                   context.tr('initializing.locations_not_found_text'),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
-                LayoutBuilder(
-                  builder: (final context, final constraints) => CustomPaint(
-                    size: Size(constraints.maxWidth, constraints.maxWidth * 1),
-                    painter: StrayDeerPainter(
-                      colorScheme: Theme.of(context).colorScheme,
-                      colorPalette: InheritedAppController.of(
-                        context,
-                      ).corePalette,
+                ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: math.min(
+                      320,
+                      MediaQuery.sizeOf(context).height / 2,
+                    ),
+                  ),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: CustomPaint(
+                      painter: StrayDeerPainter(
+                        colorScheme: Theme.of(context).colorScheme,
+                        colorPalette: InheritedAppController.of(
+                          context,
+                        ).corePalette,
+                      ),
                     ),
                   ),
                 ),

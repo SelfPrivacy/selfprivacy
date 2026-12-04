@@ -60,6 +60,50 @@ void main() {
     );
   });
 
+  testWidgets('settings show a server time zone outside the bundled list', (
+    final tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1280, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    const timezone = 'Europe/Kiev';
+    final connection = ServerConnection(
+      api: _Api(),
+      serverId: 'server',
+      isAttached: () => true,
+    )..cache.setVersion(Version(3, 9, 0));
+    connection.cache.settings.push(aSystemSettings(timezone: timezone));
+    connection.cache.telemetry.push(aTelemetrySettings());
+    connection.cache.credentialPolicy.push(CredentialPolicy.any);
+    connection.cache.updateChannels.push(anUpdateChannels());
+    final bloc = ServerSettingsBloc(
+      connection: connection,
+      showMessage: (_) {},
+    );
+    final jobs = _Jobs();
+    when(() => jobs.state).thenReturn(JobsStateEmpty());
+    when(() => jobs.stream).thenAnswer((_) => const Stream.empty());
+    await pumpForTest(
+      tester,
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<ServerSettingsBloc>.value(value: bloc),
+          BlocProvider<JobsCubit>.value(value: jobs),
+        ],
+        child: const ServerSettingsPage(),
+      ),
+    );
+
+    expect(find.widgetWithText(ListTile, 'Server time zone'), findsOneWidget);
+    expect(find.text(timezone), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await bloc.close();
+      connection.dispose();
+    });
+  });
+
   for (final bothStale in [true, false]) {
     testWidgets(
       'one cached-data notice for the whole settings screen: both stale=$bothStale',

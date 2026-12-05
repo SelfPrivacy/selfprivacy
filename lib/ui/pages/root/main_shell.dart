@@ -16,8 +16,15 @@ import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
 @RoutePage()
-class MainShellPage extends StatelessWidget {
+class MainShellPage extends StatefulWidget {
   const MainShellPage({super.key});
+
+  @override
+  State<MainShellPage> createState() => _MainShellPageState();
+}
+
+class _MainShellPageState extends State<MainShellPage> {
+  bool _hasShownNavigation = false;
 
   @override
   Widget build(final BuildContext context) => AutoRouter(
@@ -50,9 +57,27 @@ class MainShellPage extends StatelessWidget {
                 (!isServerPage ||
                     context.watch<AppReadinessCubit>().state
                         is ServerConfigured);
+            if (!_hasShownNavigation && shell.hasEntries) {
+              final hasServerRoute = shell.stack.any(
+                (final page) => page.name == RootRoute.name,
+              );
+              _hasShownNavigation =
+                  (!isServerPage || (server?.hasEntries ?? false)) &&
+                  (!hasServerRoute || connection == null || jobsAvailable);
+              if (!_hasShownNavigation &&
+                  (server?.hasEntries ?? false) &&
+                  serverContext == null) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted && !_hasShownNavigation) {
+                    setState(() {});
+                  }
+                });
+              }
+            }
             return RootScaffoldWithSubrouteSelector(
               destinations: rootDestinations,
               activeRouter: activeRouter,
+              showNavigation: _hasShownNavigation,
               showBottomBar: showBottomBar,
               showFab: jobsAvailable,
               jobsButton: jobsAvailable

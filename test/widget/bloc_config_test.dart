@@ -33,6 +33,7 @@ import 'package:selfprivacy/logic/models/json/api_token.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
+import 'package:selfprivacy/logic/providers/providers_controller.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:selfprivacy/ui/organisms/jobs/jobs_content.dart';
 import 'package:selfprivacy/ui/pages/more/about_application.dart';
@@ -45,12 +46,14 @@ import 'package:selfprivacy/ui/pages/server/select_update_channel.dart';
 import 'package:selfprivacy/ui/pages/server/telemetry.dart';
 import 'package:selfprivacy/ui/pages/server_storage/binds_migration/services_migration.dart';
 import 'package:selfprivacy/ui/pages/services/services.dart';
+import 'package:selfprivacy/ui/pages/setup/recovering/recovery_routing.dart';
 import 'package:selfprivacy/ui/pages/users/users.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 import 'package:timezone/data/latest.dart';
 
 import '../fakes/hive/in_memory_hive.dart';
+import '../helpers/fixtures/credential_fixtures.dart';
 import '../helpers/fixtures/domain_mutation_fixtures.dart';
 import '../helpers/fixtures/json_fixture.dart';
 import '../helpers/fixtures/server_fixtures.dart';
@@ -114,7 +117,13 @@ void main() {
     final RootRouter router, {
     final List<Locale> supportedLocales = const [Locale('en')],
     final String? initialPath,
+    final VoidCallback? afterFrame,
   }) async {
+    final initialPage = switch (initialPath) {
+      '/' => ProvidersPage,
+      null => UsersPage,
+      _ => AppSettingsPage,
+    };
     if (initialPath != null) {
       tester.binding.platformDispatcher.defaultRouteNameTestValue = initialPath;
       addTearDown(
@@ -165,7 +174,7 @@ void main() {
           ),
         ),
       );
-      final initialPage = initialPath == null ? UsersPage : AppSettingsPage;
+      afterFrame?.call();
       for (
         var attempt = 0;
         attempt < 100 && find.byType(initialPage).evaluate().isEmpty;
@@ -173,14 +182,63 @@ void main() {
       ) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         await tester.pump();
+        afterFrame?.call();
       }
     });
     expect(
-      find.byType(initialPath == null ? UsersPage : AppSettingsPage),
+      find.byType(initialPage),
       findsOneWidget,
+      reason:
+          '${router.currentHierarchy()}\n'
+          'Mounted: ${find.byType(initialPage, skipOffstage: false).evaluate().length}, '
+          'server navigator: ${router.serverRouter?.hasEntries}',
     );
     await tester.pump(const Duration(milliseconds: 500));
+    afterFrame?.call();
   }
+
+  testWidgets('desktop startup shows Providers and Operations together', (
+    final tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(ProvidersController.clearProviders);
+    await tester.runAsync(() async {
+      await resources.addServer(aServer());
+      await resources.addDnsProviderToken(aDnsProviderCredential());
+    });
+    final router = RootRouter(getIt<NavigationService>().navigatorKey);
+    final panel = find.byKey(const Key('PrimaryNavigationDrawer'));
+    final providersDestination = find.descendant(
+      of: panel,
+      matching: find.text('Providers'),
+    );
+    final operations = find.byTooltip('Operations');
+    final positions = <Offset>[];
+    try {
+      await pumpApp(
+        tester,
+        router,
+        initialPath: '/',
+        afterFrame: () {
+          if (panel.hitTestable().evaluate().isEmpty) {
+            return;
+          }
+          expect(find.byType(ProvidersPage), findsOneWidget);
+          expect(operations.hitTestable(), findsOneWidget);
+          expect(find.text('SelfPrivacy'), findsNothing);
+          positions.add(tester.getTopLeft(providersDestination));
+        },
+      );
+      expect(positions, isNotEmpty);
+      expect(positions.toSet(), hasLength(1));
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      router.dispose();
+    }
+  });
 
   for (final width in [720.0, 1200.0]) {
     testWidgets(
@@ -291,7 +349,11 @@ void main() {
       unawaited(router.push(const RecoveryRoutingRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Connect to an existing server'), findsOneWidget);
+      await waitForContent(
+        tester,
+        () => find.byType(RecoveryRoutingPage).evaluate().isNotEmpty,
+        'The recovery route must open',
+      );
 
       await tester.tap(find.byType(AutoLeadingButton).hitTestable());
       await tester.pump();

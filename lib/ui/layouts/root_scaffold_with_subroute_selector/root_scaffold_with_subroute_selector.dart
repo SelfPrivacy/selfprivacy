@@ -20,6 +20,7 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
   const RootScaffoldWithSubrouteSelector({
     required this.child,
     required this.destinations,
+    this.showNavigation = true,
     this.showBottomBar = true,
     this.showFab = true,
     this.jobsButton,
@@ -28,6 +29,7 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
   });
 
   final Widget child;
+  final bool showNavigation;
   final bool showBottomBar;
   final List<RouteDestination> destinations;
   final bool showFab;
@@ -36,7 +38,7 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
 
   @override
   Widget build(final BuildContext context) => Scaffold(
-    appBar: Breakpoints.mediumAndUp.isActive(context)
+    appBar: showNavigation && Breakpoints.mediumAndUp.isActive(context)
         ? _RootAppBar(
             title: getRouteTitle(
               (activeRouter ?? context.router).current.name,
@@ -46,30 +48,38 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
         : null,
     endDrawer: const SupportDrawer(),
     endDrawerEnableOpenDragGesture: false,
-    body: Row(
-      children: [
-        if (Breakpoints.medium.isActive(context))
-          _NavigationRail(
+    body: Offstage(
+      offstage: !showNavigation,
+      child: Row(
+        children: [
+          if (showNavigation && Breakpoints.medium.isActive(context))
+            _NavigationRail(
+              subroutes: destinations,
+              showFab: showFab,
+              jobsButton: jobsButton,
+            )
+          else if (showNavigation && Breakpoints.large.isActive(context))
+            _NavigationDrawer(
+              subroutes: destinations,
+              showFab: showFab,
+              jobsButton: jobsButton,
+            ),
+          Expanded(child: child),
+        ],
+      ),
+    ),
+    bottomNavigationBar: showNavigation
+        ? _BottomTabBar(
+            key: const ValueKey('bottomBar'),
             subroutes: destinations,
-            showFab: showFab,
-            jobsButton: jobsButton,
+            hidden: !(Breakpoints.small.isActive(context) && showBottomBar),
           )
-        else if (Breakpoints.large.isActive(context))
-          _NavigationDrawer(
-            subroutes: destinations,
-            showFab: showFab,
-            jobsButton: jobsButton,
-          ),
-        Expanded(child: child),
-      ],
-    ),
-    bottomNavigationBar: _BottomTabBar(
-      key: const ValueKey('bottomBar'),
-      subroutes: destinations,
-      hidden: !(Breakpoints.small.isActive(context) && showBottomBar),
-    ),
+        : null,
     floatingActionButton:
-        showFab && Breakpoints.small.isActive(context) && showBottomBar
+        showNavigation &&
+            showFab &&
+            Breakpoints.small.isActive(context) &&
+            showBottomBar
         ? jobsButton ?? const BrandFab()
         : null,
   );

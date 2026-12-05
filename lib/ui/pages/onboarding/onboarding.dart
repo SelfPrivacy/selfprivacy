@@ -43,7 +43,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               ).setShouldShowOnboarding(shouldOnboard: false),
             );
             await context.router.replaceAll([
-              const RootRoute(),
+              const MainShellRoute(),
               const InitializingRoute(),
             ]);
           },

@@ -1,9 +1,10 @@
 part of 'root_scaffold_with_subroute_selector.dart';
 
 class _RootAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const _RootAppBar({required this.title});
+  const _RootAppBar({required this.title, this.router});
 
   final String title;
+  final StackRouter? router;
 
   @override
   Size get preferredSize => const Size.fromHeight(52);
@@ -31,10 +32,10 @@ class _RootAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
     ),
-    leading: context.router.pageCount > 1
+    leading: (router ?? context.router).pageCount > 1
         ? IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.router.maybePop(),
+            onPressed: () => (router ?? context.router).maybePop(),
           )
         : null,
     actions: const [SizedBox.shrink()],

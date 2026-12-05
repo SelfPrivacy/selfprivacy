@@ -64,6 +64,13 @@ class _Api extends Mock implements ServerApi {}
 
 class _Box extends Mock implements Box {}
 
+extension on RootRouter {
+  StackRouter? get mainRouter =>
+      innerRouterOf<StackRouter>(MainShellRoute.name);
+  StackRouter? get serverRouter =>
+      mainRouter?.innerRouterOf<StackRouter>(RootRoute.name);
+}
+
 void main() {
   setUpAll(setUpWidgetTestHarness);
   setUpAll(initializeTimeZones);
@@ -106,7 +113,14 @@ void main() {
     final WidgetTester tester,
     final RootRouter router, {
     final List<Locale> supportedLocales = const [Locale('en')],
+    final String? initialPath,
   }) async {
+    if (initialPath != null) {
+      tester.binding.platformDispatcher.defaultRouteNameTestValue = initialPath;
+      addTearDown(
+        tester.binding.platformDispatcher.clearDefaultRouteNameTestValue,
+      );
+    }
     await tester.runAsync(() async {
       await tester.pumpWidget(
         EasyLocalization(
@@ -133,9 +147,15 @@ void main() {
                       supportedLocales: context.supportedLocales,
                       locale: context.locale,
                       routerConfig: router.config(
-                        deepLinkBuilder: (_) => const DeepLink([
-                          RootRoute(children: [UsersRoute()]),
-                        ]),
+                        deepLinkBuilder: initialPath != null
+                            ? router.buildDeepLink
+                            : (_) => const DeepLink([
+                                MainShellRoute(
+                                  children: [
+                                    RootRoute(children: [UsersRoute()]),
+                                  ],
+                                ),
+                              ]),
                       ),
                     ),
                   );
@@ -145,18 +165,144 @@ void main() {
           ),
         ),
       );
+      final initialPage = initialPath == null ? UsersPage : AppSettingsPage;
       for (
         var attempt = 0;
-        attempt < 100 && find.byType(UsersPage).evaluate().isEmpty;
+        attempt < 100 && find.byType(initialPage).evaluate().isEmpty;
         attempt++
       ) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
         await tester.pump();
       }
     });
-    expect(find.byType(UsersPage), findsOneWidget);
+    expect(
+      find.byType(initialPath == null ? UsersPage : AppSettingsPage),
+      findsOneWidget,
+    );
     await tester.pump(const Duration(milliseconds: 500));
   }
+
+  for (final width in [720.0, 1200.0]) {
+    testWidgets(
+      'desktop panel stays mounted during More transitions at $width',
+      (final tester) async {
+        tester.view.physicalSize = Size(width, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final router = RootRouter(getIt<NavigationService>().navigatorKey);
+        try {
+          await pumpApp(tester, router);
+          final server = aServer();
+          await tester.runAsync(() async {
+            await resources.addServer(server);
+            await pumpEventQueue();
+          });
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+          final serverRouter = router.serverRouter!;
+          await serverRouter.replaceAll([const MoreRoute()]);
+          await tester.pumpAndSettle();
+          final panel = width == 720
+              ? find.byType(NavigationRail)
+              : find.byKey(const Key('PrimaryNavigationDrawer'));
+          final originalPanel = tester.element(panel);
+          final position = tester.getTopLeft(panel);
+          for (final route in [
+            const AppSettingsRoute(),
+            const AboutApplicationRoute(),
+            const DeveloperSettingsRoute(),
+            const TokensRoute(),
+            AddServerProviderTokenRoute(server: server),
+            const AddBackupsTokenRoute(),
+            UserDetailsRoute(login: 'root'),
+            const RecoveryKeyRoute(),
+            const DevicesRoute(),
+          ]) {
+            unawaited(serverRouter.push(route));
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 120));
+            expect(router.topRoute.name, route.routeName);
+            expect(panel, findsOneWidget, reason: route.routeName);
+            expect(tester.element(panel), same(originalPanel));
+            expect(tester.getTopLeft(panel), position);
+            await tester.pump(const Duration(milliseconds: 500));
+            await router.maybePopTop();
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 120));
+            expect(panel, findsOneWidget, reason: route.routeName);
+            expect(tester.element(panel), same(originalPanel));
+            expect(tester.getTopLeft(panel), position);
+            await tester.pump(const Duration(milliseconds: 500));
+            expect(find.byType(MorePage), findsOneWidget);
+          }
+          unawaited(serverRouter.push(const AppSettingsRoute()));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+          await tester.tap(
+            find.descendant(of: panel, matching: find.text('Users')),
+          );
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+          expect(router.topRoute.name, UsersRoute.name);
+          expect(tester.element(panel), same(originalPanel));
+        } finally {
+          await tester.pumpWidget(const SizedBox.shrink());
+          router.dispose();
+        }
+      },
+    );
+  }
+
+  testWidgets(
+    'a direct settings link can return to the main section on mobile',
+    (final tester) async {
+      tester.view.physicalSize = const Size(390, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final router = RootRouter(getIt<NavigationService>().navigatorKey);
+      try {
+        await pumpApp(tester, router, initialPath: '/app-settings-route');
+        expect(find.byType(AppSettingsPage), findsOneWidget);
+        expect(find.byType(NavigationBar).hitTestable(), findsNothing);
+        await router.maybePopTop();
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(find.byType(ProvidersPage), findsOneWidget);
+        expect(find.byType(NavigationBar).hitTestable(), findsOneWidget);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        router.dispose();
+      }
+    },
+  );
+
+  testWidgets('back from the recovery entry returns to the main shell', (
+    final tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final router = RootRouter(getIt<NavigationService>().navigatorKey);
+    try {
+      await pumpApp(tester, router);
+      unawaited(router.push(const RecoveryRoutingRoute()));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Connect to an existing server'), findsOneWidget);
+
+      await tester.tap(find.byType(AutoLeadingButton).hitTestable());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(router.current.name, MainShellRoute.name);
+      expect(find.byType(UsersPage), findsOneWidget);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      router.dispose();
+    }
+  });
 
   testWidgets(
     'channel settings use actual state, queue locally and reset with the server',
@@ -186,7 +332,7 @@ void main() {
       connection.cache
         ..setVersion(Version(3, 8, 9))
         ..settings.push(settings);
-      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      final serverRouter = router.serverRouter!;
       unawaited(serverRouter.push(const ServerSettingsRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -274,7 +420,7 @@ void main() {
       connection.cache
         ..setVersion(Version(3, 9, 0))
         ..credentialPolicy.push(CredentialPolicy.any);
-      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      final serverRouter = router.serverRouter!;
       unawaited(serverRouter.push(const CredentialPolicyRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -347,7 +493,7 @@ void main() {
       connection.cache
         ..setVersion(Version(3, 9, 0))
         ..telemetry.push(aTelemetrySettings());
-      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      final serverRouter = router.serverRouter!;
       unawaited(serverRouter.push(const TelemetryRoute()));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Enable telemetry'));
@@ -440,7 +586,7 @@ void main() {
         final connection = hub.active!;
         connection.cache.setVersion(Version(3, 9, 0));
         connection.cache.settings.push(aSystemSettings());
-        final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+        final serverRouter = router.serverRouter!;
         unawaited(serverRouter.push(const SelectTimezoneRoute()));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
@@ -553,7 +699,7 @@ void main() {
         final firstUsers = tester
             .element(find.byType(UsersPage))
             .read<UsersBloc>();
-        final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+        final serverRouter = router.serverRouter!;
         unawaited(serverRouter.push(const DevicesRoute()));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
@@ -572,10 +718,7 @@ void main() {
           await pumpEventQueue();
         });
         await tester.pump();
-        expect(
-          router.innerRouterOf<StackRouter>(RootRoute.name),
-          same(serverRouter),
-        );
+        expect(router.serverRouter, same(serverRouter));
         expect(serverRouter.current.name, DevicesRoute.name);
         expect(firstUsers.isClosed, isFalse);
         unawaited(serverRouter.push(const ConsoleRoute()));
@@ -613,22 +756,16 @@ void main() {
         );
         await waitForContent(
           tester,
-          () =>
-              router.innerRouterOf<StackRouter>(RootRoute.name)?.current.name ==
-              UsersRoute.name,
+          () => router.serverRouter?.current.name == UsersRoute.name,
           'The replacement must restore the users section',
         );
         expect(firstUsers.isClosed, isTrue);
         expect(original.isAttached, switching);
-        expect(
-          router
-              .innerRouterOf<StackRouter>(RootRoute.name)!
-              .stack
-              .map((final entry) => entry.name),
-          [UsersRoute.name],
-        );
+        expect(router.serverRouter!.stack.map((final entry) => entry.name), [
+          UsersRoute.name,
+        ]);
 
-        await router.maybePop();
+        await router.maybePopTop();
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 500));
         expect(
@@ -665,7 +802,7 @@ void main() {
           ..users.push([user]);
       });
       final jobs = tester.element(find.byType(UsersPage)).read<JobsCubit>();
-      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      final serverRouter = router.serverRouter!;
       unawaited(serverRouter.push(UserDetailsRoute(login: user.login)));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -720,7 +857,7 @@ void main() {
       await tester.runAsync(pumpEventQueue);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      final serverRouter = router.serverRouter!;
       for (final route in [
         const ServicesRoute(),
         const UsersRoute(),
@@ -761,7 +898,7 @@ void main() {
       });
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      final serverRouter = router.serverRouter!;
       unawaited(serverRouter.push(const AppSettingsRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -827,7 +964,7 @@ void main() {
   ) async {
     final router = RootRouter(getIt<NavigationService>().navigatorKey);
     await pumpApp(tester, router);
-    final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+    final serverRouter = router.serverRouter!;
     for (final (route, page) in [
       (const ProvidersRoute(), ProvidersPage),
       (const ServicesRoute(), ServicesPage),
@@ -844,20 +981,20 @@ void main() {
     unawaited(serverRouter.push(const AppSettingsRoute()));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(router.current.name, AppSettingsRoute.name);
+    expect(router.topRoute.name, AppSettingsRoute.name);
     await tester.tap(find.text('Services').hitTestable());
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
-    expect(router.current.name, RootRoute.name);
+    expect(router.mainRouter!.current.name, RootRoute.name);
     expect(serverRouter.current.name, ServicesRoute.name);
     expect(find.byType(ServicesPage), findsOneWidget);
     expect(tester.takeException(), isNull);
-    unawaited(router.push(const AboutApplicationRoute()));
+    unawaited(router.mainRouter!.push(const AboutApplicationRoute()));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(tester.takeException(), isNull);
-    await router.maybePop();
-    unawaited(router.push(const DeveloperSettingsRoute()));
+    await router.maybePopTop();
+    unawaited(router.mainRouter!.push(const DeveloperSettingsRoute()));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(tester.takeException(), isNull);
@@ -879,7 +1016,7 @@ void main() {
       await tester.runAsync(() async {
         hub.active!.cache.apiVersion.push(Version(3, 8, 3));
       });
-      unawaited(router.push(const AboutApplicationRoute()));
+      unawaited(router.mainRouter!.push(const AboutApplicationRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       final about = tester.element(find.byType(AboutApplicationPage));
@@ -924,8 +1061,8 @@ void main() {
       Navigator.of(tester.element(find.byType(JobsContent))).pop();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      await router.maybePop();
-      unawaited(router.push(const DeveloperSettingsRoute()));
+      await router.maybePopTop();
+      unawaited(router.mainRouter!.push(const DeveloperSettingsRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       final migration = find.text('storage.start_migration_button'.tr());
@@ -938,11 +1075,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(ServicesMigrationPage), findsOneWidget);
-      expect(router.current.name, RootRoute.name);
-      expect(
-        router.innerRouterOf<StackRouter>(RootRoute.name)!.current.name,
-        ServicesMigrationRoute.name,
-      );
+      expect(router.mainRouter!.current.name, RootRoute.name);
+      expect(router.serverRouter!.current.name, ServicesMigrationRoute.name);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
       router.dispose();
@@ -1075,7 +1209,7 @@ void main() {
       );
       expect(tester.state(find.byType(ConsolePage)), same(console));
       expect(find.byType(AlertDialog, skipOffstage: false), findsNothing);
-      await router.maybePop();
+      await router.maybePopTop();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(tester.takeException(), isNull);
@@ -1113,7 +1247,7 @@ void main() {
       hub.active!.cache
         ..setVersion(Version(3, 6, 0))
         ..devices.push(tokens);
-      final serverRouter = router.innerRouterOf<StackRouter>(RootRoute.name)!;
+      final serverRouter = router.serverRouter!;
       unawaited(serverRouter.push(const DevicesRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));

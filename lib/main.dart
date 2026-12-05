@@ -105,7 +105,9 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
         title: 'SelfPrivacy',
         // routing
         routeInformationParser: _appRouter.defaultRouteParser(),
-        routerDelegate: _appRouter.delegate(),
+        routerDelegate: _appRouter.delegate(
+          deepLinkBuilder: _appRouter.buildDeepLink,
+        ),
         scaffoldMessengerKey: getIt
             .get<NavigationService>()
             .scaffoldMessengerKey,

@@ -7,9 +7,8 @@ abstract class SubrouteSelector extends StatelessWidget {
 
   int getActiveIndex(final BuildContext context) {
     final router = context.router;
-    final sectionRouter = identical(router, router.root)
-        ? router.innerRouterOf<StackRouter>(RootRoute.name) ?? router
-        : router;
+    final sectionRouter =
+        router.innerRouterOf<StackRouter>(RootRoute.name) ?? router;
     int activeIndex = subroutes.indexWhere(
       (final destination) =>
           sectionRouter.isRouteActive(destination.route.routeName),
@@ -36,6 +35,12 @@ abstract class SubrouteSelector extends StatelessWidget {
           await router.replaceAll([route]);
           return;
         }
-        await router.root.navigate(RootRoute(children: [route]));
+        final server = router.innerRouterOf<StackRouter>(RootRoute.name);
+        if (server == null) {
+          await router.navigate(RootRoute(children: [route]));
+          return;
+        }
+        router.popUntilRouteWithName(RootRoute.name);
+        await server.replaceAll([route]);
       };
 }

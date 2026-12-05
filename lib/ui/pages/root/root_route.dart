@@ -7,9 +7,6 @@ import 'package:selfprivacy/config/bloc_config.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/connection/server_connection.dart';
 import 'package:selfprivacy/logic/connection/server_connection_hub.dart';
-import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
-import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
-import 'package:selfprivacy/ui/layouts/root_scaffold_with_subroute_selector/root_scaffold_with_subroute_selector.dart';
 import 'package:selfprivacy/ui/router/root_destinations.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
@@ -33,7 +30,7 @@ class _RootPageState extends State<RootPage> with TickerProviderStateMixin {
   @override
   void didChangeDependencies() {
     if (InheritedAppController.of(context).shouldShowOnboarding) {
-      unawaited(context.router.replace(const OnboardingRoute()));
+      unawaited(context.router.root.replace(const OnboardingRoute()));
     }
 
     super.didChangeDependencies();
@@ -84,52 +81,38 @@ class _ServerNavigationState extends State<_ServerNavigation> {
   late bool _restored = widget.initialSection == null;
 
   @override
-  Widget build(final BuildContext context) {
-    final bool isReady =
-        context.watch<AppReadinessCubit>().state is ServerConfigured;
-
-    return AutoRouter(
-      builder: (final context, final child) {
-        final router = context.router;
-        if (!_restored) {
-          if (!_restoring && router.hasEntries) {
-            _restoring = true;
-            WidgetsBinding.instance.addPostFrameCallback((_) async {
-              if (!mounted) {
-                return;
-              }
-              final section = router.matcher.matchByRoute(
-                widget.initialSection!,
-              )!;
-              router.removeWhere((_) => true, notify: false);
-              await router.navigateAll([section]);
-              if (mounted) {
-                setState(() => _restored = true);
-              }
-            });
-          }
-          return const SizedBox.shrink();
+  Widget build(final BuildContext context) => AutoRouter(
+    builder: (final context, final child) {
+      final router = context.router;
+      if (!_restored) {
+        if (!_restoring && router.hasEntries) {
+          _restoring = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            if (!mounted) {
+              return;
+            }
+            final section = router.matcher.matchByRoute(
+              widget.initialSection!,
+            )!;
+            router.removeWhere((_) => true, notify: false);
+            await router.navigateAll([section]);
+            if (mounted) {
+              setState(() => _restored = true);
+            }
+          });
         }
-        final currentDestinationIndex = rootDestinations.indexWhere(
-          (final destination) =>
-              context.router.isRouteActive(destination.route.routeName),
+        return const SizedBox.shrink();
+      }
+      final currentDestinationIndex = rootDestinations.indexWhere(
+        (final destination) =>
+            context.router.isRouteActive(destination.route.routeName),
+      );
+      if (currentDestinationIndex != -1) {
+        widget.onSectionChanged(
+          rootDestinations[currentDestinationIndex].route,
         );
-        if (currentDestinationIndex != -1) {
-          widget.onSectionChanged(
-            rootDestinations[currentDestinationIndex].route,
-          );
-        }
-        final isOtherRouterActive =
-            context.router.root.current.name != RootRoute.name;
-
-        return RootScaffoldWithSubrouteSelector(
-          destinations: rootDestinations,
-          showBottomBar:
-              !(currentDestinationIndex == -1 && !isOtherRouterActive),
-          showFab: isReady,
-          child: child,
-        );
-      },
-    );
-  }
+      }
+      return child;
+    },
+  );
 }

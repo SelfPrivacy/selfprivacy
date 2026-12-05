@@ -7,7 +7,6 @@ import 'package:selfprivacy/logic/forms/checks/recovery_domain_check.dart';
 import 'package:selfprivacy/logic/forms/recovery_domain_form.dart';
 import 'package:selfprivacy/ui/forms/recovery_domain_form_view.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
-import 'package:selfprivacy/ui/pages/root_route.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recover_by_new_device_key.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recover_by_old_token.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recover_by_recovery_key.dart';
@@ -15,7 +14,6 @@ import 'package:selfprivacy/ui/pages/setup/recovering/recovery_confirm_dns.dart'
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_confirm_server.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_method_select.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_server_provider_connected.dart';
-import 'package:selfprivacy/utils/route_transitions/basic.dart';
 
 @RoutePage()
 class RecoveryRoutingPage extends StatelessWidget {
@@ -110,12 +108,6 @@ class _SelectDomainToRecoverState extends State<SelectDomainToRecover> {
           hasBackButton: true,
           hasFlashButton: false,
           ignoreBreakpoints: true,
-          onBackButtonPressed: () async {
-            await Navigator.of(context).pushAndRemoveUntil(
-              materialRoute(const RootPage()),
-              (final predicate) => false,
-            );
-          },
           children: [RecoveryDomainFormView(recoveryDomainForm: _form)],
         ),
       );

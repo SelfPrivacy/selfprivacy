@@ -23,6 +23,7 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
     this.showBottomBar = true,
     this.showFab = true,
     this.jobsButton,
+    this.activeRouter,
     super.key,
   });
 
@@ -31,14 +32,16 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
   final List<RouteDestination> destinations;
   final bool showFab;
   final Widget? jobsButton;
+  final StackRouter? activeRouter;
 
   @override
   Widget build(final BuildContext context) => Scaffold(
     appBar: Breakpoints.mediumAndUp.isActive(context)
         ? _RootAppBar(
             title: getRouteTitle(
-              context.router.current.name,
+              (activeRouter ?? context.router).current.name,
             ).tr(context: context),
+            router: activeRouter,
           )
         : null,
     endDrawer: const SupportDrawer(),

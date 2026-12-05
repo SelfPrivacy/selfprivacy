@@ -331,6 +331,22 @@ class InitializingRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [MainShellPage]
+class MainShellRoute extends PageRouteInfo<void> {
+  const MainShellRoute({List<PageRouteInfo>? children})
+    : super(MainShellRoute.name, initialChildren: children);
+
+  static const String name = 'MainShellRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const MainShellPage();
+    },
+  );
+}
+
+/// generated route for
 /// [MemoryUsageByServicePage]
 class MemoryUsageByServiceRoute extends PageRouteInfo<void> {
   const MemoryUsageByServiceRoute({List<PageRouteInfo>? children})

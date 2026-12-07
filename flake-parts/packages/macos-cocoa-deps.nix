@@ -17,7 +17,7 @@ pkgs.stdenvNoCC.mkDerivation {
 
   outputHashMode = "recursive";
   outputHashAlgo = "sha256";
-  outputHash = "sha256-h3l/QKxlWgZRcLy1g65FVvZsIEmwN5Zc9yxqhkLqc1s=";
+  outputHash = "sha256-oWHVcEKpZ2xgE5Hymw82ohCWj+MCCLb/cpyGBhGupH8=";
 
   phases = [
     "buildPhase"

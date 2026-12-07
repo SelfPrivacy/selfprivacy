@@ -47,6 +47,69 @@
   <launchable type="desktop-id">selfprivacy.desktop</launchable>
 
   <releases>
+    <release version="0.14.0" date="2026-12-07">
+      <description>
+        <p><em>Features</em></p>
+        <ul>
+          <li>Server update channel selection (#765)</li>
+          <li>Jobs are now Operations, and the operations screen now keeps track of every action in the app (#759)</li>
+          <li>Set minimum requirements for new SSO credentials (select between just password, MFA and passkey options) (#766, #781)</li>
+          <li>Add server-side OpenTelemetry settings (#767)</li>
+          <li>Allow using the device time zone in server settings (#765)</li>
+          <li>Search time zones by city, name, or GMT offset (#765)</li>
+          <li>DNS status page can now be refreshed (#781)</li>
+        </ul>
+        <p><em>Bug Fixes</em></p>
+        <ul>
+          <li>Check that the DNS token grants access to the domain when you connect to an existing server (#781)</li>
+          <li>Show an animated progress bar while a server rebuild or upgrade runs without a reported percentage (#781)</li>
+          <li>Keep finished jobs visible if the app cannot dismiss them (#781)</li>
+          <li>Use more specific names for operations such as restoring a backup or restarting a service (#771)</li>
+          <li>Report revoked server tokens as unauthorized (#743)</li>
+          <li>Show an accurate message when a new device authorization request returns no data (#759)</li>
+          <li>Open the operation progress panel as soon as you submit an operation (#759)</li>
+          <li>Close the confirmation dialog correctly when you delete a user (#759)</li>
+          <li>List Kanidm groups without an associated service under Other groups (#770)</li>
+          <li>Use 30 days for the monthly resource charts (#771)</li>
+          <li>Calculate average CPU and memory usage correctly in the resource charts (#771)</li>
+          <li>Correct the network usage units in DigitalOcean charts (#739)</li>
+          <li>Show the country and flag for newer DigitalOcean regions (#782)</li>
+          <li>Explain which permission the DigitalOcean API token needs to list server regions (#740)</li>
+          <li>Handle missing or invalid public IPv4 addresses in DigitalOcean server responses (#740)</li>
+          <li>Report incomplete volume data from DigitalOcean (#740)</li>
+          <li>Load DigitalOcean DNS records with missing optional fields (#740)</li>
+          <li>Recognize Hetzner volume attachments with the current provider API (#768, resolves #764)</li>
+          <li>Retry loading storage volumes after a provider lookup fails (#759)</li>
+          <li>During failed setup, use provider IDs to clean up only the server and volumes created by that setup attempt (#774)</li>
+          <li>Warn you to check your provider account when the app cannot confirm whether setup created a billable resource (#775)</li>
+          <li>Save reused backup credentials before configuring backup storage on the server (#759)</li>
+          <li>Keep the app from crashing when you enter a short DNS token (#769)</li>
+          <li>Detect a missing DKIM record on the DNS status page (#781)</li>
+          <li>Report when the DNS provider rejects creation of a DKIM record (#776)</li>
+          <li>Load all pages of DNS results from Cloudflare, deSEC, and DigitalOcean (#776)</li>
+          <li>Handle TXT record values correctly in Cloudflare (#776)</li>
+          <li>Handle TXT record values correctly in deSEC (#776)</li>
+          <li>Keep the correct MX record priorities in DigitalOcean DNS (#776)</li>
+          <li>Match Porkbun DNS records correctly when checking or repairing DNS (#776)</li>
+          <li>Respect the Porkbun API rate limits during DNS updates (#776)</li>
+          <li>Update open screens when you change the app language (#782)</li>
+          <li>Hide the operations button until you connect to a server (#744)</li>
+          <li>Keep the server setup illustration from growing too large on wide screens (#782)</li>
+        </ul>
+        <p><em>Refactor</em></p>
+        <ul>
+          <li>Keep server connections open when you switch between saved servers (#759)</li>
+          <li>Refresh server data affected by a completed job automatically (#759)</li>
+          <li>Store backup settings separately for each server (#759)</li>
+          <li>Limit the width of full-page forms and selection screens on wide displays (#765)</li>
+        </ul>
+        <p><em>Build &amp; Packaging</em></p>
+        <ul>
+          <li>Update the AppImage runtime to the September 2026 build (#759)</li>
+          <li>Update the Flatpak build SDK and runtime</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.13.7" date="2026-06-28">
       <description>
         <p>Note: versions 0.13.5 and 0.13.6 were only published on iOS. This changelog includes changes between 0.13.4 and 0.13.7.</p>

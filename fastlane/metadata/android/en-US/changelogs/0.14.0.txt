@@ -1,0 +1,62 @@
+# 0.14.0 Changelog
+
+## Changes
+
+**Features**
+
+- Server update channel selection ([#765](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/765))
+- Jobs are now Operations, and the operations screen now keeps track of every action in the app ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Set minimum requirements for new SSO credentials (select between just password, MFA and passkey options) ([#766](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/766), [#781](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/781))
+- Add server-side OpenTelemetry settings ([#767](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/767))
+- Allow using the device time zone in server settings ([#765](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/765))
+- Search time zones by city, name, or GMT offset ([#765](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/765))
+- DNS status page can now be refreshed ([#781](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/781))
+
+**Bug Fixes**
+
+- Check that the DNS token grants access to the domain when you connect to an existing server ([#781](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/781))
+- Show an animated progress bar while a server rebuild or upgrade runs without a reported percentage ([#781](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/781))
+- Keep finished jobs visible if the app cannot dismiss them ([#781](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/781))
+- Use more specific names for operations such as restoring a backup or restarting a service ([#771](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/771))
+- Report revoked server tokens as unauthorized ([#743](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/743))
+- Show an accurate message when a new device authorization request returns no data ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Open the operation progress panel as soon as you submit an operation ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Close the confirmation dialog correctly when you delete a user ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- List Kanidm groups without an associated service under Other groups ([#770](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/770))
+- Use 30 days for the monthly resource charts ([#771](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/771))
+- Calculate average CPU and memory usage correctly in the resource charts ([#771](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/771))
+- Correct the network usage units in DigitalOcean charts ([#739](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/739))
+- Show the country and flag for newer DigitalOcean regions ([#782](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/782))
+- Explain which permission the DigitalOcean API token needs to list server regions ([#740](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/740))
+- Handle missing or invalid public IPv4 addresses in DigitalOcean server responses ([#740](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/740))
+- Report incomplete volume data from DigitalOcean ([#740](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/740))
+- Load DigitalOcean DNS records with missing optional fields ([#740](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/740))
+- Recognize Hetzner volume attachments with the current provider API ([#768](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/768), resolves [#764](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/764))
+- Retry loading storage volumes after a provider lookup fails ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- During failed setup, use provider IDs to clean up only the server and volumes created by that setup attempt ([#774](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/774))
+- Warn you to check your provider account when the app cannot confirm whether setup created a billable resource ([#775](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/775))
+- Save reused backup credentials before configuring backup storage on the server ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Keep the app from crashing when you enter a short DNS token ([#769](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/769))
+- Detect a missing DKIM record on the DNS status page ([#781](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/781))
+- Report when the DNS provider rejects creation of a DKIM record ([#776](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/776))
+- Load all pages of DNS results from Cloudflare, deSEC, and DigitalOcean ([#776](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/776))
+- Handle TXT record values correctly in Cloudflare ([#776](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/776))
+- Handle TXT record values correctly in deSEC ([#776](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/776))
+- Keep the correct MX record priorities in DigitalOcean DNS ([#776](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/776))
+- Match Porkbun DNS records correctly when checking or repairing DNS ([#776](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/776))
+- Respect the Porkbun API rate limits during DNS updates ([#776](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/776))
+- Update open screens when you change the app language ([#782](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/782))
+- Hide the operations button until you connect to a server ([#744](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/744))
+- Keep the server setup illustration from growing too large on wide screens ([#782](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/782))
+
+**Refactor**
+
+- Keep server connections open when you switch between saved servers ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Refresh server data affected by a completed job automatically ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Store backup settings separately for each server ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Limit the width of full-page forms and selection screens on wide displays ([#765](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/765))
+
+**Build & Packaging**
+
+- Update the AppImage runtime to the September 2026 build ([#759](https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues/759))
+- Update the Flatpak build SDK and runtime

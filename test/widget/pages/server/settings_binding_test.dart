@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,17 +11,58 @@ import 'package:selfprivacy/logic/connection/server_connection.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
 import 'package:selfprivacy/logic/models/credential_policy.dart';
 import 'package:selfprivacy/ui/molecules/cards/status_card.dart';
-import 'package:selfprivacy/ui/organisms/server_settings_view.dart';
-import 'package:selfprivacy/ui/pages/server/server_settings.dart';
+import 'package:selfprivacy/ui/organisms/jobs/jobs_content.dart';
+import 'package:selfprivacy/ui/pages/server/settings/server_settings.dart';
+import 'package:selfprivacy/ui/router/router.dart';
 
+import '../../../../tool/widgetbook/fixtures/catalog_fixtures.dart';
 import '../../../helpers/fixtures/system_settings_fixtures.dart';
 import '../../../helpers/fixtures/telemetry_fixtures.dart';
 import '../../../helpers/fixtures/update_channels_fixtures.dart';
+import '../../../helpers/settings_page_scope.dart';
 import '../../../helpers/widget_harness.dart';
 
 class _Jobs extends Mock implements JobsCubit {}
 
+class _Router extends Mock implements StackRouter {
+  final pushed = <PageRouteInfo>[];
+
+  @override
+  Future<T?> push<T extends Object?>(
+    final PageRouteInfo route, {
+    final OnNavigationFailure? onFailure,
+  }) async {
+    pushed.add(route);
+    return null;
+  }
+}
+
 class _Api extends Mock implements ServerApi {}
+
+Future<void> _pumpSettings(
+  final WidgetTester tester, {
+  required final ServerSettingsState state,
+  final ValueChanged<ServerSettingsEvent>? onEvent,
+  final VoidCallback? onRefresh,
+  final StackRouter? router,
+}) async {
+  final fixtures = CatalogFixtures('Empty', (_) {});
+  addTearDown(fixtures.dispose);
+  final page = SettingsPageScope(
+    state: state,
+    onEvent: onEvent,
+    onRefresh: onRefresh,
+    child: const ServerSettingsPage(),
+  );
+  await pumpForTest(
+    tester,
+    fixtures.wrap(
+      router == null
+          ? page
+          : StackRouterScope(controller: router, stateHash: 0, child: page),
+    ),
+  );
+}
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
@@ -28,30 +70,19 @@ void main() {
   testWidgets('credential policy has an independently loaded settings row', (
     final tester,
   ) async {
-    await pumpForTest(
+    await _pumpSettings(
       tester,
-      SingleChildScrollView(
-        child: ServerSettingsView(
-          state: ServerSettingsReady(
-            telemetry: const CachedValue(support: DomainSupport.unsupported),
-            policy: const CachedValue(
-              data: CredentialPolicy.any,
-              support: DomainSupport.supported,
-            ),
-            settings: CachedValue(
-              data: aSystemSettings(),
-              support: DomainSupport.supported,
-            ),
-            channels: const CachedValue(support: DomainSupport.unsupported),
-          ),
-          onEvent: (_) {},
-          onChannel: () {},
-          onTimezone: () {},
-          onCredentialPolicy: () {},
-          onTelemetry: () {},
-          onShowOperation: () {},
-          onRefresh: () {},
+      state: ServerSettingsReady(
+        telemetry: const CachedValue(support: DomainSupport.unsupported),
+        policy: const CachedValue(
+          data: CredentialPolicy.any,
+          support: DomainSupport.supported,
         ),
+        settings: CachedValue(
+          data: aSystemSettings(),
+          support: DomainSupport.supported,
+        ),
+        channels: const CachedValue(support: DomainSupport.unsupported),
       ),
     );
     expect(
@@ -109,40 +140,30 @@ void main() {
       'one cached-data notice for the whole settings screen: both stale=$bothStale',
       (final tester) async {
         var refreshes = 0;
-        await pumpForTest(
+        await _pumpSettings(
           tester,
-          SingleChildScrollView(
-            child: ServerSettingsView(
-              state: ServerSettingsReady(
-                policy: const CachedValue(support: DomainSupport.unsupported),
-                telemetry: CachedValue(
-                  data: aTelemetrySettings(),
-                  support: DomainSupport.supported,
-                  freshness: Freshness.stale,
-                ),
-                settings: CachedValue(
-                  data: aSystemSettings(),
-                  support: DomainSupport.supported,
-                  freshness: bothStale ? Freshness.stale : Freshness.fresh,
-                ),
-                channels: CachedValue(
-                  data: anUpdateChannels(),
-                  support: DomainSupport.supported,
-                  freshness: Freshness.fresh,
-                  lastError: StateError('offline'),
-                  isRefreshing: !bothStale,
-                ),
-                draft: const [],
-              ),
-              onEvent: (_) {},
-              onChannel: () {},
-              onTimezone: () {},
-              onCredentialPolicy: () {},
-              onTelemetry: () {},
-              onShowOperation: () {},
-              onRefresh: () => refreshes++,
+          state: ServerSettingsReady(
+            policy: const CachedValue(support: DomainSupport.unsupported),
+            telemetry: CachedValue(
+              data: aTelemetrySettings(),
+              support: DomainSupport.supported,
+              freshness: Freshness.stale,
             ),
+            settings: CachedValue(
+              data: aSystemSettings(),
+              support: DomainSupport.supported,
+              freshness: bothStale ? Freshness.stale : Freshness.fresh,
+            ),
+            channels: CachedValue(
+              data: anUpdateChannels(),
+              support: DomainSupport.supported,
+              freshness: Freshness.fresh,
+              lastError: StateError('offline'),
+              isRefreshing: !bothStale,
+            ),
+            draft: const [],
           ),
+          onRefresh: () => refreshes++,
         );
         expect(find.text('Showing cached data'), findsOneWidget);
         expect(find.byType(StatusCard), findsOneWidget);
@@ -164,29 +185,19 @@ void main() {
     final tester,
   ) async {
     final events = <ServerSettingsEvent>[];
-    await pumpForTest(
+    await _pumpSettings(
       tester,
-      SingleChildScrollView(
-        child: ServerSettingsView(
-          state: ServerSettingsReady(
-            policy: const CachedValue(support: DomainSupport.unsupported),
-            telemetry: const CachedValue(support: DomainSupport.unsupported),
-            settings: CachedValue(
-              data: aSystemSettings(autoUpgrade: false, allowReboot: true),
-              support: DomainSupport.supported,
-            ),
-            channels: const CachedValue(support: DomainSupport.unsupported),
-            draft: const [],
-          ),
-          onEvent: events.add,
-          onChannel: () {},
-          onTimezone: () {},
-          onCredentialPolicy: () {},
-          onTelemetry: () {},
-          onShowOperation: () {},
-          onRefresh: () {},
+      state: ServerSettingsReady(
+        policy: const CachedValue(support: DomainSupport.unsupported),
+        telemetry: const CachedValue(support: DomainSupport.unsupported),
+        settings: CachedValue(
+          data: aSystemSettings(autoUpgrade: false, allowReboot: true),
+          support: DomainSupport.supported,
         ),
+        channels: const CachedValue(support: DomainSupport.unsupported),
+        draft: const [],
       ),
+      onEvent: events.add,
     );
     final reboot = find.byType(SwitchListTile).at(1);
     expect(tester.widget<SwitchListTile>(reboot).value, isTrue);
@@ -202,74 +213,54 @@ void main() {
   testWidgets('applying card opens the operation without a nested button', (
     final tester,
   ) async {
-    var opened = false;
-    await pumpForTest(
+    await _pumpSettings(
       tester,
-      SingleChildScrollView(
-        child: ServerSettingsView(
-          state: ServerSettingsApplying(
-            policy: const CachedValue(support: DomainSupport.unsupported),
-            telemetry: const CachedValue(support: DomainSupport.unsupported),
-            settings: CachedValue(
-              data: aSystemSettings(),
-              support: DomainSupport.supported,
-            ),
-            channels: const CachedValue(support: DomainSupport.unsupported),
-            draft: const [],
-          ),
-          onEvent: (_) {},
-          onChannel: () {},
-          onTimezone: () {},
-          onCredentialPolicy: () {},
-          onTelemetry: () {},
-          onShowOperation: () => opened = true,
-          onRefresh: () {},
+      state: ServerSettingsApplying(
+        policy: const CachedValue(support: DomainSupport.unsupported),
+        telemetry: const CachedValue(support: DomainSupport.unsupported),
+        settings: CachedValue(
+          data: aSystemSettings(),
+          support: DomainSupport.supported,
         ),
+        channels: const CachedValue(support: DomainSupport.unsupported),
+        draft: const [],
       ),
     );
     expect(find.byType(TextButton), findsNothing);
     await tester.tap(find.byType(StatusCard).first);
-    expect(opened, isTrue);
+    await tester.pumpAndSettle();
+    expect(find.byType(JobsContent), findsOneWidget);
   });
 
   testWidgets('failed initial settings do not pretend switches are off', (
     final tester,
   ) async {
-    var opened = false;
+    final router = _Router();
     var refreshed = false;
-    await pumpForTest(
+    await _pumpSettings(
       tester,
-      SingleChildScrollView(
-        child: ServerSettingsView(
-          state: ServerSettingsReady(
-            policy: const CachedValue(support: DomainSupport.unsupported),
-            telemetry: const CachedValue(support: DomainSupport.unsupported),
-            settings: CachedValue(
-              support: DomainSupport.supported,
-              lastError: StateError('offline'),
-            ),
-            channels: CachedValue(
-              support: DomainSupport.supported,
-              data: anUpdateChannels(),
-            ),
-            draft: const [],
-          ),
-          onEvent: (_) {},
-          onChannel: () => opened = true,
-          onTimezone: () {},
-          onCredentialPolicy: () {},
-          onTelemetry: () {},
-          onShowOperation: () {},
-          onRefresh: () => refreshed = true,
+      state: ServerSettingsReady(
+        policy: const CachedValue(support: DomainSupport.unsupported),
+        telemetry: const CachedValue(support: DomainSupport.unsupported),
+        settings: CachedValue(
+          support: DomainSupport.supported,
+          lastError: StateError('offline'),
         ),
+        channels: CachedValue(
+          support: DomainSupport.supported,
+          data: anUpdateChannels(),
+        ),
+        draft: const [],
       ),
+      onRefresh: () => refreshed = true,
+      router: router,
     );
     expect(find.byType(SwitchListTile), findsNothing);
     expect(find.text('Loading...'), findsNothing);
     await tester.tap(find.text('Could not load server settings'));
     expect(refreshed, isTrue);
     await tester.tap(find.widgetWithText(ListTile, 'Update channel'));
-    expect(opened, isTrue);
+    expect(router.pushed, [const SelectUpdateChannelRoute()]);
   });
 
   testWidgets(
@@ -304,8 +295,8 @@ void main() {
         ),
       );
       final toggle = find.byType(SwitchListTile).first;
-      expect(tester.getSize(find.byType(ServerSettingsView)).width, 624);
-      expect(tester.getCenter(find.byType(ServerSettingsView)).dx, 640);
+      expect(tester.getSize(toggle).width, 624);
+      expect(tester.getCenter(toggle).dx, 640);
       expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
       await tester.tap(toggle);
       await tester.pump();

@@ -7,7 +7,7 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.da
 import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart';
 import 'package:selfprivacy/logic/connection/server_connection.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
-import 'package:selfprivacy/ui/pages/server/telemetry.dart';
+import 'package:selfprivacy/ui/pages/server/settings/telemetry/telemetry.dart';
 
 import '../../../helpers/fixtures/telemetry_fixtures.dart';
 import '../../../helpers/widget_harness.dart';

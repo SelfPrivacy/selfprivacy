@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart';
 import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/models/credential_policy.dart';
+import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:selfprivacy/ui/molecules/cards/status_card.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
-import 'package:selfprivacy/ui/organisms/credential_policy_selection.dart';
+import 'package:selfprivacy/ui/pages/server/settings/credential_policy/credential_policy.dart';
 
+import '../../helpers/settings_page_scope.dart';
 import '../../helpers/widget_harness.dart';
 
 void main() {
@@ -22,30 +25,43 @@ void main() {
     final WidgetTester tester, {
     final CredentialPolicy? current = CredentialPolicy.any,
     final CredentialPolicy? pending,
-    final bool enabled = true,
     final bool applying = false,
     final Freshness freshness = Freshness.fresh,
     final Object? error,
     final bool refreshing = false,
   }) => pumpForTest(
     tester,
-    SingleChildScrollView(
-      child: CredentialPolicySelection(
-        snapshot: CachedValue(
+    SettingsPageScope(
+      state: (applying ? ServerSettingsApplying.new : ServerSettingsReady.new)(
+        settings: const CachedValue(),
+        channels: const CachedValue(),
+        policy: CachedValue(
           data: current,
           support: DomainSupport.supported,
           freshness: freshness,
           lastError: error,
           isRefreshing: refreshing,
         ),
-        pendingPolicy: pending,
-        enabled: enabled,
-        applying: applying,
-        onAdd: submitted.add,
-        onRefresh: () => refreshes++,
+        draft: [
+          if (pending != null) ChangeCredentialPolicyJob(policy: pending),
+        ],
       ),
+      onEvent: (final event) =>
+          submitted.add((event as CredentialPolicySelected).policy),
+      onRefresh: () => refreshes++,
+      child: const CredentialPolicyPage(),
     ),
   );
+
+  Future<void> tapChoiceOrAction(
+    final WidgetTester tester,
+    final String label,
+  ) async {
+    final target = find.text(label);
+    await Scrollable.ensureVisible(tester.element(target), alignment: 0.5);
+    await tester.pumpAndSettle();
+    await tester.tap(target);
+  }
 
   testWidgets('creating a job queues the choice without confirmation', (
     final tester,
@@ -55,12 +71,11 @@ void main() {
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
       isNull,
     );
-    await tester.tap(find.text('Multi-factor authentication'));
+    await tapChoiceOrAction(tester, 'Multi-factor authentication');
     await tester.pump();
     expect(submitted, isEmpty);
     expect(find.text('Not applied'), findsNothing);
-    await tester.ensureVisible(find.text('Queue change'));
-    await tester.tap(find.text('Queue change'));
+    await tapChoiceOrAction(tester, 'Queue change');
     await tester.pumpAndSettle();
     expect(submitted, [CredentialPolicy.mfa]);
     expect(find.byType(AlertDialog), findsNothing);
@@ -93,10 +108,10 @@ void main() {
           .isSelected,
       isTrue,
     );
-    await tester.tap(find.text('Multi-factor authentication'));
+    await tapChoiceOrAction(tester, 'Multi-factor authentication');
     await tester.pump();
     expect(find.text('Attested passkey'), findsOneWidget);
-    await tester.tap(find.text('Attested passkey'));
+    await tapChoiceOrAction(tester, 'Attested passkey');
     await tester.pump();
     expect(
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
@@ -128,10 +143,9 @@ void main() {
       current: CredentialPolicy.attestedPasskey,
       pending: CredentialPolicy.mfa,
     );
-    await tester.tap(find.text('Attested passkey'));
+    await tapChoiceOrAction(tester, 'Attested passkey');
     await tester.pump();
-    await tester.ensureVisible(find.text('Update queued change'));
-    await tester.tap(find.text('Update queued change'));
+    await tapChoiceOrAction(tester, 'Update queued change');
     await tester.pumpAndSettle();
     expect(submitted, [CredentialPolicy.attestedPasskey]);
     expect(find.byType(AlertDialog), findsNothing);
@@ -175,10 +189,10 @@ void main() {
   ) async {
     await show(tester, freshness: Freshness.stale);
     await tester.tap(find.text('Showing cached data'));
-    expect(refreshes, 1);
+    expect(refreshes, 2);
     await show(tester, current: null, error: StateError('offline'));
     await tester.tap(find.text('Could not load the credential policy'));
-    expect(refreshes, 2);
+    expect(refreshes, 3);
     await show(
       tester,
       current: null,
@@ -186,14 +200,14 @@ void main() {
       refreshing: true,
     );
     await tester.tap(find.text('Could not load the credential policy'));
-    expect(refreshes, 2);
+    expect(refreshes, 3);
     expect(find.byIcon(Icons.chevron_right), findsNothing);
   });
 
   testWidgets('applying keeps the choices visible but disables selection', (
     final tester,
   ) async {
-    await show(tester, enabled: false, applying: true);
+    await show(tester, applying: true);
     expect(find.byType(StatusCard), findsOneWidget);
     expect(find.byType(RadioSelectionCard), findsNWidgets(3));
     expect(
@@ -202,7 +216,7 @@ void main() {
           .every((final card) => card.onTap == null),
       true,
     );
-    await tester.tap(find.text('Multi-factor authentication'));
+    await tapChoiceOrAction(tester, 'Multi-factor authentication');
     await tester.pump();
     expect(submitted, isEmpty);
   });
@@ -211,9 +225,9 @@ void main() {
     final tester,
   ) async {
     await show(tester);
-    await tester.tap(find.text('Multi-factor authentication'));
+    await tapChoiceOrAction(tester, 'Multi-factor authentication');
     await tester.pump();
-    await show(tester, enabled: false, applying: true);
+    await show(tester, applying: true);
     expect(
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
       isNull,

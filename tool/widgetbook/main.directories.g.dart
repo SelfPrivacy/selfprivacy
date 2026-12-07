@@ -80,8 +80,6 @@ import 'use_cases/forms/server_provider_form_view.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_forms_server_provider_form_view;
 import 'use_cases/forms/ssh_key_form_view.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_forms_ssh_key_form_view;
-import 'use_cases/forms/telemetry_form_view.dart'
-    as _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view;
 import 'use_cases/forms/user_form_view.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_forms_user_form_view;
 import 'use_cases/layouts/brand_hero_screen.dart'
@@ -180,8 +178,6 @@ import 'use_cases/organisms/charts/server_memory_chart.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_charts_server_memory_chart;
 import 'use_cases/organisms/charts/server_swap_chart.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_charts_server_swap_chart;
-import 'use_cases/organisms/credential_policy_selection.dart'
-    as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection;
 import 'use_cases/organisms/displays/key_display.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_displays_key_display;
 import 'use_cases/organisms/drawers/progress_drawer.dart'
@@ -208,8 +204,6 @@ import 'use_cases/organisms/modals/new_ssh_key_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_new_ssh_key_modal;
 import 'use_cases/organisms/modals/qr_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_qr_modal;
-import 'use_cases/organisms/server_settings_view.dart'
-    as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view;
 import 'use_cases/organisms/storage_list_items/consumption_list_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_storage_list_items_consumption_list_item;
 import 'use_cases/organisms/storage_list_items/server_storage_list_item.dart'
@@ -218,8 +212,14 @@ import 'use_cases/organisms/storage_list_items/service_consumption_title.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_storage_list_items_service_consumption_title;
 import 'use_cases/organisms/storage_list_items/service_migration_list_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_storage_list_items_service_migration_list_item;
-import 'use_cases/organisms/update_channel_selection.dart'
-    as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection;
+import 'use_cases/pages/credential_policy.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy;
+import 'use_cases/pages/select_update_channel.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel;
+import 'use_cases/pages/server_settings.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings;
+import 'use_cases/pages/telemetry_page.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page;
 
 final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookCategory(
@@ -1113,95 +1113,6 @@ final directories = <_widgetbook.WidgetbookNode>[
             builder:
                 _asset_selfprivacy_tool_widgetbook_use_cases_forms_ssh_key_form_view
                     .sshKeyFormViewValid,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'TelemetryFormView',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Applying',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryApplying,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Disabled',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryDisabled,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Enabled',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryEnabled,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Error',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryError,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Header removal',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryHeaderRemoval,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Header replacement',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryHeaderreplacement,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Invalid endpoint',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryInvalidEndpoint,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Loading',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryLoading,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Memory tracing',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryMemoryTracing,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'No headers',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryNoHeaders,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Queued',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryQueued,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Stale',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryStale,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Unsupported',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryUnsupported,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Wide',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_forms_telemetry_form_view
-                    .telemetryWide,
           ),
         ],
       ),
@@ -2681,183 +2592,6 @@ final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookCategory(
     name: 'Organisms',
     children: [
-      _widgetbook.WidgetbookComponent(
-        name: 'CredentialPolicySelection',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Applying',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyApplying,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Attested passkey',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyAttested,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Current',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyCurrent,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Error',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyError,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Loading',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyLoading,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Queued',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyQueued,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Stale',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyStale,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Unknown',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyUnknown,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Unsupported',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyUnsupported,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Wide',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_credential_policy_selection
-                    .policyWide,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'ServerSettingsView',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Applying',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsApplying,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Auto upgrade off',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsAutoUpgradeOff,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Current',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsCurrent,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Loading',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsLoading,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Modified',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsModified,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Partial',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsPartial,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Stale',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsStale,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Unsupported',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsUnsupported,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Wide',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_server_settings_view
-                    .settingsWide,
-          ),
-        ],
-      ),
-      _widgetbook.WidgetbookComponent(
-        name: 'UpdateChannelSelection',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Applying',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelApplying,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Current',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelCurrent,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Custom',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelCustom,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Empty',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelEmpty,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Error',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelError,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Loading',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelLoading,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Queued',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelQueued,
-          ),
-          _widgetbook.WidgetbookUseCase(
-            name: 'Stale',
-            builder:
-                _asset_selfprivacy_tool_widgetbook_use_cases_organisms_update_channel_selection
-                    .updateChannelStale,
-          ),
-        ],
-      ),
       _widgetbook.WidgetbookFolder(
         name: 'charts',
         children: [
@@ -3436,6 +3170,277 @@ final directories = <_widgetbook.WidgetbookNode>[
                         .serviceMigrationListItemSystemDisk,
               ),
             ],
+          ),
+        ],
+      ),
+    ],
+  ),
+  _widgetbook.WidgetbookCategory(
+    name: 'Pages',
+    children: [
+      _widgetbook.WidgetbookComponent(
+        name: 'CredentialPolicyPage',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Applying',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyApplying,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Attested passkey',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyAttested,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Current',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyCurrent,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Error',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyError,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Loading',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyLoading,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Queued',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyQueued,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Stale',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyStale,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Unknown',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyUnknown,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Unsupported',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyUnsupported,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Wide',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_credential_policy
+                    .policyWide,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'SelectUpdateChannelPage',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Applying',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelApplying,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Current',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelCurrent,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Custom',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelCustom,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Empty',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelEmpty,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Error',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelError,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Loading',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelLoading,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Queued',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelQueued,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Stale',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_select_update_channel
+                    .updateChannelStale,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'ServerSettingsPage',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Applying',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsApplying,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Auto upgrade off',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsAutoUpgradeOff,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Current',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsCurrent,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Loading',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsLoading,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Modified',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsModified,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Partial',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsPartial,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Stale',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsStale,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Unsupported',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsUnsupported,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Wide',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_server_settings
+                    .settingsWide,
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookComponent(
+        name: 'TelemetryPage',
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Applying',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryApplying,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Disabled',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryDisabled,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Enabled',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryEnabled,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Error',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryError,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Header removal',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryHeaderRemoval,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Header replacement',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryHeaderreplacement,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Invalid endpoint',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryInvalidEndpoint,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Loading',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryLoading,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Memory tracing',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryMemoryTracing,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'No headers',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryNoHeaders,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Queued',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryQueued,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Stale',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryStale,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Unsupported',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryUnsupported,
+          ),
+          _widgetbook.WidgetbookUseCase(
+            name: 'Wide',
+            builder:
+                _asset_selfprivacy_tool_widgetbook_use_cases_pages_telemetry_page
+                    .telemetryWide,
           ),
         ],
       ),

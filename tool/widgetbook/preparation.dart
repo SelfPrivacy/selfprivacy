@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/ui/forms/ssh_key_form_view.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'fixtures.dart';
@@ -14,6 +15,9 @@ enum PreviewAction {
   inplaceRestore,
   deselectBackups,
   copyKey,
+  invalidTelemetryEndpoint,
+  replaceTelemetryHeader,
+  removeTelemetryHeader,
 }
 
 class PreparedPreview extends StatefulWidget {
@@ -57,6 +61,22 @@ class _PreparedPreviewState extends State<PreparedPreview> {
         widgets<ListTile>().first.onTap!();
       case PreviewAction.invalidInput:
         widgets<TextField>().first.controller!.text = 'invalid name!';
+      case PreviewAction.invalidTelemetryEndpoint:
+        final form = widgets<ReactiveForm>().first.formGroup;
+        form.control('endpoint').value = 'http://collector.example.org:4317';
+        form.markAsDirty();
+      case PreviewAction.replaceTelemetryHeader:
+        final form = widgets<ReactiveForm>().first.formGroup;
+        form.control('headers.0.value').value = 'preview-only-secret';
+        form.markAsDirty();
+      case PreviewAction.removeTelemetryHeader:
+        widgets<IconButton>()
+            .firstWhere(
+              (final button) =>
+                  button.icon is Icon &&
+                  (button.icon as Icon).icon == Icons.delete_outline,
+            )
+            .onPressed!();
       case PreviewAction.validKey:
       case PreviewAction.invalidKey:
         final form = widgets<SshKeyFormView>().first.sshKeyForm.form;

@@ -62,10 +62,14 @@ void main() {
     final components = descendants(
       directories,
     ).whereType<WidgetbookComponent>().toList();
-    expect(components.map((final c) => c.name).toSet(), expected);
+    final pageExamples = descendants(
+      directories.where((final node) => node.name == 'Pages').toList(),
+    ).whereType<WidgetbookComponent>();
+    final shared = components.where((final c) => !pageExamples.contains(c));
+    expect(shared.map((final c) => c.name).toSet(), expected);
     expect(
+      components.map((final c) => c.name).toSet().length,
       components.length,
-      expected.length,
       reason: 'No duplicate component registrations',
     );
     for (final component in components) {

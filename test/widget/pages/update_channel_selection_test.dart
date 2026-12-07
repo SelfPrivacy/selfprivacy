@@ -1,19 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart';
 import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
+import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
-import 'package:selfprivacy/ui/organisms/update_channel_selection.dart';
-import 'package:selfprivacy/ui/pages/server/select_update_channel.dart';
+import 'package:selfprivacy/ui/pages/server/settings/update_channel/select_update_channel.dart';
 
 import '../../helpers/fixtures/update_channels_fixtures.dart';
+import '../../helpers/settings_page_scope.dart';
 import '../../helpers/widget_harness.dart';
-
-class _SettingsBloc extends Mock implements ServerSettingsBloc {}
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
@@ -35,17 +32,28 @@ void main() {
     final String? pendingChannelId,
   }) => pumpForTest(
     tester,
-    UpdateChannelSelection(
-      pendingChannelId: pendingChannelId,
-      snapshot: CachedValue(
-        data: data,
-        support: DomainSupport.supported,
-        freshness: freshness,
-        lastError: error,
-        isRefreshing: refreshing,
+    SettingsPageScope(
+      state: ServerSettingsReady(
+        settings: const CachedValue(),
+        channels: CachedValue(
+          data: data,
+          support: DomainSupport.supported,
+          freshness: freshness,
+          lastError: error,
+          isRefreshing: refreshing,
+        ),
+        draft: [
+          if (pendingChannelId != null)
+            ChangeUpdateChannelJob(
+              channelId: pendingChannelId,
+              channelName: pendingChannelId,
+            ),
+        ],
       ),
-      onAdd: submitted.add,
+      onEvent: (final event) =>
+          submitted.add((event as UpdateChannelSelected).channel),
       onRefresh: () => refreshes++,
+      child: const SelectUpdateChannelPage(),
     ),
   );
 
@@ -56,10 +64,10 @@ void main() {
     expect(find.text('Tap here to try again.'), findsOneWidget);
     expect(find.byIcon(Icons.chevron_right), findsNothing);
     await tester.tap(find.text('Could not load update channels.'));
-    expect(refreshes, 1);
+    expect(refreshes, 2);
     await show(tester, error: StateError('offline'), refreshing: true);
     await tester.tap(find.text('Could not load update channels.'));
-    expect(refreshes, 1);
+    expect(refreshes, 2);
     expect(find.text('Trying again…'), findsOneWidget);
   });
 
@@ -101,7 +109,7 @@ void main() {
     await show(tester, data: channels, freshness: Freshness.stale);
     expect(find.byIcon(Icons.chevron_right), findsNothing);
     await tester.tap(find.text('Showing cached data'));
-    expect(refreshes, 1);
+    expect(refreshes, 2);
     await show(
       tester,
       data: channels,
@@ -109,7 +117,7 @@ void main() {
       refreshing: true,
     );
     await tester.tap(find.text('Showing cached data'));
-    expect(refreshes, 1);
+    expect(refreshes, 2);
     expect(find.text('Stable channel'), findsOneWidget);
   });
 
@@ -237,9 +245,13 @@ void main() {
       ),
       error: StateError('offline'),
     );
-    await tester.tap(find.text('Test channel'));
+    final choice = find.text('Test channel');
+    await tester.ensureVisible(choice);
+    await tester.tap(choice);
     await tester.pump();
-    await tester.tap(find.text('Queue change'));
+    final action = find.text('Queue change');
+    await tester.ensureVisible(action);
+    await tester.tap(action);
     await tester.pump();
     expect(submitted.single.id, 'test-channel');
   });
@@ -325,30 +337,11 @@ void main() {
     testWidgets('pull refresh works with short content: failed=$failed', (
       final tester,
     ) async {
-      var refreshes = 0;
-      final bloc = _SettingsBloc();
-      final state = ServerSettingsReady(
-        settings: const CachedValue(),
-        channels: CachedValue(
-          data: failed ? null : channels,
-          support: DomainSupport.supported,
-          lastError: failed ? StateError('offline') : null,
-        ),
-        draft: const [],
-      );
-      when(() => bloc.state).thenReturn(state);
-      when(() => bloc.stream).thenAnswer((_) => const Stream.empty());
-      when(bloc.refresh).thenAnswer((_) async {
-        refreshes++;
-      });
-      await pumpForTest(
+      await show(
         tester,
-        BlocProvider<ServerSettingsBloc>.value(
-          value: bloc,
-          child: const SelectUpdateChannelPage(),
-        ),
+        data: failed ? null : channels,
+        error: failed ? StateError('offline') : null,
       );
-      await tester.pumpAndSettle();
       expect(refreshes, 1);
       await tester.drag(find.byType(CustomScrollView), const Offset(0, 350));
       await tester.pumpAndSettle();

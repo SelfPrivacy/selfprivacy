@@ -46,10 +46,10 @@ class HetznerPublicNetInfo {
 @JsonSerializable()
 class HetznerIp4 {
   HetznerIp4({
-    this.id,
     required this.ip,
     required this.blocked,
     required this.reverseDns,
+    this.id,
   });
   final bool blocked;
   @JsonKey(name: 'dns_ptr')

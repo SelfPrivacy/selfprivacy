@@ -6,6 +6,8 @@ import 'package:selfprivacy/logic/bloc/outdated_server_checker/outdated_server_c
 import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 
 void main() {
+  final minimumVersion =
+      (VersionConstraint.parse(requiredServerVersion) as VersionRange).min!;
   late StreamController<CachedValue<Version>?> source;
   late OutdatedServerCheckerBloc bloc;
 
@@ -19,22 +21,23 @@ void main() {
   });
 
   test('checks the observed version against the required version', () async {
-    source.add(CachedValue(data: Version(3, 8, 3)));
+    final earlierVersion = minimumVersion.firstPreRelease;
+    source.add(CachedValue(data: earlierVersion));
     await pumpEventQueue();
-    expect(bloc.state, OutdatedServerCheckerOutdated(Version(3, 8, 3)));
-    source.add(CachedValue(data: Version(3, 9, 0)));
+    expect(bloc.state, OutdatedServerCheckerOutdated(earlierVersion));
+    source.add(CachedValue(data: minimumVersion));
     await pumpEventQueue();
-    expect(bloc.state, OutdatedServerCheckerUpToDate(Version(3, 9, 0)));
+    expect(bloc.state, OutdatedServerCheckerUpToDate(minimumVersion));
   });
 
   test(
     'a retained version survives refresh failure, but not removal',
     () async {
       source.add(
-        CachedValue(data: Version(3, 9, 0), lastError: StateError('offline')),
+        CachedValue(data: minimumVersion, lastError: StateError('offline')),
       );
       await pumpEventQueue();
-      expect(bloc.state, isA<OutdatedServerCheckerUpToDate>());
+      expect(bloc.state, OutdatedServerCheckerUpToDate(minimumVersion));
       source.add(null);
       await pumpEventQueue();
       expect(bloc.state, isA<OutdatedServerCheckerInitial>());

@@ -154,6 +154,43 @@ void main() {
     );
   });
 
+  testWidgets('only removes the selected backup credential on confirmation', (
+    final tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final credential = aBackupsCredential();
+    when(() => tokensBloc.state).thenReturn(
+      TokensChecked(
+        serverProviderCredentials: const [],
+        dnsProviderCredentials: const [],
+        backupsCredentials: [
+          TokenStatusWrapper(data: credential, status: TokenStatus.valid),
+        ],
+      ),
+    );
+    await pumpPage(tester, const TokensPage());
+
+    final row = find.text('backblaze (key-id)');
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+    await tester.pumpAndSettle();
+
+    verifyNever(() => tokensBloc.add(any()));
+    expect(find.byType(AlertDialog), findsNothing);
+
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Remove'));
+    await tester.pumpAndSettle();
+
+    verify(
+      () => tokensBloc.add(RemoveBackupsProviderCredential(credential)),
+    ).called(1);
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
   for (final scenario in const [
     (name: 'empty token', token: '', tokenId: null, prefix: '********'),
     (name: 'short token', token: '1234567', tokenId: null, prefix: '********'),

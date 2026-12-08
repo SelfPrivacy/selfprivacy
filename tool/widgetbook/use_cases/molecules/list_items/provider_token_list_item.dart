@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
+import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
+import 'package:selfprivacy/ui/molecules/list_items/provider_token_list_item.dart';
+import 'package:widgetbook_annotation/widgetbook_annotation.dart';
+
+import '../../../catalog_case.dart';
+import '../../../fixtures.dart';
+
+@UseCase(
+  name: 'Hosting with one server',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget hostingTokenWithOneServer(final BuildContext context) => _preview(
+  'Hosting with one server',
+  ProviderTokenListItem(
+    providerName: 'Hetzner Cloud',
+    maskedTokenId: 'demo-id...',
+    status: TokenStatus.valid,
+    associatedServers: [demoServer().domain.domainName],
+  ),
+);
+
+@UseCase(
+  name: 'Hosting check in progress',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget hostingTokenCheckInProgress(final BuildContext context) => _preview(
+  'Hosting check in progress',
+  const ProviderTokenListItem(
+    providerName: 'Hetzner Cloud',
+    maskedTokenId: 'demo-id...',
+    status: TokenStatus.loading,
+  ),
+);
+
+@UseCase(
+  name: 'DNS without access to linked servers',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget dnsTokenWithoutAccess(final BuildContext context) => _preview(
+  'DNS without access to linked servers',
+  const ProviderTokenListItem(
+    providerName: 'Cloudflare',
+    maskedTokenId: 'demo-id...',
+    status: TokenStatus.noAccess,
+    associatedServers: ['cloud.example.org', 'mail.example.net'],
+  ),
+);
+
+@UseCase(
+  name: 'Invalid DNS key with short identifier',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget invalidShortDnsToken(final BuildContext context) => _preview(
+  'Invalid DNS key with short identifier',
+  const ProviderTokenListItem(
+    providerName: 'Cloudflare',
+    maskedTokenId: '********...',
+    status: TokenStatus.invalid,
+  ),
+);
+
+@UseCase(
+  name: 'Valid backup key',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget validBackupToken(final BuildContext context) =>
+    _backupTokenPreview('Valid backup key', TokenStatus.valid);
+
+@UseCase(
+  name: 'Invalid backup key',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget invalidBackupToken(final BuildContext context) =>
+    _backupTokenPreview('Invalid backup key', TokenStatus.invalid);
+
+@UseCase(
+  name: 'Backup key check in progress',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget backupTokenCheckInProgress(final BuildContext context) =>
+    _backupTokenPreview('Backup key check in progress', TokenStatus.loading);
+
+CatalogCase _backupTokenPreview(
+  final String variant,
+  final TokenStatus status,
+) => _preview(
+  variant,
+  ProviderTokenListItem(
+    providerName: 'backblaze',
+    maskedTokenId: 'demo-key-id',
+    status: status,
+    onTap: () => catalogActions.record('Selected backup key'),
+  ),
+);
+
+CatalogCase _preview(final String variant, final ProviderTokenListItem row) =>
+    CatalogCase(
+      key: ValueKey('ProviderTokenListItem/$variant'),
+      id: 'ProviderTokenListItem/$variant',
+      variant: variant,
+      height: 180,
+      builder:
+          (final context, final fixtures, final controller, final update) =>
+              FilledCard(child: row),
+    );

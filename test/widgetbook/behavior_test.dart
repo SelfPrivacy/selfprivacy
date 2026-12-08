@@ -18,6 +18,7 @@ import '../../tool/widgetbook/main.dart';
 import '../../tool/widgetbook/platform.dart';
 import '../../tool/widgetbook/use_cases/molecules/config_item_fields/basic_bool_config_item.dart';
 import '../../tool/widgetbook/use_cases/organisms/modals/backups/snapshot_modal.dart';
+import '../../tool/widgetbook/use_cases/organisms/modals/tokens/remove_backup_token_dialog.dart';
 
 class _Context extends Mock implements BuildContext {}
 
@@ -230,6 +231,30 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     },
   );
+  testWidgets('backup token dialog only confirms removal on Remove', (
+    final tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await pumpCase(
+      tester,
+      removeBackupTokenConfirmation(_Context()) as CatalogCase,
+    );
+
+    await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
+    await tester.pumpAndSettle();
+    expect(catalogActions.value, ['Cancelled']);
+    expect(find.byType(AlertDialog), findsNothing);
+
+    await tester.tap(find.text('Open preview'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Remove'));
+    await tester.pumpAndSettle();
+    expect(catalogActions.value, ['Cancelled', 'Confirmed']);
+    expect(find.byType(AlertDialog), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   for (final locale in [
     const Locale('en'),
     const Locale('ru'),

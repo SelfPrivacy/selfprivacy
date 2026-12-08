@@ -156,6 +156,8 @@ import 'use_cases/molecules/list_items/dns_record_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_dns_record_item;
 import 'use_cases/molecules/list_items/more_menu_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_more_menu_item;
+import 'use_cases/molecules/list_items/provider_token_list_item.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item;
 import 'use_cases/molecules/list_items/snapshot_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_snapshot_item;
 import 'use_cases/molecules/list_items/token_renewal_subtitle.dart'
@@ -204,6 +206,8 @@ import 'use_cases/organisms/modals/new_ssh_key_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_new_ssh_key_modal;
 import 'use_cases/organisms/modals/qr_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_qr_modal;
+import 'use_cases/organisms/modals/tokens/remove_backup_token_dialog.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_tokens_remove_backup_token_dialog;
 import 'use_cases/organisms/storage_list_items/consumption_list_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_storage_list_items_consumption_list_item;
 import 'use_cases/organisms/storage_list_items/server_storage_list_item.dart'
@@ -2471,6 +2475,53 @@ final directories = <_widgetbook.WidgetbookNode>[
             ],
           ),
           _widgetbook.WidgetbookComponent(
+            name: 'ProviderTokenListItem',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Backup key check in progress',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .backupTokenCheckInProgress,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'DNS without access to linked servers',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .dnsTokenWithoutAccess,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Hosting check in progress',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .hostingTokenCheckInProgress,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Hosting with one server',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .hostingTokenWithOneServer,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Invalid DNS key with short identifier',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .invalidShortDnsToken,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Invalid backup key',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .invalidBackupToken,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Valid backup key',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .validBackupToken,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
             name: 'SnapshotItem',
             useCases: [
               _widgetbook.WidgetbookUseCase(
@@ -3075,6 +3126,22 @@ final directories = <_widgetbook.WidgetbookNode>[
                     builder:
                         _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_backups_snapshot_modal
                             .snapshotModalMissingService,
+                  ),
+                ],
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookFolder(
+            name: 'tokens',
+            children: [
+              _widgetbook.WidgetbookComponent(
+                name: 'RemoveBackupTokenDialog',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Confirmation',
+                    builder:
+                        _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_tokens_remove_backup_token_dialog
+                            .removeBackupTokenConfirmation,
                   ),
                 ],
               ),

@@ -1,18 +1,15 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/cubit/support_system/support_system_cubit.dart';
 import 'package:selfprivacy/logic/forms/checks/server_provider_credential_check.dart';
 import 'package:selfprivacy/logic/forms/server_provider_form.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
-import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/atoms/buttons/outlined_button.dart';
-import 'package:selfprivacy/ui/atoms/cards/outlined_card.dart';
 import 'package:selfprivacy/ui/forms/server_provider_form_view.dart';
 import 'package:selfprivacy/ui/layouts/responsive_layout_with_infobox.dart';
+import 'package:selfprivacy/ui/molecules/cards/provider_selection_card.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
-import 'package:selfprivacy/utils/launch_url.dart';
 
 class ServerProviderPicker extends StatefulWidget {
   const ServerProviderPicker({
@@ -181,177 +178,17 @@ class ProviderSelectionPage extends StatelessWidget {
       ),
       primaryColumn: Column(
         children: [
-          OutlinedCard(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(40),
-                          color: const Color(0xFFD50C2D),
-                        ),
-                        child: SvgPicture.asset(
-                          'assets/images/logos/hetzner.svg',
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Text(
-                        'Hetzner Cloud',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.select_provider_countries_title'),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  Text(
-                    context.tr(
-                      'initializing.select_provider_countries_text_hetzner',
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.select_provider_price_title'),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  Text(
-                    context.tr(
-                      'initializing.select_provider_price_text_hetzner',
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.select_provider_payment_title'),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  Text(
-                    context.tr(
-                      'initializing.select_provider_payment_text_hetzner',
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.select_provider_email_notice'),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  BrandButton.filled(
-                    child: Text(context.tr('basis.select')),
-                    onPressed: () async {
-                      await serverInstallationCubit.setServerProviderType(
-                        ServerProviderType.hetzner,
-                      );
-                      callback(ServerProviderType.hetzner);
-                    },
-                  ),
-                  // Outlined button that will open website
-                  BrandOutlinedButton(
-                    onPressed: () => launchURL('https://www.hetzner.com/cloud'),
-                    title: context.tr(
-                      'initializing.select_provider_site_button',
-                    ),
-                  ),
-                ],
-              ),
+          for (final (index, provider)
+              in ProviderSelectionCard.hostingProviders.indexed) ...[
+            if (index != 0) const SizedBox(height: 16),
+            ProviderSelectionCard.hosting(
+              provider: provider,
+              onSelect: () async {
+                await serverInstallationCubit.setServerProviderType(provider);
+                callback(provider);
+              },
             ),
-          ),
-          const SizedBox(height: 16),
-          OutlinedCard(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(40),
-                          color: const Color(0xFF0080FF),
-                        ),
-                        child: SvgPicture.asset(
-                          'assets/images/logos/digital_ocean.svg',
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      Text(
-                        'Digital Ocean',
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.select_provider_countries_title'),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  Text(
-                    context.tr(
-                      'initializing.select_provider_countries_text_do',
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.select_provider_price_title'),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  Text(
-                    context.tr('initializing.select_provider_price_text_do'),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.select_provider_payment_title'),
-                    style: Theme.of(context).textTheme.bodyLarge,
-                  ),
-                  Text(
-                    context.tr('initializing.select_provider_payment_text_do'),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr(
-                      'initializing.server_provider_email_unavailable',
-                    ),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: 16),
-                  BrandButton.filled(
-                    child: Text(context.tr('basis.select')),
-                    onPressed: () async {
-                      await serverInstallationCubit.setServerProviderType(
-                        ServerProviderType.digitalOcean,
-                      );
-                      callback(ServerProviderType.digitalOcean);
-                    },
-                  ),
-                  // Outlined button that will open website
-                  BrandOutlinedButton(
-                    onPressed: () => launchURL('https://www.digitalocean.com'),
-                    title: context.tr(
-                      'initializing.select_provider_site_button',
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+          ],
         ],
       ),
       secondaryColumn: InfoBox(

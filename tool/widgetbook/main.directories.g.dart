@@ -32,6 +32,8 @@ import 'use_cases/atoms/icons/brand_icons.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_atoms_icons_brand_icons;
 import 'use_cases/atoms/icons/icon.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_atoms_icons_icon;
+import 'use_cases/atoms/icons/provider_logo.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_atoms_icons_provider_logo;
 import 'use_cases/atoms/list_tiles/backup_snapshot_tiles/snapshot_creation_reason_tile.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_atoms_list_tiles_backup_snapshot_tiles_snapshot_creation_reason_tile;
 import 'use_cases/atoms/list_tiles/backup_snapshot_tiles/snapshot_creation_time_tile.dart'
@@ -106,6 +108,8 @@ import 'use_cases/molecules/cards/not_ready_card.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_not_ready_card;
 import 'use_cases/molecules/cards/permissions_card.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_permissions_card;
+import 'use_cases/molecules/cards/provider_selection_card.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card;
 import 'use_cases/molecules/cards/providers_page_card.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_providers_page_card;
 import 'use_cases/molecules/cards/radio_selection_card.dart'
@@ -485,6 +489,23 @@ final directories = <_widgetbook.WidgetbookNode>[
                 builder:
                     _asset_selfprivacy_tool_widgetbook_use_cases_atoms_icons_icon
                         .iconRunning,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'ProviderLogo',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Picker logos',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_atoms_icons_provider_logo
+                        .providerLogoPicker,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Unknown provider',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_atoms_icons_provider_logo
+                        .providerLogoUnknown,
               ),
             ],
           ),
@@ -1697,6 +1718,53 @@ final directories = <_widgetbook.WidgetbookNode>[
                 builder:
                     _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_permissions_card
                         .permissionsCardServicePermissions,
+              ),
+            ],
+          ),
+          _widgetbook.WidgetbookComponent(
+            name: 'ProviderSelectionCard',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Backblaze',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card
+                        .providerSelectionCardBackblaze,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Cloudflare',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card
+                        .providerSelectionCardCloudflare,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Digital Ocean',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card
+                        .providerSelectionCardDigitalOcean,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Digital Ocean DNS',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card
+                        .providerSelectionCardDigitalOceanDns,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Hetzner Cloud',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card
+                        .providerSelectionCardHetzner,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'Porkbun',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card
+                        .providerSelectionCardPorkbun,
+              ),
+              _widgetbook.WidgetbookUseCase(
+                name: 'deSEC',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_cards_provider_selection_card
+                        .providerSelectionCardDesec,
               ),
             ],
           ),

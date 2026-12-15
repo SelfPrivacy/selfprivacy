@@ -27,19 +27,52 @@ class AboutApplicationRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [AddBackupsTokenPage]
-class AddBackupsTokenRoute extends PageRouteInfo<void> {
-  const AddBackupsTokenRoute({List<PageRouteInfo>? children})
-    : super(AddBackupsTokenRoute.name, initialChildren: children);
+/// [AddProviderTokenPage]
+class AddProviderTokenRoute extends PageRouteInfo<AddProviderTokenRouteArgs> {
+  AddProviderTokenRoute({
+    required ProviderCredentialKind kind,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AddProviderTokenRoute.name,
+         args: AddProviderTokenRouteArgs(kind: kind, key: key),
+         initialChildren: children,
+       );
 
-  static const String name = 'AddBackupsTokenRoute';
+  static const String name = 'AddProviderTokenRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AddBackupsTokenPage();
+      final args = data.argsAs<AddProviderTokenRouteArgs>();
+      return WrappedRoute(
+        child: AddProviderTokenPage(kind: args.kind, key: args.key),
+      );
     },
   );
+}
+
+class AddProviderTokenRouteArgs {
+  const AddProviderTokenRouteArgs({required this.kind, this.key});
+
+  final ProviderCredentialKind kind;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AddProviderTokenRouteArgs{kind: $kind, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AddProviderTokenRouteArgs) return false;
+    return kind == other.kind && key == other.key;
+  }
+
+  @override
+  int get hashCode => kind.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -62,7 +95,9 @@ class AddServerProviderTokenRoute
     name,
     builder: (data) {
       final args = data.argsAs<AddServerProviderTokenRouteArgs>();
-      return AddServerProviderTokenPage(server: args.server, key: args.key);
+      return WrappedRoute(
+        child: AddServerProviderTokenPage(server: args.server, key: args.key),
+      );
     },
   );
 }
@@ -454,6 +489,59 @@ class OnboardingRoute extends PageRouteInfo<void> {
       return const OnboardingPage();
     },
   );
+}
+
+/// generated route for
+/// [ProviderTokenDetailsPage]
+class ProviderTokenDetailsRoute
+    extends PageRouteInfo<ProviderTokenDetailsRouteArgs> {
+  ProviderTokenDetailsRoute({
+    required ProviderCredentialRef reference,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ProviderTokenDetailsRoute.name,
+         args: ProviderTokenDetailsRouteArgs(reference: reference, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'ProviderTokenDetailsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ProviderTokenDetailsRouteArgs>();
+      return WrappedRoute(
+        child: ProviderTokenDetailsPage(
+          reference: args.reference,
+          key: args.key,
+        ),
+      );
+    },
+  );
+}
+
+class ProviderTokenDetailsRouteArgs {
+  const ProviderTokenDetailsRouteArgs({required this.reference, this.key});
+
+  final ProviderCredentialRef reference;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ProviderTokenDetailsRouteArgs{reference: $reference, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ProviderTokenDetailsRouteArgs) return false;
+    return reference == other.reference && key == other.key;
+  }
+
+  @override
+  int get hashCode => reference.hashCode ^ key.hashCode;
 }
 
 /// generated route for

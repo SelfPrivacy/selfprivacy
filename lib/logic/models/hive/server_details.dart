@@ -1,5 +1,6 @@
 import 'package:hive_ce/hive.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/schema.graphql.dart';
+import 'package:selfprivacy/logic/models/provider_identity.dart';
 
 part 'server_details.g.dart';
 
@@ -118,7 +119,7 @@ class ServerProviderVolume {
 }
 
 @HiveType(typeId: 101)
-enum ServerProviderType {
+enum ServerProviderType implements ProviderIdentity {
   @HiveField(0)
   unknown,
   @HiveField(1)
@@ -138,6 +139,7 @@ enum ServerProviderType {
     }
   }
 
+  @override
   String get displayName => switch (this) {
     digitalOcean => 'Digital Ocean',
     hetzner => 'Hetzner Cloud',

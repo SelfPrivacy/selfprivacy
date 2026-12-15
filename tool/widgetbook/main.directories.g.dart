@@ -210,8 +210,8 @@ import 'use_cases/organisms/modals/new_ssh_key_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_new_ssh_key_modal;
 import 'use_cases/organisms/modals/qr_modal.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_qr_modal;
-import 'use_cases/organisms/modals/tokens/remove_backup_token_dialog.dart'
-    as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_tokens_remove_backup_token_dialog;
+import 'use_cases/organisms/modals/tokens/remove_provider_token_dialog.dart'
+    as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_tokens_remove_provider_token_dialog;
 import 'use_cases/organisms/storage_list_items/consumption_list_item.dart'
     as _asset_selfprivacy_tool_widgetbook_use_cases_organisms_storage_list_items_consumption_list_item;
 import 'use_cases/organisms/storage_list_items/server_storage_list_item.dart'
@@ -2552,6 +2552,12 @@ final directories = <_widgetbook.WidgetbookNode>[
                         .backupTokenCheckInProgress,
               ),
               _widgetbook.WidgetbookUseCase(
+                name: 'Backup key status unavailable',
+                builder:
+                    _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
+                        .backupTokenStatusUnavailable,
+              ),
+              _widgetbook.WidgetbookUseCase(
                 name: 'DNS without access to linked servers',
                 builder:
                     _asset_selfprivacy_tool_widgetbook_use_cases_molecules_list_items_provider_token_list_item
@@ -3203,13 +3209,13 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'tokens',
             children: [
               _widgetbook.WidgetbookComponent(
-                name: 'RemoveBackupTokenDialog',
+                name: 'RemoveProviderTokenDialog',
                 useCases: [
                   _widgetbook.WidgetbookUseCase(
                     name: 'Confirmation',
                     builder:
-                        _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_tokens_remove_backup_token_dialog
-                            .removeBackupTokenConfirmation,
+                        _asset_selfprivacy_tool_widgetbook_use_cases_organisms_modals_tokens_remove_provider_token_dialog
+                            .removeProviderTokenConfirmation,
                   ),
                 ],
               ),

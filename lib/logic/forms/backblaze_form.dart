@@ -8,7 +8,7 @@ import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart
 typedef BackblazeCredentials = ({String keyId, String applicationKey});
 
 class BackblazeForm {
-  BackblazeForm({required this.validateCredentials, required this.onSubmit}) {
+  BackblazeForm({required this.onSubmit, this.validateCredentials}) {
     _valueSubscription = form.valueChanges.listen((final _) {
       final failedCredentials = _failedCredentials;
       if (_credentialCheckState.value is CredentialCheckFailed &&
@@ -28,7 +28,7 @@ class BackblazeForm {
 
   final Future<CredentialValidationResult> Function(
     BackblazeCredentials credentials,
-  )
+  )?
   validateCredentials;
   final Future<void> Function(BackblazeCredentials credentials) onSubmit;
 
@@ -63,14 +63,18 @@ class BackblazeForm {
       applicationKey: form.control(applicationKeyControlName).value as String,
     );
 
+    final validate = validateCredentials;
+    if (validate == null) {
+      await onSubmit(credentials);
+      return;
+    }
+
     _credentialCheckState.value = const CredentialCheckRunning();
     _failedCredentials = null;
     form.markAsDisabled();
 
     try {
-      final result = await validateCredentials(
-        credentials,
-      ).timeout(validationTimeout);
+      final result = await validate(credentials).timeout(validationTimeout);
       if (_isDisposed) {
         return;
       }

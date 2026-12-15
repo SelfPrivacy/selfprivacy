@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:selfprivacy/logic/models/disk_status.dart';
 import 'package:selfprivacy/logic/models/hive/server.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/ui/pages/backups/backup_details.dart';
 import 'package:selfprivacy/ui/pages/backups/backups_list.dart';
@@ -16,8 +17,9 @@ import 'package:selfprivacy/ui/pages/more/app_settings/app_settings.dart';
 import 'package:selfprivacy/ui/pages/more/app_settings/developer_settings.dart';
 import 'package:selfprivacy/ui/pages/more/console/console_page.dart';
 import 'package:selfprivacy/ui/pages/more/more.dart';
-import 'package:selfprivacy/ui/pages/more/tokens/add_backups_token.dart';
+import 'package:selfprivacy/ui/pages/more/tokens/add_provider_token.dart';
 import 'package:selfprivacy/ui/pages/more/tokens/add_server_provider_token.dart';
+import 'package:selfprivacy/ui/pages/more/tokens/provider_token_details.dart';
 import 'package:selfprivacy/ui/pages/more/tokens/tokens_page.dart';
 import 'package:selfprivacy/ui/pages/onboarding/onboarding.dart';
 import 'package:selfprivacy/ui/pages/providers/providers.dart';
@@ -156,8 +158,9 @@ class RootRouter extends RootStackRouter {
         AutoRoute(page: AboutApplicationRoute.page),
         AutoRoute(page: DeveloperSettingsRoute.page),
         AutoRoute(page: TokensRoute.page),
+        AutoRoute(page: AddProviderTokenRoute.page),
+        AutoRoute(page: ProviderTokenDetailsRoute.page),
         AutoRoute(page: AddServerProviderTokenRoute.page),
-        AutoRoute(page: AddBackupsTokenRoute.page),
       ],
     ),
     AutoRoute(page: ConsoleRoute.page),
@@ -233,8 +236,10 @@ String getRouteTitle(final String routeName) {
       return 'resource_chart.memory';
     case 'AddServerProviderTokenRoute':
       return 'tokens.add_server_provider_token';
-    case 'AddBackupsTokenRoute':
-      return 'tokens.add_backups_token';
+    case 'AddProviderTokenRoute':
+      return 'tokens.add_token';
+    case 'ProviderTokenDetailsRoute':
+      return 'tokens.token_details';
     default:
       return routeName;
   }

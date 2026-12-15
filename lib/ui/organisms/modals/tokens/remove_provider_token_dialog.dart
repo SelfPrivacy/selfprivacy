@@ -1,15 +1,17 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-class RemoveBackupTokenDialog extends StatelessWidget {
-  const RemoveBackupTokenDialog({
+class RemoveProviderTokenDialog extends StatelessWidget {
+  const RemoveProviderTokenDialog({
     required this.providerName,
+    required this.maskedTokenId,
     required this.onCancel,
     required this.onConfirm,
     super.key,
   });
 
   final String providerName;
+  final String maskedTokenId;
   final VoidCallback onCancel;
   final VoidCallback onConfirm;
 
@@ -21,7 +23,7 @@ class RemoveBackupTokenDialog extends StatelessWidget {
         const Icon(Icons.link_off_outlined),
         const SizedBox(height: 16),
         Text(
-          context.tr('tokens.remove_backup_token_alert.title'),
+          context.tr('tokens.remove_token_confirmation'),
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
@@ -33,22 +35,19 @@ class RemoveBackupTokenDialog extends StatelessWidget {
       children: [
         Text(
           context.tr(
-            'tokens.remove_backup_token_alert.description',
-            args: [providerName],
+            'tokens.remove_token_description',
+            namedArgs: {'provider': providerName, 'tokenId': maskedTokenId},
           ),
           style: Theme.of(context).textTheme.bodyMedium,
         ),
       ],
     ),
     actions: [
-      TextButton(
-        onPressed: onCancel,
-        child: Text(context.tr('tokens.remove_backup_token_alert.no')),
-      ),
+      TextButton(onPressed: onCancel, child: Text(context.tr('basis.cancel'))),
       TextButton(
         onPressed: onConfirm,
         child: Text(
-          context.tr('tokens.remove_backup_token_alert.yes'),
+          context.tr('tokens.remove'),
           style: Theme.of(context).textTheme.labelLarge?.copyWith(
             color: Theme.of(context).colorScheme.error,
           ),

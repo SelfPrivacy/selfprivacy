@@ -31,6 +31,7 @@ import 'package:selfprivacy/logic/models/credential_policy.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/json/api_token.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
@@ -272,7 +273,7 @@ void main() {
             const DeveloperSettingsRoute(),
             const TokensRoute(),
             AddServerProviderTokenRoute(server: server),
-            const AddBackupsTokenRoute(),
+            AddProviderTokenRoute(kind: ProviderCredentialKind.backups),
             UserDetailsRoute(login: 'root'),
             const RecoveryKeyRoute(),
             const DevicesRoute(),

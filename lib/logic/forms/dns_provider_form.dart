@@ -18,8 +18,8 @@ typedef DnsProviderCredentials = ({
 class DnsProviderForm {
   DnsProviderForm({
     required this.providerType,
-    required this.validateCredential,
     required this.onSubmit,
+    this.validateCredential,
   }) {
     _valueSubscription = form.valueChanges.listen((final _) {
       final failedCredentials = _failedCredentials;
@@ -42,7 +42,7 @@ class DnsProviderForm {
   final DnsProviderType providerType;
   final Future<CredentialValidationResult> Function(
     DnsProviderCredential credential,
-  )
+  )?
   validateCredential;
   final Future<void> Function(DnsProviderCredential credential) onSubmit;
 
@@ -105,12 +105,18 @@ class DnsProviderForm {
 
     final credentials = _credentials;
     final submittedCredential = credential;
+    final validate = validateCredential;
+    if (validate == null) {
+      await onSubmit(submittedCredential);
+      return;
+    }
+
     _credentialCheckState.value = const CredentialCheckRunning();
     _failedCredentials = null;
     form.markAsDisabled();
 
     try {
-      final result = await validateCredential(
+      final result = await validate(
         submittedCredential,
       ).timeout(validationTimeout);
       if (_isDisposed) {

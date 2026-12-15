@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:mocktail/mocktail.dart';
@@ -7,9 +10,11 @@ import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
+import 'package:selfprivacy/logic/models/hive/server_domain.dart';
+import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
+import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
-import 'package:selfprivacy/logic/providers/providers_controller.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 
 import '../../../../fakes/hive/in_memory_hive.dart';
@@ -26,18 +31,6 @@ ServerBasicInfo _providerServer(final String providerId) => ServerBasicInfo(
   created: DateTime.utc(2026, 1, 1),
   location: 'fsn1',
 );
-
-ServerBasicInfoWithValidators _selectedProviderServer() =>
-    ServerBasicInfoWithValidators(
-      providerId: 'provider-99',
-      name: 'server',
-      reverseDns: 'server.example.org',
-      ip: '135.181.45.112',
-      created: DateTime.utc(2026, 2, 1),
-      location: 'hel1',
-      isIpValid: true,
-      isReverseDnsValid: true,
-    );
 
 void main() {
   setUpAll(setUpInMemoryHive);
@@ -60,13 +53,14 @@ void main() {
         data: [_providerServer('provider-7'), _providerServer('provider-99')],
       ),
     );
-    getIt.registerSingleton<ResourcesModel>(resourcesModel);
+    getIt
+      ..registerSingleton<ResourcesModel>(resourcesModel)
+      ..registerSingleton<ConsoleModel>(ConsoleModel());
   });
 
   tearDown(() async {
     await bloc?.close();
     await resourcesModel.dispose();
-    ProvidersController.clearProviders();
     await getIt.reset();
     final box = Hive.box(BNames.resourcesBox);
     await box.clear();
@@ -92,6 +86,40 @@ void main() {
           .where((final state) => state is TokensChecked)
           .cast<TokensChecked>()
           .first;
+
+  test(
+    'publishes the new key while an earlier provider check is pending',
+    () async {
+      final providerResponse = Completer<GenericResult<bool>>();
+      when(
+        () => provider.tryInitApiByToken(any()),
+      ).thenAnswer((_) => providerResponse.future);
+      await resourcesModel.addServerProviderToken(
+        aServerProviderCredential(uuid: 'first', token: 'first-fixture'),
+      );
+      final tokensBloc = bloc = TokensBloc(
+        createServerProvider: (_) => provider,
+      );
+      await tokensBloc.stream.firstWhere(
+        (final state) => state is TokensInitial,
+      );
+      final refreshed = tokensBloc.stream.firstWhere(
+        (final state) => state is TokensInitial,
+      );
+      try {
+        await resourcesModel.saveProviderCredential(
+          aServerProviderCredential(uuid: 'second', token: 'second-fixture'),
+        );
+        final state = await refreshed.timeout(const Duration(seconds: 2));
+        expect(
+          state.serverProviderCredentials.map((final key) => key.data.uuid),
+          ['first', 'second'],
+        );
+      } finally {
+        providerResponse.complete(GenericResult(success: true, data: true));
+      }
+    },
+  );
 
   test('validates an associated server through its provider ID', () async {
     await resourcesModel.addServer(
@@ -139,55 +167,258 @@ void main() {
     expect(state.serverProviderCredentials.single.status, TokenStatus.noAccess);
   });
 
-  test('adds a credential with sealed provider credentials', () async {
-    final tokensBloc = createBloc();
-    await waitForChecked(tokensBloc);
-    final credential = aServerProviderCredential(token: 'provider-token');
-    final changed = resourcesModel.statusStream.firstWhere(
-      (final event) => event is ChangedServerProviderCredentials,
-    );
+  test(
+    'keeps emitted server and credential associations as snapshots',
+    () async {
+      final credential = aServerProviderCredential(token: 'provider-token');
+      await resourcesModel.addServerProviderToken(credential);
+      final snapshot = await waitForChecked(createBloc());
 
-    tokensBloc.add(AddServerProviderToken(credential));
-    await changed;
-    await pumpEventQueue();
+      await resourcesModel.addServer(aServer(uuid: 'server-b'));
+      credential.associatedServerUuids.add('server-b');
 
-    expect(resourcesModel.serverProviderCredentials, [credential]);
-    expect(ProvidersController.currentServerProvider?.isAuthorized, isTrue);
-  });
+      expect(snapshot.servers, isEmpty);
+      expect(
+        snapshot.serverProviderCredentials.single.data.associatedServerUuids,
+        isEmpty,
+      );
+      expect(snapshot.serverProviderCredentials.clear, throwsUnsupportedError);
+    },
+  );
 
-  test('connects a server by app UUID and stores its provider ID', () async {
-    final server = aServer(
-      uuid: 'server-a',
-      hostingDetails: aServerHostingDetails(providerId: 'provider-7'),
-    );
-    final credential = aServerProviderCredential(token: 'provider-token');
-    await resourcesModel.addServer(server);
-    await resourcesModel.addServerProviderToken(credential);
-    final tokensBloc = createBloc();
-    await waitForChecked(tokensBloc);
-    final changed = resourcesModel.statusStream.firstWhere(
-      (final event) => event is ChangedServers,
-    );
+  test(
+    'publishes a completed check while another provider is pending',
+    () async {
+      final slowResponse = Completer<GenericResult<bool>>();
+      when(
+        () => provider.tryInitApiByToken('slow-fixture'),
+      ).thenAnswer((_) => slowResponse.future);
+      for (final (uuid, token) in [
+        ('slow', 'slow-fixture'),
+        ('fast', 'fast-fixture'),
+      ]) {
+        await resourcesModel.addServerProviderToken(
+          aServerProviderCredential(uuid: uuid, token: token),
+        );
+      }
 
-    tokensBloc.add(
-      ServerSelectedForProviderToken(
-        _selectedProviderServer(),
-        server,
-        credential,
+      final tokensBloc = bloc = TokensBloc(
+        createServerProvider: (_) => provider,
+      );
+      try {
+        final progress = await tokensBloc.stream
+            .firstWhere(
+              (final state) =>
+                  state.serverProviderCredentials.lastOrNull?.status ==
+                  TokenStatus.valid,
+            )
+            .timeout(const Duration(seconds: 2));
+        expect(
+          progress.serverProviderCredentials.first.status,
+          TokenStatus.loading,
+        );
+      } finally {
+        slowResponse.complete(GenericResult(success: true, data: true));
+      }
+    },
+  );
+
+  testWidgets('a stalled token check becomes unavailable after 30 seconds', (
+    final tester,
+  ) async {
+    final response = Completer<GenericResult<bool>>();
+    when(
+      () => provider.tryInitApiByToken('provider-token'),
+    ).thenAnswer((_) => response.future);
+    await tester.runAsync(
+      () => resourcesModel.addServerProviderToken(
+        aServerProviderCredential(token: 'provider-token'),
       ),
     );
-    await changed;
+    final tokensBloc = bloc = TokensBloc(createServerProvider: (_) => provider);
 
-    final connectedServer = resourcesModel.servers.single;
-    expect(connectedServer.uuid, 'server-a');
-    expect(connectedServer.hostingDetails.providerId, 'provider-99');
-    expect(connectedServer.hostingDetails.volume.serverId, 'provider-99');
-    expect(connectedServer.hostingDetails.ip4, '135.181.45.112');
-    expect(connectedServer.hostingDetails.serverLocation, 'hel1');
-    expect(
-      resourcesModel.serverProviderCredentials.single.associatedServerUuids,
-      ['server-a'],
+    try {
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 29));
+      expect(tokensBloc.state, isA<TokensInitial>());
+      expect(
+        tokensBloc.state.serverProviderCredentials.single.status,
+        TokenStatus.loading,
+      );
+
+      await tester.pump(const Duration(seconds: 1));
+      expect(tokensBloc.state, isA<TokensChecked>());
+      expect(
+        tokensBloc.state.serverProviderCredentials.single.status,
+        TokenStatus.unavailable,
+      );
+    } finally {
+      response.complete(GenericResult(success: true, data: true));
+      await tester.pump();
+    }
+  });
+
+  test(
+    'retains the last result during a refresh and ignores an older response',
+    () async {
+      await resourcesModel.addServerProviderToken(
+        aServerProviderCredential(token: 'provider-token'),
+      );
+      final tokensBloc = createBloc();
+      await waitForChecked(tokensBloc);
+      final olderStarted = Completer<void>();
+      final olderResponse = Completer<GenericResult<bool>>();
+      when(() => provider.tryInitApiByToken('provider-token')).thenAnswer((_) {
+        olderStarted.complete();
+        return olderResponse.future;
+      });
+
+      final refreshing = tokensBloc.stream.firstWhere(
+        (final state) => state is TokensInitial,
+      );
+      tokensBloc.add(const RevalidateTokens());
+      await olderStarted.future;
+      try {
+        expect(
+          (await refreshing).serverProviderCredentials.single.status,
+          TokenStatus.valid,
+        );
+
+        when(
+          () => provider.tryInitApiByToken('provider-token'),
+        ).thenAnswer((_) async => GenericResult(success: true, data: false));
+        final current = waitForChecked(tokensBloc);
+        tokensBloc.add(const RevalidateTokens());
+        expect(
+          (await current).serverProviderCredentials.single.status,
+          TokenStatus.invalid,
+        );
+      } finally {
+        olderResponse.complete(GenericResult(success: true, data: true));
+      }
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        tokensBloc.state.serverProviderCredentials.single.status,
+        TokenStatus.invalid,
+      );
+    },
+  );
+
+  for (final duringResourceCheck in [false, true]) {
+    test(
+      'reports provider unavailability during ${duringResourceCheck ? 'resource' : 'credential'} check',
+      () async {
+        await resourcesModel.addServer(
+          aServer(
+            uuid: 'server-a',
+            hostingDetails: aServerHostingDetails(providerId: 'provider-7'),
+          ),
+        );
+        await resourcesModel.addServerProviderToken(
+          aServerProviderCredential(
+            token: 'provider-token',
+            associatedServerUuids: ['server-a'],
+          ),
+        );
+        if (duringResourceCheck) {
+          when(() => provider.getServers()).thenAnswer(
+            (_) async => GenericResult(success: false, code: 503, data: []),
+          );
+        } else {
+          when(() => provider.tryInitApiByToken('provider-token')).thenAnswer(
+            (_) async => GenericResult(success: false, code: 503, data: false),
+          );
+        }
+
+        final state = await waitForChecked(createBloc());
+
+        expect(
+          state.serverProviderCredentials.single.status,
+          TokenStatus.unavailable,
+        );
+      },
     );
+  }
+
+  test('uses the legacy bearer token to check linked servers', () async {
+    await resourcesModel.addServer(
+      aServer(
+        uuid: 'server-a',
+        hostingDetails: aServerHostingDetails(providerId: 'provider-7'),
+      ),
+    );
+    await resourcesModel.addServerProviderToken(
+      ServerProviderCredential(
+        uuid: 'legacy-key',
+        tokenId: null,
+        credentials: null,
+        legacyToken: 'provider-token',
+        provider: ServerProviderType.hetzner,
+        associatedServerUuids: ['server-a'],
+      ),
+    );
+
+    final state = await waitForChecked(createBloc());
+
+    expect(state.serverProviderCredentials.single.status, TokenStatus.valid);
+  });
+
+  test('checks Porkbun permissions for each associated domain', () async {
+    await resourcesModel.addDnsProviderToken(
+      aDnsProviderCredential(
+        provider: DnsProviderType.porkbun,
+        tokenId: 'fixture-key-id',
+        associatedDomainNames: ['enabled.example', 'disabled.example'],
+      ),
+    );
+    final tokensBloc = bloc = TokensBloc(
+      createDnsProvider: (final settings) =>
+          DnsProviderFactory.createDnsProviderInterface(
+            settings,
+            clientFactory: (final options) => Dio(options)
+              ..interceptors.add(
+                InterceptorsWrapper(
+                  onRequest: (final request, final handler) {
+                    final data = switch (request.path) {
+                      '/ping' => {
+                        'status': 'SUCCESS',
+                        'credentialsValid': true,
+                      },
+                      '/domain/listAll' => {
+                        'status': 'SUCCESS',
+                        'domains': [
+                          for (final (domain, access) in [
+                            ('enabled.example', 1),
+                            ('disabled.example', 0),
+                          ])
+                            {
+                              'domain': domain,
+                              'createDate': '',
+                              'expireDate': '',
+                              'status': 'ACTIVE',
+                              'tld': 'example',
+                              'apiAccess': access,
+                            },
+                        ],
+                      },
+                      _ => throw StateError('Unexpected path ${request.path}'),
+                    };
+                    handler.resolve(
+                      Response<dynamic>(
+                        requestOptions: request,
+                        statusCode: 200,
+                        data: data,
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ),
+    );
+
+    final state = await waitForChecked(tokensBloc);
+
+    expect(state.dnsProviderCredentials.single.status, TokenStatus.noAccess);
   });
 
   test('filters associated servers and resolves servers by UUID', () async {
@@ -206,6 +437,7 @@ void main() {
       associatedServerUuids: ['associated-server'],
     );
     final state = TokensChecked(
+      servers: resourcesModel.servers,
       serverProviderCredentials: [
         TokenStatusWrapper(data: credential, status: TokenStatus.valid),
       ],

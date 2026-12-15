@@ -19,6 +19,7 @@ Widget hostingTokenWithOneServer(final BuildContext context) => _preview(
     maskedTokenId: 'demo-id...',
     status: TokenStatus.valid,
     associatedServers: [demoServer().domain.domainName],
+    onTap: () => catalogActions.record('Opened hosting token details'),
   ),
 );
 
@@ -43,11 +44,12 @@ Widget hostingTokenCheckInProgress(final BuildContext context) => _preview(
 )
 Widget dnsTokenWithoutAccess(final BuildContext context) => _preview(
   'DNS without access to linked servers',
-  const ProviderTokenListItem(
+  ProviderTokenListItem(
     providerName: 'Cloudflare',
     maskedTokenId: 'demo-id...',
     status: TokenStatus.noAccess,
-    associatedServers: ['cloud.example.org', 'mail.example.net'],
+    associatedServers: const ['cloud.example.org', 'mail.example.net'],
+    onTap: () => catalogActions.record('Opened DNS token details'),
   ),
 );
 
@@ -89,6 +91,17 @@ Widget invalidBackupToken(final BuildContext context) =>
 Widget backupTokenCheckInProgress(final BuildContext context) =>
     _backupTokenPreview('Backup key check in progress', TokenStatus.loading);
 
+@UseCase(
+  name: 'Backup key status unavailable',
+  type: ProviderTokenListItem,
+  path: '[Molecules]/list_items',
+)
+Widget backupTokenStatusUnavailable(final BuildContext context) =>
+    _backupTokenPreview(
+      'Backup key status unavailable',
+      TokenStatus.unavailable,
+    );
+
 CatalogCase _backupTokenPreview(
   final String variant,
   final TokenStatus status,
@@ -96,9 +109,9 @@ CatalogCase _backupTokenPreview(
   variant,
   ProviderTokenListItem(
     providerName: 'backblaze',
-    maskedTokenId: 'demo-key-id',
+    maskedTokenId: '0123…cdef',
     status: status,
-    onTap: () => catalogActions.record('Selected backup key'),
+    onTap: () => catalogActions.record('Opened backup token details'),
   ),
 );
 

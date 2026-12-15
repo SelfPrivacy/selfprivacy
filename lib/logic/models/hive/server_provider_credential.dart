@@ -1,6 +1,7 @@
 import 'package:hive_ce/hive.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
+import 'package:selfprivacy/utils/credential_masking.dart';
 import 'package:uuid/uuid.dart';
 
 part 'server_provider_credential.g.dart';
@@ -58,4 +59,7 @@ class ServerProviderCredential {
     BearerTokenCredential(:final token) => token,
     null => legacyToken,
   };
+
+  String get maskedTokenId =>
+      tokenIdOrMaskedPrefix(tokenId: tokenId, token: bearerToken);
 }

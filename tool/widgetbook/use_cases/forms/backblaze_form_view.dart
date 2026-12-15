@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:selfprivacy/logic/forms/backblaze_form.dart';
 import 'package:selfprivacy/ui/forms/backblaze_form_view.dart';
@@ -57,7 +58,11 @@ CatalogCase _example(final String variant) => CatalogCase(
           }
           return form;
         },
-        builder: (final context, final form) =>
-            BackblazeFormView(backblazeForm: form),
+        builder: (final context, final form) => BackblazeFormView(
+          backblazeForm: form,
+          submitLabel: variant == 'Ready'
+              ? context.tr('tokens.save_token')
+              : null,
+        ),
       ),
 );

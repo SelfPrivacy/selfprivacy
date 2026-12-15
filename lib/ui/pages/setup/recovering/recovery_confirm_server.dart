@@ -2,32 +2,54 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
-import 'package:selfprivacy/logic/models/hive/server.dart';
-import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
 class RecoveryConfirmServer extends StatefulWidget {
-  const RecoveryConfirmServer({
-    this.server,
-    this.serverProviderCredential,
-    this.submitCallback,
-    super.key,
-  });
-
-  final Server? server;
-  final ServerProviderCredential? serverProviderCredential;
-  final Function()? submitCallback;
+  const RecoveryConfirmServer({super.key});
 
   @override
   State<RecoveryConfirmServer> createState() => _RecoveryConfirmServerState();
 }
 
 class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
+  late final _servers = context
+      .read<ServerInstallationCubit>()
+      .getAvailableServers();
+
+  @override
+  Widget build(final BuildContext context) =>
+      FutureBuilder<List<ServerBasicInfoWithValidators>>(
+        future: _servers,
+        builder: (final context, final snapshot) => HostingServerSelection(
+          servers: snapshot.data,
+          onConfirm: (final server) => unawaited(
+            context.read<ServerInstallationCubit>().setServerId(server),
+          ),
+        ),
+      );
+}
+
+class HostingServerSelection extends StatefulWidget {
+  const HostingServerSelection({
+    required this.servers,
+    required this.onConfirm,
+    this.linking = false,
+    super.key,
+  });
+
+  final List<ServerBasicInfoWithValidators>? servers;
+  final ValueChanged<ServerBasicInfoWithValidators> onConfirm;
+  final bool linking;
+
+  @override
+  State<HostingServerSelection> createState() => _HostingServerSelectionState();
+}
+
+class _HostingServerSelectionState extends State<HostingServerSelection> {
   bool _isExtended = false;
 
   bool _isServerFound(final List<ServerBasicInfoWithValidators> servers) =>
@@ -57,42 +79,25 @@ class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
     },
     hasFlashButton: false,
     children: [
-      FutureBuilder<List<ServerBasicInfoWithValidators>>(
-        future: context.read<ServerInstallationCubit>().getAvailableServers(
-          server: widget.server,
-        ),
-        builder: (final context, final snapshot) {
-          if (snapshot.hasData) {
-            final servers = snapshot.data;
-            return Column(
-              children: [
-                if (servers != null && servers.isNotEmpty)
-                  Column(
-                    children: [
-                      if (!_isExtended && _isServerFound(servers))
-                        confirmServer(
-                          context: context,
-                          server: _firstValidServer(servers),
-                          showMoreServersButton: servers.length > 1,
-                        ),
-                      if (_isExtended || !_isServerFound(servers))
-                        chooseServer(context, servers),
-                    ],
-                  ),
-                if (servers?.isEmpty ?? true)
-                  Center(
-                    child: Text(
-                      context.tr('recovering.no_servers'),
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-              ],
-            );
-          } else {
-            return const Center(child: CircularProgressIndicator.adaptive());
-          }
-        },
-      ),
+      if (widget.servers case final servers?)
+        if (servers.isEmpty)
+          Center(
+            child: Text(
+              context.tr('recovering.no_servers'),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          )
+        else if (!_isExtended && _isServerFound(servers))
+          confirmServer(
+            context: context,
+            server: _firstValidServer(servers),
+            showMoreServersButton: servers.length > 1,
+          )
+        else
+          chooseServer(context, servers)
+      else
+        const Center(child: CircularProgressIndicator.adaptive()),
+      if (widget.linking) const CircularProgressIndicator.adaptive(),
     ],
   );
 
@@ -106,7 +111,9 @@ class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
       const SizedBox(height: 16),
       BrandButton.filled(
         child: Text(context.tr('recovering.confirm_server_accept')),
-        onPressed: () => _showConfirmationDialog(context, server),
+        onPressed: widget.linking
+            ? null
+            : () => _showConfirmationDialog(context, server),
       ),
       const SizedBox(height: 16),
       if (showMoreServersButton)
@@ -128,7 +135,9 @@ class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
           child: serverCard(
             context: context,
             server: server,
-            onTap: () => _showConfirmationDialog(context, server),
+            onTap: widget.linking
+                ? null
+                : () => _showConfirmationDialog(context, server),
           ),
         ),
     ],
@@ -194,10 +203,10 @@ class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
     ),
   );
 
-  Future _showConfirmationDialog(
+  Future<void> _showConfirmationDialog(
     final BuildContext context,
     final ServerBasicInfoWithValidators server,
-  ) => showDialog(
+  ) => showDialog<void>(
     context: context,
     builder: (final context) => AlertDialog(
       title: Column(
@@ -256,23 +265,8 @@ class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
         TextButton(
           child: Text(context.tr('modals.yes')),
           onPressed: () {
-            if (widget.server != null &&
-                widget.serverProviderCredential != null) {
-              context.read<TokensBloc>().add(
-                ServerSelectedForProviderToken(
-                  server,
-                  widget.server!,
-                  widget.serverProviderCredential!,
-                ),
-              );
-              Navigator.of(context).pop();
-              widget.submitCallback?.call();
-            } else {
-              unawaited(
-                context.read<ServerInstallationCubit>().setServerId(server),
-              );
-              Navigator.of(context).pop();
-            }
+            Navigator.of(context).pop();
+            widget.onConfirm(server);
           },
         ),
       ],

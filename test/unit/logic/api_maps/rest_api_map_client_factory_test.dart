@@ -113,6 +113,35 @@ void main() {
     expect(adapters.every((final adapter) => adapter.wasClosed), isTrue);
   });
 
+  test(
+    'provider credential headers are kept out of the stored console log',
+    () async {
+      final api = _TestRestApiMap(
+        clientFactory: (final options) =>
+            Dio(options)..httpClientAdapter = _ResponseAdapter(),
+      );
+      final client = await api.getClient();
+      addTearDown(client.close);
+      final response = await client.get(
+        '/domains',
+        options: Options(
+          headers: {
+            'Authorization': 'Bearer fixture-token',
+            'X-API-Key': 'fixture-id',
+            'x-secret-api-key': 'fixture-secret',
+            'Accept': 'application/json',
+          },
+        ),
+      );
+
+      expect(response.requestOptions.headers['X-API-Key'], 'fixture-id');
+      final requestLog = getIt<ConsoleModel>().logs
+          .whereType<RestApiRequestConsoleLog>()
+          .single;
+      expect(requestLog.headers, {'Accept': 'application/json'});
+    },
+  );
+
   test('custom options are passed to the injected factory', () async {
     late BaseOptions receivedOptions;
     final api = _TestRestApiMap(

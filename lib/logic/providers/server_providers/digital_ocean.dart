@@ -9,6 +9,7 @@ import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/json/digital_ocean_server_info.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/logic/models/price.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/models/provisioning_request.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
@@ -61,6 +62,24 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   ServerProviderType get type => ServerProviderType.digitalOcean;
+
+  @override
+  ProviderCredentialDetails getCredentialDetails() {
+    final api = _adapter.api();
+    return ProviderCredentialDetails(
+      accounts: api.getAccountNames(),
+      resources: api.getServers().then(
+        (final result) => GenericResult(
+          success: result.success,
+          code: result.code,
+          data: result.data
+              .cast<Map<String, dynamic>>()
+              .map((final server) => server['name'] as String)
+              .toList(),
+        ),
+      ),
+    );
+  }
 
   @override
   Future<GenericResult<List<ServerBasicInfo>>> getServers() async {

@@ -106,6 +106,7 @@ class DigitalOceanDnsApi extends RestApiMap {
       return GenericResult(
         data: domains,
         success: false,
+        code: e is DioException ? e.response?.statusCode : null,
         message: e.toString(),
       );
     } finally {

@@ -105,11 +105,12 @@ class CloudflareApi extends RestApiMap {
         onResponse: (final value) => response = value,
       );
     } catch (e) {
+      final failedResponse = e is DioException ? e.response : response;
       return GenericResult(
         success: false,
         data: domains,
-        code: response?.statusCode,
-        message: response?.statusMessage ?? e.toString(),
+        code: failedResponse?.statusCode,
+        message: failedResponse?.statusMessage ?? e.toString(),
       );
     } finally {
       close(client);

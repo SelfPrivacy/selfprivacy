@@ -1,8 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/backblaze.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.dart';
 
 class ApiAdapter {
@@ -55,6 +57,31 @@ class BackblazeBackupsProvider extends BackupsProvider {
     }
     return result;
   }
+
+  @override
+  ProviderCredentialDetails getCredentialDetails() {
+    final api = _adapter.api();
+    final auth = api.getAuthorizationToken();
+    return ProviderCredentialDetails(
+      accounts: auth.then(
+        (final authorization) => GenericResult(
+          success: true,
+          data: [
+            if (authorization.accountId.isNotEmpty) authorization.accountId,
+          ],
+        ),
+        onError: _authorizationFailure,
+      ),
+      resources: auth.then(api.getBucketNames, onError: _authorizationFailure),
+    );
+  }
+
+  GenericResult<List<String>> _authorizationFailure(final Object error) =>
+      GenericResult(
+        success: false,
+        data: const [],
+        code: error is DioException ? error.response?.statusCode : null,
+      );
 
   @override
   Future<GenericResult<String>> createStorage(final String desiredName) async {

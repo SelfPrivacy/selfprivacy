@@ -4,6 +4,7 @@ import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/porkbun/porkbun_dns_info.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
@@ -78,6 +79,20 @@ class PorkbunDnsProvider extends DnsProvider {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(credential.token, credential.tokenId ?? '');
   }
+
+  @override
+  ProviderCredentialDetails getCredentialDetails() => ProviderCredentialDetails(
+    resources: _adapter.api().getDomains().then(
+      (final result) => GenericResult(
+        success: result.success,
+        code: result.code,
+        data: result.data
+            .where((final domain) => domain.apiAccess == 1)
+            .map((final domain) => domain.domain)
+            .toList(),
+      ),
+    ),
+  );
 
   @override
   Future<GenericResult<List<ServerDomain>>> domainList() async {

@@ -1,9 +1,11 @@
 import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/digital_ocean_dns/digital_ocean_dns_api.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
+import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/digital_ocean/digital_ocean_api.dart';
 import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/digital_ocean/digital_ocean_dns_info.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
@@ -55,6 +57,25 @@ class DigitalOceanDnsProvider extends DnsProvider {
   ) {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(credential.token);
+  }
+
+  @override
+  ProviderCredentialDetails getCredentialDetails() {
+    final account = DigitalOceanApi(
+      token: _adapter.api().token,
+      isWithToken: isAuthorized,
+      clientFactory: _adapter.clientFactory,
+    );
+    return ProviderCredentialDetails(
+      accounts: account.getAccountNames(),
+      resources: domainList().then(
+        (final result) => GenericResult(
+          success: result.success,
+          code: result.code,
+          data: result.data.map((final domain) => domain.domainName).toList(),
+        ),
+      ),
+    );
   }
 
   @override

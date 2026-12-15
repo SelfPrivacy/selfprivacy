@@ -9,7 +9,7 @@ part 'cloudflare_dns_adapter.dart';
 /// https://developers.cloudflare.com/api/operations/zones-get
 @JsonSerializable()
 class CloudflareZone {
-  CloudflareZone({required this.id, required this.name});
+  CloudflareZone({required this.id, required this.name, this.account});
 
   /// Zone identifier
   ///
@@ -25,9 +25,25 @@ class CloudflareZone {
   /// Example: example.com
   final String name;
 
+  @JsonKey(includeIfNull: false)
+  final CloudflareZoneAccount? account;
+
   static CloudflareZone fromJson(final Map<String, dynamic> json) =>
       _$CloudflareZoneFromJson(json);
   ServerDomain toServerDomain() => _toServerDomain(this);
+}
+
+@JsonSerializable()
+class CloudflareZoneAccount {
+  const CloudflareZoneAccount({this.id, this.name});
+
+  factory CloudflareZoneAccount.fromJson(final Map<String, dynamic> json) =>
+      _$CloudflareZoneAccountFromJson(json);
+
+  final String? id;
+  final String? name;
+
+  Map<String, dynamic> toJson() => _$CloudflareZoneAccountToJson(this);
 }
 
 /// https://developers.cloudflare.com/api/operations/dns-records-for-a-zone-list-dns-records

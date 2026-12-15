@@ -13,6 +13,7 @@ PorkbunDomain _$PorkbunDomainFromJson(Map<String, dynamic> json) =>
       expireDate: json['expireDate'] as String,
       status: json['status'] as String,
       tld: json['tld'] as String,
+      apiAccess: (json['apiAccess'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$PorkbunDomainToJson(PorkbunDomain instance) =>
@@ -22,6 +23,7 @@ Map<String, dynamic> _$PorkbunDomainToJson(PorkbunDomain instance) =>
       'expireDate': instance.expireDate,
       'status': instance.status,
       'tld': instance.tld,
+      'apiAccess': ?instance.apiAccess,
     };
 
 PorkbunDnsRecord _$PorkbunDnsRecordFromJson(Map<String, dynamic> json) =>

@@ -158,11 +158,12 @@ class PorkbunApi extends RestApiMap {
         );
       });
     } catch (e) {
+      final failedResponse = e is DioException ? e.response : response;
       return GenericResult(
         success: false,
         data: domains,
-        code: response?.statusCode,
-        message: response?.statusMessage ?? e.toString(),
+        code: failedResponse?.statusCode,
+        message: failedResponse?.statusMessage ?? e.toString(),
       );
     } finally {
       close(client);

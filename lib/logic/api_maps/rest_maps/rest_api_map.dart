@@ -16,9 +16,14 @@ abstract class RestApiMap {
 
   final RestApiClientFactory _clientFactory;
 
-  Future<Dio> getClient({final BaseOptions? customOptions}) async {
+  Future<Dio> getClient({
+    final BaseOptions? customOptions,
+    final bool sensitive = false,
+  }) async {
     final Dio dio = _clientFactory(customOptions ?? (await options));
-    dio.interceptors.add(ConsoleInterceptor());
+    if (!sensitive) {
+      dio.interceptors.add(ConsoleInterceptor());
+    }
 
     return dio;
   }
@@ -38,6 +43,13 @@ abstract class RestApiMap {
 }
 
 class ConsoleInterceptor extends InterceptorsWrapper {
+  static const _credentialHeaders = {
+    'authorization',
+    'proxy-authorization',
+    'x-api-key',
+    'x-secret-api-key',
+  };
+
   void addConsoleLog(final ConsoleLog message) {
     getIt.get<ConsoleModel>().log(message);
   }
@@ -51,7 +63,12 @@ class ConsoleInterceptor extends InterceptorsWrapper {
       RestApiRequestConsoleLog(
         uri: options.uri,
         method: options.method,
-        headers: options.headers,
+        headers: Map.fromEntries(
+          options.headers.entries.where(
+            (final entry) =>
+                !_credentialHeaders.contains(entry.key.toLowerCase()),
+          ),
+        ),
         data: jsonEncode(options.data),
       ),
     );

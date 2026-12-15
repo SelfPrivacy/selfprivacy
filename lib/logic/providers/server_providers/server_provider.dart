@@ -4,6 +4,7 @@ import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/logic/models/price.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/models/provisioning_request.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
@@ -23,6 +24,8 @@ abstract class ServerProvider {
   ServerProviderType get type;
 
   bool get isAuthorized;
+
+  ProviderCredentialDetails getCredentialDetails();
 
   /// Returns [ServerBasicInfo] of all available machines
   /// assigned to the authorized user.

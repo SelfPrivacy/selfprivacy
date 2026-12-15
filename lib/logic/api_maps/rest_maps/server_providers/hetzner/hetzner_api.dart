@@ -63,7 +63,12 @@ class HetznerApi extends RestApiMap {
         parseItem: HetznerServerInfo.fromJson,
       );
     } catch (e) {
-      return GenericResult(success: false, data: [], message: e.toString());
+      return GenericResult(
+        success: false,
+        data: [],
+        code: e is DioException ? e.response?.statusCode : null,
+        message: e.toString(),
+      );
     } finally {
       close(client);
     }

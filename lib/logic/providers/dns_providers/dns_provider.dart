@@ -2,6 +2,8 @@ import 'package:selfprivacy/logic/api_maps/generic_result.dart';
 import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
+
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
 abstract class DnsProvider {
@@ -10,6 +12,8 @@ abstract class DnsProvider {
   DnsProviderType get type;
 
   bool get isAuthorized;
+
+  ProviderCredentialDetails getCredentialDetails();
 
   /// Returns a full url to a guide on how to setup
   /// DNS provider nameservers

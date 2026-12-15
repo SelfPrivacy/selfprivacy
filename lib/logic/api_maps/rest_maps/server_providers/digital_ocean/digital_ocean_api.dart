@@ -68,6 +68,7 @@ class DigitalOceanApi extends RestApiMap {
       return GenericResult(
         success: false,
         data: servers,
+        code: e is DioException ? e.response?.statusCode : null,
         message: e.toString(),
       );
     } finally {
@@ -75,6 +76,29 @@ class DigitalOceanApi extends RestApiMap {
     }
 
     return GenericResult(success: true, data: servers);
+  }
+
+  Future<GenericResult<List<String>>> getAccountNames() async {
+    final client = await getClient();
+    try {
+      final response = await client.get<Map<String, dynamic>>('/account');
+      final account = response.data?['account'];
+      if (account case {'email': final String email} when email.isNotEmpty) {
+        return GenericResult(success: true, data: [email]);
+      }
+      if (account case {'uuid': final String uuid} when uuid.isNotEmpty) {
+        return GenericResult(success: true, data: [uuid]);
+      }
+      return GenericResult(success: true, data: const []);
+    } on DioException catch (error) {
+      return GenericResult(
+        success: false,
+        data: const [],
+        code: error.response?.statusCode,
+      );
+    } finally {
+      close(client);
+    }
   }
 
   Future<ResourceCreationResult<int>> createServer({

@@ -42,6 +42,7 @@ void main() {
                     statusCode: 200,
                     data: data,
                   ),
+                  true,
                 );
               },
             ),
@@ -69,6 +70,10 @@ void main() {
         expect(arguments['accountId'], 'authorized-account');
         expect(request.headers['Authorization'], 'test-auth-token');
       }
+      final console = getIt<ConsoleModel>().logs
+          .map((final entry) => entry.content)
+          .join('\n');
+      expect(console, isNot(contains('restricted-key-secret')));
     },
   );
 }

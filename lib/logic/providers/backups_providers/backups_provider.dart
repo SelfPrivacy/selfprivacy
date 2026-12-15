@@ -2,6 +2,8 @@ import 'package:selfprivacy/logic/api_maps/generic_result.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
+
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
 class BackupsApplicationKey {
@@ -20,6 +22,8 @@ abstract class BackupsProvider {
   BackupsProviderType get type;
 
   bool get isAuthorized;
+
+  ProviderCredentialDetails getCredentialDetails();
 
   /// Returns a full url to a guide on how to setup
   /// backups provider

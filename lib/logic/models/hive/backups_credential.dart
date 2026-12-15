@@ -42,7 +42,7 @@ class BackupsCredential {
   String get encodedApiKey => encodedBackblazeKey(keyId, applicationKey);
 
   @override
-  String toString() => '$keyId: $encodedApiKey';
+  String toString() => 'BackupsCredential';
 }
 
 String encodedBackblazeKey(final String? keyId, final String? applicationKey) {

@@ -105,11 +105,12 @@ class DesecApi extends RestApiMap {
         onResponse: (final value) => response = value,
       );
     } catch (e) {
+      final failedResponse = e is DioException ? e.response : response;
       return GenericResult(
         success: false,
         data: domains,
-        code: response?.statusCode,
-        message: response?.statusMessage,
+        code: failedResponse?.statusCode,
+        message: failedResponse?.statusMessage,
       );
     } finally {
       close(client);
@@ -121,6 +122,31 @@ class DesecApi extends RestApiMap {
       code: response?.statusCode,
       message: response?.statusMessage,
     );
+  }
+
+  Future<GenericResult<List<String>>> getAccountNames() async {
+    final client = await getClient();
+    try {
+      final accountUrl = Uri.parse(rootAddress).resolve('../auth/account/');
+      final response = await client.getUri<Map<String, dynamic>>(accountUrl);
+      if (response.data case {
+        'email': final String email,
+      } when email.isNotEmpty) {
+        return GenericResult(success: true, data: [email]);
+      }
+      if (response.data case {'id': final String id} when id.isNotEmpty) {
+        return GenericResult(success: true, data: [id]);
+      }
+      return GenericResult(success: true, data: const []);
+    } on DioException catch (error) {
+      return GenericResult(
+        success: false,
+        data: const [],
+        code: error.response?.statusCode,
+      );
+    } finally {
+      close(client);
+    }
   }
 
   Future<GenericResult<void>> createMultipleDnsRecords({

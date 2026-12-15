@@ -7,10 +7,33 @@ part of 'cloudflare_dns_info.dart';
 // **************************************************************************
 
 CloudflareZone _$CloudflareZoneFromJson(Map<String, dynamic> json) =>
-    CloudflareZone(id: json['id'] as String, name: json['name'] as String);
+    CloudflareZone(
+      id: json['id'] as String,
+      name: json['name'] as String,
+      account: json['account'] == null
+          ? null
+          : CloudflareZoneAccount.fromJson(
+              json['account'] as Map<String, dynamic>,
+            ),
+    );
 
 Map<String, dynamic> _$CloudflareZoneToJson(CloudflareZone instance) =>
-    <String, dynamic>{'id': instance.id, 'name': instance.name};
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'account': ?instance.account,
+    };
+
+CloudflareZoneAccount _$CloudflareZoneAccountFromJson(
+  Map<String, dynamic> json,
+) => CloudflareZoneAccount(
+  id: json['id'] as String?,
+  name: json['name'] as String?,
+);
+
+Map<String, dynamic> _$CloudflareZoneAccountToJson(
+  CloudflareZoneAccount instance,
+) => <String, dynamic>{'id': instance.id, 'name': instance.name};
 
 CloudflareDnsRecord _$CloudflareDnsRecordFromJson(Map<String, dynamic> json) =>
     CloudflareDnsRecord(

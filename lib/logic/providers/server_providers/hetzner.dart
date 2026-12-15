@@ -7,6 +7,7 @@ import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/json/hetzner_server_info.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/logic/models/price.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/models/provisioning_request.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
@@ -57,6 +58,17 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   ServerProviderType get type => ServerProviderType.hetzner;
+
+  @override
+  ProviderCredentialDetails getCredentialDetails() => ProviderCredentialDetails(
+    resources: _adapter.api().getServers().then(
+      (final result) => GenericResult(
+        success: result.success,
+        code: result.code,
+        data: result.data.map((final server) => server.name).toList(),
+      ),
+    ),
+  );
 
   @override
   Future<GenericResult<List<ServerBasicInfo>>> getServers() async {

@@ -13,6 +13,7 @@ class PorkbunDomain {
     required this.expireDate,
     required this.status,
     required this.tld,
+    this.apiAccess,
   });
 
   final String domain;
@@ -27,6 +28,9 @@ class PorkbunDomain {
   final String status;
 
   final String tld;
+
+  @JsonKey(includeIfNull: false)
+  final int? apiAccess;
 
   static PorkbunDomain fromJson(final Map<String, dynamic> json) =>
       _$PorkbunDomainFromJson(json);

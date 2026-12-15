@@ -4,6 +4,7 @@ import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/cloudflare/cloudflare_dns_info.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
@@ -59,6 +60,41 @@ class CloudflareDnsProvider extends DnsProvider {
   ) {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(credential.token);
+  }
+
+  @override
+  ProviderCredentialDetails getCredentialDetails() {
+    final zones = _adapter.api().getZones();
+    return ProviderCredentialDetails(
+      accounts: zones.then(
+        (final result) => GenericResult(
+          success: result.success,
+          code: result.code,
+          data: _zoneAccounts(result.data),
+        ),
+      ),
+      resources: zones.then(
+        (final result) => GenericResult(
+          success: result.success,
+          code: result.code,
+          data: result.data.map((final zone) => zone.name).toList(),
+        ),
+      ),
+    );
+  }
+
+  List<String> _zoneAccounts(final List<CloudflareZone> zones) {
+    final accounts = <String, String>{};
+    for (final zone in zones) {
+      final id = zone.account?.id;
+      final name = zone.account?.name;
+      if (name != null && name.isNotEmpty) {
+        accounts[id ?? name] = name;
+      } else if (id != null && id.isNotEmpty) {
+        accounts.putIfAbsent(id, () => id);
+      }
+    }
+    return accounts.values.toList();
   }
 
   @override

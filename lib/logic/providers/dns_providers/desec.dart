@@ -4,6 +4,7 @@ import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/desec/desec_dns_info.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
+import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
@@ -56,6 +57,18 @@ class DesecDnsProvider extends DnsProvider {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(credential.token);
   }
+
+  @override
+  ProviderCredentialDetails getCredentialDetails() => ProviderCredentialDetails(
+    accounts: _adapter.api().getAccountNames(),
+    resources: domainList().then(
+      (final result) => GenericResult(
+        success: result.success,
+        code: result.code,
+        data: result.data.map((final domain) => domain.domainName).toList(),
+      ),
+    ),
+  );
 
   @override
   Future<GenericResult<List<ServerDomain>>> domainList() async {

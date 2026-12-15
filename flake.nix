@@ -1,5 +1,5 @@
 {
-  nixConfig.bash-prompt = "\[selfprivacy\]$ ";
+  nixConfig.bash-prompt = "[selfprivacy]$ ";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";

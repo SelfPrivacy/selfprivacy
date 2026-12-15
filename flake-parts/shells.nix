@@ -28,10 +28,10 @@
           if pkgs.stdenv.hostPlatform.system == "aarch64-linux" then
             self'.devShells.linux
           else
-            (if pkgs.stdenvNoCC.isDarwin then pkgs.mkShellNoCC else pkgs.mkShell) {
+            (if pkgs.stdenvNoCC.hostPlatform.isDarwin then pkgs.mkShellNoCC else pkgs.mkShell) {
               inputsFrom = [ self'.devShells.android ];
               buildInputs = sp.buildLibs;
-              shellHook = pkgs.lib.optionalString pkgs.stdenvNoCC.isDarwin xcodeEnv;
+              shellHook = pkgs.lib.optionalString pkgs.stdenvNoCC.hostPlatform.isDarwin xcodeEnv;
             };
 
         # Generic shells

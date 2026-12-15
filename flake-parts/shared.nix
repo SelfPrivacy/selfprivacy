@@ -175,7 +175,7 @@
             lndir
 
           ]
-          ++ lib.optionals stdenvNoCC.isLinux [
+          ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
 
             clang
             cmake
@@ -183,7 +183,7 @@
             pkg-config
             libsecret
           ]
-          ++ lib.optionals stdenvNoCC.isDarwin [
+          ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
             ruby
             cocoapods
             rsync
@@ -202,7 +202,7 @@
           with pkgs;
           [ ]
           ++
-            lib.optionals stdenvNoCC.isLinux
+            lib.optionals stdenvNoCC.hostPlatform.isLinux
 
               [
                 gtk3
@@ -229,7 +229,7 @@
                 autoPatchelfHook
                 xdg-user-dirs
               ]
-          ++ lib.optionals stdenvNoCC.isDarwin [ ];
+          ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ ];
 
         signTools = with pkgs; [
           ourJava

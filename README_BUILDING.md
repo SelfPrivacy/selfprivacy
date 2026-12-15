@@ -162,14 +162,14 @@ libselinux
 libsepol
 libthai
 libdatrie
-xorg.libXdmcp
-xorg.libXtst
+libxdmcp
+libxtst
 libxkbcommon
 dbus
 at-spi2-core
 libsecret
 jsoncpp
-xorg.libX11
+libx11
 libepoxy
 libgcrypt
 libgpg-error

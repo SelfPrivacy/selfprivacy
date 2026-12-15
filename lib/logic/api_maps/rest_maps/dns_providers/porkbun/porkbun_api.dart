@@ -87,50 +87,49 @@ class PorkbunApi extends RestApiMap {
     final String token,
     final String tokenId,
   ) async {
-    bool isValid = false;
-    Response? response;
-    String? message;
-    final Dio client = await getClient();
+    final client = await getClient();
     try {
-      response = await client.get(
+      final response = await client.get<dynamic>(
         '/ping',
         options: Options(
           followRedirects: false,
           validateStatus: (final status) =>
-              status != null && (status >= 200 || status == 400),
+              status == HttpStatus.ok ||
+              status == HttpStatus.badRequest ||
+              status == HttpStatus.unauthorized,
           headers: {'X-API-Key': tokenId, 'X-Secret-API-Key': token},
         ),
       );
-    } catch (e) {
-      isValid = false;
-      message = e.toString();
+      if (response.statusCode != HttpStatus.ok) {
+        return GenericResult(
+          success: true,
+          data: false,
+          code: response.statusCode,
+          message: 'initializing.provider_bad_key_error',
+        );
+      }
+      final data = response.data;
+      final valid = data is Map<String, dynamic>
+          ? data['credentialsValid']
+          : null;
+      return GenericResult(
+        success: valid is bool,
+        data: valid == true,
+        code: response.statusCode,
+        message: valid is bool
+            ? response.statusMessage
+            : 'Unexpected response format',
+      );
+    } catch (error) {
+      return GenericResult(
+        success: false,
+        data: false,
+        code: error is DioException ? error.response?.statusCode : null,
+        message: error.toString(),
+      );
     } finally {
       close(client);
     }
-
-    if (response == null) {
-      return GenericResult(data: isValid, success: false, message: message);
-    }
-
-    message = response.statusMessage;
-
-    if (response.statusCode == HttpStatus.ok) {
-      final responseData = response.data;
-      if (responseData is Map<String, dynamic>) {
-        isValid = responseData['credentialsValid'] as bool? ?? false;
-      } else {
-        message = 'Unexpected response format';
-        isValid = false;
-      }
-    } else if (response.statusCode == HttpStatus.badRequest) {
-      message = 'initializing.provider_bad_key_error';
-      isValid = false;
-    } else {
-      message = 'Unexpected response status: ${response.statusCode}';
-      isValid = false;
-    }
-
-    return GenericResult(success: true, data: isValid, message: message);
   }
 
   Future<GenericResult<List<PorkbunDomain>>> getDomains() async {

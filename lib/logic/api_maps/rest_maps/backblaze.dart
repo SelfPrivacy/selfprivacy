@@ -104,34 +104,44 @@ class BackblazeApi extends RestApiMap {
   Future<GenericResult<bool>> isApiTokenValid(
     final String encodedApiKey,
   ) async {
-    final Dio client = await getClient(sensitive: true);
-    bool isTokenValid = false;
+    final client = await getClient(sensitive: true);
     try {
-      final Response response = await client.get(
+      final response = await client.get<dynamic>(
         'b2_authorize_account',
         options: Options(
           followRedirects: false,
           validateStatus: (final status) =>
-              status != null && (status >= 200 || status == 401),
+              status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Basic $encodedApiKey'},
         ),
       );
-      if (response.statusCode == HttpStatus.ok) {
-        isTokenValid = response.data['allowed']['capabilities'].contains(
-          'listBuckets',
+      if (response.statusCode == HttpStatus.unauthorized) {
+        return GenericResult(
+          success: true,
+          data: false,
+          code: response.statusCode,
         );
-      } else if (response.statusCode == HttpStatus.unauthorized) {
-        isTokenValid = false;
-      } else {
-        throw Exception('code: ${response.statusCode}');
       }
-    } on DioException catch (e) {
-      return GenericResult(data: false, success: false, message: e.toString());
+      final data = response.data;
+      final allowed = data is Map<String, dynamic> ? data['allowed'] : null;
+      final capabilities = allowed is Map<String, dynamic>
+          ? allowed['capabilities']
+          : null;
+      return GenericResult(
+        success: capabilities is List,
+        data: capabilities is List && capabilities.contains('listBuckets'),
+        code: response.statusCode,
+      );
+    } catch (error) {
+      return GenericResult(
+        success: false,
+        data: false,
+        code: error is DioException ? error.response?.statusCode : null,
+        message: error.toString(),
+      );
     } finally {
       close(client);
     }
-
-    return GenericResult(data: isTokenValid, success: true);
   }
 
   Future<GenericResult<List<String>>> getBucketNames(

@@ -165,8 +165,14 @@ void main() {
           );
           expect(diagnostic, isNot(contains('secret-sentinel')));
         }
-        expect(transport.requests, hasLength(1));
-        expect(transport.requests.single.method, 'GET');
+        expect(transport.requests.map((final request) => request.uri.path), [
+          '/v2/account',
+          if (!networkFailure) '/v2/domains',
+        ]);
+        expect(
+          transport.requests.map((final request) => request.method),
+          everyElement('GET'),
+        );
       },
     );
   }

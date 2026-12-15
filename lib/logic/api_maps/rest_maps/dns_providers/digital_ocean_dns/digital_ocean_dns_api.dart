@@ -52,43 +52,49 @@ class DigitalOceanDnsApi extends RestApiMap {
   String rootAddress = 'https://api.digitalocean.com/v2';
 
   Future<GenericResult<bool>> isApiTokenValid(final String token) async {
-    bool isValid = false;
-    Response? response;
-    String? message;
-    final Dio client = await getClient();
+    final client = await getClient();
     try {
-      response = await client.get(
-        '/account',
-        options: Options(
-          followRedirects: false,
-          validateStatus: (final status) =>
-              status != null && (status >= 200 || status == 401),
-          headers: {'Authorization': 'Bearer $token'},
-        ),
+      final requestOptions = Options(
+        followRedirects: false,
+        validateStatus: (final status) =>
+            status == HttpStatus.ok || status == HttpStatus.unauthorized,
+        headers: {'Authorization': 'Bearer $token'},
       );
-    } catch (e) {
-      isValid = false;
-      message = e.toString();
+      Response<dynamic> response;
+      try {
+        response = await client.get<dynamic>(
+          '/account',
+          options: requestOptions,
+        );
+      } on DioException catch (error) {
+        if (error.response?.statusCode != HttpStatus.forbidden) {
+          rethrow;
+        }
+        response = await client.get<dynamic>(
+          '/domains',
+          queryParameters: {'per_page': 1},
+          options: requestOptions,
+        );
+      }
+      final valid = response.statusCode == HttpStatus.ok;
+      return GenericResult(
+        success: true,
+        data: valid,
+        code: response.statusCode,
+        message: valid
+            ? response.statusMessage
+            : 'initializing.provider_bad_key_error',
+      );
+    } catch (error) {
+      return GenericResult(
+        success: false,
+        data: false,
+        code: error is DioException ? error.response?.statusCode : null,
+        message: error.toString(),
+      );
     } finally {
       close(client);
     }
-
-    if (response == null) {
-      return GenericResult(data: isValid, success: false, message: message);
-    }
-
-    message = response.statusMessage;
-
-    if (response.statusCode == HttpStatus.ok) {
-      isValid = true;
-    } else if (response.statusCode == HttpStatus.unauthorized) {
-      message = 'initializing.provider_bad_key_error';
-      isValid = false;
-    } else {
-      throw Exception('code: ${response.statusCode}');
-    }
-
-    return GenericResult(data: isValid, success: true, message: message);
   }
 
   Future<GenericResult<List<DigitalOceanDomain>>> getDomains() async {

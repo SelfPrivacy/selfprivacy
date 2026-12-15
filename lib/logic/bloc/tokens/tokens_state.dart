@@ -1,115 +1,90 @@
 part of 'tokens_bloc.dart';
 
-enum TokenStatus { loading, valid, invalid, noAccess }
+enum TokenStatus { loading, valid, invalid, noAccess, unavailable }
 
-class TokenStatusWrapper<T> {
-  TokenStatusWrapper({required this.data, required this.status});
+class TokenStatusWrapper<T> extends Equatable {
+  const TokenStatusWrapper({required this.data, required this.status});
 
   final T data;
   final TokenStatus status;
+
+  @override
+  List<Object?> get props => [data, status];
 }
 
 sealed class TokensState extends Equatable {
-  const TokensState();
-
-  List<TokenStatusWrapper<ServerProviderCredential>>
-  get serverProviderCredentials;
-  List<TokenStatusWrapper<DnsProviderCredential>> get dnsProviderCredentials;
-  List<TokenStatusWrapper<BackupsCredential>> get backupsCredentials;
-  List<Server> get servers => _servers;
-
-  List<Server> get serversWithoutProviderCredentials => servers
-      .where(
-        (final Server server) =>
-            server.hostingDetails.provider != ServerProviderType.unknown &&
-            serverProviderCredentials.every(
-              (
-                final TokenStatusWrapper<ServerProviderCredential>
-                serverProviderCredential,
-              ) => !serverProviderCredential.data.associatedServerUuids
-                  .contains(server.uuid),
-            ),
-      )
-      .toList();
-
-  Server getServerByUuid(final String serverUuid) =>
-      servers.firstWhere((final Server server) => server.uuid == serverUuid);
-
-  List<ServerProviderCredential> get _serverProviderCredentials =>
-      getIt<ResourcesModel>().serverProviderCredentials;
-  List<DnsProviderCredential> get _dnsProviderCredentials =>
-      getIt<ResourcesModel>().dnsProviderCredentials;
-  List<BackupsCredential> get _backupsCredentials =>
-      getIt<ResourcesModel>().backupsCredentials;
-  List<Server> get _servers => getIt<ResourcesModel>().servers;
-}
-
-final class TokensInitial extends TokensState {
-  const TokensInitial();
-
-  @override
-  List<TokenStatusWrapper<ServerProviderCredential>>
-  get serverProviderCredentials => _serverProviderCredentials
-      .map(
-        (final ServerProviderCredential serverProviderCredential) =>
-            TokenStatusWrapper<ServerProviderCredential>(
-              data: serverProviderCredential,
-              status: TokenStatus.loading,
-            ),
-      )
-      .toList();
-
-  @override
-  List<TokenStatusWrapper<DnsProviderCredential>> get dnsProviderCredentials =>
-      _dnsProviderCredentials
-          .map(
-            (final DnsProviderCredential dnsProviderCredential) =>
-                TokenStatusWrapper<DnsProviderCredential>(
-                  data: dnsProviderCredential,
-                  status: TokenStatus.loading,
-                ),
-          )
-          .toList();
-
-  @override
-  List<TokenStatusWrapper<BackupsCredential>> get backupsCredentials =>
-      _backupsCredentials
-          .map(
-            (final BackupsCredential backupsCredential) =>
-                TokenStatusWrapper<BackupsCredential>(
-                  data: backupsCredential,
-                  status: TokenStatus.loading,
-                ),
-          )
-          .toList();
-
-  @override
-  List<Server> get servers => _servers;
-
-  @override
-  List<Object> get props => [];
-}
-
-final class TokensChecked extends TokensState {
-  const TokensChecked({
-    required this.serverProviderCredentials,
-    required this.dnsProviderCredentials,
-    required this.backupsCredentials,
+  const TokensState._({
+    this.servers = const [],
+    this.serverProviderCredentials = const [],
+    this.dnsProviderCredentials = const [],
+    this.backupsCredentials = const [],
   });
 
-  @override
+  TokensState._snapshot({
+    required final List<Server> servers,
+    required final List<TokenStatusWrapper<ServerProviderCredential>>
+    serverProviderCredentials,
+    required final List<TokenStatusWrapper<DnsProviderCredential>>
+    dnsProviderCredentials,
+    required final List<TokenStatusWrapper<BackupsCredential>>
+    backupsCredentials,
+  }) : this._(
+         servers: List.unmodifiable(servers),
+         serverProviderCredentials: List.unmodifiable(
+           serverProviderCredentials,
+         ),
+         dnsProviderCredentials: List.unmodifiable(dnsProviderCredentials),
+         backupsCredentials: List.unmodifiable(backupsCredentials),
+       );
+
+  final List<Server> servers;
   final List<TokenStatusWrapper<ServerProviderCredential>>
   serverProviderCredentials;
-  @override
   final List<TokenStatusWrapper<DnsProviderCredential>> dnsProviderCredentials;
-  @override
   final List<TokenStatusWrapper<BackupsCredential>> backupsCredentials;
+
+  List<Server> get serversWithoutProviderCredentials {
+    final associatedUuids = {
+      for (final entry in serverProviderCredentials)
+        ...entry.data.associatedServerUuids,
+    };
+    return servers
+        .where(
+          (final server) =>
+              server.hostingDetails.provider != ServerProviderType.unknown &&
+              !associatedUuids.contains(server.uuid),
+        )
+        .toList();
+  }
+
+  Server getServerByUuid(final String serverUuid) =>
+      servers.firstWhere((final server) => server.uuid == serverUuid);
 
   @override
   List<Object> get props => [
+    servers,
     serverProviderCredentials,
     dnsProviderCredentials,
     backupsCredentials,
-    servers,
   ];
+}
+
+final class TokensInitial extends TokensState {
+  const TokensInitial() : super._();
+
+  TokensInitial._checking({
+    required super.servers,
+    required super.serverProviderCredentials,
+    required super.dnsProviderCredentials,
+    required super.backupsCredentials,
+  }) : super._snapshot();
+}
+
+final class TokensChecked extends TokensState {
+  TokensChecked({
+    required super.serverProviderCredentials,
+    required super.dnsProviderCredentials,
+    required super.backupsCredentials,
+    super.servers = const [],
+  }) : super._snapshot();
 }

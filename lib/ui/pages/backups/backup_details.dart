@@ -1,14 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/bloc/backups/backups_bloc.dart';
 import 'package:selfprivacy/logic/bloc/server_jobs/server_jobs_bloc.dart';
 import 'package:selfprivacy/logic/bloc/services/services_bloc.dart';
 import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
+import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/logic/models/state_types.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
@@ -28,6 +29,72 @@ import 'package:selfprivacy/utils/extensions/duration.dart';
 @RoutePage()
 class BackupDetailsPage extends StatelessWidget {
   const BackupDetailsPage({super.key});
+
+  Future<void> _setUpBackupStorage(final BuildContext context) async {
+    final server = context.read<AppReadinessCubit>().state;
+    final backups = context.read<BackupsBloc>();
+    final state = backups.state;
+    if (server is! ServerConfigured ||
+        state is! BackupsUninitialized ||
+        backups.isClosed) {
+      return;
+    }
+
+    if (state.backblazeBucket != null) {
+      backups.add(const InitializeBackupsRepository());
+      return;
+    }
+
+    final credentials = context.read<TokensBloc>().state.backupsCredentials;
+    if (credentials.isEmpty) {
+      await context.pushRoute<void>(
+        AddProviderTokenRoute(kind: ProviderCredentialKind.backups),
+      );
+      return;
+    }
+
+    final credential = credentials.length == 1
+        ? credentials.single.data
+        : await showDialog<BackupsCredential>(
+            context: context,
+            useRootNavigator: false,
+            builder: (final context) => SimpleDialog(
+              title: Text(context.tr('backup.select_credential')),
+              children: [
+                for (final entry in credentials)
+                  SimpleDialogOption(
+                    onPressed: () => Navigator.of(context).pop(entry.data),
+                    child: Text(entry.data.maskedTokenId),
+                  ),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text(context.tr('basis.cancel')),
+                  ),
+                ),
+              ],
+            ),
+          );
+    if (credential == null || !context.mounted || backups.isClosed) {
+      return;
+    }
+
+    final activeServer = context.read<AppReadinessCubit>().state;
+    final currentState = backups.state;
+    if (activeServer is! ServerConfigured ||
+        activeServer.server.uuid != server.server.uuid ||
+        !identical(context.read<BackupsBloc>(), backups) ||
+        currentState is! BackupsUninitialized ||
+        currentState.backblazeBucket != null ||
+        !context.read<TokensBloc>().state.backupsCredentials.any(
+          (final entry) => identical(entry.data, credential),
+        )) {
+      return;
+    }
+
+    backups.add(InitializeBackupsRepository(credential));
+  }
 
   @override
   Widget build(final BuildContext context) {
@@ -95,30 +162,14 @@ class BackupDetailsPage extends StatelessWidget {
             ),
           if (!preventActions)
             BrandButton.filled(
-              onPressed: preventActions
-                  ? null
-                  : () async {
-                      final credentials = context
-                          .read<TokensBloc>()
-                          .state
-                          .backupsCredentials;
-                      if (credentials.isEmpty) {
-                        await context.pushRoute(const AddBackupsTokenRoute());
-                        return;
-                      }
-                      if (credentials.length != 1) {
-                        getIt<NavigationService>().showSnackBar(
-                          context.tr('backup.ambiguous_credentials'),
-                        );
-                        return;
-                      }
-                      context.read<BackupsBloc>().add(
-                        InitializeBackupsRepository(credentials.single.data),
-                      );
-                    },
-              title: tokensState.backupsCredentials.isEmpty
-                  ? context.tr('tokens.add_backups_token')
-                  : context.tr('backup.initialize'),
+              onPressed: () => _setUpBackupStorage(context),
+              title: switch (backupsState.backblazeBucket) {
+                null when tokensState.backupsCredentials.isEmpty => context.tr(
+                  'tokens.add_backups_token',
+                ),
+                null => context.tr('backup.initialize'),
+                _ => context.tr('backup.retry_initialization'),
+              },
             ),
         ],
       );

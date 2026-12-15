@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
+import 'package:selfprivacy/logic/models/provider_identity.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/atoms/buttons/outlined_button.dart';
 import 'package:selfprivacy/ui/atoms/cards/outlined_card.dart';
@@ -106,7 +107,7 @@ class ProviderSelectionCard extends StatelessWidget {
     DnsProviderType.porkbun,
   ];
 
-  final Enum provider;
+  final ProviderIdentity provider;
   final String title;
   final String? regionKey;
   final String? priceKey;

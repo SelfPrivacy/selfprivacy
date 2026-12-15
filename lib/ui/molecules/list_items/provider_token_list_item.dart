@@ -29,6 +29,10 @@ class ProviderTokenListItem extends StatelessWidget {
         Icons.no_encryption_outlined,
       ),
       TokenStatus.loading => ('tokens.loading', Icons.sync_outlined),
+      TokenStatus.unavailable => (
+        'tokens.check_unavailable',
+        Icons.cloud_off_outlined,
+      ),
     };
     var subtitle = context.tr(statusKey);
     if (associatedServers.isNotEmpty) {
@@ -43,6 +47,7 @@ class ProviderTokenListItem extends StatelessWidget {
       title: '$providerName ($maskedTokenId)',
       subtitle: subtitle,
       leadingIcon: icon,
+      trailingIcon: onTap != null ? Icons.chevron_right : null,
       onTap: onTap,
     );
   }

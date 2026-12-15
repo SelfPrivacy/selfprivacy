@@ -3,11 +3,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
+import 'package:selfprivacy/logic/models/provider_identity.dart';
 
 class ProviderLogo extends StatelessWidget {
   const ProviderLogo({required this.provider, this.size = 40, super.key});
 
-  final Enum provider;
+  final ProviderIdentity provider;
   final double size;
 
   @override

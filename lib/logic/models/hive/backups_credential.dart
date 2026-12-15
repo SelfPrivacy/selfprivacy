@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:hive_ce/hive.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/schema.graphql.dart';
+import 'package:selfprivacy/logic/models/provider_identity.dart';
+import 'package:selfprivacy/utils/credential_masking.dart';
 import 'package:uuid/uuid.dart';
 
 part 'backups_credential.g.dart';
@@ -41,6 +43,9 @@ class BackupsCredential {
 
   String get encodedApiKey => encodedBackblazeKey(keyId, applicationKey);
 
+  String get maskedTokenId =>
+      keyId.length > 8 ? abbreviateCredentialId(keyId) : '********...';
+
   @override
   String toString() => 'BackupsCredential';
 }
@@ -52,7 +57,7 @@ String encodedBackblazeKey(final String? keyId, final String? applicationKey) {
 }
 
 @HiveType(typeId: 103)
-enum BackupsProviderType {
+enum BackupsProviderType implements ProviderIdentity {
   @HiveField(0)
   none,
   @HiveField(1)
@@ -70,6 +75,9 @@ enum BackupsProviderType {
         Enum$BackupProvider.BACKBLAZE => backblaze,
         Enum$BackupProvider.$unknown => none,
       };
+
+  @override
+  String get displayName => name;
 
   Enum$BackupProvider toGraphQL() => switch (this) {
     none => Enum$BackupProvider.NONE,

@@ -1,5 +1,6 @@
 import 'package:hive_ce/hive.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/schema.graphql.dart';
+import 'package:selfprivacy/logic/models/provider_identity.dart';
 
 part 'server_domain.g.dart';
 
@@ -17,7 +18,7 @@ class ServerDomain {
 }
 
 @HiveType(typeId: 100)
-enum DnsProviderType {
+enum DnsProviderType implements ProviderIdentity {
   @HiveField(0)
   unknown,
   @HiveField(1)
@@ -52,6 +53,7 @@ enum DnsProviderType {
     unknown => 'UNKNOWN',
   };
 
+  @override
   String get displayName => switch (this) {
     digitalOcean => 'Digital Ocean DNS',
     cloudflare => 'Cloudflare',

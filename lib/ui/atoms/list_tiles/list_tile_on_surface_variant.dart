@@ -5,6 +5,7 @@ class ListTileOnSurfaceVariant extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.leadingIcon,
+    this.trailingIcon,
     this.onTap,
     this.disableSubtitleOverflow = false,
     super.key,
@@ -13,6 +14,7 @@ class ListTileOnSurfaceVariant extends StatelessWidget {
   final String title;
   final String? subtitle;
   final IconData? leadingIcon;
+  final IconData? trailingIcon;
   final Function()? onTap;
   final bool disableSubtitleOverflow;
 
@@ -33,6 +35,7 @@ class ListTileOnSurfaceVariant extends StatelessWidget {
     onTap: onTap,
     textColor: Theme.of(context).colorScheme.onSurfaceVariant,
     leading: leadingIcon != null ? Icon(leadingIcon) : null,
+    trailing: trailingIcon != null ? Icon(trailingIcon) : null,
     iconColor: Theme.of(context).colorScheme.onSurfaceVariant,
   );
 }

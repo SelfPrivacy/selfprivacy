@@ -4,37 +4,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
-import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
-import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
-import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
-import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/list_tile_on_surface_variant.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/molecules/list_items/provider_token_list_item.dart';
-import 'package:selfprivacy/ui/organisms/modals/tokens/remove_backup_token_dialog.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
 class TokensPage extends StatelessWidget {
   const TokensPage({super.key});
 
-  Future<void> _confirmBackupTokenRemoval(
+  Widget _addToken(
     final BuildContext context,
-    final BackupsCredential credential,
+    final ProviderCredentialKind kind,
+  ) => ListTileOnSurfaceVariant(
+    title: context.tr('tokens.add_token'),
+    leadingIcon: Icons.add_circle_outline,
+    onTap: () => context.router.push(AddProviderTokenRoute(kind: kind)),
+  );
+
+  Future<void> _openDetails(
+    final BuildContext context,
+    final ProviderCredentialKind kind,
+    final String uuid,
   ) async {
-    final tokensBloc = context.read<TokensBloc>();
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (final dialogContext) => RemoveBackupTokenDialog(
-        providerName: credential.provider.name,
-        onCancel: () => Navigator.of(dialogContext).pop(false),
-        onConfirm: () => Navigator.of(dialogContext).pop(true),
-      ),
+    await context.router.push<void>(
+      ProviderTokenDetailsRoute(reference: (kind: kind, uuid: uuid)),
     );
-    if (confirmed ?? false) {
-      tokensBloc.add(RemoveBackupsProviderCredential(credential));
-    }
   }
 
   @override
@@ -62,17 +59,28 @@ class TokensPage extends StatelessWidget {
                   final credential = entry.data;
                   return ProviderTokenListItem(
                     providerName: credential.provider.displayName,
-                    maskedTokenId: '${credential.tokenPrefix}...',
+                    maskedTokenId: credential.maskedTokenId,
                     status: entry.status,
                     associatedServers: credential.associatedServerUuids
                         .map(
                           (final uuid) =>
-                              state.getServerByUuid(uuid).domain.domainName,
+                              state.servers
+                                  .where((final server) => server.uuid == uuid)
+                                  .firstOrNull
+                                  ?.domain
+                                  .domainName ??
+                              uuid,
                         )
                         .toList(),
+                    onTap: () => _openDetails(
+                      context,
+                      ProviderCredentialKind.hosting,
+                      credential.uuid,
+                    ),
                   );
                 }).toList(),
               ),
+              _addToken(context, ProviderCredentialKind.hosting),
               if (state.serversWithoutProviderCredentials.isNotEmpty)
                 Column(
                   children: [
@@ -123,12 +131,18 @@ class TokensPage extends StatelessWidget {
                   final credential = entry.data;
                   return ProviderTokenListItem(
                     providerName: credential.provider.displayName,
-                    maskedTokenId: '${credential.tokenPrefix}...',
+                    maskedTokenId: credential.maskedTokenId,
                     status: entry.status,
                     associatedServers: credential.associatedDomainNames,
+                    onTap: () => _openDetails(
+                      context,
+                      ProviderCredentialKind.dns,
+                      credential.uuid,
+                    ),
                   );
                 }).toList(),
               ),
+              _addToken(context, ProviderCredentialKind.dns),
             ],
           ),
         ),
@@ -150,20 +164,17 @@ class TokensPage extends StatelessWidget {
                   final credential = entry.data;
                   return ProviderTokenListItem(
                     providerName: credential.provider.name,
-                    maskedTokenId: credential.keyId,
+                    maskedTokenId: credential.maskedTokenId,
                     status: entry.status,
-                    onTap: () =>
-                        _confirmBackupTokenRemoval(context, credential),
+                    onTap: () => _openDetails(
+                      context,
+                      ProviderCredentialKind.backups,
+                      credential.uuid,
+                    ),
                   );
                 }).toList(),
               ),
-              if (state.backupsCredentials.isEmpty)
-                ListTileOnSurfaceVariant(
-                  title: context.tr('tokens.tap_to_add_token'),
-                  leadingIcon: Icons.add_circle_outline,
-                  onTap: () =>
-                      context.router.push(const AddBackupsTokenRoute()),
-                ),
+              _addToken(context, ProviderCredentialKind.backups),
             ],
           ),
         ),
@@ -179,21 +190,4 @@ class TokensPage extends StatelessWidget {
       ],
     );
   }
-}
-
-extension on ServerProviderCredential {
-  String get tokenPrefix =>
-      tokenId ??
-      switch (credentials) {
-        BearerTokenCredential(:final token) => token.safeTokenPrefix,
-        null => legacyToken?.safeTokenPrefix ?? '********',
-      };
-}
-
-extension on String {
-  String get safeTokenPrefix => length > 8 ? substring(0, 8) : '********';
-}
-
-extension on DnsProviderCredential {
-  String get tokenPrefix => tokenId ?? token.safeTokenPrefix;
 }

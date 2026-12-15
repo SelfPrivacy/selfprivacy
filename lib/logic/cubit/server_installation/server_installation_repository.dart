@@ -74,120 +74,96 @@ class ServerInstallationRepository {
   Box box = Hive.box(BNames.serverInstallationBox);
 
   Future<ServerInstallationState> load() async {
-    final ServerInstallationWizardData? wizardData =
-        getIt<WizardDataModel>().serverInstallation;
-    final List<Server> servers = getIt<ResourcesModel>().servers;
-    final String? providerApiToken = getIt<ResourcesModel>().serverProviderKey;
-    final String? location = getIt<ResourcesModel>().serverLocation;
-    final DnsProviderCredential? dnsApiCredential =
-        getIt<ResourcesModel>().dnsProviderCredentials.firstOrNull;
-    final String? serverTypeIdentificator = getIt<ResourcesModel>().serverType;
-    final ServerDomain? serverDomain = getIt<ResourcesModel>().serverDomain;
-    final DnsProviderType? dnsProvider = getIt<ResourcesModel>().dnsProvider;
-    final ServerProviderType? serverProvider =
-        getIt<ResourcesModel>().serverProvider;
-    final ServerHostingDetails? serverDetails =
-        getIt<ResourcesModel>().serverDetails;
-
-    // TODO(inex): Init server providers in another place
-    if (serverProvider != null ||
-        (serverDetails != null &&
-            serverDetails.provider != ServerProviderType.unknown)) {
-      ProvidersController.initServerProvider(
-        ServerProviderSettings(
-          provider: serverProvider ?? serverDetails!.provider,
-          credentials: providerApiToken == null
-              ? null
-              : BearerTokenCredential(token: providerApiToken),
-        ),
-      );
-    }
-
-    if (dnsProvider != null ||
-        (serverDomain != null &&
-            serverDomain.provider != DnsProviderType.unknown)) {
-      ProvidersController.initDnsProvider(
-        DnsProviderSettings(
-          isAuthorized: dnsApiCredential != null,
-          provider: dnsProvider ?? serverDomain!.provider,
-          token: dnsApiCredential?.token,
-          tokenId: dnsApiCredential?.tokenId,
-          url: dnsApiCredential?.url,
-          tenant: dnsApiCredential?.tenant,
-          secondaryToken: dnsApiCredential?.secondaryToken,
-        ),
-      );
-    }
-
-    // If we don't have any wizard data, we either have a server set up, or we are starting from scratch
-    // This behaviour shall change when we introduce multitenancy
+    final resources = getIt<ResourcesModel>();
+    final wizardData = getIt<WizardDataModel>().serverInstallation;
     if (wizardData == null) {
-      if (servers.isEmpty) {
-        // We don't have anything set up, so we start from scratch
+      final server = resources.servers.firstOrNull;
+      if (server == null) {
+        _initProviders();
         return ServerInstallationNotFinished.fromWizardData(
           ServerInstallationWizardData.empty(),
         );
-      } else {
-        // We have a server set up, so we load it
-        return ServerInstallationFinished(
-          providerApiToken: providerApiToken,
-          serverTypeIdentificator: serverTypeIdentificator,
-          dnsApiCredential: dnsApiCredential!,
-          serverDomain: serverDomain!,
-          serverDetails: serverDetails!,
-          serverLocation: location,
-        );
       }
-    }
-
-    // If wizard data has info on the providers, init them
-    if (wizardData.serverProviderType != null &&
-        wizardData.serverProviderType != ServerProviderType.unknown) {
-      ProvidersController.initServerProvider(
-        ServerProviderSettings(
-          provider: wizardData.serverProviderType!,
-          credentials: wizardData.serverProviderKey == null
-              ? null
-              : BearerTokenCredential(token: wizardData.serverProviderKey!),
-        ),
+      final hosting = resources.hostingCredentialFor(server);
+      final dns = resources.dnsCredentialFor(server);
+      _initProviders(
+        serverProvider: server.hostingDetails.provider,
+        hostingToken: hosting?.bearerToken,
+        dnsProvider: server.domain.provider,
+        dnsCredential: dns,
+      );
+      return ServerInstallationFinished(
+        providerApiToken: hosting?.bearerToken,
+        serverTypeIdentificator: server.hostingDetails.serverType,
+        dnsApiCredential: dns,
+        serverDomain: server.domain,
+        serverDetails: server.hostingDetails,
+        serverLocation: server.hostingDetails.serverLocation,
       );
     }
 
-    if (wizardData.dnsProviderType != null &&
-        wizardData.dnsProviderType != DnsProviderType.unknown) {
-      ProvidersController.initDnsProvider(
-        DnsProviderSettings(
-          provider: wizardData.dnsProviderType!,
-          isAuthorized: wizardData.dnsProviderToken != null,
-          token: wizardData.dnsProviderCredential?.token,
-          tokenId: wizardData.dnsProviderCredential?.tokenId,
-          url: wizardData.dnsProviderCredential?.url,
-          tenant: wizardData.dnsProviderCredential?.tenant,
-          secondaryToken: wizardData.dnsProviderCredential?.secondaryToken,
-        ),
-      );
-    }
+    final dnsCredential = wizardData.dnsProviderCredential;
+    _initProviders(
+      serverProvider: wizardData.serverProviderType,
+      hostingToken: wizardData.serverProviderKey,
+      dnsProvider: wizardData.dnsProviderType,
+      dnsCredential: dnsCredential,
+    );
 
-    if (wizardData.isRecoveringServer && wizardData.serverDomain != null) {
+    final domain = wizardData.serverDomain;
+    if (wizardData.isRecoveringServer && domain != null) {
       return ServerInstallationRecovery(
         providerApiToken: wizardData.serverProviderKey,
-        dnsApiCredential: wizardData.dnsProviderCredential,
-        serverDomain: wizardData.serverDomain,
+        dnsApiCredential: dnsCredential,
+        serverDomain: domain,
         serverTypeIdentificator: wizardData.serverTypeIdentifier,
         serverLocation: wizardData.serverLocation,
         serverDetails: wizardData.serverDetails,
         currentStep: _getCurrentRecoveryStep(
           wizardData.serverProviderKey,
-          wizardData.serverDomain!,
+          domain,
           wizardData.serverDetails,
         ),
-        recoveryCapabilities: await getRecoveryCapabilities(
-          wizardData.serverDomain!,
-        ),
+        recoveryCapabilities: await getRecoveryCapabilities(domain),
       );
     }
 
     return ServerInstallationNotFinished.fromWizardData(wizardData);
+  }
+
+  void _initProviders({
+    final ServerProviderType? serverProvider,
+    final String? hostingToken,
+    final DnsProviderType? dnsProvider,
+    final DnsProviderCredential? dnsCredential,
+  }) {
+    if (serverProvider case final provider? when provider.isSpecified) {
+      ProvidersController.initServerProvider(
+        ServerProviderSettings(
+          provider: provider,
+          credentials: hostingToken == null
+              ? null
+              : BearerTokenCredential(token: hostingToken),
+        ),
+      );
+    } else {
+      ProvidersController.clearServerProvider();
+    }
+    if (dnsProvider case final provider? when provider.isSpecified) {
+      ProvidersController.initDnsProvider(
+        DnsProviderSettings(
+          provider: provider,
+          isAuthorized: dnsCredential != null,
+          token: dnsCredential?.token,
+          tokenId: dnsCredential?.tokenId,
+          url: dnsCredential?.url,
+          tenant: dnsCredential?.tenant,
+          secondaryToken: dnsCredential?.secondaryToken,
+        ),
+      );
+    } else {
+      ProvidersController.clearDnsProvider();
+    }
   }
 
   RecoveryStep _getCurrentRecoveryStep(
@@ -317,10 +293,8 @@ class ServerInstallationRepository {
     return result;
   }
 
-  Future<ServerHostingDetails> powerOn() {
-    final server = getIt<ResourcesModel>().serverDetails!;
-    return startServer(server);
-  }
+  Future<ServerHostingDetails> powerOn() =>
+      startServer(getIt<ResourcesModel>().servers.first.hostingDetails);
 
   Future<ServerRecoveryCapabilities> getRecoveryCapabilities(
     final ServerDomain serverDomain,
@@ -523,15 +497,15 @@ class ServerInstallationRepository {
   }
 
   Future<void> saveServerProviderKey(final String key) async {
-    await getIt<WizardDataModel>().setServerProviderKey(key);
+    final wizard = getIt<WizardDataModel>();
     await getIt<ResourcesModel>().addServerProviderToken(
       ServerProviderCredential.create(
         tokenId: null,
         credentials: BearerTokenCredential(token: key),
-        provider:
-            getIt<WizardDataModel>().serverInstallation!.serverProviderType!,
+        provider: wizard.serverInstallation!.serverProviderType!,
         associatedServerUuids: [],
       ),
+      prepareInstallation: () => wizard.setServerProviderKey(key),
     );
     ProvidersController.initServerProvider(
       ServerProviderSettings(
@@ -556,8 +530,11 @@ class ServerInstallationRepository {
   }
 
   Future<void> setDnsApiToken(final DnsProviderCredential credential) async {
-    await getIt<WizardDataModel>().setDnsProviderCredential(credential);
-    await getIt<ResourcesModel>().addDnsProviderToken(credential);
+    await getIt<ResourcesModel>().addDnsProviderToken(
+      credential,
+      prepareInstallation: () =>
+          getIt<WizardDataModel>().setDnsProviderCredential(credential),
+    );
     ProvidersController.initDnsProvider(
       DnsProviderSettings(
         provider: getIt<WizardDataModel>().serverInstallation!.dnsProviderType!,
@@ -626,6 +603,8 @@ class ServerInstallationRepository {
           .serverProviderCredentials
           .firstWhere(
             (final credential) =>
+                (!wizardData.serverProviderType.isSpecified ||
+                    credential.provider == wizardData.serverProviderType) &&
                 credential.bearerToken == wizardData.serverProviderKey,
           );
       await getIt<ResourcesModel>().associateServerWithCredential(

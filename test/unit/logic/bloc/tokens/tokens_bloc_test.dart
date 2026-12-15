@@ -149,6 +149,7 @@ void main() {
 
     tokensBloc.add(AddServerProviderToken(credential));
     await changed;
+    await pumpEventQueue();
 
     expect(resourcesModel.serverProviderCredentials, [credential]);
     expect(ProvidersController.currentServerProvider?.isAuthorized, isTrue);

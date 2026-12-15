@@ -47,6 +47,8 @@ void main() {
         final secondProvider = _Provider();
         final firstCredential = aBackupsCredential(uuid: 'first-account');
         final secondCredential = aBackupsCredential(uuid: 'second-account');
+        await resources.addBackupsCredential(firstCredential);
+        await resources.addBackupsCredential(secondCredential);
         final pendingStorage = Completer<GenericResult<String>>();
         when(
           () => firstProvider.createStorage(any()),

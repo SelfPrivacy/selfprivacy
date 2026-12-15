@@ -97,7 +97,7 @@ void main() {
       expect(
         finished ==
             ServerInstallationFinished(
-              dnsApiCredential: finished.dnsApiCredential!,
+              dnsApiCredential: finished.dnsApiCredential,
               serverDomain: finished.serverDomain!,
               serverDetails: finished.serverDetails!,
               providerApiToken: 'a-different-token',

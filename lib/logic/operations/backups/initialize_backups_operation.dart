@@ -24,7 +24,7 @@ class InitializeBackupsOperation {
   });
 
   final BackupsRepository repository;
-  final BackupsProvider provider;
+  final BackupsProvider? provider;
   final String bucketName;
   final BackblazeBucket? existingBucket;
   final Future<void> Function(BackblazeBucket) saveBucket;
@@ -105,6 +105,10 @@ class InitializeBackupsOperation {
     }
     if (existingBucket case final bucket?) {
       return bucket;
+    }
+    final provider = this.provider;
+    if (provider == null) {
+      throw const OperationNotSent();
     }
     final storage = await _step(
       'storage',

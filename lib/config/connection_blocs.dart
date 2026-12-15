@@ -29,6 +29,7 @@ import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/operations/backups/initialize_backups_operation.dart';
 import 'package:selfprivacy/logic/operations/configuration/apply_changes_operation.dart';
 import 'package:selfprivacy/logic/operations/operation_execution.dart';
@@ -287,37 +288,51 @@ BackupsBloc createBackupsBloc(
     read: (final owner) => owner.backups.snapshot,
     changes: (final owner) => owner.backups.changes,
   ),
-  admitOperation: (final kind, final action) {
-    if ((kind == OperationKind.initializeBackups ||
-            kind == OperationKind.removeBackups) &&
-        connection.operations.pending.any(
-          (final operation) =>
-              operation.kind == OperationKind.initializeBackups ||
-              operation.kind == OperationKind.removeBackups,
-        )) {
-      return Future.value(const OperationResult<void>(OperationStatus.notSent));
+  admitOperation: (final kind, final action, final credential) async {
+    Future<void> Function()? releaseCredential;
+    if (credential != null) {
+      final server = resources.servers
+          .where((final server) => server.uuid == connection.serverId)
+          .firstOrNull;
+      if (server == null) {
+        return const OperationResult<void>(OperationStatus.notSent);
+      }
+      releaseCredential = await resources.reserveProviderCredential((
+        kind: ProviderCredentialKind.backups,
+        uuid: credential.uuid,
+      ), server.domain.domainName);
+      if (releaseCredential == null) {
+        return const OperationResult<void>(OperationStatus.notSent);
+      }
     }
-    return connection
-        .submit<void>(kind, (final owner) => action(owner.backups))
-        .result;
+    try {
+      if ((kind == OperationKind.initializeBackups ||
+              kind == OperationKind.removeBackups) &&
+          connection.operations.pending.any(
+            (final operation) =>
+                operation.kind == OperationKind.initializeBackups ||
+                operation.kind == OperationKind.removeBackups,
+          )) {
+        return const OperationResult<void>(OperationStatus.notSent);
+      }
+      return await connection
+          .submit<void>(kind, (final owner) => action(owner.backups))
+          .result;
+    } finally {
+      await releaseCredential?.call();
+    }
   },
   currentBucket: () => connection.isAttached
       ? resources.backblazeBucketFor(connection.serverId)
       : null,
-  saveBucket: (final bucket) async {
-    if (connection.isAttached &&
-        resources.backblazeBucketFor(connection.serverId)?.bucketId ==
-            bucket.bucketId) {
-      await resources.setBackblazeBucket(connection.serverId, bucket);
-    }
-  },
   removeBucket: (final bucket) async {
-    if (connection.isAttached &&
-        identical(resources.backblazeBucketFor(connection.serverId), bucket)) {
-      await resources.removeBackblazeBucket(connection.serverId);
-    }
+    await resources.removeBackblazeBucket(
+      connection.serverId,
+      canRemove: (final current) =>
+          connection.isAttached && identical(current, bucket),
+    );
   },
-  initialize: (final repository, final credential) {
+  initialize: (final repository, final credential) async {
     final owner = connection;
     if (!owner.isAttached || !identical(owner.backups, repository)) {
       throw const OperationNotSent();
@@ -328,39 +343,59 @@ BackupsBloc createBackupsBloc(
     if (server == null) {
       throw const OperationNotSent();
     }
-    final provider =
-        createProvider?.call(credential) ??
-        BackupsProviderFactory.createBackupsProviderInterface(
-          BackupsProviderSettings(
-            provider: BackupsProviderType.backblaze,
-            tokenId: credential.keyId,
-            token: credential.applicationKey,
-            isAuthorized: true,
-          ),
-        );
-    final domain = server.domain.domainName.replaceAll(
-      RegExp('[^a-zA-Z0-9]'),
-      '-',
-    );
-    final providerId = server.hostingDetails.providerId ?? 'manual';
-    final name = '${DateTime.now().millisecondsSinceEpoch}-$providerId-$domain';
-    final previous = resources.backblazeBucketFor(connection.serverId);
-    return InitializeBackupsOperation(
-      repository: repository,
-      provider: provider,
-      bucketName: name.length > 49 ? name.substring(0, 49) : name,
-      existingBucket: previous,
-      saveBucket: (final bucket) async {
-        if (!owner.isAttached ||
-            !identical(
-              resources.backblazeBucketFor(connection.serverId),
-              previous,
-            )) {
-          throw const OperationNotSent();
-        }
-        await resources.setBackblazeBucket(connection.serverId, bucket);
-      },
-    ).run();
+    final previous = resources.backblazeBucketFor(owner.serverId);
+    Future<void> Function()? releaseCredential;
+    if (previous == null) {
+      if (credential == null) {
+        throw const OperationNotSent();
+      }
+      releaseCredential = await resources.reserveProviderCredential((
+        kind: ProviderCredentialKind.backups,
+        uuid: credential.uuid,
+      ), server.domain.domainName);
+      if (releaseCredential == null) {
+        throw const OperationNotSent();
+      }
+    }
+    try {
+      final provider = previous != null || credential == null
+          ? null
+          : createProvider?.call(credential) ??
+                BackupsProviderFactory.createBackupsProviderInterface(
+                  BackupsProviderSettings(
+                    provider: BackupsProviderType.backblaze,
+                    tokenId: credential.keyId,
+                    token: credential.applicationKey,
+                    isAuthorized: true,
+                  ),
+                );
+      final domain = server.domain.domainName.replaceAll(
+        RegExp('[^a-zA-Z0-9]'),
+        '-',
+      );
+      final providerId = server.hostingDetails.providerId ?? 'manual';
+      final name =
+          '${DateTime.now().millisecondsSinceEpoch}-$providerId-$domain';
+      return await InitializeBackupsOperation(
+        repository: repository,
+        provider: provider,
+        bucketName: name.length > 49 ? name.substring(0, 49) : name,
+        existingBucket: previous,
+        saveBucket: (final bucket) async {
+          final saved = await resources.setBackblazeBucket(
+            owner.serverId,
+            bucket,
+            canSave: (final current) =>
+                owner.isAttached && identical(current, previous),
+          );
+          if (!saved) {
+            throw const OperationNotSent();
+          }
+        },
+      ).run();
+    } finally {
+      await releaseCredential?.call();
+    }
   },
   showMessage: showMessage,
 );

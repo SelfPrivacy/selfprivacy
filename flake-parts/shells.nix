@@ -8,15 +8,30 @@
       sp,
       ...
     }:
+    let
+      androidFlutter = sp.ourFlutter.override {
+        flutter = sp.ourFlutter.unwrapped.override {
+          flutterTools = sp.ourFlutter.unwrapped.tools.override (old: {
+            patches = old.patches ++ [ ./flutter-prefer-java-home.patch ];
+          });
+        };
+      };
+    in
     {
       devShells = {
         default =
-          if pkgs.stdenvNoCC.isLinux then
+          if pkgs.stdenv.hostPlatform.system == "aarch64-linux" then
             self'.devShells.linux
-          else if pkgs.stdenvNoCC.isDarwin then
-            self'.devShells.macos
           else
-            throw "Unsupported operating system!";
+            (if pkgs.stdenvNoCC.isDarwin then pkgs.mkShellNoCC else pkgs.mkShell) {
+              inputsFrom = [ self'.devShells.android ];
+              buildInputs = sp.buildLibs;
+              shellHook = pkgs.lib.optionalString pkgs.stdenvNoCC.isDarwin ''
+                export LANG="en_US.UTF-8"
+                export DEVELOPER_DIR="${sp.ourXcode}"
+                export PATH="${sp.ourXcode}/Contents/Developer/usr/bin/:$PATH"
+              '';
+            };
 
         # Generic shells
         analyze = pkgs.mkShellNoCC { nativeBuildInputs = sp.analyzeTools; };
@@ -47,10 +62,11 @@
 
         # Android shells
         android = pkgs.mkShell {
-          nativeBuildInputs = sp.buildTools ++ sp.androidBuildTools;
+          nativeBuildInputs =
+            [ androidFlutter ] ++ pkgs.lib.remove sp.ourFlutter sp.buildTools ++ sp.androidBuildTools;
 
           shellHook = ''
-            export FLUTTER_ROOT="${sp.ourFlutter}"
+            export FLUTTER_ROOT="${androidFlutter}"
             export FLUTTER_NO_ANALYTICS="1"
             export CI="true"
             export JAVA_HOME="${sp.ourJava.home}"

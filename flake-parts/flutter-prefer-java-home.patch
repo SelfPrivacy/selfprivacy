@@ -1,0 +1,22 @@
+--- a/packages/flutter_tools/lib/src/android/java.dart
++++ b/packages/flutter_tools/lib/src/android/java.dart
+@@ -230,4 +230,9 @@
+   required Platform platform,
+ }) {
++  final String? javaHomeEnv = platform.environment[Java.javaHomeEnvironmentVariable];
++  if (javaHomeEnv != null && javaHomeEnv.isNotEmpty) {
++    return (path: javaHomeEnv, source: JavaSource.javaHome);
++  }
++
+   final Object? configured = config.getValue('jdk-dir');
+   if (configured != null) {
+@@ -238,9 +243,4 @@
+   if (androidStudioJavaPath != null) {
+     return (path: androidStudioJavaPath, source: JavaSource.androidStudio);
+-  }
+-
+-  final String? javaHomeEnv = platform.environment[Java.javaHomeEnvironmentVariable];
+-  if (javaHomeEnv != null) {
+-    return (path: javaHomeEnv, source: JavaSource.javaHome);
+   }
+   return null;

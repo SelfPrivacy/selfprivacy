@@ -156,7 +156,6 @@ And our Nix dependencies:
 ```
 gtk3
 glib
-pcre
 util-linux
 libselinux
 libsepol

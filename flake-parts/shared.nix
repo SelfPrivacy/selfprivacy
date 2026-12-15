@@ -135,7 +135,7 @@
         ourXcode = pkgs.darwin.xcode_26_1_Apple_silicon;
         ourFlutter = pkgs.flutter335;
         ourAndroidSDK = pkgs.androidenv.composeAndroidPackages {
-          platformToolsVersion = "36.0.2";
+          platformToolsVersion = "37.0.3";
           buildToolsVersions = [
             "36.0.0"
             "35.0.0"
@@ -207,7 +207,6 @@
               [
                 gtk3
                 glib
-                pcre
                 util-linux
                 libselinux
                 libsepol

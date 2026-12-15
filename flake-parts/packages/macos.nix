@@ -5,10 +5,7 @@ pkgs.stdenvNoCC.mkDerivation {
   src = sp.projectFiles;
 
   meta = {
-    platforms = [
-      "x86_64-darwin"
-      "aarch64-darwin"
-    ];
+    platforms = [ "aarch64-darwin" ];
   };
 
   nativeBuildInputs = sp.buildTools;

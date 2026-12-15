@@ -174,6 +174,16 @@ class _Session {
         }
         throw const OperationNotSent();
       }
+      for (
+        var savingAttachment = resources.pendingServerAttachment;
+        savingAttachment != null;
+        savingAttachment = resources.pendingServerAttachment
+      ) {
+        await savingAttachment;
+        if (!identical(_rotation, pending)) {
+          return;
+        }
+      }
       final current = server;
       if (!binding.matches(current)) {
         _finish(pending, RotationOutcome.detached);

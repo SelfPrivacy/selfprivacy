@@ -75,7 +75,7 @@ class BackupsUnavailable extends BackupsState {
 class BackupsUninitialized extends BackupsState {
   const BackupsUninitialized({super.backblazeBucket});
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [backblazeBucket];
 
   @override
   bool get preventActions => false;

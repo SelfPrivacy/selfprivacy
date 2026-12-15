@@ -238,7 +238,7 @@ class ServerInstallationNotFinished extends ServerInstallationState {
     providerApiToken: providerApiToken,
     serverLocation: serverLocation,
     serverTypeIdentificator: serverTypeIdentificator,
-    dnsApiCredential: dnsApiCredential!,
+    dnsApiCredential: dnsApiCredential,
     serverDomain: serverDomain!,
     serverDetails: serverDetails!,
   );
@@ -265,7 +265,7 @@ class ServerInstallationEmpty extends ServerInstallationNotFinished {
 
 class ServerInstallationFinished extends ServerInstallationState {
   const ServerInstallationFinished({
-    required DnsProviderCredential super.dnsApiCredential,
+    required super.dnsApiCredential,
     required ServerDomain super.serverDomain,
     required ServerHostingDetails super.serverDetails,
     super.providerApiToken,
@@ -364,7 +364,7 @@ class ServerInstallationRecovery extends ServerInstallationState {
     providerApiToken: providerApiToken,
     serverLocation: serverLocation,
     serverTypeIdentificator: serverTypeIdentificator,
-    dnsApiCredential: dnsApiCredential!,
+    dnsApiCredential: dnsApiCredential,
     serverDomain: serverDomain!,
     serverDetails: serverDetails!,
   );

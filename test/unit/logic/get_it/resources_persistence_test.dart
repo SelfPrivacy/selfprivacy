@@ -9,9 +9,13 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutati
 import 'package:selfprivacy/logic/connection/lifecycle/token_rotation.dart';
 import 'package:selfprivacy/logic/connection/server_connection_hub.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
+import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
 import '../../../fakes/hive/in_memory_hive.dart';
+import '../../../helpers/fixtures/backup_fixtures.dart';
+import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
 class _Box extends Mock implements Box {}
@@ -41,6 +45,11 @@ void main() {
       await realBox.put(
         call.positionalArguments[0],
         call.positionalArguments[1],
+      );
+    });
+    when(() => box.putAll(any())).thenAnswer((final call) async {
+      await realBox.putAll(
+        call.positionalArguments.single as Map<dynamic, dynamic>,
       );
     });
     when(box.flush).thenAnswer((_) => realBox.flush());
@@ -87,6 +96,200 @@ void main() {
     await disposing;
     expect(disposed, isTrue);
   });
+
+  test('a failed removal flush restores the saved credential', () async {
+    final credential = aServerProviderCredential();
+    final reference = (
+      kind: ProviderCredentialKind.hosting,
+      uuid: credential.uuid,
+    );
+    await resources.saveProviderCredential(credential);
+    var flushes = 0;
+    when(box.flush).thenAnswer((_) async {
+      if (flushes++ == 0) {
+        throw StateError('Storage flush failed');
+      }
+      await realBox.flush();
+    });
+
+    await expectLater(
+      resources.removeProviderCredential(reference),
+      throwsStateError,
+    );
+
+    expect(resources.providerCredential(reference), same(credential));
+    final reloaded = ResourcesModel(box: realBox)..init();
+    addTearDown(reloaded.dispose);
+    expect(reloaded.providerCredential(reference), isNotNull);
+  });
+
+  test(
+    'a bucket write rechecks its owner after queued server persistence',
+    () async {
+      final server = resources.servers.single;
+      final bucket = aBackblazeBucket();
+      await resources.setBackblazeBucket(server.uuid, bucket);
+      held = Completer<void>();
+      final saving = resources.updateServerByUuid(server);
+      var attached = true;
+      final savingBucket = resources.setBackblazeBucket(
+        server.uuid,
+        bucket.copyWith(bucketId: 'replacement'),
+        canSave: (final current) => attached && identical(current, bucket),
+      );
+      await pumpEventQueue();
+      attached = false;
+      held!.complete();
+
+      await saving;
+      expect(await savingBucket, isFalse);
+      expect(resources.backblazeBucketFor(server.uuid), same(bucket));
+    },
+  );
+
+  test(
+    'a failed hosting attachment restores the original server and key',
+    () async {
+      final original = resources.servers.single;
+      final credential = aServerProviderCredential();
+      await resources.saveProviderCredential(credential);
+      final selected = ServerBasicInfo(
+        providerId: '42',
+        name: 'confirmed',
+        reverseDns: 'other.example',
+        ip: '203.0.113.42',
+        created: DateTime.utc(2025),
+        location: 'fsn1',
+      );
+      var failNextFlush = true;
+      when(box.flush).thenAnswer((_) async {
+        if (failNextFlush) {
+          failNextFlush = false;
+          throw StateError('Storage flush failed');
+        }
+        await realBox.flush();
+      });
+
+      Future<void> attach() => resources.attachServerProviderCredential(
+        server: original,
+        credential: credential,
+        selectedServer: selected,
+      );
+
+      await expectLater(attach(), throwsStateError);
+
+      expect(resources.servers.single, same(original));
+      final beforeRetry = ResourcesModel(box: realBox)..init();
+      addTearDown(beforeRetry.dispose);
+      expect(beforeRetry.servers.single.hostingDetails.providerId, '1');
+      expect(
+        beforeRetry.serverProviderCredentials.single.associatedServerUuids,
+        isEmpty,
+      );
+
+      await attach();
+
+      final afterRetry = ResourcesModel(box: realBox)..init();
+      addTearDown(afterRetry.dispose);
+      expect(afterRetry.servers.single.hostingDetails.providerId, '42');
+      expect(afterRetry.servers.single.hostingDetails.apiToken, 'api-token');
+      expect(
+        afterRetry.serverProviderCredentials.single.associatedServerUuids,
+        [original.uuid],
+      );
+      await expectLater(attach(), throwsStateError);
+    },
+  );
+
+  test(
+    'a rotation during hosting attachment preserves the new server ID',
+    () async {
+      final server = resources.servers.single;
+      final credential = aServerProviderCredential();
+      await resources.saveProviderCredential(credential);
+      final api = _Api();
+      when(api.refreshDeviceApiToken).thenAnswer(
+        (_) async => ServerMutationResult(
+          outcome: ServerMutationOutcome.confirmed,
+          payload: const ServerMutationPayload.available('replacement'),
+        ),
+      );
+      final hub = ServerConnectionHub(
+        resourcesModel: resources,
+        createApi: (_, _, _) => api,
+      );
+      addTearDown(hub.dispose);
+      final flushing = Completer<void>();
+      final resume = Completer<void>();
+      when(box.flush).thenAnswer((_) async {
+        if (!flushing.isCompleted) {
+          flushing.complete();
+          await resume.future;
+        }
+        await realBox.flush();
+      });
+      final attach = resources.attachServerProviderCredential(
+        server: server,
+        credential: credential,
+        selectedServer: ServerBasicInfo(
+          providerId: '42',
+          name: 'confirmed',
+          reverseDns: 'other.example',
+          ip: '203.0.113.42',
+          created: DateTime.utc(2025),
+          location: 'fsn1',
+        ),
+      );
+
+      await flushing.future;
+      final rotation = hub.active!.rotateToken();
+      try {
+        await pumpEventQueue();
+        verify(api.refreshDeviceApiToken).called(1);
+      } finally {
+        resume.complete();
+        await attach;
+      }
+      expect(await rotation, RotationOutcome.succeeded);
+
+      final reloaded = ResourcesModel(box: realBox)..init();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.servers.single.hostingDetails.providerId, '42');
+      expect(reloaded.servers.single.hostingDetails.apiToken, 'replacement');
+      expect(reloaded.serverProviderCredentials.single.associatedServerUuids, [
+        server.uuid,
+      ]);
+    },
+  );
+
+  test(
+    'a failed credential save keeps the wizard at the credential step',
+    () async {
+      await Hive.openBox(BNames.wizardDataBox);
+      final wizard = WizardDataModel()..init();
+      var failNextFlush = true;
+      when(box.flush).thenAnswer((_) async {
+        if (failNextFlush) {
+          failNextFlush = false;
+          throw StateError('Storage flush failed');
+        }
+        await realBox.flush();
+      });
+
+      final credential = aDnsProviderCredential();
+      await expectLater(
+        resources.addDnsProviderToken(
+          credential,
+          prepareInstallation: () =>
+              wizard.setDnsProviderCredential(credential),
+        ),
+        throwsStateError,
+      );
+
+      expect(wizard.serverInstallation?.dnsProviderCredential, isNull);
+      expect(resources.dnsProviderCredentials, isEmpty);
+    },
+  );
 
   test(
     'reset during a failed token save keeps the replacement quarantined',

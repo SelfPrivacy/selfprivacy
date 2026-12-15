@@ -12,9 +12,9 @@ class _BackupsObserved extends BackupsEvent {
 }
 
 class InitializeBackupsRepository extends BackupsEvent {
-  const InitializeBackupsRepository(this.credential);
+  const InitializeBackupsRepository([this.credential]);
 
-  final BackupsCredential credential;
+  final BackupsCredential? credential;
 
   @override
   List<Object?> get props => [];

@@ -24,6 +24,7 @@ typedef AdmitBackupOperation =
     Future<OperationResult<void>> Function(
       OperationKind kind,
       Future<void> Function(BackupsRepository) action,
+      BackupsCredential? credential,
     );
 
 class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
@@ -31,22 +32,20 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
     required final Stream<BackupsSnapshot?> backups,
     required final AdmitBackupOperation admitOperation,
     required final BackblazeBucket? Function() currentBucket,
-    required final Future<void> Function(BackblazeBucket) saveBucket,
     required final Future<void> Function(BackblazeBucket?) removeBucket,
     required final Future<ServerMutationResult<BackupConfiguration>> Function(
       BackupsRepository,
-      BackupsCredential,
+      BackupsCredential?,
     )
     initialize,
     required final void Function(String) showMessage,
   }) : _admitOperation = admitOperation,
        _currentBucket = currentBucket,
-       _saveBucket = saveBucket,
        _removeBucket = removeBucket,
        _initialize = initialize,
        _showMessage = showMessage,
        super(const BackupsInitial()) {
-    on<_BackupsObserved>(_observe, transformer: restartable());
+    on<_BackupsObserved>(_observe);
     _register<InitializeBackupsRepository>(
       OperationKind.initializeBackups,
       _initializeRepository,
@@ -95,11 +94,10 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
 
   final AdmitBackupOperation _admitOperation;
   final BackblazeBucket? Function() _currentBucket;
-  final Future<void> Function(BackblazeBucket) _saveBucket;
   final Future<void> Function(BackblazeBucket?) _removeBucket;
   final Future<ServerMutationResult<BackupConfiguration>> Function(
     BackupsRepository,
-    BackupsCredential,
+    BackupsCredential?,
   )
   _initialize;
   final void Function(String) _showMessage;
@@ -131,6 +129,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
               emit(value);
             }
           }),
+          event is InitializeBackupsRepository ? event.credential : null,
         );
       } catch (_) {
         if (!_isActive || emit.isDone) {
@@ -168,33 +167,17 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
     );
   }
 
-  Future<void> _observe(
+  void _observe(
     final _BackupsObserved event,
     final Emitter<BackupsState> emit,
-  ) async {
+  ) {
     if (event.observation == null) {
       emit(const BackupsInitial());
       return;
     }
     final snapshot = event.observation!;
     final configuration = snapshot.configuration.data;
-    var bucket = _currentBucket();
-    if (configuration != null &&
-        configuration.encryptionKey.isNotEmpty &&
-        bucket != null &&
-        configuration.encryptionKey != bucket.encryptionKey) {
-      bucket = bucket.copyWith(encryptionKey: configuration.encryptionKey);
-      try {
-        await _saveBucket(bucket);
-      } catch (_) {
-        if (!emit.isDone && _isActive) {
-          _showMessage('backup.save_storage_failed'.tr());
-        }
-      }
-      if (!_isActive || emit.isDone) {
-        return;
-      }
-    }
+    final bucket = _currentBucket();
     if (configuration == null || snapshot.backups.data == null) {
       final unsupported =
           snapshot.configuration.support == DomainSupport.unsupported ||

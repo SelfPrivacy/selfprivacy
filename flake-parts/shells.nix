@@ -16,6 +16,11 @@
           });
         };
       };
+      xcodeEnv = ''
+        export LANG="en_US.UTF-8"
+        export DEVELOPER_DIR="${sp.ourXcode}/Contents/Developer"
+        export PATH="$DEVELOPER_DIR/usr/bin:$PATH"
+      '';
     in
     {
       devShells = {
@@ -26,11 +31,7 @@
             (if pkgs.stdenvNoCC.isDarwin then pkgs.mkShellNoCC else pkgs.mkShell) {
               inputsFrom = [ self'.devShells.android ];
               buildInputs = sp.buildLibs;
-              shellHook = pkgs.lib.optionalString pkgs.stdenvNoCC.isDarwin ''
-                export LANG="en_US.UTF-8"
-                export DEVELOPER_DIR="${sp.ourXcode}"
-                export PATH="${sp.ourXcode}/Contents/Developer/usr/bin/:$PATH"
-              '';
+              shellHook = pkgs.lib.optionalString pkgs.stdenvNoCC.isDarwin xcodeEnv;
             };
 
         # Generic shells
@@ -83,27 +84,12 @@
 
           shellHook = ''
             export FLUTTER_ROOT="${sp.ourFlutter}"
-            export LANG="en_US.UTF-8"
             export FLUTTER_NO_ANALYTICS="1"
             export CI="true"
-
-            export DEVELOPER_DIR="${sp.ourXcode}"
-            export PATH="${sp.ourXcode}/Contents/Developer/usr/bin/:$PATH"
-          '';
+          '' + xcodeEnv;
         };
 
-        ios = pkgs.mkShellNoCC {
-          nativeBuildInputs = sp.buildTools;
-
-          shellHook = ''
-            export FLUTTER_ROOT="${sp.ourFlutter}"
-            export LANG="en_US.UTF-8"
-            export FLUTTER_NO_ANALYTICS="1"
-            export CI="true"
-            export DEVELOPER_DIR="${sp.ourXcode}/Contents/Developer"
-            export PATH="${sp.ourXcode}/Contents/Developer/usr/bin/:$PATH"
-          '';
-        };
+        ios = self'.devShells.macos;
       };
     };
 }

@@ -46,7 +46,8 @@ let
       mkdir -p $out
 
       for p in "${pFilesystem}" "${pGlibc}" "${pGlibcCommon}" "${pNcursesLibs}" "${pBash}" "${pBusybox}"; do
-        rpm2cpio "$p" | cpio -idmu -D $out
+        rpm2cpio "$p" > payload.cpio
+        cpio -idmu -D $out < payload.cpio
         chmod -R +w $out
       done
     '';

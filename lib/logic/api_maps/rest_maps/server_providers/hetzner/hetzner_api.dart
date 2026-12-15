@@ -205,12 +205,9 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<GenericResult<bool>> isApiTokenValid(final String token) async {
-    bool isValid = false;
-    Response? response;
-    String? message;
-    final Dio client = await getClient();
+    final client = await getClient();
     try {
-      response = await client.get(
+      final response = await client.get<dynamic>(
         '/servers',
         options: Options(
           followRedirects: false,
@@ -219,27 +216,25 @@ class HetznerApi extends RestApiMap {
           headers: {'Authorization': 'Bearer $token'},
         ),
       );
-    } catch (e) {
-      isValid = false;
-      message = e.toString();
+      final valid = response.statusCode == HttpStatus.ok;
+      return GenericResult(
+        success: true,
+        data: valid,
+        code: response.statusCode,
+        message: valid
+            ? response.statusMessage
+            : 'initializing.provider_bad_key_error',
+      );
+    } catch (error) {
+      return GenericResult(
+        success: false,
+        data: false,
+        code: error is DioException ? error.response?.statusCode : null,
+        message: error.toString(),
+      );
     } finally {
       close(client);
     }
-
-    if (response == null) {
-      return GenericResult(data: isValid, success: false, message: message);
-    }
-
-    message = response.statusMessage;
-
-    if (response.statusCode == HttpStatus.ok) {
-      isValid = true;
-    } else if (response.statusCode == HttpStatus.unauthorized) {
-      message = 'initializing.provider_bad_key_error';
-      isValid = false;
-    }
-
-    return GenericResult(data: isValid, success: true, message: message);
   }
 
   Future<GenericResult<List<HetznerLocation>>> getAvailableLocations() async {

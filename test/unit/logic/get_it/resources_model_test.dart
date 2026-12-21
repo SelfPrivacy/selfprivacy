@@ -70,7 +70,7 @@ void main() {
     () async {
       final key = aBackupsCredential(keyId: 'app-key-id');
       final reference = (kind: ProviderCredentialKind.backups, uuid: key.uuid);
-      await model.addBackupsCredential(key);
+      await model.saveProviderCredential(key);
       await model.addServer(aServer(uuid: 'server-b'));
       await model.setBackblazeBucket('server-b', _aBackblazeBucket());
 
@@ -84,7 +84,7 @@ void main() {
   test('an unresolved local bucket protects saved Backblaze keys', () async {
     final key = aBackupsCredential();
     final reference = (kind: ProviderCredentialKind.backups, uuid: key.uuid);
-    await model.addBackupsCredential(key);
+    await model.saveProviderCredential(key);
     await model.setBackblazeBucket(
       'server-b',
       _aBackblazeBucket().copyWith(applicationKeyId: ''),
@@ -95,6 +95,22 @@ void main() {
     expect(usage.uncertain, isTrue);
     expect(model.providerCredential(reference), same(key));
   });
+
+  test(
+    'a legacy hosting association identifies the server using the key',
+    () async {
+      final key = aServerProviderCredential(legacyAssociatedServerIds: [1]);
+      await model.addServer(aServer());
+      await model.saveProviderCredential(key);
+      final usage = await model.removeProviderCredential((
+        kind: ProviderCredentialKind.hosting,
+        uuid: key.uuid,
+      ));
+      expect(usage.servers, ['example.org']);
+      expect(usage.canRemove, isFalse);
+      expect(usage.uncertain, isFalse);
+    },
+  );
 
   test('a draft uses the hosting key for its selected provider', () async {
     final selected = aServerProviderCredential(uuid: 'selected');
@@ -194,7 +210,7 @@ void main() {
     'backup initialization only protects its own key until it completes',
     () async {
       final accountKey = aBackupsCredential();
-      await model.addBackupsCredential(accountKey);
+      await model.saveProviderCredential(accountKey);
       final reference = (
         kind: ProviderCredentialKind.backups,
         uuid: accountKey.uuid,
@@ -447,26 +463,22 @@ void main() {
       },
     );
 
-    test(
-      'addBackupsCredential / removeBackupsCredential round-trips',
-      () async {
-        final credential = aBackupsCredential(uuid: 'backups-credential-a');
-        await model.addBackupsCredential(credential);
-        expect(model.backupsCredentials, hasLength(1));
+    test('persists and removes a backup key by its reference', () async {
+      final credential = aBackupsCredential(uuid: 'backups-credential-a');
+      await model.saveProviderCredential(credential);
+      expect(model.backupsCredentials, hasLength(1));
 
-        final reloaded = ResourcesModel()..init();
-        addTearDown(reloaded.dispose);
-        expect(reloaded.backupsCredentials.single.uuid, 'backups-credential-a');
+      final reloaded = ResourcesModel()..init();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.backupsCredentials.single.uuid, 'backups-credential-a');
 
-        await model.removeBackupsCredential(
-          aBackupsCredential(
-            uuid: 'backups-credential-a',
-            keyId: 'changed-key-id',
-          ),
-        );
-        expect(model.backupsCredentials, isEmpty);
-      },
-    );
+      final usage = await model.removeProviderCredential((
+        kind: ProviderCredentialKind.backups,
+        uuid: credential.uuid,
+      ));
+      expect(usage.canRemove, isTrue);
+      expect(model.backupsCredentials, isEmpty);
+    });
 
     test('setBackblazeBucket / removeBackblazeBucket round-trips', () async {
       await model.setBackblazeBucket('server', _aBackblazeBucket());
@@ -486,7 +498,7 @@ void main() {
       await model.addServerProviderToken(aServerProviderCredential());
       await model.addDnsProviderToken(aDnsProviderCredential());
       await model.addServer(aServer());
-      await model.addBackupsCredential(aBackupsCredential());
+      await model.saveProviderCredential(aBackupsCredential());
       await model.setBackblazeBucket('server', _aBackblazeBucket());
 
       await model.clear();

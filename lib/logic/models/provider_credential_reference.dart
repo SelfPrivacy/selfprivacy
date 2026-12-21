@@ -1,3 +1,11 @@
+import 'package:selfprivacy/logic/models/provider_identity.dart';
+
+abstract interface class StoredProviderCredential {
+  String get uuid;
+  ProviderIdentity get provider;
+  String get maskedTokenId;
+}
+
 enum ProviderCredentialKind { hosting, dns, backups }
 
 typedef ProviderCredentialRef = ({ProviderCredentialKind kind, String uuid});

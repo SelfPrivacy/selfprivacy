@@ -26,6 +26,7 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
+import 'package:selfprivacy/logic/providers/resolve_provider_credentials.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 import 'package:selfprivacy/utils/server_mutation_feedback.dart';
@@ -84,8 +85,11 @@ class ServerInstallationRepository {
           ServerInstallationWizardData.empty(),
         );
       }
-      final hosting = resources.hostingCredentialFor(server);
-      final dns = resources.dnsCredentialFor(server);
+      final hosting = hostingCredentialFor(
+        server,
+        resources.serverProviderCredentials,
+      );
+      final dns = dnsCredentialFor(server, resources.dnsProviderCredentials);
       _initProviders(
         serverProvider: server.hostingDetails.provider,
         hostingToken: hosting?.bearerToken,

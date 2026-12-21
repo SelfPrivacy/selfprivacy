@@ -62,33 +62,17 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
       return;
     }
     final credential = _resources.providerCredential(_reference);
-    final (ProviderIdentity, String)? tokenIdentity = switch (credential) {
-      ServerProviderCredential(:final provider, :final maskedTokenId) => (
-        provider,
-        maskedTokenId,
-      ),
-      DnsProviderCredential(:final provider, :final maskedTokenId) => (
-        provider,
-        maskedTokenId,
-      ),
-      BackupsCredential(:final provider, :final maskedTokenId) => (
-        provider,
-        maskedTokenId,
-      ),
-      _ => null,
-    };
-    if (tokenIdentity == null) {
+    if (credential == null) {
       emit(const TokenDetailsMissing());
       return;
     }
 
-    final (provider, maskedTokenId) = tokenIdentity;
     final current = state;
     final available = current is TokenDetailsAvailable
         ? current
         : TokenDetailsAvailable(
-            provider: provider,
-            maskedTokenId: maskedTokenId,
+            provider: credential.provider,
+            maskedTokenId: credential.maskedTokenId,
             status: _tokenStatus(),
             usage: _resources.providerCredentialUsage(_reference),
           );

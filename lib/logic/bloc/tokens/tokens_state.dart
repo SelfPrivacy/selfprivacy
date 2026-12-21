@@ -44,21 +44,16 @@ sealed class TokensState extends Equatable {
   final List<TokenStatusWrapper<BackupsCredential>> backupsCredentials;
 
   List<Server> get serversWithoutProviderCredentials {
-    final associatedUuids = {
-      for (final entry in serverProviderCredentials)
-        ...entry.data.associatedServerUuids,
-    };
-    return servers
-        .where(
-          (final server) =>
-              server.hostingDetails.provider != ServerProviderType.unknown &&
-              !associatedUuids.contains(server.uuid),
-        )
-        .toList();
+    final credentials = serverProviderCredentials.map(
+      (final entry) => entry.data,
+    );
+    return [
+      for (final server in servers)
+        if (server.hostingDetails.provider.isSpecified &&
+            hostingCredentialFor(server, credentials) == null)
+          server,
+    ];
   }
-
-  Server getServerByUuid(final String serverUuid) =>
-      servers.firstWhere((final server) => server.uuid == serverUuid);
 
   @override
   List<Object> get props => [

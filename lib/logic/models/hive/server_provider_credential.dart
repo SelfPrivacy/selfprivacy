@@ -1,6 +1,7 @@
 import 'package:hive_ce/hive.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
+import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/utils/credential_masking.dart';
 import 'package:uuid/uuid.dart';
 
@@ -8,7 +9,7 @@ part 'server_provider_credential.g.dart';
 
 // TODO(inex): Make a constant type.
 @HiveType(typeId: 7)
-class ServerProviderCredential {
+class ServerProviderCredential implements StoredProviderCredential {
   ServerProviderCredential({
     required this.uuid,
     required this.tokenId,
@@ -34,6 +35,7 @@ class ServerProviderCredential {
     legacyAssociatedServerIds: legacyAssociatedServerIds,
   );
 
+  @override
   @HiveField(4, defaultValue: '')
   final String uuid;
 
@@ -43,6 +45,7 @@ class ServerProviderCredential {
   @HiveField(1)
   final String? legacyToken;
 
+  @override
   @HiveField(2)
   final ServerProviderType provider;
 
@@ -60,6 +63,7 @@ class ServerProviderCredential {
     null => legacyToken,
   };
 
+  @override
   String get maskedTokenId =>
       tokenIdOrMaskedPrefix(tokenId: tokenId, token: bearerToken);
 }

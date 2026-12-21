@@ -7,6 +7,7 @@ import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
+import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_repository.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
@@ -18,6 +19,7 @@ import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
+import 'package:selfprivacy/logic/providers/resolve_provider.dart';
 
 import '../../../../fakes/hive/in_memory_hive.dart';
 import '../../../../helpers/dns/scripted_dns_transport.dart';
@@ -106,6 +108,16 @@ void main() {
   });
 
   group('load', () {
+    TokensState tokensState() => TokensChecked(
+      servers: resources.servers,
+      serverProviderCredentials: [
+        for (final credential in resources.serverProviderCredentials)
+          TokenStatusWrapper(data: credential, status: TokenStatus.loading),
+      ],
+      dnsProviderCredentials: const [],
+      backupsCredentials: const [],
+    );
+
     setUp(() async {
       await getIt<WizardDataModel>().clearServerInstallation();
       await resources.addServer(aServer());
@@ -171,8 +183,30 @@ void main() {
         final state = await repository.load();
 
         expect(state.providerApiToken, 'legacy-hosting');
+        expect(resolveServerProvider(resources, 'server-uuid'), isNotNull);
+        expect(tokensState().serversWithoutProviderCredentials, isEmpty);
       },
     );
+
+    for (final invalid in ['wrong provider', 'blank token']) {
+      test('ignores a hosting binding with a $invalid everywhere', () async {
+        await resources.addServerProviderToken(
+          aServerProviderCredential(
+            provider: invalid == 'wrong provider'
+                ? ServerProviderType.digitalOcean
+                : ServerProviderType.hetzner,
+            token: invalid == 'blank token' ? ' ' : 'other',
+            associatedServerUuids: ['server-uuid'],
+          ),
+        );
+        expect((await repository.load()).providerApiToken, isNull);
+        expect(resolveServerProvider(resources, 'server-uuid'), isNull);
+        expect(
+          tokensState().serversWithoutProviderCredentials,
+          resources.servers,
+        );
+      });
+    }
 
     test(
       'does not choose between multiple keys linked to the server',
@@ -199,6 +233,12 @@ void main() {
         expect(state, isA<ServerInstallationFinished>());
         expect(state.providerApiToken, isNull);
         expect(state.dnsApiCredential, isNull);
+        expect(resolveServerProvider(resources, 'server-uuid'), isNull);
+        expect(resolveDnsProvider(resources, 'server-uuid'), isNull);
+        expect(
+          tokensState().serversWithoutProviderCredentials,
+          resources.servers,
+        );
       },
     );
   });
@@ -244,7 +284,10 @@ void main() {
       final transport = ScriptedDnsTransport((final request) async {
         expect(request.headers['Authorization'], 'Bearer $token');
         if (request.uri.path.endsWith('/user/tokens/verify')) {
-          return const DnsReply({'success': true});
+          return const DnsReply({
+            'success': true,
+            'result': {'status': 'active'},
+          });
         }
         expect(request.uri.path, endsWith('/zones'));
         final zones = loadJsonFixture('dns_providers/cloudflare/zones.json');

@@ -16,6 +16,7 @@ import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/hive/wizards_data/server_installation_wizard_data.dart';
 import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
+import 'package:selfprivacy/logic/providers/resolve_provider_credentials.dart';
 
 sealed class ResourcesModelEvent {
   const ResourcesModelEvent();
@@ -110,29 +111,6 @@ class ResourcesModel {
   List<Server> _servers = [];
   Map<String, BackblazeBucket> _backblazeBuckets = {};
 
-  @Deprecated('Compatibility getter')
-  ServerHostingDetails? get serverDetails =>
-      _servers.firstOrNull?.hostingDetails;
-  @Deprecated('Compatibility getter')
-  String? get serverProviderKey =>
-      _serverProviderTokens.firstOrNull?.bearerToken;
-  @Deprecated('Compatibility getter')
-  String? get serverLocation =>
-      _servers.firstOrNull?.hostingDetails.serverLocation;
-  @Deprecated('Compatibility getter')
-  String? get serverType => _servers.firstOrNull?.hostingDetails.serverType;
-  @Deprecated('Compatibility getter')
-  String? get dnsProviderKey => _dnsProviderTokens.firstOrNull?.token;
-  @Deprecated('Compatibility getter')
-  ServerProviderType? get serverProvider =>
-      _serverProviderTokens.firstOrNull?.provider;
-  @Deprecated('Compatibility getter')
-  DnsProviderType? get dnsProvider => _dnsProviderTokens.firstOrNull?.provider;
-  @Deprecated('Compatibility getter')
-  BackupsCredential? get backblazeCredential => _backupsCredentials.firstOrNull;
-  @Deprecated('Compatibility getter')
-  ServerDomain? get serverDomain => _servers.firstOrNull?.domain;
-
   Future<Future<void> Function()?> reserveProviderCredential(
     final ProviderCredentialRef reference,
     final String serverDomain,
@@ -224,71 +202,9 @@ class ResourcesModel {
     ]);
   });
 
-  Future<void> addBackupsCredential(final BackupsCredential credential) =>
-      _providerCredentialWrites.withResource(
-        () => _storeBackups([..._backupsCredentials, credential]),
-      );
-
-  Future<void> removeBackupsCredential(
-    final BackupsCredential credential,
-  ) async {
-    await removeProviderCredential((
-      kind: ProviderCredentialKind.backups,
-      uuid: credential.uuid,
-    ));
-  }
-
-  ServerProviderCredential? hostingCredentialFor(final Server server) {
-    final details = server.hostingDetails;
-    if (!details.provider.isSpecified) {
-      return null;
-    }
-    final legacyId =
-        details.legacyProviderId ??
-        (details.provider == ServerProviderType.hetzner
-            ? int.tryParse(details.providerId ?? '')
-            : null);
-    final providerKeys = _serverProviderTokens.where(
-      (final key) => key.provider == details.provider,
-    );
-    final linked = providerKeys.where(
-      (final key) => key.associatedServerUuids.contains(server.uuid),
-    );
-    final candidates = linked.isNotEmpty || legacyId == null
-        ? linked
-        : providerKeys.where(
-            (final key) =>
-                key.associatedServerUuids.isEmpty &&
-                key.legacyAssociatedServerIds.contains(legacyId),
-          );
-    final credential = candidates.singleOrNull;
-    return (credential?.bearerToken?.trim().isNotEmpty ?? false)
-        ? credential
-        : null;
-  }
-
-  DnsProviderCredential? dnsCredentialFor(final Server server) {
-    final domain = server.domain;
-    if (!domain.provider.isSpecified) {
-      return null;
-    }
-    final credential = _dnsProviderTokens
-        .where(
-          (final key) =>
-              key.provider == domain.provider &&
-              key.associatedDomainNames.contains(domain.domainName),
-        )
-        .singleOrNull;
-    if (credential == null ||
-        credential.token.trim().isEmpty ||
-        (domain.provider.requiredCredentials.requiresTokenId &&
-            (credential.tokenId?.trim().isEmpty ?? true))) {
-      return null;
-    }
-    return credential;
-  }
-
-  Object? providerCredential(final ProviderCredentialRef reference) {
+  StoredProviderCredential? providerCredential(
+    final ProviderCredentialRef reference,
+  ) {
     if (reference.uuid.isEmpty) {
       return null;
     }
@@ -309,7 +225,7 @@ class ResourcesModel {
   }
 
   List<ProviderCredentialRef> matchingProviderCredentials(
-    final Object credential,
+    final StoredProviderCredential credential,
   ) => switch (credential) {
     final ServerProviderCredential hosting => [
       for (final key in _serverProviderTokens)
@@ -347,7 +263,7 @@ class ResourcesModel {
   }
 
   Future<List<ProviderCredentialRef>> saveProviderCredential(
-    final Object credential,
+    final StoredProviderCredential credential,
   ) => _providerCredentialWrites.withResource(() async {
     final duplicates = matchingProviderCredentials(credential);
     if (duplicates.isNotEmpty) {
@@ -360,6 +276,8 @@ class ResourcesModel {
         await _storeDns([..._dnsProviderTokens, dns]);
       case final BackupsCredential backups:
         await _storeBackups([..._backupsCredentials, backups]);
+      default:
+        throw ArgumentError('Unknown provider credential type');
     }
     return const [];
   });
@@ -487,13 +405,17 @@ class ResourcesModel {
     var usedByDraft = false;
     switch (credential) {
       case final ServerProviderCredential hosting:
-        for (final uuid in hosting.associatedServerUuids) {
+        final linked = hostingServerUuids(
+          hosting,
+          _servers,
+          _serverProviderTokens,
+        );
+        for (final uuid in linked) {
           servers.add(_serverLabel(uuid));
         }
         uncertain =
             uncertain ||
-            hosting.legacyAssociatedServerIds.length >
-                hosting.associatedServerUuids.length;
+            hosting.legacyAssociatedServerIds.length > linked.length;
         final selectedProvider = draft?.serverProviderType;
         final draftProvider = selectedProvider.isSpecified
             ? selectedProvider

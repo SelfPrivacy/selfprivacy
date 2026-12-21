@@ -470,8 +470,8 @@ void main() {
     final credential = aBackupsCredential(keyId: '01234-synthetic-12abcdef');
     final other = aBackupsCredential(uuid: 'other', keyId: 'other-id');
     await tester.runAsync(() async {
-      await resourcesModel.addBackupsCredential(credential);
-      await resourcesModel.addBackupsCredential(other);
+      await resourcesModel.saveProviderCredential(credential);
+      await resourcesModel.saveProviderCredential(other);
     });
     when(() => tokensBloc.state).thenReturn(const TokensInitial());
     await pumpPage(
@@ -869,7 +869,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final credential = aBackupsCredential();
     await tester.runAsync(
-      () => resourcesModel.addBackupsCredential(credential),
+      () => resourcesModel.saveProviderCredential(credential),
     );
     await pumpPage(
       tester,

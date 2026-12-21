@@ -121,6 +121,24 @@ void main() {
     },
   );
 
+  test('checks access to the server identified by a legacy binding', () async {
+    await resourcesModel.addServer(aServer());
+    await resourcesModel.addServerProviderToken(
+      aServerProviderCredential(
+        token: 'provider-token',
+        legacyAssociatedServerIds: [1],
+      ),
+    );
+
+    final state = await waitForChecked(createBloc());
+
+    final entry = state.serverProviderCredentials.single;
+    expect(entry.status, TokenStatus.noAccess);
+    expect(entry.data.associatedServerUuids, ['server-uuid']);
+    expect(state.serversWithoutProviderCredentials, isEmpty);
+    verify(provider.getServers).called(1);
+  });
+
   test('validates an associated server through its provider ID', () async {
     await resourcesModel.addServer(
       aServer(
@@ -439,7 +457,7 @@ void main() {
     expect(state.dnsProviderCredentials.single.status, TokenStatus.noAccess);
   });
 
-  test('filters associated servers and resolves servers by UUID', () async {
+  test('filters associated servers', () async {
     final associatedServer = aServer(uuid: 'associated-server');
     final unassociatedServer = aServer(uuid: 'unassociated-server');
     final manualServer = aServer(
@@ -464,6 +482,5 @@ void main() {
     );
 
     expect(state.serversWithoutProviderCredentials, [unassociatedServer]);
-    expect(state.getServerByUuid('associated-server'), associatedServer);
   });
 }

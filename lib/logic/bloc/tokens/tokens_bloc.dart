@@ -17,6 +17,7 @@ import 'package:selfprivacy/logic/providers/backups_providers/backups_provider_f
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
+import 'package:selfprivacy/logic/providers/resolve_provider_credentials.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider_factory.dart';
 
@@ -59,8 +60,14 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
       for (final server in servers)
         server.uuid: server.hostingDetails.providerId,
     };
+    final hostingKeys = _resources.serverProviderCredentials;
     final hosting = _withPreviousStatuses(
-      _resources.serverProviderCredentials.map(_snapshotHostingCredential),
+      hostingKeys.map(
+        (final key) => _snapshotHostingCredential(
+          key,
+          hostingServerUuids(key, servers, hostingKeys),
+        ),
+      ),
       state.serverProviderCredentials,
       (final credential) => credential.uuid,
     );
@@ -149,12 +156,13 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
 
   ServerProviderCredential _snapshotHostingCredential(
     final ServerProviderCredential credential,
+    final List<String> serverUuids,
   ) => ServerProviderCredential(
     uuid: credential.uuid,
     tokenId: credential.tokenId,
     credentials: credential.credentials,
     provider: credential.provider,
-    associatedServerUuids: List.unmodifiable(credential.associatedServerUuids),
+    associatedServerUuids: List.unmodifiable(serverUuids),
     legacyToken: credential.legacyToken,
     legacyAssociatedServerIds: List.unmodifiable(
       credential.legacyAssociatedServerIds,

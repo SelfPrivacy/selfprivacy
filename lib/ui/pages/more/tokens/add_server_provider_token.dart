@@ -112,18 +112,11 @@ class _AddServerProviderTokenViewState
                   .add(HostingServerConfirmed(server.providerId)),
             );
           }
-          final checkState = switch (submission) {
-            AddProviderTokenSaving() => const CredentialCheckRunning(),
-            AddProviderTokenRejected(:final failure) => CredentialCheckFailed(
-              failure,
-            ),
-            _ => const CredentialCheckIdle(),
-          };
           return _TokenProviderInput(
             serverProviderForm: _form,
             provider: state.provider,
             serverDomain: widget.serverDomain,
-            checkState: checkState,
+            checkState: state.checkState,
           );
         },
       );
@@ -162,6 +155,13 @@ class _TokenProviderInput extends StatelessWidget {
       ServerProviderFormView(
         serverProviderForm: serverProviderForm,
         checkState: checkState,
+        onChanged: () {
+          if (checkState is CredentialCheckFailed) {
+            context.read<AddProviderTokenBloc>().add(
+              const ProviderTokenEdited(),
+            );
+          }
+        },
         fieldLabel: context.tr(
           'recovering.provider_connected_placeholder',
           args: [provider.displayName],

@@ -96,15 +96,6 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
             BackupsTokenFormState() => 'Backblaze',
             AddProviderTokenPicking() => null,
           };
-          final checkState = switch (state) {
-            AddProviderTokenFormState(submission: AddProviderTokenSaving()) =>
-              const CredentialCheckRunning(),
-            AddProviderTokenFormState(
-              submission: AddProviderTokenRejected(:final failure),
-            ) =>
-              CredentialCheckFailed(failure),
-            _ => const CredentialCheckIdle(),
-          };
           final hasBackblazeHelp = state is BackupsTokenFormState;
           return BrandHeroScreen(
             hasSupportDrawer: hasBackblazeHelp,
@@ -114,10 +105,7 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
             ignoreBreakpoints: true,
             children: state is AddProviderTokenFormState
                 ? [
-                    _ProviderTokenForm(
-                      formState: state,
-                      checkState: checkState,
-                    ),
+                    _ProviderTokenForm(formState: state),
                     if (hasBackblazeHelp) ...[
                       const SizedBox(height: 16),
                       Builder(
@@ -171,10 +159,9 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
 }
 
 class _ProviderTokenForm extends StatefulWidget {
-  const _ProviderTokenForm({required this.formState, required this.checkState});
+  const _ProviderTokenForm({required this.formState});
 
   final AddProviderTokenFormState formState;
-  final CredentialCheckState checkState;
 
   @override
   State<_ProviderTokenForm> createState() => _ProviderTokenFormState();
@@ -182,6 +169,12 @@ class _ProviderTokenForm extends StatefulWidget {
 
 class _ProviderTokenFormState extends State<_ProviderTokenForm> {
   late final (VoidCallback, Widget Function()) _form = _createForm();
+
+  void _onChanged() {
+    if (widget.formState.checkState is CredentialCheckFailed) {
+      context.read<AddProviderTokenBloc>().add(const ProviderTokenEdited());
+    }
+  }
 
   (VoidCallback, Widget Function()) _createForm() {
     final bloc = context.read<AddProviderTokenBloc>();
@@ -198,7 +191,8 @@ class _ProviderTokenFormState extends State<_ProviderTokenForm> {
             serverProviderForm: form,
             fieldLabel: context.tr('tokens.api_token'),
             submitLabel: context.tr('tokens.save_token'),
-            checkState: widget.checkState,
+            checkState: widget.formState.checkState,
+            onChanged: _onChanged,
           ),
         );
       case DnsTokenFormState(:final provider):
@@ -214,7 +208,8 @@ class _ProviderTokenFormState extends State<_ProviderTokenForm> {
             dnsProviderForm: form,
             tokenLabel: context.tr('tokens.api_token'),
             submitLabel: context.tr('tokens.save_token'),
-            checkState: widget.checkState,
+            checkState: widget.formState.checkState,
+            onChanged: _onChanged,
           ),
         );
       case BackupsTokenFormState():
@@ -228,7 +223,8 @@ class _ProviderTokenFormState extends State<_ProviderTokenForm> {
           () => BackblazeFormView(
             backblazeForm: form,
             submitLabel: context.tr('tokens.save_token'),
-            checkState: widget.checkState,
+            checkState: widget.formState.checkState,
+            onChanged: _onChanged,
           ),
         );
     }

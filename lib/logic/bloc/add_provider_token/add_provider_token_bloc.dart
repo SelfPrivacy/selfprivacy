@@ -51,6 +51,7 @@ class AddProviderTokenBloc
     on<HostingProviderSelected>(_selectHostingProvider);
     on<DnsProviderSelected>(_selectDnsProvider);
     on<BackupsProviderSelected>(_selectBackupsProvider);
+    on<ProviderTokenEdited>(_editToken);
     on<HostingTokenSubmitted>(_submitHostingToken, transformer: droppable());
     on<HostingServerConfirmed>(_attachHostingToken, transformer: droppable());
     on<DnsTokenSubmitted>(_submitDnsToken, transformer: droppable());
@@ -93,6 +94,17 @@ class AddProviderTokenBloc
     if (state is AddProviderTokenPicking &&
         event.provider == BackupsProviderType.backblaze) {
       emit(const BackupsTokenFormState());
+    }
+  }
+
+  void _editToken(
+    final ProviderTokenEdited event,
+    final Emitter<AddProviderTokenState> emit,
+  ) {
+    final current = state;
+    if (current is AddProviderTokenFormState &&
+        current.submission is AddProviderTokenRejected) {
+      emit(current.withSubmission(const AddProviderTokenEditing()));
     }
   }
 

@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:reactive_forms/reactive_forms.dart';
@@ -25,11 +23,7 @@ void main() {
 
   group('BackblazeFormView', () {
     testWidgets('renders both credential fields', (final tester) async {
-      final form = BackblazeForm(
-        validateCredentials: (final _) async =>
-            const CredentialValidationValid(),
-        onSubmit: (final _) async {},
-      );
+      final form = BackblazeForm(onSubmit: (final _) async {});
       addTearDown(form.dispose);
 
       await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
@@ -42,11 +36,7 @@ void main() {
     testWidgets('shows required errors after invalid submit', (
       final tester,
     ) async {
-      final form = BackblazeForm(
-        validateCredentials: (final _) async =>
-            const CredentialValidationValid(),
-        onSubmit: (final _) async {},
-      );
+      final form = BackblazeForm(onSubmit: (final _) async {});
       addTearDown(form.dispose);
       await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
 
@@ -60,19 +50,20 @@ void main() {
     testWidgets('shows a rejected message and safe provider detail', (
       final tester,
     ) async {
-      final form = BackblazeForm(
-        validateCredentials: (final _) async =>
-            const CredentialValidationRejected(
+      final form = BackblazeForm(onSubmit: (final _) async {});
+      addTearDown(form.dispose);
+      await pumpForTest(
+        tester,
+        BackblazeFormView(
+          backblazeForm: form,
+          checkState: const CredentialCheckFailed(
+            CredentialValidationRejected(
               providerMessage: 'Account is disabled',
             ),
-        onSubmit: (final _) async {},
+          ),
+        ),
       );
-      addTearDown(form.dispose);
-      await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
       await _fill(tester);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Connect'));
-      await tester.pumpAndSettle();
 
       expect(
         find.text('Backblaze storage information is invalid'),
@@ -85,19 +76,20 @@ void main() {
     testWidgets('translates and suppresses a duplicate provider detail', (
       final tester,
     ) async {
-      final form = BackblazeForm(
-        validateCredentials: (final _) async =>
-            const CredentialValidationRejected(
+      final form = BackblazeForm(onSubmit: (final _) async {});
+      addTearDown(form.dispose);
+      await pumpForTest(
+        tester,
+        BackblazeFormView(
+          backblazeForm: form,
+          checkState: const CredentialCheckFailed(
+            CredentialValidationRejected(
               providerMessage: 'initializing.backblaze_bad_key_error',
             ),
-        onSubmit: (final _) async {},
+          ),
+        ),
       );
-      addTearDown(form.dispose);
-      await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
       await _fill(tester);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Connect'));
-      await tester.pumpAndSettle();
 
       expect(
         find.text('Backblaze storage information is invalid'),
@@ -106,47 +98,41 @@ void main() {
       expect(find.text('initializing.backblaze_bad_key_error'), findsNothing);
     });
 
-    testWidgets('disables fields during a check and permits retry afterward', (
+    testWidgets('checks block edits and submission until the result arrives', (
       final tester,
     ) async {
-      final validation = Completer<CredentialValidationResult>();
-      final form = BackblazeForm(
-        validateCredentials: (final _) => validation.future,
-        onSubmit: (final _) async {},
-      );
+      final form = BackblazeForm(onSubmit: (final _) async {});
       addTearDown(form.dispose);
       await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
       await _fill(tester);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Connect'));
-      await tester.pump();
-
-      expect(form.form.disabled, isTrue);
+      await pumpForTest(
+        tester,
+        BackblazeFormView(
+          backblazeForm: form,
+          checkState: const CredentialCheckRunning(),
+        ),
+      );
+      for (final field in tester.widgetList<TextField>(
+        find.byType(TextField),
+      )) {
+        expect(field.readOnly, isTrue);
+      }
       expect(_submitButton(tester).onPressed, isNull);
 
-      validation.complete(const CredentialValidationUnavailable());
-      await tester.pumpAndSettle();
-
-      expect(form.form.enabled, isTrue);
-      expect(find.text("Couldn't connect to the provider."), findsOneWidget);
-      expect(_submitButton(tester).onPressed, isNotNull);
-    });
-
-    testWidgets('times out a stalled credential check', (final tester) async {
-      final form = BackblazeForm(
-        validateCredentials: (final _) =>
-            Completer<CredentialValidationResult>().future,
-        onSubmit: (final _) async {},
+      await pumpForTest(
+        tester,
+        BackblazeFormView(
+          backblazeForm: form,
+          checkState: const CredentialCheckFailed(
+            CredentialValidationUnavailable(),
+          ),
+        ),
       );
-      addTearDown(form.dispose);
-      await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
-      await _fill(tester);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Connect'));
-      await tester.pump(const Duration(seconds: 31));
-      await tester.pump();
-
-      expect(form.credentialCheckState.value, isA<CredentialCheckFailed>());
+      for (final field in tester.widgetList<TextField>(
+        find.byType(TextField),
+      )) {
+        expect(field.readOnly, isFalse);
+      }
       expect(find.text("Couldn't connect to the provider."), findsOneWidget);
       expect(_submitButton(tester).onPressed, isNotNull);
     });

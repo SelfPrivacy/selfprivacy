@@ -26,6 +26,10 @@ final class BackupsProviderSelected extends AddProviderTokenEvent {
   final BackupsProviderType provider;
 }
 
+final class ProviderTokenEdited extends AddProviderTokenEvent {
+  const ProviderTokenEdited();
+}
+
 final class HostingTokenSubmitted extends AddProviderTokenEvent {
   const HostingTokenSubmitted(this.token);
 

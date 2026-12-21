@@ -21,6 +21,9 @@ class DnsProviderForm {
     required this.onSubmit,
     this.validateCredential,
   }) {
+    if (validateCredential == null) {
+      return;
+    }
     _valueSubscription = form.valueChanges.listen((final _) {
       final failedCredentials = _failedCredentials;
       if (_credentialCheckState.value is CredentialCheckFailed &&
@@ -62,7 +65,7 @@ class DnsProviderForm {
       ),
   });
 
-  late final StreamSubscription<Map<String, Object?>?> _valueSubscription;
+  StreamSubscription<Map<String, Object?>?>? _valueSubscription;
 
   final ValueNotifier<CredentialCheckState> _credentialCheckState =
       ValueNotifier(const CredentialCheckIdle());
@@ -155,7 +158,7 @@ class DnsProviderForm {
 
   void dispose() {
     _isDisposed = true;
-    unawaited(_valueSubscription.cancel());
+    unawaited(_valueSubscription?.cancel());
     form.dispose();
     _credentialCheckState.dispose();
   }

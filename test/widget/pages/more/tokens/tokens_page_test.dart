@@ -768,6 +768,57 @@ void main() {
     expect(find.widgetWithText(ListTile, 'Add token'), findsNWidgets(3));
   });
 
+  testWidgets(
+    'editing a rejected backup key clears the error without a request',
+    (final tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      var requests = 0;
+      final bloc = AddProviderTokenBloc(
+        resourcesModel,
+        clientFactory: (final options) => Dio(options)
+          ..interceptors.add(
+            InterceptorsWrapper(
+              onRequest: (final request, final handler) {
+                requests++;
+                handler.resolve(
+                  Response<void>(requestOptions: request, statusCode: 401),
+                );
+              },
+            ),
+          ),
+      );
+      await pumpPage(
+        tester,
+        BlocProvider(
+          create: (final _) => bloc,
+          child: const AddProviderTokenPage(
+            kind: ProviderCredentialKind.backups,
+          ),
+        ),
+      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Select'));
+      await tester.pumpAndSettle();
+      final fields = find.byType(TextField);
+      await tester.enterText(fields.first, 'synthetic-key-id');
+      await tester.enterText(fields.last, 'synthetic-key-a');
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Save token'));
+      await tester.pumpAndSettle();
+      final message = find.text('Backblaze storage information is invalid');
+      expect(message, findsOneWidget);
+      await tester.enterText(fields.last, 'synthetic-key-b');
+      await tester.pumpAndSettle();
+      expect(message, findsNothing);
+      expect(
+        (bloc.state as BackupsTokenFormState).submission,
+        isA<AddProviderTokenEditing>(),
+      );
+      expect(requests, 1);
+      expect(resourcesModel.backupsCredentials, isEmpty);
+    },
+  );
+
   testWidgets('shows provider details when adding a backup token', (
     final tester,
   ) async {

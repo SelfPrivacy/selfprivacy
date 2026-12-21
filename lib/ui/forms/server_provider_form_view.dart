@@ -13,6 +13,7 @@ class ServerProviderFormView extends StatelessWidget {
     required this.fieldLabel,
     required this.submitLabel,
     this.checkState,
+    this.onChanged,
     super.key,
   });
 
@@ -21,54 +22,57 @@ class ServerProviderFormView extends StatelessWidget {
   final String submitLabel;
 
   final CredentialCheckState? checkState;
+  final VoidCallback? onChanged;
 
   @override
   Widget build(final BuildContext context) => ReactiveForm(
     formGroup: serverProviderForm.form,
-    child: ValueListenableBuilder<CredentialCheckState>(
-      valueListenable: serverProviderForm.credentialCheckState,
-      builder: (final context, final localCheckState, final _) {
-        final checkState = this.checkState ?? localCheckState;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ReactiveTextField<String>(
-              readOnly: checkState is CredentialCheckRunning,
-              formControlName: ServerProviderForm.apiKeyControlName,
-              autofocus: true,
-              scrollPadding: const EdgeInsets.only(bottom: 70),
-              decoration: InputDecoration(
-                border: const OutlineInputBorder(),
-                labelText: fieldLabel,
-              ),
-              validationMessages: {
-                ValidationMessage.required: (final _) =>
-                    context.tr('validations.required'),
-              },
-            ),
-            if (checkState case CredentialCheckFailed(:final failure)) ...[
-              const Gap(16),
-              CredentialCheckError(
-                failure: failure,
-                rejectedMessage: context.tr(
-                  'initializing.provider_bad_key_error',
-                ),
-              ),
-            ],
-            const Gap(16),
-            ReactiveFormConsumer(
-              builder: (final context, final form, final _) =>
-                  BrandButton.filled(
-                    onPressed:
-                        form.valid && checkState is! CredentialCheckRunning
-                        ? serverProviderForm.submit
-                        : null,
-                    title: submitLabel,
-                  ),
-            ),
-          ],
-        );
-      },
-    ),
+    child: checkState != null
+        ? _fields(context, checkState!)
+        : ValueListenableBuilder<CredentialCheckState>(
+            valueListenable: serverProviderForm.credentialCheckState,
+            builder: (final context, final state, final _) =>
+                _fields(context, state),
+          ),
+  );
+
+  Widget _fields(
+    final BuildContext context,
+    final CredentialCheckState checkState,
+  ) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      ReactiveTextField<String>(
+        readOnly: checkState is CredentialCheckRunning,
+        onChanged: (final _) => onChanged?.call(),
+        formControlName: ServerProviderForm.apiKeyControlName,
+        autofocus: true,
+        scrollPadding: const EdgeInsets.only(bottom: 70),
+        decoration: InputDecoration(
+          border: const OutlineInputBorder(),
+          labelText: fieldLabel,
+        ),
+        validationMessages: {
+          ValidationMessage.required: (final _) =>
+              context.tr('validations.required'),
+        },
+      ),
+      if (checkState case CredentialCheckFailed(:final failure)) ...[
+        const Gap(16),
+        CredentialCheckError(
+          failure: failure,
+          rejectedMessage: context.tr('initializing.provider_bad_key_error'),
+        ),
+      ],
+      const Gap(16),
+      ReactiveFormConsumer(
+        builder: (final context, final form, final _) => BrandButton.filled(
+          onPressed: form.valid && checkState is! CredentialCheckRunning
+              ? serverProviderForm.submit
+              : null,
+          title: submitLabel,
+        ),
+      ),
+    ],
   );
 }

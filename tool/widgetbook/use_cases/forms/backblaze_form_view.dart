@@ -1,8 +1,8 @@
-import 'dart:async';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:selfprivacy/logic/forms/backblaze_form.dart';
+import 'package:selfprivacy/logic/forms/checks/credential_check_state.dart';
+import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 import 'package:selfprivacy/ui/forms/backblaze_form_view.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -39,27 +39,28 @@ CatalogCase _example(final String variant) => CatalogCase(
   builder: (final context, final fixtures, final controller, final update) =>
       FormPreview<BackblazeForm>(
         create: (final scope) {
-          final form = BackblazeForm(
-            validateCredentials: (_) => scope.check(variant),
-            onSubmit: (_) => scope.submit(variant),
-          );
+          final form = BackblazeForm(onSubmit: (_) => scope.submit(variant));
           scope.onDispose(form.dispose);
-          final inputVariant = variant == 'Porkbun empty'
-              ? 'Empty'
-              : variant == 'Porkbun required'
-              ? 'Required'
-              : variant;
-          prepareForm(form.form, inputVariant, {
+          prepareForm(form.form, variant, {
             'keyId': 'catalog-key-id',
             'applicationKey': 'catalog-application-key',
           });
-          if (['Checking', 'Rejected', 'Unavailable'].contains(variant)) {
-            unawaited(form.submit());
-          }
           return form;
         },
         builder: (final context, final form) => BackblazeFormView(
           backblazeForm: form,
+          checkState: switch (variant) {
+            'Checking' => const CredentialCheckRunning(),
+            'Rejected' => const CredentialCheckFailed(
+              CredentialValidationRejected(),
+            ),
+            'Unavailable' => const CredentialCheckFailed(
+              CredentialValidationUnavailable(
+                providerMessage: 'The provider is temporarily unavailable.',
+              ),
+            ),
+            _ => const CredentialCheckIdle(),
+          },
           submitLabel: variant == 'Ready'
               ? context.tr('tokens.save_token')
               : null,

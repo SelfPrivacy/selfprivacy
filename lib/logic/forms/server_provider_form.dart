@@ -7,6 +7,9 @@ import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart
 
 class ServerProviderForm {
   ServerProviderForm({required this.onSubmit, this.validateCredential}) {
+    if (validateCredential == null) {
+      return;
+    }
     _valueSubscription = form.valueChanges.listen((final _) {
       final failedCredential = _failedCredential;
       if (_credentialCheckState.value is CredentialCheckFailed &&
@@ -29,7 +32,7 @@ class ServerProviderForm {
     apiKeyControlName: FormControl<String>(validators: [Validators.required]),
   });
 
-  late final StreamSubscription<Map<String, Object?>?> _valueSubscription;
+  StreamSubscription<Map<String, Object?>?>? _valueSubscription;
 
   final ValueNotifier<CredentialCheckState> _credentialCheckState =
       ValueNotifier(const CredentialCheckIdle());
@@ -97,7 +100,7 @@ class ServerProviderForm {
 
   void dispose() {
     _isDisposed = true;
-    unawaited(_valueSubscription.cancel());
+    unawaited(_valueSubscription?.cancel());
     form.dispose();
     _credentialCheckState.dispose();
   }

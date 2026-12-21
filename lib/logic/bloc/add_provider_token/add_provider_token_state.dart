@@ -1,3 +1,4 @@
+import 'package:selfprivacy/logic/forms/checks/credential_check_state.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
@@ -16,6 +17,12 @@ sealed class AddProviderTokenFormState extends AddProviderTokenState {
   const AddProviderTokenFormState(this.submission);
 
   final AddProviderTokenSubmission submission;
+
+  CredentialCheckState get checkState => switch (submission) {
+    AddProviderTokenSaving() => const CredentialCheckRunning(),
+    AddProviderTokenRejected(:final failure) => CredentialCheckFailed(failure),
+    _ => const CredentialCheckIdle(),
+  };
 
   AddProviderTokenFormState withSubmission(
     final AddProviderTokenSubmission submission,

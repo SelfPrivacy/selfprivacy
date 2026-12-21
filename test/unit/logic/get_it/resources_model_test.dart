@@ -225,7 +225,7 @@ void main() {
         ['example.org'],
       );
       await model.setBackblazeBucket('server-b', _aBackblazeBucket());
-      await pending!();
+      await pending!.release();
 
       expect(
         (await model.removeProviderCredential(reference)).canRemove,

@@ -717,11 +717,8 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
         (final ServerBasicInfo server) =>
             ServerBasicInfoWithValidators.fromServerBasicInfo(
               serverBasicInfo: server,
-              isIpValid: server.ip == dataState.serverDetails?.ip4,
-              isReverseDnsValid:
-                  server.reverseDns == dataState.serverDomain?.domainName ||
-                  server.reverseDns ==
-                      dataState.serverDomain?.domainName.split('.')[0],
+              expectedIp: dataState.serverDetails?.ip4,
+              expectedDomain: dataState.serverDomain?.domainName,
             ),
       );
       validatedList = validated.toList();

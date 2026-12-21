@@ -116,17 +116,18 @@ class ResourcesModel {
   List<Server> _servers = [];
   Map<String, BackblazeBucket> _backblazeBuckets = {};
 
-  Future<Future<void> Function()?> reserveProviderCredential(
+  Future<ProviderCredentialReservation?> reserveProviderCredential(
     final ProviderCredentialRef reference,
     final String serverDomain,
   ) => _providerCredentialWrites.withResource(() {
-    if (providerCredential(reference) == null) {
+    final credential = providerCredential(reference);
+    if (credential == null) {
       return null;
     }
     final reservation = Object();
     (_providerCredentialUses[reference] ??= {})[reservation] = serverDomain;
     _statusStreamController.add(const ChangedProviderCredentialUsage());
-    return () async {
+    return ProviderCredentialReservation(credential, () async {
       if (_providerCredentialWrites.isClosed) {
         return;
       }
@@ -138,7 +139,7 @@ class ResourcesModel {
         }
         _statusStreamController.add(const ChangedProviderCredentialUsage());
       });
-    };
+    });
   });
 
   Future<void> addServerProviderToken(

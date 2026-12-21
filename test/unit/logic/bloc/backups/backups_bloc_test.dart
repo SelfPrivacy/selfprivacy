@@ -107,7 +107,12 @@ void main() {
         any<ProviderCredentialRef>(),
         any(),
       ),
-    ).thenAnswer((_) => Future.value(Future<void>.value));
+    ).thenAnswer(
+      (_) async => ProviderCredentialReservation(
+        aBackupsCredential(),
+        Future<void>.value,
+      ),
+    );
     when(
       () => resources.backblazeBucketFor(connection.serverId),
     ).thenAnswer((_) => bucket);

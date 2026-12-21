@@ -6,6 +6,16 @@ abstract interface class StoredProviderCredential {
   String get maskedTokenId;
 }
 
+class ProviderCredentialReservation {
+  ProviderCredentialReservation(this.credential, this._release);
+
+  final StoredProviderCredential credential;
+  final Future<void> Function() _release;
+  Future<void>? _releasing;
+
+  Future<void> release() => _releasing ??= _release();
+}
+
 enum ProviderCredentialKind { hosting, dns, backups }
 
 typedef ProviderCredentialRef = ({ProviderCredentialKind kind, String uuid});

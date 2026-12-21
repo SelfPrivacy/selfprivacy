@@ -289,7 +289,7 @@ BackupsBloc createBackupsBloc(
     changes: (final owner) => owner.backups.changes,
   ),
   admitOperation: (final kind, final action, final credential) async {
-    Future<void> Function()? releaseCredential;
+    ProviderCredentialReservation? reservation;
     if (credential != null) {
       final server = resources.servers
           .where((final server) => server.uuid == connection.serverId)
@@ -297,11 +297,11 @@ BackupsBloc createBackupsBloc(
       if (server == null) {
         return const OperationResult<void>(OperationStatus.notSent);
       }
-      releaseCredential = await resources.reserveProviderCredential((
+      reservation = await resources.reserveProviderCredential((
         kind: ProviderCredentialKind.backups,
         uuid: credential.uuid,
       ), server.domain.domainName);
-      if (releaseCredential == null) {
+      if (reservation == null) {
         return const OperationResult<void>(OperationStatus.notSent);
       }
     }
@@ -319,7 +319,7 @@ BackupsBloc createBackupsBloc(
           .submit<void>(kind, (final owner) => action(owner.backups))
           .result;
     } finally {
-      await releaseCredential?.call();
+      await reservation?.release();
     }
   },
   currentBucket: () => connection.isAttached
@@ -350,16 +350,16 @@ BackupsBloc createBackupsBloc(
     }
     final stored = resources.backblazeBucketFor(owner.serverId);
     final previous = stored ?? repository.pendingBucket;
-    Future<void> Function()? releaseCredential;
+    ProviderCredentialReservation? reservation;
     if (previous == null) {
       if (credential == null) {
         throw const OperationNotSent();
       }
-      releaseCredential = await resources.reserveProviderCredential((
+      reservation = await resources.reserveProviderCredential((
         kind: ProviderCredentialKind.backups,
         uuid: credential.uuid,
       ), server.domain.domainName);
-      if (releaseCredential == null) {
+      if (reservation == null) {
         throw const OperationNotSent();
       }
     }
@@ -404,7 +404,7 @@ BackupsBloc createBackupsBloc(
         },
       ).run();
     } finally {
-      await releaseCredential?.call();
+      await reservation?.release();
     }
   },
   showMessage: showMessage,

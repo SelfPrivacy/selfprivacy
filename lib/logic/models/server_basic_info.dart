@@ -29,8 +29,8 @@ class ServerBasicInfoWithValidators extends ServerBasicInfo {
 
   ServerBasicInfoWithValidators.fromServerBasicInfo({
     required final ServerBasicInfo serverBasicInfo,
-    required final isIpValid,
-    required final isReverseDnsValid,
+    required final String? expectedIp,
+    required final String? expectedDomain,
   }) : this(
          providerId: serverBasicInfo.providerId,
          name: serverBasicInfo.name,
@@ -38,8 +38,10 @@ class ServerBasicInfoWithValidators extends ServerBasicInfo {
          ip: serverBasicInfo.ip,
          created: serverBasicInfo.created,
          location: serverBasicInfo.location,
-         isIpValid: isIpValid,
-         isReverseDnsValid: isReverseDnsValid,
+         isIpValid: serverBasicInfo.ip == expectedIp,
+         isReverseDnsValid:
+             serverBasicInfo.reverseDns == expectedDomain ||
+             serverBasicInfo.reverseDns == expectedDomain?.split('.').first,
        );
   final bool isIpValid;
   final bool isReverseDnsValid;

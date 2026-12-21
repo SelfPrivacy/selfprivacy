@@ -63,8 +63,7 @@ class AddProviderTokenBloc
   final Server? _server;
   final ServerProvider Function(ServerProviderSettings) _createProvider;
 
-  ServerProviderCredential? _credentialToAttach;
-  Future<void> Function()? _releaseCredential;
+  ProviderCredentialReservation? _reservation;
   Future<void>? _link;
 
   void _selectHostingProvider(
@@ -133,13 +132,12 @@ class AddProviderTokenBloc
     await _saveToken(
       current,
       emit,
-      findDuplicates: () => _resources.matchingProviderCredentials(credential),
+      credential: credential,
       validate: () => checkServerProviderCredential(
         current.provider,
         event.token,
         clientFactory: _clientFactory,
       ),
-      save: () => _resources.saveProviderCredential(credential),
     );
   }
 
@@ -192,15 +190,12 @@ class AddProviderTokenBloc
         return;
       }
 
-      final domain = server.domain.domainName;
       servers = [
         for (final instance in result.data)
           ServerBasicInfoWithValidators.fromServerBasicInfo(
             serverBasicInfo: instance,
-            isIpValid: instance.ip == server.hostingDetails.ip4,
-            isReverseDnsValid:
-                instance.reverseDns == domain ||
-                instance.reverseDns == domain.split('.').first,
+            expectedIp: server.hostingDetails.ip4,
+            expectedDomain: server.domain.domainName,
           ),
       ];
     } catch (_) {
@@ -219,26 +214,20 @@ class AddProviderTokenBloc
       final reference =
           duplicates.firstOrNull ??
           (kind: ProviderCredentialKind.hosting, uuid: candidate.uuid);
-      final release = await _resources.reserveProviderCredential(
+      final reservation = await _resources.reserveProviderCredential(
         reference,
         server.domain.domainName,
       );
-      if (release == null) {
+      if (emit.isDone) {
+        await reservation?.release();
+        return;
+      }
+      if (reservation == null) {
         emit(current.withSubmission(const AddProviderTokenSaveFailed()));
         return;
       }
-      if (emit.isDone) {
-        await release();
-        return;
-      }
-      _releaseCredential = release;
-      final saved = _resources.providerCredential(reference);
-      if (saved is! ServerProviderCredential) {
-        throw StateError('The hosting credential could not be read');
-      }
-      _credentialToAttach = saved;
+      _reservation = reservation;
     } catch (_) {
-      await _release();
       emit(current.withSubmission(const AddProviderTokenSaveFailed()));
       return;
     }
@@ -251,10 +240,10 @@ class AddProviderTokenBloc
   ) async {
     final current = state;
     final server = _server;
-    final credential = _credentialToAttach;
+    final credential = _reservation?.credential;
     if (current is! HostingTokenFormState ||
         server == null ||
-        credential == null) {
+        credential is! ServerProviderCredential) {
       return;
     }
     final selection = current.submission;
@@ -283,7 +272,7 @@ class AddProviderTokenBloc
     } finally {
       _link = null;
     }
-    await _release();
+    await _reservation?.release();
     emit(current.withSubmission(const AddProviderTokenSaved()));
   }
 
@@ -300,10 +289,9 @@ class AddProviderTokenBloc
     await _saveToken(
       current,
       emit,
-      findDuplicates: () => _resources.matchingProviderCredentials(credential),
+      credential: credential,
       validate: () =>
           checkDnsProviderCredential(credential, clientFactory: _clientFactory),
-      save: () => _resources.saveProviderCredential(credential),
     );
   }
 
@@ -324,26 +312,24 @@ class AddProviderTokenBloc
     await _saveToken(
       current,
       emit,
-      findDuplicates: () => _resources.matchingProviderCredentials(credential),
+      credential: credential,
       validate: () =>
           checkBackblazeCredentials(credentials, clientFactory: _clientFactory),
-      save: () => _resources.saveProviderCredential(credential),
     );
   }
 
   Future<void> _saveToken(
     final AddProviderTokenFormState current,
     final Emitter<AddProviderTokenState> emit, {
-    required final List<ProviderCredentialRef> Function() findDuplicates,
+    required final StoredProviderCredential credential,
     required final Future<CredentialValidationResult> Function() validate,
-    required final Future<List<ProviderCredentialRef>> Function() save,
   }) async {
     if (current.submission is AddProviderTokenSaved) {
       return;
     }
     emit(current.withSubmission(const AddProviderTokenSaving()));
 
-    final duplicates = findDuplicates();
+    final duplicates = _resources.matchingProviderCredentials(credential);
     if (duplicates.isNotEmpty) {
       emit(current.withSubmission(AddProviderTokenDuplicate(duplicates)));
       return;
@@ -369,7 +355,7 @@ class AddProviderTokenBloc
     }
 
     try {
-      final duplicates = await save();
+      final duplicates = await _resources.saveProviderCredential(credential);
       if (duplicates.isNotEmpty) {
         emit(current.withSubmission(AddProviderTokenDuplicate(duplicates)));
       } else {
@@ -380,13 +366,6 @@ class AddProviderTokenBloc
     }
   }
 
-  Future<void> _release() async {
-    final release = _releaseCredential;
-    _releaseCredential = null;
-    _credentialToAttach = null;
-    await release?.call();
-  }
-
   @override
   Future<void> close() async {
     await super.close();
@@ -395,7 +374,7 @@ class AddProviderTokenBloc
     } catch (_) {
       // The event handler owns the outcome of the write.
     } finally {
-      await _release();
+      await _reservation?.release();
     }
   }
 }

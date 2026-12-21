@@ -404,7 +404,6 @@
         "backups_encryption_key_not_found": "Encryption key not found yet, please try again later.",
         "create_storage_failed": "Could not create backup storage.",
         "create_application_key_failed": "Could not create a key for backup storage.",
-        "save_storage_failed": "Could not save backup storage settings on this device.",
         "pending_jobs": "Currently running backup jobs",
         "snapshots_title": "Snapshot list",
         "forget_snapshot": "Delete snapshot",
@@ -979,13 +978,7 @@
         "add_server_provider_token": "Add server provider token",
         "add_backups_token": "Add backups provider token",
         "server_provider_unknown": "Unknown server provider",
-        "server_provider_unknown_description": "Your server provider is not supported by this app version.",
-        "remove_backup_token_alert": {
-            "title": "Remove backup storage token?",
-            "description": "This will only remove the access token from the app. If you already initialized backups, they will continue working.",
-            "yes": "Remove",
-            "no": "Cancel"
-        }
+        "server_provider_unknown_description": "Your server provider is not supported by this app version."
     },
     "troubleshooting": {
         "title": "Troubleshooting",

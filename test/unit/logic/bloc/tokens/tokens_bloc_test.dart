@@ -457,6 +457,29 @@ void main() {
     expect(state.dnsProviderCredentials.single.status, TokenStatus.noAccess);
   });
 
+  test('one attachment starts one round of token checks', () async {
+    final server = aServer();
+    final credential = aServerProviderCredential(
+      token: 'provider-token',
+      associatedServerUuids: [],
+    );
+    await resourcesModel.addServer(server);
+    await resourcesModel.saveProviderCredential(credential);
+    final tokens = createBloc();
+    await waitForChecked(tokens);
+    clearInteractions(provider);
+    final checked = waitForChecked(tokens);
+    await resourcesModel.attachServerProviderCredential(
+      server: server,
+      credential: credential,
+      selectedServer: _providerServer('provider-7'),
+    );
+    await checked;
+    await pumpEventQueue();
+    verify(() => provider.tryInitApiByToken('provider-token')).called(1);
+    verify(provider.getServers).called(1);
+  });
+
   test('filters associated servers', () async {
     final associatedServer = aServer(uuid: 'associated-server');
     final unassociatedServer = aServer(uuid: 'unassociated-server');

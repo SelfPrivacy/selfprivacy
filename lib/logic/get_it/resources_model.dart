@@ -46,6 +46,11 @@ class ChangedServers extends ResourcesModelEvent {
   const ChangedServers();
 }
 
+final class ServerCredentialAttached extends ChangedServers
+    implements ChangedServerProviderCredentials {
+  const ServerCredentialAttached();
+}
+
 class ClearedModel extends ResourcesModelEvent {
   const ClearedModel();
 }
@@ -373,12 +378,13 @@ class ResourcesModel {
       }
       rethrow;
     }
+    _serverProviderTokens = updatedTokens;
     if (identical(_servers, previousServers)) {
       _servers = updatedServers;
-      _statusStreamController.add(const ChangedServers());
+      _statusStreamController.add(const ServerCredentialAttached());
+    } else {
+      _statusStreamController.add(const ChangedServerProviderCredentials());
     }
-    _serverProviderTokens = updatedTokens;
-    _statusStreamController.add(const ChangedServerProviderCredentials());
   }
 
   ServerProviderCredential _withServerAssociation(

@@ -233,6 +233,8 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
       _showMessage(switch (failure) {
         BackupStorageFailure.missingEncryptionKey =>
           'backup.backups_encryption_key_not_found'.tr(),
+        BackupStorageFailure.insufficientPermissions =>
+          'tokens.provider_access_denied'.tr(),
         BackupStorageFailure.createStorage =>
           'backup.create_storage_failed'.tr(),
         BackupStorageFailure.createApplicationKey =>

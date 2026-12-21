@@ -15,6 +15,7 @@ import 'package:selfprivacy/logic/bloc/add_provider_token/add_provider_token_sta
 import 'package:selfprivacy/logic/bloc/token_details/token_details_bloc.dart';
 import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/cubit/support_system/support_system_cubit.dart';
+import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
@@ -326,6 +327,45 @@ void main() {
     );
     verifyNever(() => tokensBloc.add(any()));
   });
+
+  test(
+    'reports insufficient permissions when listing servers is denied',
+    () async {
+      final provider = _MockServerProvider();
+      when(
+        () => provider.tryInitApiByToken('synthetic-key'),
+      ).thenAnswer((final _) async => GenericResult(success: true, data: true));
+      when(provider.getServers).thenAnswer(
+        (final _) async => GenericResult(
+          success: false,
+          code: 403,
+          data: [],
+          message: 'Missing server read permission',
+        ),
+      );
+      final bloc = AddProviderTokenBloc.forServer(
+        resourcesModel,
+        server: aServer(),
+        createProvider: (final _) => provider,
+      );
+      addTearDown(bloc.close);
+      final outcome = bloc.stream
+          .map((final state) => (state as HostingTokenFormState).submission)
+          .firstWhere(
+            (final submission) => submission is! AddProviderTokenSaving,
+          );
+      bloc.add(const HostingTokenSubmitted('synthetic-key'));
+      expect(
+        (await outcome as AddProviderTokenRejected).failure,
+        isA<CredentialValidationNoAccess>().having(
+          (final error) => error.providerMessage,
+          'providerMessage',
+          'Missing server read permission',
+        ),
+      );
+      expect(resourcesModel.serverProviderCredentials, isEmpty);
+    },
+  );
 
   test('links an existing copy when an older app saved a key twice', () async {
     final server = aServer();
@@ -728,6 +768,49 @@ void main() {
     expect(find.widgetWithText(ListTile, 'Add token'), findsNWidgets(3));
   });
 
+  testWidgets('shows provider details when adding a backup token', (
+    final tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(800, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await pumpPage(
+      tester,
+      BlocProvider(
+        create: (final _) => AddProviderTokenBloc(
+          resourcesModel,
+          clientFactory: (final options) => Dio(options)
+            ..interceptors.add(
+              InterceptorsWrapper(
+                onRequest: (final request, final handler) {
+                  handler.reject(
+                    DioException(
+                      requestOptions: request,
+                      response: Response<void>(
+                        requestOptions: request,
+                        statusCode: 403,
+                      ),
+                      message: 'Account access suspended',
+                    ),
+                  );
+                },
+              ),
+            ),
+        ),
+        child: const AddProviderTokenPage(kind: ProviderCredentialKind.backups),
+      ),
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Select'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextField);
+    await tester.enterText(fields.first, 'synthetic-key-id');
+    await tester.enterText(fields.last, 'synthetic-key');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save token'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Account access suspended'), findsOneWidget);
+    expect(resourcesModel.backupsCredentials, isEmpty);
+  });
+
   testWidgets('offer to open an already saved backup token', (
     final tester,
   ) async {
@@ -777,29 +860,22 @@ void main() {
               InterceptorsWrapper(
                 onRequest: (final request, final handler) {
                   paths.add(request.uri.path);
-                  final status = request.uri.path == '/v2/account' ? 403 : 200;
                   final response = Response<Map<String, dynamic>>(
                     requestOptions: request,
-                    statusCode: status,
+                    statusCode: 200,
                     data: {
                       'droplets': [],
                       'domains': [],
                       'allowed': {
-                        'capabilities': ['listBuckets'],
+                        'capabilities': [
+                          'listBuckets',
+                          'writeBuckets',
+                          'writeKeys',
+                        ],
                       },
                     },
                   );
-                  if (request.validateStatus(status)) {
-                    handler.resolve(response);
-                    return;
-                  }
-                  handler.reject(
-                    DioException.badResponse(
-                      statusCode: status,
-                      requestOptions: request,
-                      response: response,
-                    ),
-                  );
+                  handler.resolve(response);
                 },
               ),
             ),
@@ -881,7 +957,7 @@ void main() {
       });
       switch (kind) {
         case ProviderCredentialKind.hosting:
-          expect(paths, containsAllInOrder(['/v2/account', '/v2/droplets']));
+          expect(paths, ['/v2/droplets']);
           expect(
             resourcesModel
                 .serverProviderCredentials
@@ -890,7 +966,7 @@ void main() {
             isEmpty,
           );
         case ProviderCredentialKind.dns:
-          expect(paths, containsAllInOrder(['/v2/account', '/v2/domains']));
+          expect(paths, ['/v2/domains']);
           expect(
             resourcesModel.dnsProviderCredentials.single.associatedDomainNames,
             isEmpty,

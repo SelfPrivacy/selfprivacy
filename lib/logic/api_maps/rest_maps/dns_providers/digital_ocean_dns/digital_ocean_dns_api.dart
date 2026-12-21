@@ -54,28 +54,16 @@ class DigitalOceanDnsApi extends RestApiMap {
   Future<GenericResult<bool>> isApiTokenValid(final String token) async {
     final client = await getClient();
     try {
-      final requestOptions = Options(
-        followRedirects: false,
-        validateStatus: (final status) =>
-            status == HttpStatus.ok || status == HttpStatus.unauthorized,
-        headers: {'Authorization': 'Bearer $token'},
+      final response = await client.get<dynamic>(
+        '/domains',
+        queryParameters: {'per_page': 1},
+        options: Options(
+          followRedirects: false,
+          validateStatus: (final status) =>
+              status == HttpStatus.ok || status == HttpStatus.unauthorized,
+          headers: {'Authorization': 'Bearer $token'},
+        ),
       );
-      Response<dynamic> response;
-      try {
-        response = await client.get<dynamic>(
-          '/account',
-          options: requestOptions,
-        );
-      } on DioException catch (error) {
-        if (error.response?.statusCode != HttpStatus.forbidden) {
-          rethrow;
-        }
-        response = await client.get<dynamic>(
-          '/domains',
-          queryParameters: {'per_page': 1},
-          options: requestOptions,
-        );
-      }
       final valid = response.statusCode == HttpStatus.ok;
       return GenericResult(
         success: true,

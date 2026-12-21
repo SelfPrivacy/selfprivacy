@@ -16,12 +16,14 @@ class BackblazeApiAuth {
     required this.accountId,
     required this.authorizationToken,
     required this.apiUrl,
+    required this.canConfigureBackups,
     this.bucketId,
   });
 
   final String accountId;
   final String authorizationToken;
   final String apiUrl;
+  final bool canConfigureBackups;
   final String? bucketId;
 }
 
@@ -76,6 +78,18 @@ class BackblazeApi extends RestApiMap {
 
   String apiPrefix = '/b2api/v2';
 
+  static bool _canConfigureBackups(final Map<String, dynamic> allowed) {
+    final capabilities = allowed['capabilities'];
+    return capabilities is List &&
+        allowed['bucketId'] == null &&
+        allowed['namePrefix'] == null &&
+        const [
+          'listBuckets',
+          'writeBuckets',
+          'writeKeys',
+        ].every(capabilities.contains);
+  }
+
   Future<BackblazeApiAuth> getAuthorizationToken() async {
     if (token.isEmpty || tokenId.isEmpty) {
       throw Exception('Backblaze credential is null');
@@ -90,11 +104,13 @@ class BackblazeApi extends RestApiMap {
       if (response.statusCode != HttpStatus.ok) {
         throw Exception('code: ${response.statusCode}');
       }
+      final allowed = response.data['allowed'] as Map<String, dynamic>?;
       return BackblazeApiAuth(
         accountId: response.data['accountId'],
         authorizationToken: response.data['authorizationToken'],
         apiUrl: response.data['apiUrl'],
-        bucketId: response.data['allowed']?['bucketId'] as String?,
+        bucketId: allowed?['bucketId'] as String?,
+        canConfigureBackups: allowed != null && _canConfigureBackups(allowed),
       );
     } finally {
       close(client);
@@ -124,12 +140,20 @@ class BackblazeApi extends RestApiMap {
       }
       final data = response.data;
       final allowed = data is Map<String, dynamic> ? data['allowed'] : null;
-      final capabilities = allowed is Map<String, dynamic>
-          ? allowed['capabilities']
-          : null;
+      if (allowed is! Map<String, dynamic> ||
+          allowed['capabilities'] is! List) {
+        return GenericResult(
+          success: false,
+          data: false,
+          code: response.statusCode,
+        );
+      }
+      if (!_canConfigureBackups(allowed)) {
+        return InsufficientPermissions(data: false, code: response.statusCode);
+      }
       return GenericResult(
-        success: capabilities is List,
-        data: capabilities is List && capabilities.contains('listBuckets'),
+        success: true,
+        data: true,
         code: response.statusCode,
       );
     } catch (error) {
@@ -186,6 +210,9 @@ class BackblazeApi extends RestApiMap {
   // Create bucket
   Future<GenericResult<String>> createBucket(final String bucketName) async {
     final BackblazeApiAuth auth = await getAuthorizationToken();
+    if (!auth.canConfigureBackups) {
+      return InsufficientPermissions(data: '');
+    }
     final Dio client = await getClient();
     client.options.baseUrl = auth.apiUrl;
     final Response response = await client.post(

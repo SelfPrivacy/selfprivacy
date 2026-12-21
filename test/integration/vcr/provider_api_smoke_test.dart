@@ -58,7 +58,7 @@ void main() {
     );
 
     _providerSmokeTest(
-      name: 'DigitalOcean server validates credentials',
+      name: 'DigitalOcean reads the account',
       cassetteDirectory: 'test/cassettes/server_providers/digital_ocean',
       mode: mode,
       environment: environment,
@@ -66,6 +66,26 @@ void main() {
       censorPolicy: _withJsonBodyKeys(
         digitalOceanServerCensorPolicy,
         const <String>['account'],
+      ),
+      request: (final clientFactory, final credential) async {
+        final result = await DigitalOceanApi(
+          token: credential('DIGITAL_OCEAN_API_TOKEN'),
+          clientFactory: clientFactory,
+        ).getAccountNames();
+        expect(result.success, isTrue, reason: result.message);
+      },
+    );
+
+    _providerSmokeTest(
+      name: 'DigitalOcean server validates credentials',
+      cassetteName: 'droplet_access',
+      cassetteDirectory: 'test/cassettes/server_providers/digital_ocean',
+      mode: mode,
+      environment: environment,
+      credentialNames: const <String>['DIGITAL_OCEAN_API_TOKEN'],
+      censorPolicy: _withJsonBodyKeys(
+        digitalOceanServerCensorPolicy,
+        const <String>['droplets', 'links', 'meta'],
       ),
       request: (final clientFactory, final credential) async {
         final token = credential('DIGITAL_OCEAN_API_TOKEN');
@@ -85,7 +105,7 @@ void main() {
       environment: environment,
       credentialNames: const <String>['CLOUDFLARE_API_TOKEN'],
       censorPolicy: _withJsonBodyKeys(cloudflareCensorPolicy, const <String>[
-        'result',
+        'id',
       ]),
       request: (final clientFactory, final credential) async {
         final token = credential('CLOUDFLARE_API_TOKEN');
@@ -120,13 +140,14 @@ void main() {
 
     _providerSmokeTest(
       name: 'DigitalOcean DNS validates credentials',
+      cassetteName: 'domain_access',
       cassetteDirectory: 'test/cassettes/dns_providers/digital_ocean',
       mode: mode,
       environment: environment,
       credentialNames: const <String>['DIGITAL_OCEAN_API_TOKEN'],
       censorPolicy: _withJsonBodyKeys(
         digitalOceanDnsCensorPolicy,
-        const <String>['account'],
+        const <String>['domains', 'links', 'meta'],
       ),
       request: (final clientFactory, final credential) async {
         final token = credential('DIGITAL_OCEAN_API_TOKEN');
@@ -217,8 +238,8 @@ void _providerSmokeTest({
     String Function(String name) credential,
   )
   request,
+  final String cassetteName = 'token_validation',
 }) {
-  const cassetteName = 'token_validation';
   final cassetteFile = File('$cassetteDirectory/$cassetteName.json');
   final hasCredentials = credentialNames.every(
     (final name) => environment[name]?.isNotEmpty ?? false,

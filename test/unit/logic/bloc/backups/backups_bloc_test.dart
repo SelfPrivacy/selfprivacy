@@ -436,6 +436,25 @@ void main() {
     });
   });
 
+  testWidgets(
+    'a restricted key stops setup before creating an application key',
+    (final tester) async {
+      await pumpForTest(tester, const SizedBox.shrink());
+      await tester.runAsync(() async {
+        bucket = null;
+        await ready(initialized: false);
+        when(
+          () => provider.createStorage(any()),
+        ).thenAnswer((_) async => InsufficientPermissions(data: ''));
+        await dispatch(InitializeBackupsRepository(aBackupsCredential()));
+        expect(bloc.state, isA<BackupsUninitialized>());
+        expect(messages, contains('tokens.provider_access_denied'.tr()));
+        verifyNever(() => provider.createApplicationKey(any()));
+        verifyNever(() => api.initializeRepository(any()));
+      });
+    },
+  );
+
   for (final retryFails in [false, true]) {
     testWidgets(
       'initialization retry persists its retained bucket before configuring, retryFails=$retryFails',

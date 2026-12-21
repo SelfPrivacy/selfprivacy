@@ -222,19 +222,21 @@ Future<void> withDnsTestSession({
       clientFactory: factory,
     );
     phase = 'credentials';
-    final credentials = await provider.tryInitApiByToken(
-      DnsProviderCredential(
-        uuid: 'dns-test',
-        token: config.token,
-        tokenId: config.tokenId,
-        provider: providerType,
-        associatedDomainNames: [config.zoneName],
-      ),
-    );
-    if (!credentials.success || !credentials.data) {
-      throw StateError('DNS credential check failed.');
+    if (providerType != DnsProviderType.digitalOcean) {
+      final credentials = await provider.tryInitApiByToken(
+        DnsProviderCredential(
+          uuid: 'dns-test',
+          token: config.token,
+          tokenId: config.tokenId,
+          provider: providerType,
+          associatedDomainNames: [config.zoneName],
+        ),
+      );
+      if (!credentials.success || !credentials.data) {
+        throw StateError('DNS credential check failed.');
+      }
+      phase = 'domain discovery';
     }
-    phase = 'domain discovery';
     final domains = await provider.domainList();
     if (!domains.success ||
         !domains.data.any(

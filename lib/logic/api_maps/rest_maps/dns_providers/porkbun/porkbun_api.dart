@@ -116,9 +116,11 @@ class PorkbunApi extends RestApiMap {
         success: valid is bool,
         data: valid == true,
         code: response.statusCode,
-        message: valid is bool
-            ? response.statusMessage
-            : 'Unexpected response format',
+        message: switch (valid) {
+          true => response.statusMessage,
+          false => 'initializing.provider_bad_key_error',
+          _ => 'Unexpected response format',
+        },
       );
     } catch (error) {
       return GenericResult(

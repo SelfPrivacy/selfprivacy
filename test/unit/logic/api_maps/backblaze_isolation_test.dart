@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/backblaze.dart';
+import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 
 import '../../../helpers/fixtures/backup_fixtures.dart';
 import '../../../helpers/fixtures/credential_fixtures.dart';
@@ -10,6 +11,52 @@ import '../../../helpers/fixtures/json_fixture.dart';
 void main() {
   setUp(() => getIt.registerSingleton<ConsoleModel>(ConsoleModel()));
   tearDown(getIt.reset);
+
+  for (final missing in ['writeKeys', 'writeBuckets', 'listBuckets']) {
+    test('a valid key without $missing cannot provision storage', () async {
+      final requests = <String>[];
+      final api = BackblazeApi(
+        tokenId: 'test-id',
+        token: 'test-key',
+        clientFactory: (final options) => Dio(options)
+          ..interceptors.add(
+            InterceptorsWrapper(
+              onRequest: (final request, final handler) {
+                requests.add(request.path);
+                handler.resolve(
+                  Response<dynamic>(
+                    requestOptions: request,
+                    statusCode: 200,
+                    data: {
+                      ...loadJsonFixture(
+                        'backups_providers/backblaze/account.json',
+                      ),
+                      'allowed': {
+                        'capabilities': [
+                          'listBuckets',
+                          'writeBuckets',
+                          'writeKeys',
+                        ]..remove(missing),
+                      },
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+      );
+      final validation = await api.isApiTokenValid('encoded');
+      expect(validation.code, 200);
+      expect(
+        CredentialValidationResult.fromAuthentication(validation),
+        isA<CredentialValidationNoAccess>(),
+      );
+      final result = await api.createBucket('test-bucket');
+      expect(result.success, isFalse);
+      expect(result, isA<InsufficientPermissions<String>>());
+      expect(requests, everyElement(endsWith('b2_authorize_account')));
+    });
+  }
 
   test(
     'bucket and key requests use the authorized account, not the key ID',

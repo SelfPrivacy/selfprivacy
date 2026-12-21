@@ -304,6 +304,24 @@ void main() {
     },
   );
 
+  for (final (code, expected) in [
+    (401, TokenStatus.invalid),
+    (403, TokenStatus.noAccess),
+    (503, TokenStatus.unavailable),
+  ]) {
+    test('classifies HTTP $code for an unlinked hosting token', () async {
+      await resourcesModel.addServerProviderToken(
+        aServerProviderCredential(token: 'provider-token'),
+      );
+      when(() => provider.tryInitApiByToken('provider-token')).thenAnswer(
+        (_) async => GenericResult(success: false, code: code, data: false),
+      );
+      final state = await waitForChecked(createBloc());
+
+      expect(state.serverProviderCredentials.single.status, expected);
+    });
+  }
+
   for (final duringResourceCheck in [false, true]) {
     test(
       'reports provider unavailability during ${duringResourceCheck ? 'resource' : 'credential'} check',

@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
+import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
@@ -174,18 +174,16 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
     secondaryToken: credential.secondaryToken,
   );
 
-  bool _isAccessDenied(final int? code) =>
-      code == HttpStatus.unauthorized || code == HttpStatus.forbidden;
+  TokenStatus _authenticationStatus(final GenericResult<bool> result) =>
+      _validationStatus(CredentialValidationResult.fromAuthentication(result));
 
-  TokenStatus _authenticationStatus(final GenericResult<bool> result) {
-    if (_isAccessDenied(result.code)) {
-      return TokenStatus.invalid;
-    }
-    if (!result.success) {
-      return TokenStatus.unavailable;
-    }
-    return result.data ? TokenStatus.valid : TokenStatus.invalid;
-  }
+  TokenStatus _validationStatus(final CredentialValidationResult result) =>
+      switch (result) {
+        CredentialValidationValid() => TokenStatus.valid,
+        CredentialValidationRejected() => TokenStatus.invalid,
+        CredentialValidationNoAccess() => TokenStatus.noAccess,
+        CredentialValidationUnavailable() => TokenStatus.unavailable,
+      };
 
   TokenStatus _resourceAccess<T>(
     final GenericResult<List<T>> result,
@@ -193,9 +191,9 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
     final String Function(T) resourceId,
   ) {
     if (!result.success) {
-      return _isAccessDenied(result.code)
-          ? TokenStatus.noAccess
-          : TokenStatus.unavailable;
+      return _validationStatus(
+        CredentialValidationFailure.fromResourceStatus(result.code),
+      );
     }
     final availableIds = result.data.map(resourceId).toSet();
     return associatedIds.every(availableIds.contains)

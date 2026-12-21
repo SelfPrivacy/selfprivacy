@@ -63,7 +63,11 @@ class CloudflareApi extends RestApiMap {
           headers: {'Authorization': 'Bearer $token'},
         ),
       );
-      final valid = response.statusCode == HttpStatus.ok;
+      final valid = switch (response.data) {
+        {'success': true, 'result': {'status': 'active'}} =>
+          response.statusCode == HttpStatus.ok,
+        _ => false,
+      };
       return GenericResult(
         success: true,
         data: valid,

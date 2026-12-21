@@ -155,17 +155,13 @@ class AddProviderTokenBloc
           credentials: candidate.credentials,
         ),
       );
-      final validation = await provider
-          .tryInitApiByToken(token)
-          .timeout(const Duration(seconds: 30));
-      if (!validation.success || !validation.data) {
-        emit(
-          current.withSubmission(
-            validation.success
-                ? const AddProviderTokenRejected(CredentialValidationRejected())
-                : unavailable,
-          ),
-        );
+      final validation = CredentialValidationResult.fromAuthentication(
+        await provider
+            .tryInitApiByToken(token)
+            .timeout(const Duration(seconds: 30)),
+      );
+      if (validation is CredentialValidationFailure) {
+        emit(current.withSubmission(AddProviderTokenRejected(validation)));
         return;
       }
       if (emit.isDone) {
@@ -176,7 +172,11 @@ class AddProviderTokenBloc
         const Duration(seconds: 30),
       );
       if (!result.success) {
-        emit(current.withSubmission(unavailable));
+        final failure = CredentialValidationFailure.fromResourceStatus(
+          result.code,
+          message: result.message,
+        );
+        emit(current.withSubmission(AddProviderTokenRejected(failure)));
         return;
       }
 
@@ -349,15 +349,7 @@ class AddProviderTokenBloc
       return;
     }
     if (validation is CredentialValidationFailure) {
-      emit(
-        current.withSubmission(
-          AddProviderTokenRejected(
-            validation is CredentialValidationRejected
-                ? const CredentialValidationRejected()
-                : const CredentialValidationUnavailable(),
-          ),
-        ),
-      );
+      emit(current.withSubmission(AddProviderTokenRejected(validation)));
       return;
     }
     if (emit.isDone) {

@@ -17,6 +17,9 @@ class CredentialCheckError extends StatelessWidget {
   Widget build(final BuildContext context) {
     final error = switch (failure) {
       CredentialValidationRejected() => rejectedMessage,
+      CredentialValidationNoAccess() => context.tr(
+        'tokens.provider_access_denied',
+      ),
       CredentialValidationUnavailable() => context.tr(
         'initializing.could_not_connect',
       ),

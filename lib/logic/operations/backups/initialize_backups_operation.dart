@@ -10,6 +10,7 @@ import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.d
 
 enum BackupStorageFailure implements Exception {
   missingEncryptionKey,
+  insufficientPermissions,
   createStorage,
   createApplicationKey,
 }
@@ -120,6 +121,9 @@ class InitializeBackupsOperation {
     OperationExecution.current?.recordCompletion(succeeded: created);
     _requireAttached();
     if (!created) {
+      if (storage is InsufficientPermissions<String>) {
+        throw BackupStorageFailure.insufficientPermissions;
+      }
       throw BackupStorageFailure.createStorage;
     }
     final key = await _step(

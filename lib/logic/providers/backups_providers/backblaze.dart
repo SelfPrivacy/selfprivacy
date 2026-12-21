@@ -49,14 +49,8 @@ class BackblazeBackupsProvider extends BackupsProvider {
   String get howToRegister => 'how_backblaze';
 
   @override
-  Future<GenericResult<bool>> tryInitApiByToken(final String token) async {
-    final api = _adapter.api(getInitialized: false);
-    final result = await api.isApiTokenValid(token);
-    if (!result.data || !result.success) {
-      return result;
-    }
-    return result;
-  }
+  Future<GenericResult<bool>> tryInitApiByToken(final String token) =>
+      _adapter.api(getInitialized: false).isApiTokenValid(token);
 
   @override
   ProviderCredentialDetails getCredentialDetails() {

@@ -11,17 +11,22 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/porkbun/porkb
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/digital_ocean/digital_ocean_api.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/hetzner/hetzner_api.dart';
+import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
+import 'package:selfprivacy/logic/forms/checks/dns_provider_credential_check.dart';
+import 'package:selfprivacy/logic/forms/checks/server_provider_credential_check.dart';
+import 'package:selfprivacy/logic/models/hive/server_details.dart';
+import 'package:selfprivacy/logic/models/hive/server_domain.dart';
+
+import '../../../helpers/fixtures/credential_fixtures.dart';
 
 class _StubHttpClientAdapter implements HttpClientAdapter {
-  _StubHttpClientAdapter.response(this.statusCode, {this.followupStatusCode})
+  _StubHttpClientAdapter.response(this.statusCode, {this.body = '{}'})
     : error = null;
 
-  _StubHttpClientAdapter.error(this.error)
-    : statusCode = null,
-      followupStatusCode = null;
+  _StubHttpClientAdapter.error(this.error) : statusCode = null, body = '{}';
 
   final int? statusCode;
-  final int? followupStatusCode;
+  final String body;
   final Object? error;
   final requests = <RequestOptions>[];
 
@@ -40,11 +45,9 @@ class _StubHttpClientAdapter implements HttpClientAdapter {
       );
     }
 
-    final responseCode = requests.length == 1
-        ? statusCode!
-        : followupStatusCode ?? statusCode!;
+    final responseCode = statusCode!;
     return ResponseBody.fromString(
-      '{}',
+      body,
       responseCode,
       statusMessage: 'status $responseCode',
       headers: {
@@ -101,7 +104,7 @@ void _runTokenValidationTests({
     });
 
     for (final statusCode in [403, 429, 500]) {
-      test('reports HTTP $statusCode as unavailable', () async {
+      test('preserves HTTP $statusCode for validation', () async {
         final validation = await validate(statusCode: statusCode);
 
         expect(validation.result.success, isFalse);
@@ -143,7 +146,7 @@ void main() {
   _runTokenValidationTests(
     providerName: 'DigitalOcean',
     rootAddress: 'https://api.digitalocean.com/v2',
-    endpoint: '/account',
+    endpoint: '/droplets',
     createValidator: (final client) {
       final api = DigitalOceanApi(
         isWithToken: false,
@@ -176,6 +179,27 @@ void main() {
           clientFactory: createClient,
         ).isApiTokenValid('fixture-key', 'fixture-id'),
       };
+  test(
+    'Porkbun does not describe rejected credentials as HTTP success',
+    () async {
+      final result = await validators['Porkbun']!(
+        (final options) => Dio(options)
+          ..httpClientAdapter = _StubHttpClientAdapter.response(
+            200,
+            body: '{"credentialsValid":false}',
+          ),
+      );
+      expect(
+        CredentialValidationResult.fromAuthentication(result),
+        isA<CredentialValidationRejected>().having(
+          (final error) => error.providerMessage,
+          'providerMessage',
+          isNull,
+        ),
+      );
+    },
+  );
+
   for (final entry in validators.entries) {
     test('${entry.key} preserves HTTP 503 as an unavailable check', () async {
       final result = await entry.value(
@@ -201,41 +225,67 @@ void main() {
     ),
     ('DigitalOcean DNS', '/domains', validators['DigitalOcean DNS']!),
   ]) {
-    for (final (accountCode, roleCode, expectedSuccess, expectedValid) in [
-      (403, 200, true, true),
-      (403, 401, true, false),
-      (403, 403, false, false),
-      (403, 503, false, false),
-      (401, 200, true, false),
-      (503, 200, false, false),
-    ]) {
-      test(
-        '$provider validates with account HTTP $accountCode and role HTTP $roleCode',
-        () async {
-          final adapter = _StubHttpClientAdapter.response(
-            accountCode,
-            followupStatusCode: roleCode,
-          );
-          final result = await validate(
-            (final options) => Dio(options)..httpClientAdapter = adapter,
-          );
+    for (final status in [200, 401, 403, 503]) {
+      test('$provider probes $rolePath directly for HTTP $status', () async {
+        final adapter = _StubHttpClientAdapter.response(status);
+        final result = await validate(
+          (final options) => Dio(options)..httpClientAdapter = adapter,
+        );
 
-          expect(result.success, expectedSuccess);
-          expect(result.data, expectedValid);
-          expect(result.code, accountCode == 403 ? roleCode : accountCode);
-          expect(adapter.requests.map((final request) => request.path), [
-            '/account',
-            if (accountCode == 403) rolePath,
-          ]);
-          if (accountCode == 403) {
-            expect(adapter.requests.last.queryParameters, {'per_page': 1});
-            expect(
-              adapter.requests.last.headers['Authorization'],
-              'Bearer fixture-key',
-            );
-          }
-        },
-      );
+        expect(result.success, status == 200 || status == 401);
+        expect(result.data, status == 200);
+        expect(result.code, status);
+        final request = adapter.requests.single;
+        expect(request.path, rolePath);
+        expect(request.queryParameters, {'per_page': 1});
+        expect(request.headers['Authorization'], 'Bearer fixture-key');
+      });
     }
+  }
+
+  for (final (status, expected) in [
+    (200, isA<CredentialValidationValid>()),
+    (401, isA<CredentialValidationRejected>()),
+    (403, isA<CredentialValidationNoAccess>()),
+    (503, isA<CredentialValidationUnavailable>()),
+  ]) {
+    test('DigitalOcean forms agree on HTTP $status', () async {
+      Dio createClient(final BaseOptions options) =>
+          Dio(options)
+            ..httpClientAdapter = _StubHttpClientAdapter.response(status);
+      expect(
+        await checkServerProviderCredential(
+          ServerProviderType.digitalOcean,
+          'digital-ocean-test',
+          clientFactory: createClient,
+        ),
+        expected,
+      );
+      expect(
+        await checkDnsProviderCredential(
+          aDnsProviderCredential(provider: DnsProviderType.digitalOcean),
+          clientFactory: createClient,
+        ),
+        expected,
+      );
+    });
+  }
+
+  for (final (body, expected) in [
+    ('{"success":true,"result":{"status":"active"}}', true),
+    ('{"success":true,"result":{"status":"disabled"}}', false),
+    ('{"success":true,"result":{"status":"expired"}}', false),
+    ('{"success":false,"result":{"status":"active"}}', false),
+    ('{"success":true,"result":{}}', false),
+    ('{}', false),
+  ]) {
+    test('Cloudflare checks verify response $body', () async {
+      final result = await validators['Cloudflare']!(
+        (final options) => Dio(
+          options,
+        )..httpClientAdapter = _StubHttpClientAdapter.response(200, body: body),
+      );
+      expect(result.data, expected);
+    });
   }
 }

@@ -17,11 +17,5 @@ Future<CredentialValidationResult> checkBackblazeCredentials(
     clientFactory: clientFactory,
   ).isApiTokenValid(encodedApiKey);
 
-  if (!result.success) {
-    return const CredentialValidationUnavailable();
-  }
-
-  return result.data
-      ? const CredentialValidationValid()
-      : const CredentialValidationRejected();
+  return CredentialValidationResult.fromAuthentication(result);
 }

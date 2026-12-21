@@ -45,11 +45,14 @@ class _RecordingClientFactory {
     switch (request.uri.path) {
       case '/servers':
         return {'servers': <Object>[]};
+      case '/v2/droplets':
       case '/droplets':
         return {'droplets': <Object>[]};
-      case '/account':
-      case '/user/tokens/verify':
-        return <String, Object>{};
+      case '/client/v4/user/tokens/verify':
+        return {
+          'success': true,
+          'result': {'status': 'active'},
+        };
       case '/client/v4/zones':
         return {
           'result': [

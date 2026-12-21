@@ -18,11 +18,5 @@ Future<CredentialValidationResult> checkServerProviderCredential(
     clientFactory: clientFactory,
   );
   final result = await provider.tryInitApiByToken(credential);
-  if (!result.success) {
-    return CredentialValidationUnavailable(providerMessage: result.message);
-  }
-
-  return result.data
-      ? const CredentialValidationValid()
-      : CredentialValidationRejected(providerMessage: result.message);
+  return CredentialValidationResult.fromAuthentication(result);
 }

@@ -13,3 +13,8 @@ class GenericResult<T> {
   final T data;
   final int? code;
 }
+
+final class InsufficientPermissions<T> extends GenericResult<T> {
+  InsufficientPermissions({required super.data, super.code})
+    : super(success: false);
+}

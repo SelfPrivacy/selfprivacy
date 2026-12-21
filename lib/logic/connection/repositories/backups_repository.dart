@@ -8,6 +8,7 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/repositories/jobs_repository.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
+import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/initialize_repository_input.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 
@@ -26,6 +27,7 @@ class BackupsRepository {
   });
 
   final ServerCommandCoordinator commands;
+  BackblazeBucket? pendingBucket;
   final DomainReader<List<Backup>> reader;
   final DomainReader<BackupConfiguration> configuration;
   final JobsRepository jobs;

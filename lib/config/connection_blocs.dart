@@ -323,14 +323,19 @@ BackupsBloc createBackupsBloc(
     }
   },
   currentBucket: () => connection.isAttached
-      ? resources.backblazeBucketFor(connection.serverId)
+      ? resources.backblazeBucketFor(connection.serverId) ??
+            connection.backups.pendingBucket
       : null,
   removeBucket: (final bucket) async {
-    await resources.removeBackblazeBucket(
+    final removed = await resources.removeBackblazeBucket(
       connection.serverId,
       canRemove: (final current) =>
-          connection.isAttached && identical(current, bucket),
+          connection.isAttached &&
+          identical(current ?? connection.backups.pendingBucket, bucket),
     );
+    if (removed) {
+      connection.backups.pendingBucket = null;
+    }
   },
   initialize: (final repository, final credential) async {
     final owner = connection;
@@ -343,7 +348,8 @@ BackupsBloc createBackupsBloc(
     if (server == null) {
       throw const OperationNotSent();
     }
-    final previous = resources.backblazeBucketFor(owner.serverId);
+    final stored = resources.backblazeBucketFor(owner.serverId);
+    final previous = stored ?? repository.pendingBucket;
     Future<void> Function()? releaseCredential;
     if (previous == null) {
       if (credential == null) {
@@ -382,15 +388,19 @@ BackupsBloc createBackupsBloc(
         bucketName: name.length > 49 ? name.substring(0, 49) : name,
         existingBucket: previous,
         saveBucket: (final bucket) async {
+          if (stored == null) {
+            repository.pendingBucket = bucket;
+          }
           final saved = await resources.setBackblazeBucket(
             owner.serverId,
             bucket,
             canSave: (final current) =>
-                owner.isAttached && identical(current, previous),
+                owner.isAttached && identical(current, stored),
           );
           if (!saved) {
             throw const OperationNotSent();
           }
+          repository.pendingBucket = null;
         },
       ).run();
     } finally {

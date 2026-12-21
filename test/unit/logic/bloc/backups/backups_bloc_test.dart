@@ -4,9 +4,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_ce/hive.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:selfprivacy/config/connection_blocs.dart';
+import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/backups.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/services.graphql.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
@@ -26,6 +28,7 @@ import 'package:selfprivacy/logic/operations/operation_queue.dart';
 import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.dart';
 import 'package:selfprivacy/ui/organisms/modals/backups/change_period_modal.dart';
 
+import '../../../../fakes/hive/in_memory_hive.dart';
 import '../../../../helpers/fixtures/backup_fixtures.dart';
 import '../../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
@@ -34,6 +37,8 @@ import '../../../../helpers/operation_fixture.dart';
 import '../../../../helpers/widget_harness.dart';
 
 class _Api extends Mock implements ServerApi {}
+
+class _Box extends Mock implements Box {}
 
 class _Resources extends Mock implements ResourcesModel {}
 
@@ -315,6 +320,122 @@ void main() {
     },
   );
 
+  testWidgets(
+    'a failed Hive flush retries the prepared bucket after reopening the page',
+    (final tester) async {
+      await pumpForTest(tester, const SizedBox.shrink());
+      await tester.runAsync(() async {
+        await bloc.close();
+        await setUpInMemoryHive();
+        addTearDown(tearDownInMemoryHive);
+        final real = await Hive.openBox(BNames.resourcesBox);
+        final box = _Box();
+        when(() => box.put(any(), any())).thenAnswer(
+          (final call) => real.put(
+            call.positionalArguments.first,
+            call.positionalArguments.last,
+          ),
+        );
+        when(box.flush).thenAnswer((_) => real.flush());
+        final model = ResourcesModel(box: box);
+        addTearDown(model.dispose);
+        await model.addServer(aServer());
+        final key = aBackupsCredential();
+        await model.saveProviderCredential(key);
+        BackupsBloc open() => createBackupsBloc(
+          connection,
+          resources: model,
+          showMessage: messages.add,
+          createProvider: (_) => provider,
+        );
+        bloc = open();
+        await ready(initialized: false);
+        when(() => provider.createStorage(any())).thenAnswer(
+          (_) async => GenericResult(success: true, data: 'bucket-id'),
+        );
+        when(() => provider.createApplicationKey('bucket-id')).thenAnswer(
+          (_) async =>
+              GenericResult(success: true, data: aBackupsApplicationKey()),
+        );
+        var fail = true;
+        when(box.flush).thenAnswer((_) async {
+          if (fail) {
+            fail = false;
+            throw StateError('flush failed');
+          }
+          await real.flush();
+        });
+        await dispatch(InitializeBackupsRepository(key));
+        expect(model.backblazeBucketFor(connection.serverId), isNull);
+        verifyNever(() => api.initializeRepository(any()));
+        await bloc.close();
+        bloc = open();
+        await ready(initialized: false);
+        expect(bloc.state.backblazeBucket?.bucketId, 'bucket-id');
+        when(() => api.initializeRepository(any())).thenAnswer((_) async {
+          expect(
+            model.backblazeBucketFor(connection.serverId)?.bucketId,
+            'bucket-id',
+          );
+          return ServerMutationResult(
+            outcome: ServerMutationOutcome.confirmed,
+            payload: ServerMutationPayload.available(aBackupConfiguration()),
+          );
+        });
+        await dispatch(const InitializeBackupsRepository());
+        expect(bloc.state, isA<BackupsInitialized>());
+        verify(() => provider.createStorage(any())).called(1);
+        verify(() => provider.createApplicationKey('bucket-id')).called(1);
+      });
+    },
+  );
+
+  testWidgets('removal clears the previous bucket before the next setup', (
+    final tester,
+  ) async {
+    await pumpForTest(tester, const SizedBox.shrink());
+    await tester.runAsync(() async {
+      await ready();
+      when(api.removeRepository).thenAnswer(
+        (_) async => ServerMutationResult(
+          outcome: ServerMutationOutcome.confirmed,
+          payload: ServerMutationPayload.available(
+            aBackupConfiguration().copyWith(isInitialized: false),
+          ),
+        ),
+      );
+      final cleanup = Completer<void>();
+      when(removeBucket).thenAnswer((_) async {
+        await cleanup.future;
+        bucket = null;
+        return true;
+      });
+      bloc.add(const RemoveBackupsRepository());
+      await pumpEventQueue();
+      final duringCleanup = bloc.state;
+      cleanup.complete();
+      await pumpEventQueue();
+      expect(duringCleanup, isA<BackupsBusy>());
+      expect(bloc.state, isA<BackupsUninitialized>());
+      expect(bloc.state.backblazeBucket, isNull);
+      when(() => provider.createStorage(any())).thenAnswer(
+        (_) async => GenericResult(success: true, data: 'new-bucket'),
+      );
+      when(() => provider.createApplicationKey('new-bucket')).thenAnswer(
+        (_) async =>
+            GenericResult(success: true, data: aBackupsApplicationKey()),
+      );
+      when(() => api.initializeRepository(any())).thenAnswer(
+        (_) async => ServerMutationResult(
+          outcome: ServerMutationOutcome.confirmed,
+          payload: ServerMutationPayload.available(aBackupConfiguration()),
+        ),
+      );
+      await dispatch(InitializeBackupsRepository(aBackupsCredential()));
+      expect(bloc.state.backblazeBucket?.bucketId, 'new-bucket');
+    });
+  });
+
   for (final retryFails in [false, true]) {
     testWidgets(
       'initialization retry persists its retained bucket before configuring, retryFails=$retryFails',
@@ -333,14 +454,14 @@ void main() {
           final persisted = Completer<void>();
           var writes = 0;
           when(saveBucket).thenAnswer((final call) async {
-            bucket = call.positionalArguments[1] as BackblazeBucket;
             if (++writes == 1) {
-              throw StateError('Persistence failed after updating memory');
+              throw StateError('Persistence failed');
             }
             await persisted.future;
             if (retryFails) {
               throw StateError('Persistence still unavailable');
             }
+            bucket = call.positionalArguments[1] as BackblazeBucket;
             return true;
           });
           when(() => api.initializeRepository(any())).thenAnswer(
@@ -351,7 +472,8 @@ void main() {
           );
           await dispatch(InitializeBackupsRepository(aBackupsCredential()));
           expect(bloc.state, isA<BackupsUninitialized>());
-          expect(bucket?.bucketId, 'bucket-id');
+          expect(bucket, isNull);
+          expect(bloc.state.backblazeBucket?.bucketId, 'bucket-id');
           verifyNever(() => api.initializeRepository(any()));
 
           bloc.add(const InitializeBackupsRepository());

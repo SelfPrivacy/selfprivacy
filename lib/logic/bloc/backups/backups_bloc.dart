@@ -194,7 +194,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
             : BackupsLoading(backblazeBucket: bucket),
       );
     } else if (!configuration.isInitialized) {
-      if (state is BackupsInitializing) {
+      if (state is BackupsInitializing || state is BackupsBusy) {
         return;
       }
       emit(BackupsUninitialized(backblazeBucket: bucket));
@@ -400,7 +400,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
       emit(currentState);
       return;
     }
-    emit(_configuredState(currentState, result.payload.value));
+    emit(_currentState(repository, currentState));
     if (result.payload.value != null) {
       _showMessage('backup.repository_removed'.tr());
     }
@@ -453,7 +453,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
     BackupsInitialized(
       backups: repository.value.data ?? previous.backups,
       backupConfig: repository.configValue.data,
-      backblazeBucket: previous.backblazeBucket,
+      backblazeBucket: _currentBucket(),
     ),
     repository.configValue.data,
   );

@@ -396,7 +396,10 @@ class ResourcesModel {
     tokenId: key.tokenId,
     credentials: key.credentials,
     provider: key.provider,
-    associatedServerUuids: {...key.associatedServerUuids, serverUuid}.toList(),
+    associatedServerUuids: {
+      ...hostingServerUuids(key, _servers, _serverProviderTokens),
+      serverUuid,
+    }.toList(),
     legacyToken: key.legacyToken,
     legacyAssociatedServerIds: key.legacyAssociatedServerIds,
   );

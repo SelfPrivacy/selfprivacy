@@ -6,6 +6,8 @@ import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
+import 'package:selfprivacy/logic/models/server_basic_info.dart';
+import 'package:selfprivacy/logic/providers/resolve_provider_credentials.dart';
 
 import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/credential_fixtures.dart';
@@ -321,6 +323,49 @@ void main() {
         );
       },
     );
+
+    for (final viaInstaller in [false, true]) {
+      test(
+        'reusing a key preserves legacy links after reload (installer: $viaInstaller)',
+        () async {
+          final first = aServer(uuid: 'first');
+          final second = aServer(
+            uuid: 'second',
+            hostingDetails: aServerHostingDetails(providerId: '2'),
+          );
+          final key = aServerProviderCredential(legacyAssociatedServerIds: [1]);
+          await model.addServer(first);
+          await model.addServer(second);
+          await model.saveProviderCredential(key);
+          if (viaInstaller) {
+            await model.associateServerWithCredential(second.uuid, key.uuid);
+          } else {
+            await model.attachServerProviderCredential(
+              server: second,
+              credential: key,
+              selectedServer: ServerBasicInfo(
+                providerId: '2',
+                name: 'second',
+                reverseDns: second.domain.domainName,
+                ip: second.hostingDetails.ip4,
+                created: DateTime.utc(2025),
+                location: 'test',
+              ),
+            );
+          }
+          final reloaded = ResourcesModel()..init();
+          addTearDown(reloaded.dispose);
+          final keys = reloaded.serverProviderCredentials;
+          expect(
+            keys.single.associatedServerUuids,
+            unorderedEquals(['first', 'second']),
+          );
+          for (final server in [first, second]) {
+            expect(hostingCredentialFor(server, keys)?.uuid, key.uuid);
+          }
+        },
+      );
+    }
 
     test('associateServerWithCredential throws for an unknown UUID', () async {
       await expectLater(

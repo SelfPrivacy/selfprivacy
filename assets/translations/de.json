@@ -730,13 +730,7 @@
         "check_again": "Erneut prüfen",
         "no_access": "Hat keinen Zugang zu den zugehörigen Ressourcen",
         "no_tokens": "Keine Token",
-        "server_without_token": "{server_domain} hat keinen Token für {provider}.",
-        "remove_backup_token_alert": {
-            "no": "Abbrechen",
-            "title": "Token für Sicherungsspeicher entfernen?",
-            "description": "Das löscht den Token nur aus der App. Wenn Sie Backups schon eingerichtet haben, werden sie weiterhin funktionieren.",
-            "yes": "Entfernen"
-        }
+        "server_without_token": "{server_domain} hat keinen Token für {provider}."
     },
     "troubleshooting": {
         "title": "Fehlerbehebung",

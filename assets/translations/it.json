@@ -472,13 +472,7 @@
         "tap_to_add_token": "Clicca qui per aggiungere un token",
         "add_server_provider_token": "Aggiungi un token del provider del server",
         "server_provider_unknown": "Provider del server sconosciuto",
-        "add_backups_token": "Aggiungi token del provider di backup",
-        "remove_backup_token_alert": {
-            "yes": "Rimuovi",
-            "no": "Annulla",
-            "title": "Rimuovere il token dell'archivio di backup?",
-            "description": "Questa operazione rimuoverà solo il token di accesso dall'app. Se hai già inizializzato i backup, questi continueranno a funzionare."
-        }
+        "add_backups_token": "Aggiungi token del provider di backup"
     },
     "ssh": {
         "no_key_name": "Chiave senza nome",

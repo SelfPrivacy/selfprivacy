@@ -64,17 +64,21 @@ class CloudflareApi extends RestApiMap {
         ),
       );
       final valid = switch (response.data) {
-        {'success': true, 'result': {'status': 'active'}} =>
-          response.statusCode == HttpStatus.ok,
-        _ => false,
+        _ when response.statusCode == HttpStatus.unauthorized => false,
+        {'success': true, 'result': {'status': 'active'}} => true,
+        {'success': true, 'result': {'status': 'disabled' || 'expired'}} =>
+          false,
+        _ => null,
       };
       return GenericResult(
-        success: true,
-        data: valid,
+        success: valid != null,
+        data: valid ?? false,
         code: response.statusCode,
-        message: valid
-            ? response.statusMessage
-            : 'initializing.provider_bad_key_error',
+        message: switch (valid) {
+          true => response.statusMessage,
+          false => 'initializing.provider_bad_key_error',
+          null => null,
+        },
       );
     } catch (error) {
       return GenericResult(

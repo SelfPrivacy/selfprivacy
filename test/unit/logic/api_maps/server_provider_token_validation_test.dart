@@ -271,13 +271,38 @@ void main() {
     });
   }
 
-  for (final (body, expected) in [
-    ('{"success":true,"result":{"status":"active"}}', true),
-    ('{"success":true,"result":{"status":"disabled"}}', false),
-    ('{"success":true,"result":{"status":"expired"}}', false),
-    ('{"success":false,"result":{"status":"active"}}', false),
-    ('{"success":true,"result":{}}', false),
-    ('{}', false),
+  for (final (body, success, expected) in [
+    (
+      '{"success":true,"result":{"status":"active"}}',
+      true,
+      isA<CredentialValidationValid>(),
+    ),
+    (
+      '{"success":true,"result":{"status":"disabled"}}',
+      true,
+      isA<CredentialValidationRejected>(),
+    ),
+    (
+      '{"success":true,"result":{"status":"expired"}}',
+      true,
+      isA<CredentialValidationRejected>(),
+    ),
+    (
+      '{"success":false,"result":{"status":"active"}}',
+      false,
+      isA<CredentialValidationUnavailable>(),
+    ),
+    (
+      '{"success":true,"result":{"status":"unknown"}}',
+      false,
+      isA<CredentialValidationUnavailable>(),
+    ),
+    (
+      '{"success":true,"result":{}}',
+      false,
+      isA<CredentialValidationUnavailable>(),
+    ),
+    ('{}', false, isA<CredentialValidationUnavailable>()),
   ]) {
     test('Cloudflare checks verify response $body', () async {
       final result = await validators['Cloudflare']!(
@@ -285,7 +310,8 @@ void main() {
           options,
         )..httpClientAdapter = _StubHttpClientAdapter.response(200, body: body),
       );
-      expect(result.data, expected);
+      expect(result.success, success);
+      expect(CredentialValidationResult.fromAuthentication(result), expected);
     });
   }
 }

@@ -189,23 +189,23 @@ void main() {
     );
 
     for (final invalid in ['wrong provider', 'blank token']) {
-      test('ignores a hosting binding with a $invalid everywhere', () async {
-        await resources.addServerProviderToken(
-          aServerProviderCredential(
-            provider: invalid == 'wrong provider'
-                ? ServerProviderType.digitalOcean
-                : ServerProviderType.hetzner,
-            token: invalid == 'blank token' ? ' ' : 'other',
-            associatedServerUuids: ['server-uuid'],
-          ),
-        );
-        expect((await repository.load()).providerApiToken, isNull);
-        expect(resolveServerProvider(resources, 'server-uuid'), isNull);
-        expect(
-          tokensState().serversWithoutProviderCredentials,
-          resources.servers,
-        );
-      });
+      test(
+        'a $invalid binding prevents both provider access and reattachment',
+        () async {
+          await resources.addServerProviderToken(
+            aServerProviderCredential(
+              provider: invalid == 'wrong provider'
+                  ? ServerProviderType.digitalOcean
+                  : ServerProviderType.hetzner,
+              token: invalid == 'blank token' ? ' ' : 'other',
+              associatedServerUuids: ['server-uuid'],
+            ),
+          );
+          expect((await repository.load()).providerApiToken, isNull);
+          expect(resolveServerProvider(resources, 'server-uuid'), isNull);
+          expect(tokensState().serversWithoutProviderCredentials, isEmpty);
+        },
+      );
     }
 
     test(
@@ -235,10 +235,7 @@ void main() {
         expect(state.dnsApiCredential, isNull);
         expect(resolveServerProvider(resources, 'server-uuid'), isNull);
         expect(resolveDnsProvider(resources, 'server-uuid'), isNull);
-        expect(
-          tokensState().serversWithoutProviderCredentials,
-          resources.servers,
-        );
+        expect(tokensState().serversWithoutProviderCredentials, isEmpty);
       },
     );
   });

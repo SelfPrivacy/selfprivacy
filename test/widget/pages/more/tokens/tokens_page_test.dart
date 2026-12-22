@@ -173,6 +173,34 @@ void main() {
     expect(find.textContaining(server.domain.domainName), findsOneWidget);
   });
 
+  testWidgets(
+    'does not offer to attach a third key to a server with conflicting links',
+    (final tester) async {
+      final server = aServer();
+      when(() => tokensBloc.state).thenReturn(
+        TokensChecked(
+          servers: [server],
+          serverProviderCredentials: [
+            for (final id in ['first', 'second'])
+              TokenStatusWrapper(
+                data: aServerProviderCredential(
+                  uuid: id,
+                  token: id,
+                  associatedServerUuids: [server.uuid],
+                ),
+                status: TokenStatus.valid,
+              ),
+          ],
+          dnsProviderCredentials: const [],
+          backupsCredentials: const [],
+        ),
+      );
+      await pumpPage(tester, const TokensPage());
+      expect(find.text('Tap here to add a token'), findsNothing);
+      expect(find.textContaining('Hetzner Cloud ('), findsNWidgets(2));
+    },
+  );
+
   testWidgets('waits for the saved key and then for the saved server link', (
     final tester,
   ) async {

@@ -50,7 +50,7 @@ sealed class TokensState extends Equatable {
     return [
       for (final server in servers)
         if (server.hostingDetails.provider.isSpecified &&
-            hostingCredentialFor(server, credentials) == null)
+            !hasHostingAssociation(server, credentials))
           server,
     ];
   }

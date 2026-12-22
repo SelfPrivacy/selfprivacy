@@ -5,6 +5,7 @@ import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/providers/resolve_provider.dart';
+import 'package:selfprivacy/logic/providers/resolve_provider_credentials.dart';
 
 import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
@@ -42,6 +43,32 @@ void main() {
         associatedDomainNames: ['second.example'],
       ),
     ]);
+  });
+
+  test('a copy of a hosting key resolves the same legacy links', () {
+    final key = aServerProviderCredential(legacyAssociatedServerIds: [1]);
+    final copy = aServerProviderCredential(
+      uuid: key.uuid,
+      legacyAssociatedServerIds: [1],
+    );
+    final server = aServer();
+    expect(hostingServerUuids(copy, [server], [key]), [server.uuid]);
+  });
+
+  test('legacy links require a nonempty, unique credential UUID', () {
+    final server = aServer();
+    final missing = aServerProviderCredential(
+      uuid: '',
+      legacyAssociatedServerIds: [1],
+    );
+    expect(hostingServerUuids(missing, [server], [missing]), isEmpty);
+
+    final key = aServerProviderCredential(legacyAssociatedServerIds: [1]);
+    final other = aServerProviderCredential(
+      uuid: key.uuid,
+      legacyAssociatedServerIds: [2],
+    );
+    expect(hostingServerUuids(other, [server], [key, other]), isEmpty);
   });
 
   test(

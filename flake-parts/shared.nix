@@ -93,8 +93,38 @@
 
         androidGradleDeps = self'.packages.android-gradle-deps;
 
-        cocoaMacosDeps = self'.packages.macos-cocoa-deps;
-        cocoaIosDeps = self'.packages.ios-cocoa-deps;
+        # Shared Darwin plugins reference both engines. CocoaPods resolves the
+        # other platform's spec even though Flutter supplies the active engine.
+        setupCocoaPods =
+          platform:
+          let
+            specs = {
+              macos = {
+                name = "Flutter";
+                shard = "c/0/4";
+                hash = "sha256-yvsW3fkZZt50LVlm2OxAZWGw+UX5xI3QsVnAvuTWpH8=";
+              };
+              ios = {
+                name = "FlutterMacOS";
+                shard = "4/2/c";
+                hash = "sha256-ZtHXW/St5rlRw4fZtmRlaILWox9C1uytcKikBnj5z4g=";
+              };
+            };
+            spec = specs.${platform};
+            path = "${spec.name}/3.13.0/${spec.name}.podspec.json";
+            podspec = pkgs.fetchurl {
+              url = "https://cdn.cocoapods.org/Specs/${spec.shard}/${path}";
+              inherit (spec) hash;
+            };
+          in
+          ''
+            repo="$HOME/.cocoapods/repos/local"
+            git init -q "$repo"
+            git -C "$repo" remote add origin "file://$repo"
+            ${pkgs.coreutils}/bin/install -Dm644 ${podspec} "$repo/Specs/${path}"
+            echo 'source "file://#{Dir.home}/.cocoapods/repos/local"' >> "${platform}/Podfile"
+          '';
+
         cocoaMacosLipoPatch = ../ci/darwin/project.pbxproj.macos.patch;
         cocoaIosLipoPatch = ../ci/darwin/project.pbxproj.ios.patch;
         cocoaLipoScript = ../ci/darwin/lipo;

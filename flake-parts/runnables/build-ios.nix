@@ -65,15 +65,13 @@ let
       rm -rf "$HOME"/builddir/{ios,build,pubspec.{lock,yaml}}
       cp -r ${sp.flutterDeps}/pubspec.{lock,yaml} "$HOME/builddir/"
       cp -r ${sp.projectFiles}/ios "$HOME/builddir/"
-      cp -r "${sp.cocoaIosDeps}/cocoapods" "$HOME/.cocoapods"
       chmod -R a+w "$HOME/builddir/ios"
-      cp -r ${sp.cocoaIosDeps}/ios/Pods "$HOME/builddir/ios/"
-      chmod -R a+w "$HOME/builddir/ios" "$HOME/.cocoapods"
 
       pushd "$HOME/builddir"
       flutter config --no-analytics
       flutter config --enable-ios
       flutter pub get --offline --enforce-lockfile
+      ${sp.setupCocoaPods "ios"}
 
       mkdir ios/scripts
       cp ${sp.cocoaLipoScript} ios/scripts/lipo

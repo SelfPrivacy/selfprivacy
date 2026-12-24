@@ -212,12 +212,13 @@ jobs:
       - env:
           ASC_KEY_ID: ${{ secrets.CI_ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.CI_ASC_ISSUER_ID }}
-          ASC_KEY_P8_FILE: asc-key.p8
           KEY_B64: ${{ secrets.CI_ASC_KEY_P8 }}
         run: |
+          ASC_KEY_P8_FILE="$(mktemp)"
+          export ASC_KEY_P8_FILE
+          trap 'rm -f -- "$ASC_KEY_P8_FILE"' EXIT
           printf '%s' "$KEY_B64" | base64 -D > "$ASC_KEY_P8_FILE"
           nix run .#deploy-ios
-          rm "$ASC_KEY_P8_FILE"
 
   release-windows:
     needs:

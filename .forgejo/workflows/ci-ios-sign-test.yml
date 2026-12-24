@@ -8,6 +8,7 @@ on:
       - .forgejo/workflows/ci-release.yml
       - fastlane/Fastfile
       - flake-parts/runnables.nix
+      - flake-parts/runnables/build-ios.nix
 
 jobs:
   sign-ios:

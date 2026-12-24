@@ -43,7 +43,12 @@ let
       fi
 
       OLDDIR="$PWD"
-      HOME="$(mktemp -d)"
+      scratch="$(mktemp -d)"
+      scratch="$(cd "$scratch" && pwd -P)"
+      trap 'rm -rf -- "$scratch"' EXIT
+
+      HOME="$scratch"
+      export CFFIXED_USER_HOME="$scratch" TMPDIR="$scratch"
       XDG_CONFIG_HOME="$HOME/.config"
       PUB_CACHE="$HOME/pubcache"
       GEM_HOME="$HOME/gemcache"

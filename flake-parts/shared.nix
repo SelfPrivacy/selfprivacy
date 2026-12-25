@@ -162,7 +162,7 @@
 
         # Named dependencies
         ourJava = pkgs.openjdk17_headless;
-        ourXcode = pkgs.darwin.xcode_26_1_Apple_silicon;
+        ourXcode = pkgs.darwin.xcode_27_2;
         ourFlutter = pkgs.flutter335;
         ourAndroidSDK = pkgs.androidenv.composeAndroidPackages {
           platformToolsVersion = "37.0.3";

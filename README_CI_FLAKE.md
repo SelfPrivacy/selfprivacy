@@ -270,7 +270,7 @@ AD_HOC_CODE_SIGNING_ALLOWED=NO
 EOF
 ```
 
-To bypass the Flutter's quirk in copying files from Nix store, we substitute the `lipo` binary to make it run `chmod -R +w` during the build process. See the `ci/darwin/` files for that.
+The macOS build uses `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.35.7 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
 
 ### iOS Signing
 

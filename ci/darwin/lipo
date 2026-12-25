@@ -12,3 +12,14 @@ for arg in "$@"; do
     fi
   fi
 done
+
+# Xcode 27.2 accepts a single architecture per verification.
+if [[ "$2" == "-verify_arch" && $# -gt 3 ]]; then
+  file="$1"
+  shift 2
+  for arch in "$@"; do
+    /usr/bin/lipo "$file" -verify_arch "$arch" || exit 1
+  done
+  exit 0
+fi
+exec /usr/bin/lipo "$@"

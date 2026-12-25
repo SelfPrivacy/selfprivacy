@@ -45,7 +45,7 @@ pkgs.stdenvNoCC.mkDerivation {
     ${sp.setupCocoaPods "macos"}
 
     mkdir macos/scripts
-    cp ${sp.cocoaLipoScript} macos/scripts/lipo
+    install -m755 ${sp.cocoaLipoScript} macos/scripts/lipo
     patch -p1 < ${sp.cocoaMacosLipoPatch}
 
     # Build without signing (thus, without relying on /usr/bin/codesign)

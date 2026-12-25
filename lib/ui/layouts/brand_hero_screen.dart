@@ -115,7 +115,7 @@ class BrandHeroScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              if (bottomBar != null) bottomBar!,
+              ?bottomBar,
             ],
           ),
         ),

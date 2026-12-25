@@ -76,7 +76,7 @@ class ConsumptionListItem extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (icon != null) icon!,
+        ?icon,
         if (icon != null) const SizedBox(width: 16),
         Expanded(
           child: Column(

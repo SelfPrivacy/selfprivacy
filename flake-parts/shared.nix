@@ -163,7 +163,7 @@
         # Named dependencies
         ourJava = pkgs.openjdk17_headless;
         ourXcode = pkgs.darwin.xcode_27_2;
-        ourFlutter = pkgs.flutter335;
+        ourFlutter = pkgs.flutter338;
         ourAndroidSDK = pkgs.androidenv.composeAndroidPackages {
           platformToolsVersion = "37.0.3";
           buildToolsVersions = [
@@ -176,7 +176,7 @@
             "34"
           ];
           includeNDK = true;
-          ndkVersions = [ "27.0.12077973" ];
+          ndkVersions = [ "28.2.13676358" ];
           cmakeVersions = [ "3.22.1" ];
 
           # includeEmulator = true;
@@ -225,7 +225,7 @@
         androidBuildTools = with pkgs; [
           ourAndroidSDK.androidsdk
           ourJava
-          ourGradle8111Wrapped
+          ourGradle8145Wrapped
         ];
 
         buildLibs =
@@ -359,13 +359,13 @@
           '';
         };
 
-        ourGradle8111 = pkgs.gradle-packages.mkGradle {
-          version = "8.11.1";
-          hash = "sha256-85eyhwI6zboen2/F6nLSLdY2adWe1KKJopsadu7hUcY=";
+        ourGradle8145 = pkgs.gradle-packages.mkGradle {
+          version = "8.14.5";
+          hash = "sha256-b3S2AUItbW/E4fmhq2Ui9kLC/cvBWuM+vTC6PXGY6FQ=";
           defaultJava = ourJava;
         };
 
-        ourGradle8111Wrapped = ourGradle8111.passthru.wrapped;
+        ourGradle8145Wrapped = ourGradle8145.passthru.wrapped;
       };
     };
 }

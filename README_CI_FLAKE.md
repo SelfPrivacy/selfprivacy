@@ -172,9 +172,11 @@ Write down these commits in `flake-parts/packages/linux-flatpak-sdk.nix` and bum
 
 ### Updating Android Gradle Lockfile
 
-gradle2nix outputs a lock file that should be fed to the `gradle2nix.buildMavenRepo` function. To make a correct lockfile, gradle2nix needs to perform a full build of all needed targets, for this we have a special Gradle task: you need to launch it as `gradle2nix -p android/ -t assembleProductionAll` inside, say, `nix develop -i .#android` shell. The `assembleProductionAll` definition is located in `android/app/build.gradle` file. To actually build anything offline, use `gradle --no-daemon --offline -I offline.gradle <taskname>`.
+Keep the Gradle wrapper and the Gradle pin in `flake-parts/shared.nix` in sync. The app uses AGP 8.13.2 with Gradle 8.14.5 and Kotlin 2.3.21. Flutter 3.38.10 also needs AGP 8.11.1 to compile its own Gradle plugin, so both versions appear in `android/gradle.lock`.
 
-gradle2nix lockfile is located in `android/` directory.
+Run `flutter pub get` first. In the Android dev shell, check that `flutter.sdk` in `android/local.properties` points to a writable SDK of the pinned version. Gradle writes build state under `packages/flutter_tools/gradle`. For a Nix SDK, use a writable directory tree as in `flake-parts/packages/android.nix`.
+
+Run `gradle2nix -p android/ -t assembleProductionAll` with the project's pinned gradle2nix on PATH. This builds production debug and release APKs and writes `android/gradle.lock`. Verify that the resulting Maven repository also covers the release bundle with `nix build --no-link .#android-apk-release-production .#android-aab-release-production`.
 
 ### Updating Flutter and Darwin dependencies
 
@@ -270,7 +272,7 @@ AD_HOC_CODE_SIGNING_ALLOWED=NO
 EOF
 ```
 
-The macOS build uses `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.35.7 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
+The macOS build uses `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.38.10 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
 
 ### iOS Signing
 

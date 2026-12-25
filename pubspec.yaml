@@ -5,8 +5,8 @@ version: 0.14.0+41
 
 environment:
   sdk: '>=3.9.0 <4.0.0'
-  # RECOMMENDED_FLUTTER_VERSION=3.35.7
-  flutter: ">=3.35.0 <3.36.0"
+  # RECOMMENDED_FLUTTER_VERSION=3.38.10
+  flutter: ">=3.38.0 <3.39.0"
 
 dependencies:
   animations: ^2.2.0

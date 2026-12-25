@@ -25,7 +25,7 @@ parts:
     plugin: nil
     override-pull: |
       set -eux
-      FLUTTER_VERSION="3.35.7"
+      FLUTTER_VERSION="3.38.10"
       echo "Using Flutter version: $FLUTTER_VERSION"
       git clone --recursive --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$CRAFT_PART_SRC"
     override-build: |

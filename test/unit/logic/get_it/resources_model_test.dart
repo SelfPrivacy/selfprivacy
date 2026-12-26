@@ -37,7 +37,7 @@ void main() {
 
   tearDown(() async {
     await model.dispose();
-    final Box box = Hive.box(BNames.resourcesBox);
+    final Box<dynamic> box = Hive.box(BNames.resourcesBox);
     await box.clear();
     await box.close();
     final wizardBox = Hive.box(BNames.wizardDataBox);

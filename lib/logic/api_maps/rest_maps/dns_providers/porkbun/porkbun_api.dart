@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_dynamic_calls
-
 import 'dart:async';
 import 'dart:io';
 
@@ -137,7 +135,7 @@ class PorkbunApi extends RestApiMap {
   Future<GenericResult<List<PorkbunDomain>>> getDomains() async {
     List<PorkbunDomain> domains = [];
 
-    Response? response;
+    Response<Object?>? response;
     final Dio client = await getClient();
     try {
       domains = await getAllPages((page) async {
@@ -145,14 +143,14 @@ class PorkbunApi extends RestApiMap {
           '/domain/listAll',
           queryParameters: {'start': (page - 1) * 1000, 'includeLabels': false},
         );
-        final raw =
-            (response!.data as Map<String, dynamic>)['domains']
-                as List<dynamic>;
+        final raw = switch (response!.data) {
+          {'domains': final List<Object?> items} => items,
+          _ => throw const FormatException('Invalid Porkbun domain list'),
+        };
         return PaginatedPage(
           items: raw
-              .map(
-                (item) => PorkbunDomain.fromJson(item as Map<String, dynamic>),
-              )
+              .cast<Map<String, dynamic>>()
+              .map(PorkbunDomain.fromJson)
               .toList(),
           nextPage: raw.length == 1000 ? page + 1 : null,
         );
@@ -181,7 +179,7 @@ class PorkbunApi extends RestApiMap {
     required String domainName,
     required List<PorkbunDnsRecord> records,
   }) async {
-    final List<Future> allCreateFutures = <Future>[];
+    final allCreateFutures = <Future<Response<Object?>>>[];
 
     final Dio client = await getClient();
     try {
@@ -206,7 +204,7 @@ class PorkbunApi extends RestApiMap {
     required String domainName,
     required List<PorkbunDnsRecord> records,
   }) async {
-    final List<Future> allDeleteFutures = <Future>[];
+    final allDeleteFutures = <Future<Response<Object?>>>[];
 
     final Dio client = await getClient();
     try {
@@ -234,7 +232,7 @@ class PorkbunApi extends RestApiMap {
 
     final Dio client = await getClient();
     try {
-      final Response response = await client.get(
+      final response = await client.get<Object?>(
         '/dns/retrieve/$domainName',
         options: Options(
           validateStatus: (status) =>
@@ -257,11 +255,13 @@ class PorkbunApi extends RestApiMap {
         );
       }
 
-      records = response.data['records']!
-          .map<PorkbunDnsRecord>(
-            // ignore: unnecessary_lambdas
-            (e) => PorkbunDnsRecord.fromJson(e),
-          )
+      final raw = switch (response.data) {
+        {'records': final List<Object?> items} => items,
+        _ => throw const FormatException('Invalid Porkbun record list'),
+      };
+      records = raw
+          .cast<Map<String, dynamic>>()
+          .map(PorkbunDnsRecord.fromJson)
           .toList();
 
       return GenericResult(

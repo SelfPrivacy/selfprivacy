@@ -26,7 +26,7 @@ class BrandFab extends StatefulWidget {
 class _BrandFabState extends State<BrandFab>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
-  late Animation _colorTween;
+  late Animation<Color?> _colorTween;
 
   @override
   void initState() {

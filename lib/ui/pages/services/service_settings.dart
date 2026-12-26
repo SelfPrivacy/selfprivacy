@@ -87,13 +87,13 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
         if (configItem.widget == 'subdomain') {
           return DomainStringConfigItem(
             configItem: configItem,
-            newValue: settings[configItem.id],
+            newValue: settings[configItem.id] as String?,
             onChanged: onChanged,
           );
         }
         return BasicStringConfigItem(
           configItem: configItem,
-          newValue: settings[configItem.id],
+          newValue: settings[configItem.id] as String?,
           onChanged: onChanged,
         );
       case BoolServiceConfigItem():
@@ -108,7 +108,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
         }
         return BasicBoolConfigItem(
           configItem: configItem,
-          newValue: settings[configItem.id],
+          newValue: settings[configItem.id] as bool?,
           onChanged: onChanged,
         );
 
@@ -124,7 +124,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
         }
         return BasicEnumConfigItem(
           configItem: configItem,
-          newValue: settings[configItem.id],
+          newValue: settings[configItem.id] as String?,
           onChanged: onChanged,
         );
       case FallbackServiceConfigItem():

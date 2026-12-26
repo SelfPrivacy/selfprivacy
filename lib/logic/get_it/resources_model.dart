@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_dynamic_calls
-
 import 'dart:async';
 
 import 'package:hive_ce/hive.dart';
@@ -56,10 +54,10 @@ class ClearedModel extends ResourcesModelEvent {
 }
 
 class ResourcesModel {
-  ResourcesModel({Box? box, this._wizardData})
+  ResourcesModel({Box<dynamic>? box, this._wizardData})
     : _box = box ?? Hive.box(BNames.resourcesBox);
 
-  final Box _box;
+  final Box<dynamic> _box;
   final WizardDataModel? _wizardData;
   final _writes = Pool(1);
   final _providerCredentialWrites = Pool(1);
@@ -82,8 +80,8 @@ class ResourcesModel {
     ResourcesModelEvent? event,
   }) {
     final snapshot = switch (value) {
-      final List list => list.toList(growable: false),
-      final Map map => Map.of(map),
+      final List<Object?> list => list.toList(growable: false),
+      final Map<Object?, Object?> map => Map.of(map),
       _ => value,
     };
     return _writes.withResource(() async {
@@ -661,26 +659,20 @@ class ResourcesModel {
     await _statusStreamController.close();
   }
 
+  List<T> _readList<T>(String key) =>
+      List<T>.from(_box.get(key, defaultValue: <T>[]) as List<Object?>);
+
   void init() {
-    _serverProviderTokens = _box
-        .get(
-          BNames.serverProviderTokens,
-          defaultValue: <ServerProviderCredential>[],
-        )
-        .map<ServerProviderCredential>((e) => e as ServerProviderCredential)
-        .toList();
-    _dnsProviderTokens = _box
-        .get(BNames.dnsProviderTokens, defaultValue: <DnsProviderCredential>[])
-        .map<DnsProviderCredential>((e) => e as DnsProviderCredential)
-        .toList();
-    _backupsCredentials = _box
-        .get(BNames.backupsProviderTokens, defaultValue: <BackupsCredential>[])
-        .map<BackupsCredential>((e) => e as BackupsCredential)
-        .toList();
-    _servers = _box
-        .get(BNames.servers, defaultValue: <Server>[])
-        .map<Server>((e) => e as Server)
-        .toList();
+    _serverProviderTokens = _readList<ServerProviderCredential>(
+      BNames.serverProviderTokens,
+    );
+    _dnsProviderTokens = _readList<DnsProviderCredential>(
+      BNames.dnsProviderTokens,
+    );
+    _backupsCredentials = _readList<BackupsCredential>(
+      BNames.backupsProviderTokens,
+    );
+    _servers = _readList<Server>(BNames.servers);
     _backblazeBuckets = Map<String, BackblazeBucket>.from(
       _box.get(
         BNames.backblazeBuckets,
@@ -693,7 +685,7 @@ class ResourcesModel {
 }
 
 class WizardDataModel {
-  final Box _box = Hive.box(BNames.wizardDataBox);
+  final Box<dynamic> _box = Hive.box(BNames.wizardDataBox);
 
   ServerInstallationWizardData? get serverInstallation => _serverInstallation;
 
@@ -873,7 +865,6 @@ class WizardDataModel {
   void init() {
     _serverInstallation = _box.get(
       BNames.serverInstallationWizardData,
-      defaultValue: null,
-    );
+    ) as ServerInstallationWizardData?;
   }
 }

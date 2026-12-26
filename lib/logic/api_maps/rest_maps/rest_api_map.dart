@@ -76,7 +76,7 @@ class ConsoleInterceptor extends InterceptorsWrapper {
 
   @override
   Future<void> onResponse(
-    Response response,
+    Response<dynamic> response,
     ResponseInterceptorHandler handler,
   ) async {
     addConsoleLog(
@@ -95,7 +95,7 @@ class ConsoleInterceptor extends InterceptorsWrapper {
     DioException err,
     ErrorInterceptorHandler handler,
   ) async {
-    final Response? response = err.response;
+    final response = err.response;
 
     String responseEncoded = '';
     try {

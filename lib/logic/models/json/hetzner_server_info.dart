@@ -131,7 +131,8 @@ class HetznerPriceInfo {
   static HetznerPriceInfo fromJson(Map<String, dynamic> json) =>
       _$HetznerPriceInfoFromJson(json);
 
-  static double getPrice(Map json) => double.parse(json['gross'] as String);
+  static double getPrice(Map<String, dynamic> json) =>
+      double.parse(json['gross'] as String);
 }
 
 @JsonSerializable()

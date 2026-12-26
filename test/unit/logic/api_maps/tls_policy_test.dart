@@ -52,7 +52,7 @@ void main() {
   tearDown(() async {
     tls.reset();
     await server.close(force: true);
-    final Box box = Hive.box(BNames.appSettingsBox);
+    final Box<dynamic> box = Hive.box(BNames.appSettingsBox);
     await box.clear();
     await box.close();
   });

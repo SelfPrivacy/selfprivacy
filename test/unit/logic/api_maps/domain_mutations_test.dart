@@ -12,38 +12,41 @@ import '../../../fakes/graphql/link_transport.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 
 void main() {
-  final calls = <String, Future<ServerMutationResult> Function(ServerApi)>{
-    'RebootSystem': (api) => api.reboot(),
-    'PullRepositoryChanges': (api) => api.pullConfigurationUpdate(),
-    'RunSystemRebuild': (api) => api.apply(),
-    'RunSystemUpgrade': (api) => api.upgrade(),
-    'NixCollectGarbage': (api) => api.collectNixGarbage(),
-    'MountVolume': (api) => api.mountVolume('sdb'),
-    'UnmountVolume': (api) => api.unmountVolume('sdb'),
-    'ResizeVolume': (api) => api.resizeVolume('sdb'),
-    'MigrateToBinds': (api) => api.migrateToBinds({'gitea': 'sdb'}, 'sda1'),
-    'CreateUser': (api) => api.createUser('bob', 'Bob', ['sp.full_users']),
-    'UpdateUser': (api) => api.updateUser('bob', 'Robert', ['sp.full_users']),
-    'DeleteUser': (api) => api.deleteUser('bob'),
-    'AddSshKey': (api) => api.addSshKey('bob', 'fixture-key'),
-    'RemoveSshKey': (api) => api.removeSshKey('bob', 'fixture-key'),
-    'DeleteEmailPassword': (api) =>
-        api.deleteEmailPassword('bob', 'password-id'),
-    'ChangeTimezone': (api) => api.setTimezone('Europe/Berlin'),
-    'ChangeAutoUpgradeSettings': (api) => api.setAutoUpgradeSettings(
-      AutoUpgradeSettings(enable: true, allowReboot: true),
-    ),
-    'ChangeSshSettings': (api) => api.setSshSettings(SshSettings(enable: true)),
-    'EnableService': (api) => api.enableService('outline'),
-    'DisableService': (api) => api.disableService('outline'),
-    'StartService': (api) => api.startService('outline'),
-    'StopService': (api) => api.stopService('outline'),
-    'RestartService': (api) => api.restartService('outline'),
-    'MoveService': (api) => api.moveService('outline', 'sdb'),
-    'SetServiceConfiguration': (api) =>
-        api.setServiceConfiguration('outline', {'fixture-setting': true}),
-    'RemoveJob': (api) => api.removeApiJob('job-1'),
-  };
+  final calls =
+      <String, Future<ServerMutationResult<Object?>> Function(ServerApi)>{
+        'RebootSystem': (api) => api.reboot(),
+        'PullRepositoryChanges': (api) => api.pullConfigurationUpdate(),
+        'RunSystemRebuild': (api) => api.apply(),
+        'RunSystemUpgrade': (api) => api.upgrade(),
+        'NixCollectGarbage': (api) => api.collectNixGarbage(),
+        'MountVolume': (api) => api.mountVolume('sdb'),
+        'UnmountVolume': (api) => api.unmountVolume('sdb'),
+        'ResizeVolume': (api) => api.resizeVolume('sdb'),
+        'MigrateToBinds': (api) => api.migrateToBinds({'gitea': 'sdb'}, 'sda1'),
+        'CreateUser': (api) => api.createUser('bob', 'Bob', ['sp.full_users']),
+        'UpdateUser': (api) =>
+            api.updateUser('bob', 'Robert', ['sp.full_users']),
+        'DeleteUser': (api) => api.deleteUser('bob'),
+        'AddSshKey': (api) => api.addSshKey('bob', 'fixture-key'),
+        'RemoveSshKey': (api) => api.removeSshKey('bob', 'fixture-key'),
+        'DeleteEmailPassword': (api) =>
+            api.deleteEmailPassword('bob', 'password-id'),
+        'ChangeTimezone': (api) => api.setTimezone('Europe/Berlin'),
+        'ChangeAutoUpgradeSettings': (api) => api.setAutoUpgradeSettings(
+          AutoUpgradeSettings(enable: true, allowReboot: true),
+        ),
+        'ChangeSshSettings': (api) =>
+            api.setSshSettings(SshSettings(enable: true)),
+        'EnableService': (api) => api.enableService('outline'),
+        'DisableService': (api) => api.disableService('outline'),
+        'StartService': (api) => api.startService('outline'),
+        'StopService': (api) => api.stopService('outline'),
+        'RestartService': (api) => api.restartService('outline'),
+        'MoveService': (api) => api.moveService('outline', 'sdb'),
+        'SetServiceConfiguration': (api) =>
+            api.setServiceConfiguration('outline', {'fixture-setting': true}),
+        'RemoveJob': (api) => api.removeApiJob('job-1'),
+      };
   for (final call in calls.entries) {
     group(call.key, () {
       late Map<String, dynamic> data;

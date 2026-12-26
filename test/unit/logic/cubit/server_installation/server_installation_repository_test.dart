@@ -101,7 +101,7 @@ void main() {
       BNames.wizardDataBox,
       BNames.resourcesBox,
     ]) {
-      final Box box = Hive.box(name);
+      final Box<dynamic> box = Hive.box(name);
       await box.clear();
       await box.close();
     }

@@ -53,7 +53,7 @@ class AppController with ChangeNotifier {
   }) async {
     // _repo = repo;
 
-    await Future.wait(<Future>[
+    await Future.wait(<Future<void>>[
       // load locale
       () async {
         _supportedLocales = [

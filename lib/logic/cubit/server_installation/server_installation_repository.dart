@@ -70,7 +70,7 @@ class ServerInstallationRepository {
   final DeviceNameProvider _deviceName;
   final DnsProvider? _dnsProvider;
 
-  Box box = Hive.box(BNames.serverInstallationBox);
+  Box<dynamic> box = Hive.box(BNames.serverInstallationBox);
 
   Future<ServerInstallationState> load() async {
     final resources = getIt<ResourcesModel>();

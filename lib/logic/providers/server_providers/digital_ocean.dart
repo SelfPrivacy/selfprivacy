@@ -69,10 +69,7 @@ class DigitalOceanServerProvider extends ServerProvider {
         (result) => GenericResult(
           success: result.success,
           code: result.code,
-          data: result.data
-              .cast<Map<String, dynamic>>()
-              .map((server) => server['name'] as String)
-              .toList(),
+          data: result.data.map((server) => server['name'] as String).toList(),
         ),
       ),
     );
@@ -91,22 +88,22 @@ class DigitalOceanServerProvider extends ServerProvider {
       );
     }
 
-    final List rawServers = result.data;
-    for (final server in rawServers) {
+    for (final server in result.data) {
       final String? ipv4 = _publicIpv4(server);
       if (ipv4 == null) {
         continue;
       }
 
       try {
+        final name = server['name'] as String;
         servers.add(
           ServerBasicInfo(
             providerId: server['id'].toString(),
-            reverseDns: server['name'],
+            reverseDns: name,
             created: DateTime.now(),
             ip: ipv4,
-            name: server['name'],
-            location: server['region']['slug'],
+            name: name,
+            location: server['region']['slug'] as String,
           ),
         );
       } catch (_) {
@@ -148,7 +145,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   @override
   Future<GenericResult<ServerType?>> getServerType(String providerId) async {
     ServerType? serverType;
-    dynamic server;
+    Map<String, dynamic>? server;
     final result = await _adapter.api().getServers();
     if (result.data.isEmpty || !result.success) {
       return GenericResult(
@@ -159,8 +156,7 @@ class DigitalOceanServerProvider extends ServerProvider {
       );
     }
 
-    final List rawServers = result.data;
-    for (final rawServer in rawServers) {
+    for (final rawServer in result.data) {
       if (rawServer['id'].toString() != providerId ||
           _publicIpv4(rawServer) == null) {
         continue;
@@ -199,7 +195,9 @@ class DigitalOceanServerProvider extends ServerProvider {
     }
 
     ServerType? type;
-    final rawSize = DigitalOceanServerType.fromJson(server['size']);
+    final rawSize = DigitalOceanServerType.fromJson(
+      server['size'] as Map<String, dynamic>,
+    );
     final regions = rawSize.regions;
     if (regions == null) {
       return GenericResult(
@@ -737,16 +735,16 @@ class DigitalOceanServerProvider extends ServerProvider {
       );
     }
 
-    final List servers = result.data;
     final List<DigitalOceanVolume> volumes = resultVolumes.data;
     try {
       final Price pricePerGb = resultPricePerGb.data!.perVolumeGb;
-      final droplet = servers.firstWhere(
+      final droplet = result.data.firstWhere(
         (server) => server['id'].toString() == providerId,
       );
 
+      final volumeIds = droplet['volume_ids'] as List<Object?>;
       final volume = volumes.firstWhere(
-        (volume) => droplet['volume_ids'].contains(volume.id),
+        (volume) => volumeIds.contains(volume.id),
       );
       if (volume.id == null ||
           volume.name == null ||
@@ -813,15 +811,21 @@ class DigitalOceanServerProvider extends ServerProvider {
   ///
   /// For more info please proceed to read:
   /// https://rosettacode.org/wiki/Linux_CPU_utilization
-  List<TimeSeriesData> calculateCpuLoadMetrics(List rawProcStatMetrics) {
+  List<TimeSeriesData> calculateCpuLoadMetrics(
+    List<Map<String, dynamic>> rawProcStatMetrics,
+  ) {
     final List<TimeSeriesData> cpuLoads = [];
 
-    final int pointsInTime = (rawProcStatMetrics[0]['values'] as List).length;
-    for (int i = 0; i < pointsInTime; ++i) {
+    final firstSeries = rawProcStatMetrics.first['values'] as List<Object?>;
+    for (int i = 0; i < firstSeries.length; ++i) {
+      final timestamp = switch (firstSeries[i]) {
+        [final int seconds, ...] => seconds,
+        _ => throw const FormatException('Invalid DigitalOcean CPU sample'),
+      };
       double currentMetricLoad = 0;
       double? currentMetricIdle;
       for (final rawProcStat in rawProcStatMetrics) {
-        final String rawProcValue = rawProcStat['values'][i][1];
+        final rawProcValue = rawProcStat['values'][i][1] as String;
         final double procValue = double.parse(rawProcValue);
         currentMetricLoad += procValue;
         if (currentMetricIdle == null &&
@@ -831,12 +835,7 @@ class DigitalOceanServerProvider extends ServerProvider {
       }
       currentMetricIdle ??= 0.0;
       currentMetricLoad = 100.0 * (1 - (currentMetricIdle / currentMetricLoad));
-      cpuLoads.add(
-        TimeSeriesData(
-          rawProcStatMetrics[0]['values'][i][0],
-          currentMetricLoad,
-        ),
-      );
+      cpuLoads.add(TimeSeriesData(timestamp, currentMetricLoad));
     }
 
     return cpuLoads;
@@ -899,23 +898,17 @@ class DigitalOceanServerProvider extends ServerProvider {
       );
     }
 
+    TimeSeriesData bandwidthPoint(List<Object?> sample) => switch (sample) {
+      [final int seconds, final String value, ...] => TimeSeriesData(
+        seconds,
+        double.parse(value) * bytesPerSecondPerMegabit,
+      ),
+      _ => throw const FormatException('Invalid DigitalOcean bandwidth sample'),
+    };
+
     metrics = ServerMetrics(
-      bandwidthIn: inboundResult.data
-          .map(
-            (el) => TimeSeriesData(
-              el[0],
-              double.parse(el[1]) * bytesPerSecondPerMegabit,
-            ),
-          )
-          .toList(),
-      bandwidthOut: outboundResult.data
-          .map(
-            (el) => TimeSeriesData(
-              el[0],
-              double.parse(el[1]) * bytesPerSecondPerMegabit,
-            ),
-          )
-          .toList(),
+      bandwidthIn: inboundResult.data.map(bandwidthPoint).toList(),
+      bandwidthOut: outboundResult.data.map(bandwidthPoint).toList(),
       cpu: calculateCpuLoadMetrics(cpuResult.data),
       start: start,
       end: end,

@@ -17,7 +17,7 @@ void main() {
   });
 
   tearDown(() async {
-    final Box box = Hive.box(BNames.appSettingsBox);
+    final Box<dynamic> box = Hive.box(BNames.appSettingsBox);
     await box.clear();
     await box.close();
   });

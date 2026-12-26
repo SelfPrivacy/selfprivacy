@@ -20,19 +20,19 @@ class SshKeyForm {
     ),
   });
 
-  Map<String, dynamic>? _notDuplicate(AbstractControl<dynamic> control) =>
-      existingKeys.isNotEmpty &&
-          control.value is String &&
-          existingKeys.contains((control.value as String?)?.trim() ?? '')
-      ? {errDuplicateSshKey: true}
-      : null;
+  Map<String, dynamic>? _notDuplicate(AbstractControl<dynamic> control) {
+    final value = control.value;
+    return value is String && existingKeys.contains(value.trim())
+        ? {errDuplicateSshKey: true}
+        : null;
+  }
 
-  Map<String, dynamic>? _isValidKey(AbstractControl<dynamic> control) =>
-      control.isNotNull &&
-          control.value is String &&
-          SshValidator.validate(control.value)
-      ? null
-      : {errInvalidSshKey: true};
+  Map<String, dynamic>? _isValidKey(AbstractControl<dynamic> control) {
+    final value = control.value;
+    return value is String && SshValidator.validate(value)
+        ? null
+        : {errInvalidSshKey: true};
+  }
 
   Future<void> submit() async {
     if (!form.valid) {

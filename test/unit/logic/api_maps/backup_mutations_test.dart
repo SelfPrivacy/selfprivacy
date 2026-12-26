@@ -12,28 +12,29 @@ import '../../../helpers/fixtures/backup_fixtures.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 
 void main() {
-  final calls = <String, Future<ServerMutationResult> Function(ServerApi)>{
-    'ForceSnapshotsReload': (api) => api.forceBackupListReload(),
-    'ForgetSnapshot': (api) => api.forgetSnapshot('snapshot-1'),
-    'StartBackup': (api) => api.startBackup('outline'),
-    'RestoreBackup': (api) => api.restoreBackup(
-      'snapshot-1',
-      BackupRestoreStrategy.downloadVerifyOverwrite,
-    ),
-    'SetAutobackupPeriod': (api) => api.setAutobackupPeriod(period: 15),
-    'setAutobackupQuotas': (api) =>
-        api.setAutobackupQuotas(aBackupConfiguration().autobackupQuotas),
-    'RemoveRepository': (api) => api.removeRepository(),
-    'InitializeRepository': (api) => api.initializeRepository(
-      InitializeRepositoryInput(
-        provider: .backblaze,
-        locationId: 'bucket-id',
-        locationName: 'Backups',
-        login: 'fixture-login',
-        password: 'fixture-password',
-      ),
-    ),
-  };
+  final calls =
+      <String, Future<ServerMutationResult<Object?>> Function(ServerApi)>{
+        'ForceSnapshotsReload': (api) => api.forceBackupListReload(),
+        'ForgetSnapshot': (api) => api.forgetSnapshot('snapshot-1'),
+        'StartBackup': (api) => api.startBackup('outline'),
+        'RestoreBackup': (api) => api.restoreBackup(
+          'snapshot-1',
+          BackupRestoreStrategy.downloadVerifyOverwrite,
+        ),
+        'SetAutobackupPeriod': (api) => api.setAutobackupPeriod(period: 15),
+        'setAutobackupQuotas': (api) =>
+            api.setAutobackupQuotas(aBackupConfiguration().autobackupQuotas),
+        'RemoveRepository': (api) => api.removeRepository(),
+        'InitializeRepository': (api) => api.initializeRepository(
+          InitializeRepositoryInput(
+            provider: .backblaze,
+            locationId: 'bucket-id',
+            locationName: 'Backups',
+            login: 'fixture-login',
+            password: 'fixture-password',
+          ),
+        ),
+      };
 
   for (final call in calls.entries) {
     group(call.key, () {
@@ -100,7 +101,7 @@ void main() {
                 : ServerMutationPayloadStatus.available,
           );
           if (payloadField == 'configuration') {
-            final config = result.payload.value as BackupConfiguration;
+            final config = result.payload.value! as BackupConfiguration;
             final expected = mutation['configuration'] as Map<String, dynamic>;
             expect(config.encryptionKey, expected['encryptionKey']);
             expect(
@@ -120,7 +121,7 @@ void main() {
             );
             expect(result.toString(), isNot(contains(config.encryptionKey)));
           } else if (payloadField == 'job') {
-            final job = result.payload.value as ServerJob;
+            final job = result.payload.value! as ServerJob;
             expect(job.uid, (mutation['job'] as Map<String, dynamic>)['uid']);
           }
           expect(requests, hasLength(1));
@@ -242,7 +243,7 @@ void main() {
           config['locationName'] = null;
           final result = await call.value(api);
           expect(result.outcome, ServerMutationOutcome.confirmed);
-          final mapped = result.payload.value as BackupConfiguration;
+          final mapped = result.payload.value! as BackupConfiguration;
           expect(mapped.autobackupPeriod, isNull);
           expect(mapped.locationId, isNull);
           expect(mapped.locationName, isNull);

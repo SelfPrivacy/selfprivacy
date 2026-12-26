@@ -91,7 +91,7 @@ class HetznerApi extends RestApiMap {
         : 'false';
     final dnsProviderType = dnsApiCredential.provider.toInfectName();
 
-    Response? serverCreateResponse;
+    Response<dynamic>? serverCreateResponse;
     HetznerServerInfo? serverInfo;
     String? serverId;
     DioException? hetznerError;
@@ -125,8 +125,9 @@ class HetznerApi extends RestApiMap {
       };
 
       serverCreateResponse = await client.post('/servers', data: data);
-      final rawServer = serverCreateResponse.data['server'];
-      final rawServerId = rawServer?['id'];
+      final rawServer =
+          serverCreateResponse.data['server'] as Map<String, dynamic>;
+      final rawServerId = rawServer['id'];
       if (rawServerId is int) {
         serverId = rawServerId.toString();
       }
@@ -307,27 +308,28 @@ class HetznerApi extends RestApiMap {
   }) async {
     HetznerPricing? pricing;
 
-    final Response pricingResponse;
     final Dio client = await getClient();
     try {
-      pricingResponse = await client.get('/pricing');
+      final pricingResponse = await client.get('/pricing');
 
-      final volume = pricingResponse.data['pricing']['volume'];
+      final prices = pricingResponse.data['pricing'] as Map<String, dynamic>;
+      final volume = prices['volume'];
       final volumePrice = volume['price_per_gb_month']['gross'];
-      final primaryIps = pricingResponse.data['pricing']['primary_ips'];
+      final primaryIps = prices['primary_ips'] as List<Object?>;
       String? ipPrice;
-      for (final primaryIp in primaryIps) {
+      for (final primaryIp in primaryIps.cast<Map<String, dynamic>>()) {
         if (primaryIp['type'] == 'ipv4') {
-          for (final primaryIpPrice in primaryIp['prices']) {
+          final locations = primaryIp['prices'] as List<Object?>;
+          for (final primaryIpPrice in locations.cast<Map<String, dynamic>>()) {
             if (primaryIpPrice['location'] == region) {
-              ipPrice = primaryIpPrice['price_monthly']['gross'];
+              ipPrice = primaryIpPrice['price_monthly']['gross'] as String?;
             }
           }
         }
       }
       pricing = HetznerPricing(
         region,
-        double.parse(volumePrice),
+        double.parse(volumePrice as String),
         double.parse(ipPrice!),
       );
     } catch (e) {
@@ -346,7 +348,7 @@ class HetznerApi extends RestApiMap {
   Future<GenericResult<List<HetznerVolume>>> getVolumes() async {
     List<HetznerVolume> volumes = [];
 
-    Response? getVolumesResponse;
+    Response<Object?>? getVolumesResponse;
     final Dio client = await getClient();
     try {
       volumes = await _getAllPages(
@@ -413,7 +415,7 @@ class HetznerApi extends RestApiMap {
     required int gb,
     required String region,
   }) async {
-    Response? createVolumeResponse;
+    Response<dynamic>? createVolumeResponse;
     HetznerVolume? volume;
     String? volumeId;
     final Dio client = await getClient();
@@ -429,8 +431,9 @@ class HetznerApi extends RestApiMap {
           'format': 'ext4',
         },
       );
-      final rawVolume = createVolumeResponse.data['volume'];
-      final rawVolumeId = rawVolume?['id'];
+      final rawVolume =
+          createVolumeResponse.data['volume'] as Map<String, dynamic>;
+      final rawVolumeId = rawVolume['id'];
       if (rawVolumeId is int) {
         volumeId = rawVolumeId.toString();
       }
@@ -488,11 +491,12 @@ class HetznerApi extends RestApiMap {
   Future<GenericResult<HetznerVolume?>> getVolume(String volumeId) async {
     HetznerVolume? volume;
 
-    final Response getVolumeResponse;
     final Dio client = await getClient();
     try {
-      getVolumeResponse = await client.get('/volumes/$volumeId');
-      volume = HetznerVolume.fromJson(getVolumeResponse.data['volume']);
+      final getVolumeResponse = await client.get('/volumes/$volumeId');
+      volume = HetznerVolume.fromJson(
+        getVolumeResponse.data['volume'] as Map<String, dynamic>,
+      );
     } catch (e) {
       return GenericResult(data: null, success: false, message: e.toString());
     } finally {
@@ -505,10 +509,9 @@ class HetznerApi extends RestApiMap {
   Future<GenericResult<bool>> detachVolume(int volumeId) async {
     bool success = false;
 
-    final Response detachVolumeResponse;
     final Dio client = await getClient();
     try {
-      detachVolumeResponse = await client.post(
+      final detachVolumeResponse = await client.post(
         '/volumes/$volumeId/actions/detach',
       );
       success =
@@ -528,7 +531,7 @@ class HetznerApi extends RestApiMap {
   ) async {
     bool success = false;
 
-    Response? attachVolumeResponse;
+    Response<dynamic>? attachVolumeResponse;
     final Dio client = await getClient();
     try {
       attachVolumeResponse = await client.post(
@@ -560,10 +563,9 @@ class HetznerApi extends RestApiMap {
   ) async {
     bool success = false;
 
-    final Response resizeVolumeResponse;
     final Dio client = await getClient();
     try {
-      resizeVolumeResponse = await client.post(
+      final resizeVolumeResponse = await client.post(
         '/volumes/${volume.id}/actions/resize',
         data: {'size': size.gibibyte.floor()},
       );
@@ -592,11 +594,11 @@ class HetznerApi extends RestApiMap {
         'end': end.toUtc().toIso8601String(),
         'type': type,
       };
-      final Response res = await client.get(
+      final res = await client.get(
         '/servers/$serverId/metrics',
         queryParameters: queryParameters,
       );
-      metrics = res.data['metrics'];
+      metrics = res.data['metrics'] as Map<String, dynamic>;
     } catch (e) {
       return GenericResult(success: false, data: {}, message: e.toString());
     } finally {

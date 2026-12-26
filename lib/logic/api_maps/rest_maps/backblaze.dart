@@ -106,9 +106,9 @@ class BackblazeApi extends RestApiMap {
       }
       final allowed = response.data['allowed'] as Map<String, dynamic>?;
       return BackblazeApiAuth(
-        accountId: response.data['accountId'],
-        authorizationToken: response.data['authorizationToken'],
-        apiUrl: response.data['apiUrl'],
+        accountId: response.data['accountId'] as String,
+        authorizationToken: response.data['authorizationToken'] as String,
+        apiUrl: response.data['apiUrl'] as String,
         bucketId: allowed?['bucketId'] as String?,
         canConfigureBackups: allowed != null && _canConfigureBackups(allowed),
       );
@@ -213,7 +213,7 @@ class BackblazeApi extends RestApiMap {
     }
     final Dio client = await getClient();
     client.options.baseUrl = auth.apiUrl;
-    final Response response = await client.post(
+    final response = await client.post(
       '$apiPrefix/b2_create_bucket',
       data: {
         'accountId': auth.accountId,
@@ -231,7 +231,10 @@ class BackblazeApi extends RestApiMap {
     );
     close(client);
     if (response.statusCode == HttpStatus.ok) {
-      return GenericResult(data: response.data['bucketId'], success: true);
+      return GenericResult(
+        data: response.data['bucketId'] as String,
+        success: true,
+      );
     } else {
       return GenericResult(
         data: '',
@@ -248,7 +251,7 @@ class BackblazeApi extends RestApiMap {
     final BackblazeApiAuth auth = await getAuthorizationToken();
     final Dio client = await getClient(sensitive: true);
     client.options.baseUrl = auth.apiUrl;
-    final Response response = await client.post(
+    final response = await client.post(
       '$apiPrefix/b2_create_key',
       data: {
         'accountId': auth.accountId,
@@ -263,8 +266,8 @@ class BackblazeApi extends RestApiMap {
       return GenericResult(
         success: true,
         data: BackblazeApplicationKey(
-          applicationKeyId: response.data['applicationKeyId'],
-          applicationKey: response.data['applicationKey'],
+          applicationKeyId: response.data['applicationKeyId'] as String,
+          applicationKey: response.data['applicationKey'] as String,
         ),
       );
     } else {
@@ -284,18 +287,19 @@ class BackblazeApi extends RestApiMap {
     final BackblazeApiAuth auth = await getAuthorizationToken();
     final Dio client = await getClient();
     client.options.baseUrl = auth.apiUrl;
-    final Response response = await client.get(
+    final response = await client.get(
       '$apiPrefix/b2_list_buckets',
       queryParameters: {'accountId': auth.accountId},
       options: Options(headers: {'Authorization': auth.authorizationToken}),
     );
     close(client);
     if (response.statusCode == HttpStatus.ok) {
-      for (final rawBucket in response.data['buckets']) {
+      final buckets = response.data['buckets'] as List<Object?>;
+      for (final rawBucket in buckets.cast<Map<String, dynamic>>()) {
         if (rawBucket['bucketId'] == configuration.locationId) {
           bucket = BackblazeBucket(
-            bucketId: rawBucket['bucketId'],
-            bucketName: rawBucket['bucketName'],
+            bucketId: rawBucket['bucketId'] as String,
+            bucketName: rawBucket['bucketName'] as String,
             encryptionKey: configuration.encryptionKey,
             applicationKeyId: '',
             applicationKey: '',

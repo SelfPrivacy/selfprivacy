@@ -88,7 +88,7 @@ class DesecApi extends RestApiMap {
   Future<GenericResult<List<DesecDomain>>> getDomains() async {
     List<DesecDomain> domains = [];
 
-    Response? response;
+    Response<Object?>? response;
     final Dio client = await getClient();
     try {
       domains = await _getAllPages(
@@ -182,7 +182,7 @@ class DesecApi extends RestApiMap {
   Future<GenericResult<List<DesecDnsRecord>>> getDnsRecords(
     String domainName,
   ) async {
-    Response? response;
+    Response<Object?>? response;
     List<DesecDnsRecord> allRecords = [];
 
     final String url = '/$domainName/rrsets/';

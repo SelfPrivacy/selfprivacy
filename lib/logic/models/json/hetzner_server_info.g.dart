@@ -130,8 +130,8 @@ Map<String, dynamic> _$HetznerServerTypeLocationToJson(
 
 HetznerPriceInfo _$HetznerPriceInfoFromJson(Map<String, dynamic> json) =>
     HetznerPriceInfo(
-      HetznerPriceInfo.getPrice(json['price_hourly'] as Map),
-      HetznerPriceInfo.getPrice(json['price_monthly'] as Map),
+      HetznerPriceInfo.getPrice(json['price_hourly'] as Map<String, dynamic>),
+      HetznerPriceInfo.getPrice(json['price_monthly'] as Map<String, dynamic>),
       json['location'] as String,
     );
 

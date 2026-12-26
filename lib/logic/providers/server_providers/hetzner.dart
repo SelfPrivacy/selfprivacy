@@ -721,13 +721,22 @@ class HetznerServerProvider extends ServerProvider {
   ) async {
     ServerMetrics? metrics;
 
-    List<TimeSeriesData> serializeTimeNetworkSeries(
+    List<TimeSeriesData> serializeSeries(
       Map<String, dynamic> json,
-      String type,
-    ) {
-      final List list = json['time_series'][type]['values'];
-      return list
-          .map((el) => TimeSeriesData(el[0], double.parse(el[1])))
+      String type, {
+      int divisor = 1,
+    }) {
+      final samples = json['time_series'][type]['values'] as List<Object?>;
+      return samples
+          .map(
+            (sample) => switch (sample) {
+              [final int seconds, final String value, ...] => TimeSeriesData(
+                seconds,
+                double.parse(value) / divisor,
+              ),
+              _ => throw const FormatException('Invalid Hetzner metric sample'),
+            },
+          )
           .toList();
     }
 
@@ -755,19 +764,6 @@ class HetznerServerProvider extends ServerProvider {
           message: "Couldn't find active server to cache core amount",
         );
       }
-    }
-
-    List<TimeSeriesData> serializeTimeCpuSeries(
-      Map<String, dynamic> json,
-      String type,
-    ) {
-      final List list = json['time_series'][type]['values'];
-      return list
-          .map(
-            (el) =>
-                TimeSeriesData(el[0], double.parse(el[1]) / cachedCoreAmount!),
-          )
-          .toList();
     }
 
     final cpuResult = await _adapter.api().getMetrics(
@@ -803,18 +799,12 @@ class HetznerServerProvider extends ServerProvider {
     }
 
     metrics = ServerMetrics(
-      cpu: serializeTimeCpuSeries(cpuResult.data, 'cpu'),
-      bandwidthIn: serializeTimeNetworkSeries(
-        netResult.data,
-        'network.0.bandwidth.in',
-      ),
-      bandwidthOut: serializeTimeNetworkSeries(
-        netResult.data,
-        'network.0.bandwidth.out',
-      ),
+      cpu: serializeSeries(cpuResult.data, 'cpu', divisor: cachedCoreAmount!),
+      bandwidthIn: serializeSeries(netResult.data, 'network.0.bandwidth.in'),
+      bandwidthOut: serializeSeries(netResult.data, 'network.0.bandwidth.out'),
       end: end,
       start: start,
-      stepsInSecond: cpuResult.data['step'],
+      stepsInSecond: cpuResult.data['step'] as num,
     );
 
     return GenericResult(data: metrics, success: true);

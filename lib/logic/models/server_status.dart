@@ -5,9 +5,9 @@ class ServerStatus {
   final StatusTypes smtp;
 
   ServerStatus fromJson(Map<String, dynamic> json) => ServerStatus(
-    http: statusTypeFromNumber(json['http']),
-    imap: statusTypeFromNumber(json['imap']),
-    smtp: statusTypeFromNumber(json['smtp']),
+    http: statusTypeFromNumber(json['http'] as int?),
+    imap: statusTypeFromNumber(json['imap'] as int?),
+    smtp: statusTypeFromNumber(json['smtp'] as int?),
   );
 }
 

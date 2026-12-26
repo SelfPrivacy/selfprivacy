@@ -18,7 +18,7 @@ void main() {
   });
 
   tearDown(() async {
-    final Box box = Hive.box(BNames.wizardDataBox);
+    final Box<dynamic> box = Hive.box(BNames.wizardDataBox);
     await box.clear();
     await box.close();
   });
@@ -53,7 +53,7 @@ void main() {
       final resources = ResourcesModel()..init();
       addTearDown(() async {
         await resources.dispose();
-        final Box box = Hive.box(BNames.resourcesBox);
+        final Box<dynamic> box = Hive.box(BNames.resourcesBox);
         await box.clear();
         await box.close();
       });

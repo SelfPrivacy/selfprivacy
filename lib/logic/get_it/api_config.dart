@@ -3,7 +3,7 @@ import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
 
 class ApiConfigModel {
-  final Box _box = Hive.box(BNames.serverInstallationBox);
+  final Box<dynamic> _box = Hive.box(BNames.serverInstallationBox);
 
   static const localeCodeFallback = 'en';
   String? _localeCode;

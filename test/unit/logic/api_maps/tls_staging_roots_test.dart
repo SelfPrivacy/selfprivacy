@@ -74,7 +74,7 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMessageHandler('flutter/assets', null);
     rootBundle.clear();
-    final Box box = Hive.box(BNames.appSettingsBox);
+    final Box<dynamic> box = Hive.box(BNames.appSettingsBox);
     await box.clear();
     await box.close();
   });

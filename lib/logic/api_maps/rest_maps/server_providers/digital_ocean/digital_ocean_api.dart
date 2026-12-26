@@ -53,12 +53,12 @@ class DigitalOceanApi extends RestApiMap {
   String get rootAddress => 'https://api.digitalocean.com/v2';
   String get infectProviderName => 'DIGITALOCEAN';
 
-  Future<GenericResult<List>> getServers() async {
-    List servers = [];
+  Future<GenericResult<List<Map<String, dynamic>>>> getServers() async {
+    List<Map<String, dynamic>> servers = [];
 
     final Dio client = await getClient();
     try {
-      servers = await _getAllPages<dynamic>(
+      servers = await _getAllPages<Map<String, dynamic>>(
         client: client,
         path: '/droplets',
         resourceKey: 'droplets',
@@ -117,7 +117,7 @@ class DigitalOceanApi extends RestApiMap {
 
     int? dropletId;
     String? rawDropletId;
-    Response? serverCreateResponse;
+    Response<dynamic>? serverCreateResponse;
     final Dio client = await getClient();
     try {
       final Map<String, Object> data = {
@@ -386,7 +386,7 @@ class DigitalOceanApi extends RestApiMap {
   }) async {
     DigitalOceanVolume? volume;
     String? volumeId;
-    Response? createVolumeResponse;
+    Response<dynamic>? createVolumeResponse;
     final Dio client = await getClient();
     try {
       await Future.delayed(const Duration(seconds: 6));
@@ -401,8 +401,9 @@ class DigitalOceanApi extends RestApiMap {
           'filesystem_type': 'ext4',
         },
       );
-      final rawVolume = createVolumeResponse.data['volume'];
-      final rawVolumeId = rawVolume?['id'];
+      final rawVolume =
+          createVolumeResponse.data['volume'] as Map<String, dynamic>;
+      final rawVolumeId = rawVolume['id'];
       if (rawVolumeId is String) {
         volumeId = rawVolumeId;
       }
@@ -445,7 +446,7 @@ class DigitalOceanApi extends RestApiMap {
   }) async {
     bool success = false;
 
-    Response? attachVolumeResponse;
+    Response<dynamic>? attachVolumeResponse;
     final Dio client = await getClient();
     try {
       attachVolumeResponse = await client.post(
@@ -475,10 +476,9 @@ class DigitalOceanApi extends RestApiMap {
   }) async {
     bool success = false;
 
-    final Response detachVolumeResponse;
     final Dio client = await getClient();
     try {
-      detachVolumeResponse = await client.post(
+      final detachVolumeResponse = await client.post(
         '/volumes/$uuid/actions',
         data: {'type': 'detach', 'droplet_id': serverId, 'region': region},
       );
@@ -519,10 +519,9 @@ class DigitalOceanApi extends RestApiMap {
   }) async {
     bool success = false;
 
-    final Response resizeVolumeResponse;
     final Dio client = await getClient();
     try {
-      resizeVolumeResponse = await client.post(
+      final resizeVolumeResponse = await client.post(
         '/volumes/$uuid/actions',
         data: {'type': 'resize', 'size_gigabytes': gb, 'region': region},
       );
@@ -537,16 +536,16 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(data: success, success: true);
   }
 
-  Future<GenericResult<List>> getMetricsCpu(
+  Future<GenericResult<List<Map<String, dynamic>>>> getMetricsCpu(
     int serverId,
     DateTime start,
     DateTime end,
   ) async {
-    List metrics = [];
+    final List<Map<String, dynamic>> metrics;
 
     final Dio client = await getClient();
     try {
-      final Response response = await client.get(
+      final response = await client.get(
         '/monitoring/metrics/droplet/cpu',
         queryParameters: {
           'start': '${(start.microsecondsSinceEpoch / 1000000).round()}',
@@ -554,7 +553,9 @@ class DigitalOceanApi extends RestApiMap {
           'host_id': '$serverId',
         },
       );
-      metrics = response.data['data']['result'];
+      metrics = List<Map<String, dynamic>>.from(
+        response.data['data']['result'] as List<Object?>,
+      );
     } catch (e) {
       return GenericResult(success: false, data: [], message: e.toString());
     } finally {
@@ -564,17 +565,17 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(success: true, data: metrics);
   }
 
-  Future<GenericResult<List>> getMetricsBandwidth({
+  Future<GenericResult<List<List<Object?>>>> getMetricsBandwidth({
     required int serverId,
     required DateTime start,
     required DateTime end,
     required bool isInbound,
   }) async {
-    List metrics = [];
+    final List<List<Object?>> metrics;
 
     final Dio client = await getClient();
     try {
-      final Response response = await client.get(
+      final response = await client.get(
         '/monitoring/metrics/droplet/bandwidth',
         queryParameters: {
           'start': '${(start.microsecondsSinceEpoch / 1000000).round()}',
@@ -584,7 +585,9 @@ class DigitalOceanApi extends RestApiMap {
           'direction': isInbound ? 'inbound' : 'outbound',
         },
       );
-      metrics = response.data['data']['result'][0]['values'];
+      metrics = List<List<Object?>>.from(
+        response.data['data']['result'][0]['values'] as List<Object?>,
+      );
     } catch (e) {
       return GenericResult(success: false, data: [], message: e.toString());
     } finally {

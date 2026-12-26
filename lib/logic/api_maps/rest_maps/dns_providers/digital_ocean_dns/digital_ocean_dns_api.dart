@@ -114,7 +114,7 @@ class DigitalOceanDnsApi extends RestApiMap {
     required String domainName,
     required List<DigitalOceanDnsRecord> records,
   }) async {
-    final List<Future> allCreateFutures = <Future>[];
+    final allCreateFutures = <Future<Response<Object?>>>[];
 
     final Dio client = await getClient();
     try {
@@ -141,7 +141,7 @@ class DigitalOceanDnsApi extends RestApiMap {
   }) async {
     final Dio client = await getClient();
     try {
-      final List<Future> allDeleteFutures = [];
+      final allDeleteFutures = <Future<Response<Object?>>>[];
       for (final record in records) {
         allDeleteFutures.add(
           client.delete('/domains/$domainName/records/${record.id}'),

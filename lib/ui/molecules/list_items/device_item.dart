@@ -64,8 +64,8 @@ class DeviceItem extends StatelessWidget {
         : () => _showConfirmationDialog(context, device),
   );
 
-  Future _showConfirmationDialog(BuildContext context, ApiToken device) =>
-      showDialog(
+  Future<void> _showConfirmationDialog(BuildContext context, ApiToken device) =>
+      showDialog<void>(
         useRootNavigator: false,
         context: context,
         builder: (context) => AlertDialog(
@@ -116,8 +116,8 @@ class DeviceItem extends StatelessWidget {
         ),
       );
 
-  Future _showTokenRefreshDialog(BuildContext context, ApiToken device) =>
-      showDialog(
+  Future<void> _showTokenRefreshDialog(BuildContext context, ApiToken device) =>
+      showDialog<void>(
         useRootNavigator: false,
         context: context,
         builder: (context) => AlertDialog(

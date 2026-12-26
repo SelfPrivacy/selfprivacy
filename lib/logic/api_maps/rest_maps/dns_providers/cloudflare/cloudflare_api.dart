@@ -96,7 +96,7 @@ class CloudflareApi extends RestApiMap {
     final String url = '$rootAddress/zones';
     List<CloudflareZone> domains = [];
 
-    Response? response;
+    Response<Object?>? response;
     final Dio client = await getClient();
     try {
       domains = await _getAllPages(
@@ -129,7 +129,7 @@ class CloudflareApi extends RestApiMap {
     required String zoneId,
     required List<CloudflareDnsRecord> records,
   }) async {
-    final List<Future> allCreateFutures = <Future>[];
+    final allCreateFutures = <Future<Response<Object?>>>[];
 
     final Dio client = await getClient();
     try {
@@ -158,7 +158,7 @@ class CloudflareApi extends RestApiMap {
 
     final Dio client = await getClient();
     try {
-      final List<Future> allDeleteFutures = <Future>[];
+      final allDeleteFutures = <Future<Response<Object?>>>[];
 
       for (final record in records) {
         allDeleteFutures.add(client.delete('$url/${record.id}'));

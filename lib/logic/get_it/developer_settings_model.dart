@@ -2,7 +2,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:selfprivacy/config/hive_config.dart';
 
 class DeveloperSettingsModel {
-  Box get _box => Hive.box(BNames.appSettingsBox);
+  Box<dynamic> get _box => Hive.box(BNames.appSettingsBox);
 
   bool get stagingAcme =>
       _box.get(BNames.stagingAcme, defaultValue: false) as bool;

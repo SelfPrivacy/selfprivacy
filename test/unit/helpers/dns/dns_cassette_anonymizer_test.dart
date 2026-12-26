@@ -276,7 +276,7 @@ void main() {
           ((_body((output['interactions'] as List).single)
                       as Map)['domain_records']
                   as List)
-              .cast<Map>();
+              .cast<Map<String, dynamic>>();
       expect(mapped.first['data'], '198.18.0.1');
       expect(mapped[299]['data'], '198.18.1.44');
       expect(mapped.last['data'], '198.18.0.1');
@@ -329,7 +329,7 @@ void main() {
           ((_body((output['interactions'] as List).single)
                       as Map)['domain_records']
                   as List)
-              .cast<Map>();
+              .cast<Map<String, dynamic>>();
       expect(mapped.first['data'], '2001:2::1');
       expect(mapped[10]['data'], '2001:2::b');
       expect(mapped[11]['data'], '198.18.0.1');

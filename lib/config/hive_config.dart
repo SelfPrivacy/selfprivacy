@@ -110,7 +110,7 @@ class HiveConfig {
         ? version
         // if box was initialized, but database version was not introduced in
         // it yet, it means that we have initial value
-        : await localSettingsBox.get(BNames.databaseVersion, defaultValue: 1);
+        : localSettingsBox.get(BNames.databaseVersion, defaultValue: 1) as int;
 
     /// launch migrations based on version
     if (savedVersion < version) {
@@ -134,22 +134,24 @@ class HiveConfig {
 
   /// introduce and populate resourcesBox
   static Future<void> migrateFrom1To2() async {
-    final Box resourcesBox = Hive.box(BNames.resourcesBox);
+    final Box<dynamic> resourcesBox = Hive.box(BNames.resourcesBox);
     if (resourcesBox.isEmpty) {
-      final Box serverInstallationBox = Hive.box(BNames.serverInstallationBox);
-
-      final ServerHostingDetails? serverDetails = serverInstallationBox.get(
-        BNames.serverDetails,
+      final Box<dynamic> serverInstallationBox = Hive.box(
+        BNames.serverInstallationBox,
       );
+
+      final serverDetails = serverInstallationBox.get(
+        BNames.serverDetails,
+      ) as ServerHostingDetails?;
 
       // move server provider config
 
       final ServerProviderType? serverProvider =
-          serverInstallationBox.get(BNames.serverProvider) ??
+          serverInstallationBox.get(BNames.serverProvider)
+              as ServerProviderType? ??
           serverDetails?.provider;
-      final String? serverProviderKey = serverInstallationBox.get(
-        BNames.hetznerKey,
-      );
+      final serverProviderKey =
+          serverInstallationBox.get(BNames.hetznerKey) as String?;
 
       if (serverProviderKey != null && serverProvider.isSpecified) {
         final ServerProviderCredential serverProviderCredential =
@@ -169,15 +171,12 @@ class HiveConfig {
         ]);
       }
 
-      final String? serverLocation = serverInstallationBox.get(
-        BNames.serverLocation,
-      );
-      final String? serverType = serverInstallationBox.get(
-        BNames.serverTypeIdentifier,
-      );
-      final ServerDomain? serverDomain = serverInstallationBox.get(
-        BNames.serverDomain,
-      );
+      final serverLocation =
+          serverInstallationBox.get(BNames.serverLocation) as String?;
+      final serverType =
+          serverInstallationBox.get(BNames.serverTypeIdentifier) as String?;
+      final serverDomain =
+          serverInstallationBox.get(BNames.serverDomain) as ServerDomain?;
 
       if (serverDetails != null && serverDomain != null) {
         await resourcesBox.put(BNames.servers, [
@@ -192,11 +191,10 @@ class HiveConfig {
       }
 
       // move dns config
-      final String? dnsProviderKey = serverInstallationBox.get(
-        BNames.cloudFlareKey,
-      );
+      final dnsProviderKey =
+          serverInstallationBox.get(BNames.cloudFlareKey) as String?;
       final DnsProviderType? dnsProvider =
-          serverInstallationBox.get(BNames.dnsProvider) ??
+          serverInstallationBox.get(BNames.dnsProvider) as DnsProviderType? ??
           serverDomain?.provider;
 
       if (dnsProviderKey != null && dnsProvider.isSpecified) {
@@ -215,12 +213,11 @@ class HiveConfig {
       }
 
       // move backblaze (backups) config
-      final BackupsCredential? backblazeCredential = serverInstallationBox.get(
+      final backblazeCredential = serverInstallationBox.get(
         BNames.backblazeCredential,
-      );
-      final BackblazeBucket? backblazeBucket = serverInstallationBox.get(
-        BNames.backblazeBucket,
-      );
+      ) as BackupsCredential?;
+      final backblazeBucket =
+          serverInstallationBox.get(BNames.backblazeBucket) as BackblazeBucket?;
 
       if (backblazeCredential != null) {
         await resourcesBox.put(BNames.backupsProviderTokens, [

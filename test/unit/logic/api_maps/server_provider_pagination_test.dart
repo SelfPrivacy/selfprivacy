@@ -202,10 +202,7 @@ void main() {
     final locations = await api.getAvailableLocations();
     final serverTypes = await api.getAvailableServerTypes();
 
-    expect(servers.data.map((item) => (item as Map<String, dynamic>)['id']), [
-      1,
-      2,
-    ]);
+    expect(servers.data.map((item) => item['id']), [1, 2]);
     expect(volumes.data.map((item) => item.id), ['volume-1', 'volume-2']);
     expect(locations.data.map((item) => item.slug), ['nyc1', 'nyc2']);
     expect(serverTypes.data.map((item) => item.slug), ['s-1vcpu', 's-2vcpu']);

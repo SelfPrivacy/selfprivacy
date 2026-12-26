@@ -149,7 +149,7 @@ void main() {
             : expectLater(
                 repairing,
                 completion(
-                  isA<GenericResult>().having(
+                  isA<GenericResult<List<DesiredDnsRecord>>>().having(
                     (result) => result.success,
                     'success',
                     isFalse,

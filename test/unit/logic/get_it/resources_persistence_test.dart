@@ -18,12 +18,12 @@ import '../../../helpers/fixtures/backup_fixtures.dart';
 import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _Box extends Mock implements Box;
+class _Box extends Mock implements Box<dynamic>;
 
 class _Api extends Mock implements ServerApi;
 
 void main() {
-  late Box realBox;
+  late Box<dynamic> realBox;
   late _Box box;
   late ResourcesModel resources;
   Completer<void>? held;

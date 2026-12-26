@@ -109,8 +109,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
       return [];
     }
 
-    final GenericResult apiResponse = await ProvidersController
-        .currentServerProvider!
+    final apiResponse = await ProvidersController.currentServerProvider!
         .getAvailableLocations();
 
     if (!apiResponse.success) {
@@ -129,8 +128,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
       return [];
     }
 
-    final GenericResult apiResult = await ProvidersController
-        .currentServerProvider!
+    final apiResult = await ProvidersController.currentServerProvider!
         .getServerTypes(location: location);
 
     if (!apiResult.success) {
@@ -140,7 +138,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     return apiResult.data;
   }
 
-  String _providerErrorMessage(GenericResult result) =>
+  String _providerErrorMessage(GenericResult<Object?> result) =>
       (result.message ?? serverProviderConnectionErrorMessageKey).tr();
 
   Future<AdditionalPricing?> fetchAvailableAdditionalPricing(

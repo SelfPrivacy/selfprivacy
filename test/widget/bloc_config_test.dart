@@ -67,7 +67,7 @@ import '../helpers/widget_harness.dart';
 
 class _Api extends Mock implements ServerApi;
 
-class _Box extends Mock implements Box;
+class _Box extends Mock implements Box<dynamic>;
 
 extension on RootRouter {
   StackRouter? get mainRouter =>

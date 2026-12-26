@@ -14,9 +14,6 @@ RUN choco install -y git.install --params \
     "'/GitOnlyOnPath /NoAutoCrlf /SChannel /NoOpenSSH /Symlinks'" \
     && choco install -y nodejs-lts --version=24.15.0
 
-# Install Flutter
-RUN choco install -y flutter --version=3.35.7
-
 # Install MSVC
 RUN choco install -y visualstudio2022buildtools --params \
     "'--add Microsoft.VisualStudio.Workload.VCTools \
@@ -42,11 +39,6 @@ RUN powershell -Command \
   New-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1 -PropertyType DWORD -Force; \
   git config --system core.longpaths true"
 
-# Allow non-privileged Users to use Flutter
-RUN flutter --version \
-    && icacls "C:\tools\flutter" /grant Users:F /t /c /q \
-    && git config --system --add safe.directory "C:\tools\flutter"
-
 # Download Forgejo Runner
 RUN curl -L "https://github.com/Crown0815/Forgejo-runner-windows-builder/releases/download/v12.8.2/forgejo-runner-windows-amd64.exe" \
     --skip-existing -o forgejo-runner.exe
@@ -59,6 +51,17 @@ RUN curl -L "https://github.com/goreleaser/nfpm/releases/download/v2.46.3/nfpm_2
 
 RUN setx /m PATH "%PATH%;C:\tools\flutter\bin;C:\\"
 
+# Match .fvmrc and the SHA-256 from Flutter's releases_windows.json.
+ARG FLUTTER_VERSION=3.50.4
+ARG FLUTTER_SHA256=e0a7cffff696d6ecb906d4d67b1366a2b35889927f833c47aa994266693bece2
+RUN curl -fsSL --retry 3 "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_%FLUTTER_VERSION%-stable.zip" -o C:\flutter.zip \
+    && powershell -NoProfile -Command "if ((Get-FileHash C:\flutter.zip -Algorithm SHA256).Hash -ne $env:FLUTTER_SHA256) { throw 'Flutter archive checksum mismatch' }; New-Item -ItemType Directory -Force C:\tools" \
+    && tar -xf C:\flutter.zip -C C:\tools \
+    && del C:\flutter.zip \
+    && git config --system --add safe.directory "C:\tools\flutter" \
+    && icacls "C:\tools\flutter" /grant Users:F /t /q
+
 USER ContainerUser
+RUN flutter --version
 COPY ./entrypoint.ps1 C:\\entrypoint.ps1
 ENTRYPOINT ["powershell", "C:\\entrypoint.ps1"]

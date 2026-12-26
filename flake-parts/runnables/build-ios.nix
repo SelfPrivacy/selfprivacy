@@ -51,8 +51,7 @@ let
       export CFFIXED_USER_HOME="$scratch" TMPDIR="$scratch"
       XDG_CONFIG_HOME="$HOME/.config"
       PUB_CACHE="$HOME/pubcache"
-      GEM_HOME="$HOME/gemcache"
-      export OLDDIR HOME XDG_CONFIG_HOME PUB_CACHE GEM_HOME
+      export OLDDIR HOME XDG_CONFIG_HOME PUB_CACHE
 
       FLUTTER_BUILD_DIRECTORY="$HOME/builddir"
       FLUTTER_NO_ANALYTICS="1"
@@ -71,11 +70,10 @@ let
       flutter config --no-analytics
       flutter config --enable-ios
       flutter pub get --offline --enforce-lockfile
-      ${sp.setupCocoaPods "ios"}
 
       mkdir ios/scripts
-      install -m755 ${sp.cocoaLipoScript} ios/scripts/lipo
-      patch -p1 < ${sp.cocoaIosLipoPatch}
+      install -m755 ${sp.darwinLipoScript} ios/scripts/lipo
+      patch -p1 < ${sp.iosLipoPatch}
 
       flutter build "$1" --"$2" --no-codesign --no-pub
       cp -r build/ios/archive/Runner.xcarchive "$OLDDIR/"

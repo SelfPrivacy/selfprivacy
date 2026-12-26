@@ -180,7 +180,9 @@ Run `gradle2nix -p android/ -t assembleProductionAll` with the project's pinned 
 
 ### Updating Flutter and Darwin dependencies
 
-After changing `pubspec.lock`, run `nix build .#flutter-deps`. For changes to Flutter, Darwin plugins or either `Podfile.lock`, verify both builds on the Mac runner.
+After changing `pubspec.lock`, run `nix build .#flutter-deps`. Both Runner projects use Swift Package Manager. Flutter generates the local `FlutterGeneratedPluginSwiftPackage` under each platform's `Flutter/ephemeral/Packages` during dependency setup. The Runner schemes prepare the Flutter framework before building. Keep generated packages and machine-specific paths out of Git.
+
+For changes to Flutter or Darwin plugins, check each native plugin's `Package.swift` for supported deployment targets and remote dependencies. Verify both builds on the Mac runner with a fresh build directory. Check that they resolve local packages without invoking CocoaPods or fetching remote packages.
 
 ```sh
 nix build .#macos
@@ -190,7 +192,6 @@ nix run .#build-ios -- ipa release
 ### To Do
 
 - [X] Nix-native dependency resolver for Pub in non-nixpkgs builds
-- [ ] Nix-native dependency resolver for CocoaPods
 - [X] Nix-native dependency resolver for Conda/Pixi/Rattler
   - Implementation is available in `flake-parts/misc/create-conda-repo.nix`
   - Superseded by using [pixi-pack](https://github.com/Quantco/pixi-pack)/pixi-unpack
@@ -212,7 +213,7 @@ https://nixos.wiki/wiki/NixOS_modules
 
 ### lndir Pattern
 
-Many programs that we run want to write in files that we store in R/O Nix store (say, Flutter in `$PUB_CACHE`, CocoaPods in `$GEM_HOME` etc.). To bypass this, we are inventing a poor man's overlayfs: lndir recreates some directory's structure from Nix store recursively, creating real writable directories and filling them with symlinks to R/O files. It's enough to satisfy most of the programs, but eventually it's better to move into more idiomatic Nix implementations.
+Flutter needs writable directories in `$PUB_CACHE`. The builds use `lndir` to create a writable directory tree with symlinks to immutable files in the Nix store. They copy individual files or platform directories when tools need to modify their contents.
 
 ### find -exec rm {} + Pattern
 
@@ -272,7 +273,7 @@ AD_HOC_CODE_SIGNING_ALLOWED=NO
 EOF
 ```
 
-The macOS build uses `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.44.9 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
+Both Darwin builds use `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.44.9 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
 
 ### iOS Signing
 

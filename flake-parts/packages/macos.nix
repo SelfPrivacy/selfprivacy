@@ -1,4 +1,15 @@
 { pkgs, sp, ... }:
+let
+  # sandbox-exec cannot run as the Darwin Nix build user. Only disable
+  # SwiftPM's nested manifest sandbox for xcodebuild in this derivation.
+  xcrun = pkgs.writeShellScriptBin "xcrun" ''
+    if [[ "$1" == xcodebuild ]]; then
+      shift
+      exec /usr/bin/xcrun xcodebuild -IDEPackageSupportDisableManifestSandbox=YES "$@"
+    fi
+    exec /usr/bin/xcrun "$@"
+  '';
+in
 pkgs.stdenvNoCC.mkDerivation {
   name = "${sp.applicationMetadata.name}-macos";
   version = sp.applicationMetadata.version;
@@ -17,14 +28,14 @@ pkgs.stdenvNoCC.mkDerivation {
 
   buildPhase = ''
     export HOME="$NIX_BUILD_TOP"
+    export CFFIXED_USER_HOME="$HOME" TMPDIR="$HOME"
     export XDG_CONFIG_HOME="$HOME/.config"
     export PUB_CACHE="$HOME/pubcache"
-    export GEM_HOME="$HOME/gemcache"
     export FLUTTER_ROOT="${sp.ourFlutter}"
     export LANG="en_US.UTF-8"
 
     export DEVELOPER_DIR="${sp.ourXcode}/Contents/Developer"
-    export PATH="${sp.ourXcode}/Contents/Developer/usr/bin/:$PATH"
+    export PATH="${xcrun}/bin:$DEVELOPER_DIR/usr/bin:$PATH"
 
     export FLUTTER_BUILD_DIRECTORY="$HOME/deriveddata"
     export FLUTTER_NO_ANALYTICS="1"
@@ -42,11 +53,14 @@ pkgs.stdenvNoCC.mkDerivation {
     flutter config --no-analytics
     flutter config --enable-macos-desktop
     flutter pub get --offline --enforce-lockfile
-    ${sp.setupCocoaPods "macos"}
 
     mkdir macos/scripts
-    install -m755 ${sp.cocoaLipoScript} macos/scripts/lipo
-    patch -p1 < ${sp.cocoaMacosLipoPatch}
+    install -m755 ${sp.darwinLipoScript} macos/scripts/lipo
+    patch -p1 < ${sp.macosLipoPatch}
+    # SwiftPM prepares the framework before the Xcode build phases run.
+    substituteInPlace macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme \
+      --replace-fail 'scriptText = "&quot;$FLUTTER_ROOT&quot;/packages/flutter_tools/bin/macos_assemble.sh prepare' \
+                     'scriptText = "export PATH=&quot;$PROJECT_DIR/scripts:$PATH&quot;&#10;&quot;$FLUTTER_ROOT&quot;/packages/flutter_tools/bin/macos_assemble.sh prepare'
 
     # Build without signing (thus, without relying on /usr/bin/codesign)
     cat >> macos/Runner/Configs/Release.xcconfig << EOF

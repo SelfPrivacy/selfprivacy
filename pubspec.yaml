@@ -96,8 +96,6 @@ flutter_launcher_icons:
   adaptive_icon_monochrome: "assets/images/icon/selfprivacy_dynamic.png"
 
 flutter:
-  config:
-    enable-swift-package-manager: false
   uses-material-design: true
   assets:
     - assets/certs/

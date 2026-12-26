@@ -10,7 +10,7 @@ def pubspecVersionName = pubspecParts[0]
 def pubspecVersionCode = pubspecParts.length > 1 ? pubspecParts[1].toInteger() : 1
 
 android {
-    namespace 'org.selfprivacy.app'
+    namespace = 'org.selfprivacy.app'
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,7 +20,7 @@ android {
     }
 
     lint {
-        disable 'InvalidPackage'
+        disable += "InvalidPackage"
     }
 
     packaging {
@@ -30,27 +30,27 @@ android {
     }
 
     defaultConfig {
-        applicationId "org.selfprivacy.app"
+        applicationId = "org.selfprivacy.app"
         minSdk = flutter.minSdkVersion
         targetSdk = 36
-        versionCode pubspecVersionCode
-        versionName pubspecVersionName
+        versionCode = pubspecVersionCode
+        versionName = pubspecVersionName
     }
 
     flavorDimensions += "default"
     productFlavors {
         fdroid {
-            dimension 'default'
-            applicationId "pro.kherel.selfprivacy"
+            dimension = 'default'
+            applicationId = "pro.kherel.selfprivacy"
         }
         production {
-            dimension 'default'
+            dimension = 'default'
         }
         nightly {
-            dimension 'default'
-            applicationIdSuffix ".nightly"
-            versionCode project.getVersionCode()
-            versionName "nightly-" + project.getVersionCode()
+            dimension = 'default'
+            applicationIdSuffix = ".nightly"
+            versionCode = project.getVersionCode()
+            versionName = "nightly-" + project.getVersionCode()
         }
     }
 }

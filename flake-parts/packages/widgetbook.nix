@@ -5,7 +5,7 @@ sp.ourFlutter.buildFlutterApplication {
   version = sp.applicationMetadata.version;
   src = sp.projectFiles;
 
-  autoPubspecLock = sp.flutterLockfile;
+  pubspecLock = sp.flutterParsedLockfile;
   gitHashes = sp.flutterGitHashes;
   flutterBuildFlags = [ "--target=tool/widgetbook/main.dart" ];
 

@@ -18,7 +18,7 @@ sp.ourFlutter.buildFlutterApplication {
     ];
   };
 
-  autoPubspecLock = sp.flutterLockfile;
+  pubspecLock = sp.flutterParsedLockfile;
   gitHashes = sp.flutterGitHashes;
 
   desktopItem = pkgs.makeDesktopItem {

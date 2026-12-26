@@ -68,7 +68,6 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
   ) {
     switch (configItem) {
       case StringServiceConfigItem():
-        // ignore: avoid_positional_boolean_parameters
         void onChanged(final String value, final bool isFieldValid) {
           if (isFieldValid) {
             setState(() {
@@ -98,7 +97,6 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
           onChanged: onChanged,
         );
       case BoolServiceConfigItem():
-        // ignore: avoid_positional_boolean_parameters
         void onChanged(final bool value) {
           setState(() {
             if (value == configItem.value) {

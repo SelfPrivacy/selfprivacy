@@ -86,7 +86,11 @@
         flutterDeps = self'.packages.flutter-deps;
         flutterPubspec = ../pubspec.yaml;
         flutterLockfile = ../pubspec.lock;
-        flutterParsedLockfile = toNixFromYAML flutterLockfile;
+        # nixpkgs derives the root package's language version from the lockfile,
+        # whose SDK constraint includes dependencies. Match pub's use of pubspec.yaml.
+        flutterParsedLockfile = lib.recursiveUpdate (toNixFromYAML flutterLockfile) {
+          sdks.dart = applicationMetadata.environment.sdk;
+        };
         flutterGitHashes = {
           sp_vcr = "sha256-l8BaLMCr+w1daAsbAcyfyTkJ0azkQAJtCZZT3PqWaLQ=";
         };
@@ -125,51 +129,61 @@
         ];
 
         # Named dependencies
-        ourJava = pkgs.openjdk17_headless;
+        ourJava = pkgs.openjdk21_headless;
         ourXcode = pkgs.darwin.xcode_27_2;
-        # nixpkgs 26.11 has 3.47.4. Only dds and devtools_shared changed in
-        # the Flutter tool lockfile between that release and 3.47.9.
         ourFlutter =
           let
-            base = lib.importJSON (pkgs.path + "/pkgs/development/compilers/flutter/versions/3_47/data.json");
+            base = lib.importJSON (pkgs.path + "/pkgs/development/compilers/flutter/versions/3_50/data.json");
           in
           pkgs.flutterPackages.wrapFlutter (
             pkgs.flutterPackages.mkFlutter {
               inherit (base) channel;
-              inherit (pkgs.flutter347.unwrapped) patches;
-              version = "3.47.9";
-              engineVersion = "89c39edfdfae2949f6806e4a315c0c08522238b7";
-              flutterHash = "sha256-JBauGMdb1lmply2yAekkeonIX7+duVFixiHEREg+EG8=";
-              dartVersion = "3.13.7";
+              inherit (pkgs.flutter350.unwrapped) patches;
+              version = "3.50.4";
+              engineVersion = "9cd60c2018612c4602571f959abc20236181c996";
+              flutterHash = "sha256-eZiy72iDqFSBcJiEFHcUBytmeX9X2N0htAAPVB11iZY=";
+              dartVersion = "3.14.4";
               dartHash = {
-                x86_64-linux = "sha256-65mu0mbvvLYVxq4hwS9Sz+k1ufIIvMxf6n9kwh6Gcik=";
-                aarch64-linux = "sha256-iHy7djvEodbz18NKbqCPDwUhGAer+YwG1uQmOQfMrBo=";
-                aarch64-darwin = "sha256-n5cu4eETnLT4RfNcfHe+8mndLscnsjn7F6Lry2bQ+y8=";
+                x86_64-linux = "sha256-GC9nSbHoxePde+++1THg75m2P2iAtMq6mfZxm1A9UHA=";
+                aarch64-linux = "sha256-vky3z9zWkC5HDOlkreF0GUpvW73/bqtPw/4WM0MIjkA=";
+                aarch64-darwin = "sha256-j5CtpK3SD9itzMxWVbafgDRCnegk9WYQ2dwSk/8yL1E=";
               };
               pubspecLock = lib.recursiveUpdate base.pubspecLock {
                 packages.dds = {
-                  version = "5.4.0";
-                  description.sha256 = "f8e875dcd7b5e5073a7bfe54095144c70487f18e2f8e47fa51c09dd67eccfb0c";
+                  version = "6.0.0";
+                  description.sha256 = "0e2bc0a9f304b0531ba8ddc65ff16da9e833cd42e03d97a7b13d79ebc3f1a716";
                 };
                 packages.devtools_shared = {
-                  version = "13.1.0";
-                  description.sha256 = "13df2c17d5f21dd7c92d08145386d45e1153364c04e531e994afb0ee7b67554b";
+                  version = "15.0.0";
+                  description.sha256 = "9278d5fa946a0fb8fa5cbf938c71827d05fd8ef856db3c77fb06f689a7bf0369";
+                };
+                packages.dwds = {
+                  version = "28.0.0";
+                  description.sha256 = "65db71042fc618745d17adb197325537db5e935905bb68382a310f699276820d";
+                };
+                packages.sse = {
+                  version = "5.0.0";
+                  description.sha256 = "3f5651aa788a13011ad96220566fa8ca73e5075909b571f740ffe3f8b2bb0132";
+                };
+                packages.unified_analytics = {
+                  version = "8.4.0";
+                  description.sha256 = "4013958a461aafcd9b80baf96b85e1537ae10991a05e7b05f34e4bee6202dfb0";
                 };
               };
               artifactHashes = {
-                android.aarch64-darwin = "sha256-qfXiKzuI5g2/5FA5L4g9IGxm5qFLcfkLt21ZkeVFfQY=";
-                android.aarch64-linux = "sha256-/c6sB60g+84ReArjuHR6/c514dzc4UHJhpvbAeX3E1c=";
-                android.x86_64-linux = "sha256-/c6sB60g+84ReArjuHR6/c514dzc4UHJhpvbAeX3E1c=";
-                ios.aarch64-darwin = "sha256-vR46/GLZHIJI59MqHkksRkMoPhWGiTZdXA5bN0+CB1g=";
-                linux.aarch64-linux = "sha256-VPtSLsMJe55gokxBOTsiAjbCA4a/d4Zrx/DSuBnXfDY=";
-                linux.aarch64-darwin = "sha256-VPtSLsMJe55gokxBOTsiAjbCA4a/d4Zrx/DSuBnXfDY=";
-                linux.x86_64-linux = "sha256-Zv772L5KvosN3HVc8VSC6JF6+7b46QaKbETddtt6krg=";
-                macos.aarch64-darwin = "sha256-yruoaCNIKgN/DVwyt1pG105yqhDTBEzK2XnjxQUx5Xk=";
-                universal.aarch64-darwin = "sha256-8pMwMLn0dlI7gLOxvWn0sz0kwoR91Oj9KfsjzfIZjlk=";
-                universal.aarch64-linux = "sha256-y1TDnNELwBJuo7BcxWfZw0h7q15XHQcESrbm/FEt/Ss=";
-                universal.x86_64-linux = "sha256-W0gnbSYZCHIHEVuL+AdOoAqcl4SJnFiB6AYQgjvk3s8=";
+                android.aarch64-darwin = "sha256-iP+nC+1CjQ4nCrQipFPKFDceZ9/uyCRuulAcOdPFlBM=";
+                android.aarch64-linux = "sha256-c8uUNJAgVjrB0TdMsOXsuhhoRzX8hC8xRjGS2FI/Nfc=";
+                android.x86_64-linux = "sha256-c8uUNJAgVjrB0TdMsOXsuhhoRzX8hC8xRjGS2FI/Nfc=";
+                ios.aarch64-darwin = "sha256-QbjxEdu+ziHrXDHxSycSOY9gQyQB5C++OzmuBBFij8M=";
+                linux.aarch64-linux = "sha256-08rkxN+hX58P5qLL8+G+4kk8z9J/hHfP6SsRzi/GyVI=";
+                linux.aarch64-darwin = "sha256-08rkxN+hX58P5qLL8+G+4kk8z9J/hHfP6SsRzi/GyVI=";
+                linux.x86_64-linux = "sha256-6W6cEy5l7B7duJqZxPiR3K2Ud83TURgUIOA3vH2U8G8=";
+                macos.aarch64-darwin = "sha256-6wi+8izR1WRUcdEybEb+jpB6XikOlZTkxezS1cVN6JU=";
+                universal.aarch64-darwin = "sha256-J04M0TXKH8ug+PAjhXTpf/IZ7l/+vYt2HAuuReYMaTI=";
+                universal.aarch64-linux = "sha256-hDueRiSsfsIYyJmI45Js7K0cGQ7QtGZye1+uhshixvA=";
+                universal.x86_64-linux = "sha256-P63vcpBgftiR7pLE/zrBt6/lCeR7VAB3QQWr0axNNF0=";
                 web = lib.genAttrs [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (
-                  _: "sha256-lVVYFRLp5dC+pbyqGfrevM4/nLebVdPWougr64AS26I="
+                  _: "sha256-vfzlB/R5XtcmzC3ix2tAEuvKlea3QVzXhWvTiQ0wE+0="
                 );
               };
             }
@@ -369,8 +383,8 @@
         };
 
         ourGradle = pkgs.gradle-packages.mkGradle {
-          version = "9.3.1";
-          hash = "sha256-smbV/2uQ6tptw7IMsJDjcxMC5VOifF0+TfHw12vq/wY=";
+          version = "9.5.0";
+          hash = "sha256-VTx49Q2vzVTWW5pERkkFeFdGnt+DZDE4lpVghTbWt0Y=";
           defaultJava = ourJava;
         };
 

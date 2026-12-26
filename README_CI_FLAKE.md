@@ -172,7 +172,7 @@ Write down these commits in `flake-parts/packages/linux-flatpak-sdk.nix` and bum
 
 ### Updating Android Gradle Lockfile
 
-Keep the Gradle wrapper and the Gradle pin in `flake-parts/shared.nix` in sync. The app uses AGP 8.13.2 with Gradle 8.14.5 and Kotlin 2.3.21. Flutter 3.44.9 also needs AGP 8.11.1 to compile its own Gradle plugin, so both versions appear in `android/gradle.lock`.
+When upgrading Gradle, update the version and checksum in both `android/gradle/wrapper/gradle-wrapper.properties` and `flake-parts/shared.nix`.
 
 Run `flutter pub get` first. In the Android dev shell, check that `flutter.sdk` in `android/local.properties` points to a writable SDK of the pinned version. Gradle writes build state under `packages/flutter_tools/gradle`. For a Nix SDK, use a writable directory tree as in `flake-parts/packages/android.nix`.
 

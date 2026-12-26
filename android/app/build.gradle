@@ -1,6 +1,5 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
 }
 
@@ -12,31 +11,19 @@ def pubspecVersionCode = pubspecParts.length > 1 ? pubspecParts[1].toInteger() :
 
 android {
     namespace 'org.selfprivacy.app'
-    compileSdkVersion flutter.compileSdkVersion
+    compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-    }
-
     compileOptions {
-      sourceCompatibility JavaVersion.VERSION_17
-      targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-      jvmTarget = JavaVersion.VERSION_17
-    }
-
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-    }
-
-    lintOptions {
+    lint {
         disable 'InvalidPackage'
     }
 
-    packagingOptions {
+    packaging {
         jniLibs {
             useLegacyPackaging = true
         }
@@ -44,29 +31,13 @@ android {
 
     defaultConfig {
         applicationId "org.selfprivacy.app"
-        minSdkVersion flutter.minSdkVersion
-        targetSdkVersion 36
-        compileSdkVersion 36
+        minSdk = flutter.minSdkVersion
+        targetSdk = 36
         versionCode pubspecVersionCode
         versionName pubspecVersionName
     }
 
-    buildTypes {
-        debug {
-
-        }
-        profile {
-
-        }
-        release {
-
-        }
-    }
-    buildFeatures {
-        flavorDimensions = ["default"]
-    }
-
-
+    flavorDimensions += "default"
     productFlavors {
         fdroid {
             dimension 'default'
@@ -81,6 +52,12 @@ android {
             versionCode project.getVersionCode()
             versionName "nightly-" + project.getVersionCode()
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

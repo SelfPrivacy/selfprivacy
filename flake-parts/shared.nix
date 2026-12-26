@@ -234,7 +234,7 @@
         androidBuildTools = with pkgs; [
           ourAndroidSDK.androidsdk
           ourJava
-          ourGradle8145Wrapped
+          ourGradleWrapped
         ];
 
         buildLibs =
@@ -368,13 +368,13 @@
           '';
         };
 
-        ourGradle8145 = pkgs.gradle-packages.mkGradle {
-          version = "8.14.5";
-          hash = "sha256-b3S2AUItbW/E4fmhq2Ui9kLC/cvBWuM+vTC6PXGY6FQ=";
+        ourGradle = pkgs.gradle-packages.mkGradle {
+          version = "9.3.1";
+          hash = "sha256-smbV/2uQ6tptw7IMsJDjcxMC5VOifF0+TfHw12vq/wY=";
           defaultJava = ourJava;
         };
 
-        ourGradle8145Wrapped = ourGradle8145.passthru.wrapped;
+        ourGradleWrapped = ourGradle.passthru.wrapped;
       };
     };
 }

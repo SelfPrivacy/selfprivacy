@@ -11,11 +11,9 @@ part 'dns_records_state.dart';
 class DnsRecordsCubit extends Cubit<DnsRecordsState> {
   DnsRecordsCubit({
     required Stream<bool?> access,
-    required Future<GenericResult<List<DesiredDnsRecord>>> Function() read,
-    required Future<GenericResult<List<DesiredDnsRecord>>?> Function() repair,
-  }) : _read = read,
-       _repair = repair,
-       super(DnsRecordsState()) {
+    required this._read,
+    required this._repair,
+  }) : super(DnsRecordsState()) {
     _subscription = access.listen((observation) {
       _access = observation;
       _accessRevision++;

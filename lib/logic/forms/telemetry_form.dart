@@ -7,9 +7,8 @@ class TelemetryForm {
   TelemetryForm(
     TelemetrySettings settings, {
     TelemetryUpdate? pending,
-    bool editable = true,
-  }) : _initial = pending ?? TelemetryUpdate.fromSettings(settings),
-       _editable = editable {
+    this._editable = true,
+  }) : _initial = pending ?? TelemetryUpdate.fromSettings(settings) {
     form = FormGroup(
       {
         'enable': FormControl<bool>(value: _initial.enable),

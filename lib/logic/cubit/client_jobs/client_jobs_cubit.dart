@@ -24,15 +24,11 @@ typedef ApplyChangeDraft = Future<OperationResult<void>?> Function(
 class JobsCubit extends Cubit<JobsState> {
   JobsCubit({
     required ChangeDraft draft,
-    required bool Function(JobDraft) stageChange,
-    required ApplyChangeDraft applyDraft,
-    required AdmitConfigurationOperation admitOperation,
-    required void Function(String) showMessage,
+    required this._stageChange,
+    required this._applyDraft,
+    required this._admitOperation,
+    required this._showMessage,
   }) : _draft = draft,
-       _stageChange = stageChange,
-       _applyDraft = applyDraft,
-       _admitOperation = admitOperation,
-       _showMessage = showMessage,
        super(_draftState(draft.value)) {
     _draftSubscription = draft.changes.listen(
       (changes) => emit(_draftState(changes)),

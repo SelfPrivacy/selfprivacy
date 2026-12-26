@@ -24,16 +24,12 @@ class MetricsStateUpdate {
 
 class MetricsRepository {
   MetricsRepository({
-    required ServerApi api,
-    required Version? version,
-    required bool Function() isAvailable,
-    ServerProvider? provider,
-    String? providerId,
-  }) : _api = api,
-       _version = version,
-       _isAvailable = isAvailable,
-       _provider = provider,
-       _providerId = providerId;
+    required this._api,
+    required this._version,
+    required this._isAvailable,
+    this._provider,
+    this._providerId,
+  });
 
   final ServerApi _api;
   final Version? _version;

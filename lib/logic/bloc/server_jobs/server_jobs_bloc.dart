@@ -20,19 +20,11 @@ part 'server_jobs_state.dart';
 class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
   ServerJobsBloc({
     required Stream<JobsSnapshot?> jobs,
-    required Future<ServerMutationResult<void>?> Function(String) removeJob,
-    required Future<Map<String, ServerMutationResult<void>>?> Function()
-    removeFinished,
-    required Future<ServerMutationResult<ServerJob>?> Function(
-      Map<String, String>,
-    )
-    migrate,
-    required void Function(String, {SnackBarBehavior? behavior}) showMessage,
-  }) : _removeJob = removeJob,
-       _removeFinished = removeFinished,
-       _migrate = migrate,
-       _showMessage = showMessage,
-       super(ServerJobsInitialState()) {
+    required this._removeJob,
+    required this._removeFinished,
+    required this._migrate,
+    required this._showMessage,
+  }) : super(ServerJobsInitialState()) {
     on<_JobsObserved>(_observe, transformer: sequential());
     on<RemoveServerJob>(_act, transformer: sequential());
     on<RemoveAllFinishedJobs>(_act, transformer: droppable());

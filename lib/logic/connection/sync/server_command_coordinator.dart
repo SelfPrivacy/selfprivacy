@@ -33,14 +33,11 @@ class _Command {
 /// Dispose this coordinator before disposing or replacing its stores.
 class ServerCommandCoordinator {
   ServerCommandCoordinator({
-    required bool Function() isAttached,
-    required ServerApi Function() api,
+    required this._isAttached,
+    required this._api,
     required Iterable<DomainStore<Object>> stores,
-    DomainStore<Version>? apiVersion,
-  }) : _isAttached = isAttached,
-       _api = api,
-       _apiVersion = apiVersion,
-       _stores = Set.unmodifiable(stores);
+    this._apiVersion,
+  }) : _stores = Set.unmodifiable(stores);
 
   final bool Function() _isAttached;
   final ServerApi Function() _api;

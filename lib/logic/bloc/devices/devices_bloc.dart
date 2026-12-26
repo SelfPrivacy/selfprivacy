@@ -19,20 +19,14 @@ part 'devices_state.dart';
 class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
   DevicesBloc({
     required Stream<CachedValue<List<ApiToken>>?> devices,
-    required Future<void> Function() refresh,
-    required Future<CommandCompletion<void>?> Function(String) revoke,
-    required Future<ServerMutationResult<String>?> Function(SecretRecipient)
-    generateKey,
-    required void Function(String) showMessage,
+    required this._refresh,
+    required this._revoke,
+    required this._generateKey,
+    required this._showMessage,
     required this.rotationChanges,
     required this.cancelRotation,
-    required Future<RotationOutcome> Function() rotateToken,
-  }) : _rotateToken = rotateToken,
-       _refresh = refresh,
-       _revoke = revoke,
-       _generateKey = generateKey,
-       _showMessage = showMessage,
-       super(DevicesInitial()) {
+    required this._rotateToken,
+  }) : super(DevicesInitial()) {
     on<_DevicesObserved>(_observe, transformer: sequential());
     on<DeleteDevice>(_delete, transformer: droppable());
     on<RotateDeviceToken>(_rotate, transformer: droppable());

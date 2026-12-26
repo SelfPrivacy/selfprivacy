@@ -101,12 +101,11 @@ class BackupsInitializing extends BackupsState {
 class BackupsInitialized extends BackupsState {
   BackupsInitialized({
     List<Backup> backups = const [],
-    BackupConfiguration? backupConfig,
+    this._backupConfig,
     super.backblazeBucket,
   }) : _backupList = List.unmodifiable(
          List<Backup>.of(backups)..sort((a, b) => b.time.compareTo(a.time)),
-       ),
-       _backupConfig = backupConfig;
+       );
 
   final List<Backup> _backupList;
   final BackupConfiguration? _backupConfig;

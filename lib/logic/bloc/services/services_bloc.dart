@@ -17,18 +17,11 @@ part 'services_state.dart';
 class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
   ServicesBloc({
     required Stream<CachedValue<List<Service>>?> services,
-    required Future<void> Function() refresh,
-    required Future<ServerMutationResult<void>?> Function(String) restart,
-    required Future<List<ServerMutationResult<ServerJob>>?> Function(
-      Map<String, String>,
-    )
-    move,
-    required void Function(String) showMessage,
-  }) : _refresh = refresh,
-       _restart = restart,
-       _move = move,
-       _showMessage = showMessage,
-       super(ServicesInitial()) {
+    required this._refresh,
+    required this._restart,
+    required this._move,
+    required this._showMessage,
+  }) : super(ServicesInitial()) {
     on<_ServicesObserved>(_observe, transformer: sequential());
     on<ServicesReload>(_act, transformer: droppable());
     on<ServiceRestart>(_act, transformer: sequential());

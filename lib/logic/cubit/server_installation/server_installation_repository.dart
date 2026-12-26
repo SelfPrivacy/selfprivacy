@@ -62,9 +62,8 @@ class ServerInstallationRepository {
   ServerInstallationRepository({
     ServerApiFactory? serverApi,
     DeviceNameProvider? deviceName,
-    DnsProvider? dnsProvider,
+    this._dnsProvider,
   }) : _serverApi = serverApi ?? _createServerApi,
-       _dnsProvider = dnsProvider,
        _deviceName = deviceName ?? (() => PlatformAdapter.deviceName);
 
   final ServerApiFactory _serverApi;

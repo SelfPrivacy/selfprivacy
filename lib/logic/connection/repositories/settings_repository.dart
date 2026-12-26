@@ -14,8 +14,8 @@ class SettingsRepository {
   SettingsRepository({
     required this.commands,
     required this.reader,
-    required ChangeDraft draft,
-  }) : _draft = draft {
+    required this._draft,
+  }) {
     if (!commands.owns(store)) {
       throw ArgumentError('Settings store belongs to another connection.');
     }

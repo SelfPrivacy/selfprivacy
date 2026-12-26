@@ -13,15 +13,9 @@ part 'users_state.dart';
 class UsersBloc extends Bloc<UsersEvent, UsersState> {
   UsersBloc({
     required Stream<CachedValue<List<User>>?> users,
-    required Future<void> Function() refresh,
-    required Future<ServerMutationResult<User>?> Function(
-      User, {
-      required bool create,
-    })
-    save,
-  }) : _refresh = refresh,
-       _save = save,
-       super(UsersInitial()) {
+    required this._refresh,
+    required this._save,
+  }) : super(UsersInitial()) {
     on<_UsersObserved>(_observe, transformer: sequential());
     on<UsersListRefresh>(_reload, transformer: droppable());
     _subscription = users.listen((observation) {

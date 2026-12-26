@@ -19,9 +19,8 @@ class ServerSettingsBloc
     extends Bloc<ServerSettingsEvent, ServerSettingsState> {
   ServerSettingsBloc({
     required ServerConnection connection,
-    required void Function(String) showMessage,
+    required this._showMessage,
   }) : _connection = connection,
-       _showMessage = showMessage,
        super(ServerSettingsState.fromConnection(connection)) {
     on<ServerSettingsEvent>(_handle, transformer: sequential());
     _subscriptions.addAll([

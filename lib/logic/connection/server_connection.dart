@@ -47,12 +47,12 @@ class ServerConnection {
   ServerConnection({
     required this.api,
     required this.serverId,
-    required bool Function() isAttached,
+    required this._isAttached,
     DateTime Function()? now,
     CacheTimerFactory? createTimer,
-  }) : _isAttached = isAttached {
+  }) {
     operations = OperationQueue(serverId: serverId, now: now);
-    changeDraft = ChangeDraft(isAttached: () => this.isAttached);
+    changeDraft = ChangeDraft(isAttached: () => isAttached);
     cache = ServerStateCache(
       api: () => api,
       now: now,
@@ -68,7 +68,7 @@ class ServerConnection {
     final volumesStore = cache.volumes;
     commands = ServerCommandCoordinator(
       api: () => api,
-      isAttached: () => this.isAttached,
+      isAttached: () => isAttached,
       stores: cache.stores,
       apiVersion: cache.apiVersion,
     );
@@ -143,7 +143,7 @@ class ServerConnection {
     for (final store in cache.stores) {
       _subscriptions.add(
         store.stream.listen((_) {
-          if (this.isAttached) {
+          if (isAttached) {
             _notify();
           }
         }),

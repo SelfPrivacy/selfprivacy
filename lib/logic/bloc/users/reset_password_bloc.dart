@@ -13,10 +13,8 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
   ResetPasswordBloc({
     required Stream<CachedValue<Version>?> versions,
-    required Future<ServerMutationResult<String>?> Function(SecretRecipient)
-    generate,
-  }) : _generate = generate,
-       super(const ResetPasswordState()) {
+    required this._generate,
+  }) : super(const ResetPasswordState()) {
     on<RequestNewPassword>(_request, transformer: droppable());
     on<CancelNewPasswordRequest>((_, emit) {
       _recipient.dispose();

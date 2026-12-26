@@ -65,11 +65,7 @@ void prepareForm(FormGroup form, String variant, Map<String, Object?> values) {
 }
 
 class FormPreview<T> extends StatefulWidget {
-  const FormPreview({
-    required this.create,
-    required Widget Function(BuildContext context, T form) builder,
-    super.key,
-  }) : _builder = builder;
+  const FormPreview({required this.create, required this._builder, super.key});
   final T Function(FormPreviewScope scope) create;
   // Only the matching _FormPreviewState<T> calls this with its own form.
   // ignore: unsafe_variance

@@ -97,28 +97,18 @@ class ConfigurationProgress {
 
 class ApplyChangesOperation {
   ApplyChangesOperation({
-    required UsersRepository users,
-    required SettingsRepository settings,
-    required UpdateChannelsRepository updateChannels,
-    required CredentialPolicyRepository credentialPolicy,
-    required TelemetryRepository telemetry,
-    required ServicesRepository services,
-    required JobsRepository jobs,
-    required VolumesRepository volumes,
-    required Future<List<DnsRecord>?> Function() readDns,
-    required DnsProvider? dnsProvider,
-    required ServerDomain domain,
-  }) : _users = users,
-       _settings = settings,
-       _updateChannels = updateChannels,
-       _credentialPolicy = credentialPolicy,
-       _telemetry = telemetry,
-       _services = services,
-       _jobs = jobs,
-       _volumes = volumes,
-       _readDns = readDns,
-       _dnsProvider = dnsProvider,
-       _domain = domain;
+    required this._users,
+    required this._settings,
+    required this._updateChannels,
+    required this._credentialPolicy,
+    required this._telemetry,
+    required this._services,
+    required this._jobs,
+    required this._volumes,
+    required this._readDns,
+    required this._dnsProvider,
+    required this._domain,
+  });
 
   final UsersRepository _users;
   final SettingsRepository _settings;

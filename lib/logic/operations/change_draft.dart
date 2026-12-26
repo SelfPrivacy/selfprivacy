@@ -4,7 +4,7 @@ import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
 class ChangeDraft {
-  ChangeDraft({required bool Function() isAttached}) : _isAttached = isAttached;
+  ChangeDraft({required this._isAttached});
 
   final bool Function() _isAttached;
   final _changes = StreamController<List<JobDraft>>.broadcast(sync: true);

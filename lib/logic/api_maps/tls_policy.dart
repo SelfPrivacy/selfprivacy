@@ -16,8 +16,7 @@ const List<String> _stagingRootAssets = [
 enum TlsPolicy { strict, allowUnverified }
 
 class TlsContext {
-  TlsContext(this._developerSettings, {void Function(ConsoleLog)? consoleLog})
-    : _consoleLog = consoleLog;
+  TlsContext(this._developerSettings, {this._consoleLog});
 
   final void Function(ConsoleLog)? _consoleLog;
 

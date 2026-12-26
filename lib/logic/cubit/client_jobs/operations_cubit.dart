@@ -36,11 +36,9 @@ class OperationsState extends Equatable {
 class OperationsCubit extends Cubit<OperationsState> {
   OperationsCubit({
     required OperationQueue queue,
-    required Future<bool> Function(int) remove,
-    required void Function(String) showMessage,
+    required this._remove,
+    required this._showMessage,
   }) : _queue = queue,
-       _remove = remove,
-       _showMessage = showMessage,
        super(OperationsState(operations: queue.history.where(_visible))) {
     _opened.addAll(queue.history.map((operation) => operation.id));
     _subscription = queue.changes.listen((history) {

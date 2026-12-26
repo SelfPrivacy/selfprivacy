@@ -16,16 +16,9 @@ part 'recovery_key_state.dart';
 class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
   RecoveryKeyBloc({
     required Stream<CachedValue<RecoveryKeyStatus>?> status,
-    required Future<void> Function() refresh,
-    required Future<ServerMutationResult<String>?> Function(
-      SecretRecipient,
-      DateTime?,
-      int?,
-    )
-    generate,
-  }) : _refresh = refresh,
-       _generate = generate,
-       super(const RecoveryKeyInitial()) {
+    required this._refresh,
+    required this._generate,
+  }) : super(const RecoveryKeyInitial()) {
     on<_RecoveryKeyObserved>(_observe, transformer: sequential());
     on<RecoveryKeyStatusRefresh>((event, _) async {
       if (_isActive) {

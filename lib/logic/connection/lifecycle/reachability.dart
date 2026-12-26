@@ -18,13 +18,11 @@ typedef ReachabilityTimerFactory = Timer Function(
 
 class Reachability {
   Reachability({
-    required NetworkConnectivitySource connectivity,
-    required Future<bool> Function() probe,
+    required this._connectivity,
+    required this._probe,
     ReachabilityTimerFactory? createTimer,
     double Function()? random,
-  }) : _connectivity = connectivity,
-       _probe = probe,
-       _createTimer = createTimer ?? Timer.new,
+  }) : _createTimer = createTimer ?? Timer.new,
        _random = random ?? Random().nextDouble;
 
   final NetworkConnectivitySource _connectivity;

@@ -37,12 +37,9 @@ class AddProviderTokenBloc
   AddProviderTokenBloc._(
     this._resources, {
     Server? server,
-    RestApiClientFactory? clientFactory,
-    ServerProvider Function(ServerProviderSettings) createProvider =
-        ServerProviderFactory.createServerProviderInterface,
+    this._clientFactory,
+    this._createProvider = ServerProviderFactory.createServerProviderInterface,
   }) : _server = server,
-       _clientFactory = clientFactory,
-       _createProvider = createProvider,
        super(
          server == null
              ? const AddProviderTokenPicking()

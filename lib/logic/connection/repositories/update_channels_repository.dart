@@ -13,8 +13,8 @@ class UpdateChannelsRepository {
   UpdateChannelsRepository({
     required this.reader,
     required this.commands,
-    required ChangeDraft draft,
-  }) : _draft = draft {
+    required this._draft,
+  }) {
     if (!commands.owns(reader.store)) {
       throw ArgumentError('Channels store belongs to another connection.');
     }

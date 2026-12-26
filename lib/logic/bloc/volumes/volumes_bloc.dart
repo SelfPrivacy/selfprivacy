@@ -30,15 +30,11 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
   VolumesBloc({
     required Stream<CachedValue<List<ServerDiskVolume>>?> volumes,
     required Stream<void> providerChanges,
-    required Future<List<ServerProviderVolume>> Function() loadProviderVolumes,
-    required Future<Price?> Function(String?) loadPrice,
-    required ResizeVolume resize,
-    required void Function(String) showMessage,
-  }) : _loadProviderVolumes = loadProviderVolumes,
-       _loadPrice = loadPrice,
-       _resize = resize,
-       _showMessage = showMessage,
-       super(VolumesInitial()) {
+    required this._loadProviderVolumes,
+    required this._loadPrice,
+    required this._resize,
+    required this._showMessage,
+  }) : super(VolumesInitial()) {
     on<_VolumesObserved>(_observe, transformer: sequential());
     on<_LoadProviderVolumes>(_loadProvider, transformer: restartable());
     on<VolumeResize>(_resizeVolume, transformer: droppable());

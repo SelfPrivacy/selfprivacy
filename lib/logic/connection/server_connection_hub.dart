@@ -16,13 +16,11 @@ class ServerConnectionHub {
   ServerConnectionHub({
     required ResourcesModel resourcesModel,
     ConnectionApiFactory? createApi,
-    String? activeServerUuid,
-    Future<void> Function(String?)? persistSelection,
+    this._activeServerUuid,
+    this._persistSelection,
     bool Function()? automaticRotationEnabled,
     DateTime Function()? now,
   }) : _resources = resourcesModel,
-       _activeServerUuid = activeServerUuid,
-       _persistSelection = persistSelection,
        _createApi = createApi ?? _productionApi,
        _now = now ?? DateTime.now,
        _automaticRotationEnabled =

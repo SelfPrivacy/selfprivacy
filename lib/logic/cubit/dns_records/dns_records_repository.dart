@@ -8,14 +8,11 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class DnsRecordsRepository {
   DnsRecordsRepository({
-    required ServerApi api,
-    required ServerDomain domain,
-    required DnsProvider? provider,
-    required bool Function() canContinue,
-  }) : _api = api,
-       _domain = domain,
-       _provider = provider,
-       _canContinue = canContinue;
+    required this._api,
+    required this._domain,
+    required this._provider,
+    required this._canContinue,
+  });
 
   final ServerApi _api;
   final ServerDomain _domain;

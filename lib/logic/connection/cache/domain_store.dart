@@ -21,14 +21,13 @@ enum RefreshResult {
 class DomainStore<T extends Object> {
   DomainStore({
     required this.name,
-    required Future<T> Function() fetch,
+    required this._fetch,
     required this.refreshInterval,
     Duration? staleAfter,
     DomainSupport support = DomainSupport.unknown,
     DateTime Function()? now,
     CacheTimerFactory? createTimer,
   }) : staleAfter = staleAfter ?? refreshInterval * 2,
-       _fetch = fetch,
        _now = now ?? DateTime.now,
        _createTimer = createTimer ?? Timer.new,
        _value = CachedValue<T>(support: support) {

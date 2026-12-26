@@ -40,11 +40,9 @@ part '../server_installation/server_installation_state.dart';
 class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   ServerInstallationCubit({
     ServerInstallationRepository? repository,
-    ServerProvider? serverProvider,
-    DnsProvider? dnsProvider,
+    this._serverProvider,
+    this._dnsProvider,
   }) : repository = repository ?? ServerInstallationRepository(),
-       _serverProvider = serverProvider,
-       _dnsProvider = dnsProvider,
        super(const ServerInstallationEmpty());
 
   final ServerInstallationRepository repository;

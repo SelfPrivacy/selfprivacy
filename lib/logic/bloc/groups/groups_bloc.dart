@@ -12,9 +12,8 @@ part 'groups_state.dart';
 class GroupsBloc extends Bloc<GroupsEvent, GroupsState> {
   GroupsBloc({
     required Stream<CachedValue<List<String>>?> groups,
-    required Future<void> Function() refresh,
-  }) : _refresh = refresh,
-       super(GroupsInitial()) {
+    required this._refresh,
+  }) : super(GroupsInitial()) {
     on<_GroupsObserved>(_observe, transformer: sequential());
     on<GroupsListRefresh>(_reload, transformer: droppable());
     _subscription = groups.listen((observation) {

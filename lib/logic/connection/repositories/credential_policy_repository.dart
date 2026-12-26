@@ -11,8 +11,8 @@ class CredentialPolicyRepository {
   CredentialPolicyRepository({
     required this.commands,
     required this.reader,
-    required ChangeDraft draft,
-  }) : _draft = draft {
+    required this._draft,
+  }) {
     if (!commands.owns(reader.store)) {
       throw ArgumentError(
         'Credential policy store belongs to another connection.',

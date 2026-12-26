@@ -118,8 +118,7 @@ final sensitiveGraphQLContext = const Context().withEntry(
 );
 
 class GraphQLLoggingLink extends Link {
-  GraphQLLoggingLink({required ConsoleLogSink consoleLog})
-    : _consoleLog = consoleLog;
+  GraphQLLoggingLink({required this._consoleLog});
 
   final ConsoleLogSink _consoleLog;
 

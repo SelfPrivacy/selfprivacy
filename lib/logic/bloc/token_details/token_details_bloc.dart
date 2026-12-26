@@ -25,15 +25,11 @@ part 'token_details_state.dart';
 
 class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   TokenDetailsBloc({
-    required ProviderCredentialRef reference,
-    required ResourcesModel resources,
-    required TokensBloc tokens,
-    ProviderCredentialDetails Function(ProviderCredentialRef)? loadDetails,
-  }) : _reference = reference,
-       _resources = resources,
-       _tokens = tokens,
-       _loadDetails = loadDetails,
-       super(const TokenDetailsLoading()) {
+    required this._reference,
+    required this._resources,
+    required this._tokens,
+    this._loadDetails,
+  }) : super(const TokenDetailsLoading()) {
     on<TokenDetailsRequested>(_load, transformer: restartable());
     on<TokenRemovalConfirmed>(_remove, transformer: droppable());
     on<_TokenDetailsChanged>(_refreshLocal);

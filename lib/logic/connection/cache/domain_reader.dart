@@ -8,10 +8,9 @@ import 'package:selfprivacy/logic/connection/sync/sync_scheduler.dart';
 class DomainReader<T extends Object> {
   DomainReader({
     required this.store,
-    required DomainStore<Version> apiVersion,
-    required SyncScheduler dispatcher,
-  }) : _apiVersion = apiVersion,
-       _dispatcher = dispatcher;
+    required this._apiVersion,
+    required this._dispatcher,
+  });
 
   final DomainStore<T> store;
   final DomainStore<Version> _apiVersion;

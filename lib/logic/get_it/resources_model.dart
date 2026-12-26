@@ -56,9 +56,8 @@ class ClearedModel extends ResourcesModelEvent {
 }
 
 class ResourcesModel {
-  ResourcesModel({Box? box, WizardDataModel? wizardData})
-    : _wizardData = wizardData,
-      _box = box ?? Hive.box(BNames.resourcesBox);
+  ResourcesModel({Box? box, this._wizardData})
+    : _box = box ?? Hive.box(BNames.resourcesBox);
 
   final Box _box;
   final WizardDataModel? _wizardData;

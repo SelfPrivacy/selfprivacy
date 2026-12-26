@@ -76,7 +76,7 @@ class UserForm {
           login:
               initialUser?.login ??
               form.control(loginControlName).value as String,
-          type: UserType.normal,
+          type: .normal,
           displayName: _emptyToNull(
             form.control(displayNameControlName).value as String? ?? '',
           ),

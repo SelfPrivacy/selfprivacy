@@ -4,8 +4,6 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
 import '../../../catalog_case.dart';
 
-import '../../../preparation.dart';
-
 @UseCase(
   name: 'Hidden',
   type: AnimatedHiddenContentCard,
@@ -15,7 +13,7 @@ Widget animatedHiddenContentCardHidden(BuildContext context) => CatalogCase(
   key: const ValueKey('AnimatedHiddenContentCard/Hidden'),
   id: 'AnimatedHiddenContentCard/Hidden',
   variant: 'Hidden',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) =>
@@ -34,8 +32,8 @@ Widget animatedHiddenContentCardRevealed(BuildContext context) => CatalogCase(
   key: const ValueKey('AnimatedHiddenContentCard/Revealed'),
   id: 'AnimatedHiddenContentCard/Revealed',
   variant: 'Revealed',
-  prepare: PreviewAction.reveal,
-  host: PreviewHost.content,
+  prepare: .reveal,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) =>

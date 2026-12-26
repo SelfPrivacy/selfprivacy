@@ -111,7 +111,7 @@ class DnsZoneLock {
     }
     RandomAccessFile? file;
     try {
-      file = await File(path).open(mode: FileMode.append);
+      file = await File(path).open(mode: .append);
       await file.lock(FileLock.exclusive);
       return DnsZoneLock._(path, file);
     } catch (_) {
@@ -208,7 +208,7 @@ Future<void> withDnsTestSession({
         liveClientFactory: providerType == DnsProviderType.porkbun
             ? PorkbunApi.rateLimitedClientFactory(liveClientFactory ?? Dio.new)
             : liveClientFactory,
-        replayStrategy: ReplayStrategy.sequential,
+        replayStrategy: .sequential,
         matchRules: MatchRules().byMethod().byFullUrl().byBody(),
       ),
     );

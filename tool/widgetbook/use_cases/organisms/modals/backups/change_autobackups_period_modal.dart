@@ -13,7 +13,7 @@ Widget changeAutobackupsPeriodModalEnabled(BuildContext context) => CatalogCase(
   key: const ValueKey('ChangeAutobackupsPeriodModal/Enabled'),
   id: 'ChangeAutobackupsPeriodModal/Enabled',
   variant: 'Enabled',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 750,
   builder: (context, fixtures, controller, update) =>
@@ -30,7 +30,7 @@ Widget changeAutobackupsPeriodModalDisabled(BuildContext context) =>
       key: const ValueKey('ChangeAutobackupsPeriodModal/Disabled'),
       id: 'ChangeAutobackupsPeriodModal/Disabled',
       variant: 'Disabled',
-      host: PreviewHost.sheet,
+      host: .sheet,
       width: 560,
       height: 750,
       builder: (context, fixtures, controller, update) =>

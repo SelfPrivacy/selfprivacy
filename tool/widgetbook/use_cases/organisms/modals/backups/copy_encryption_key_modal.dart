@@ -4,8 +4,6 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
 import '../../../../catalog_case.dart';
 
-import '../../../../preparation.dart';
-
 @UseCase(
   name: 'Hidden key',
   type: CopyEncryptionKeyModal,
@@ -15,7 +13,7 @@ Widget copyEncryptionKeyModalHiddenKey(BuildContext context) => CatalogCase(
   key: const ValueKey('CopyEncryptionKeyModal/Hidden key'),
   id: 'CopyEncryptionKeyModal/Hidden key',
   variant: 'Hidden key',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) =>
@@ -31,7 +29,7 @@ Widget copyEncryptionKeyModalMissingKey(BuildContext context) => CatalogCase(
   key: const ValueKey('CopyEncryptionKeyModal/Missing key'),
   id: 'CopyEncryptionKeyModal/Missing key',
   variant: 'Missing key',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) =>
@@ -47,8 +45,8 @@ Widget copyEncryptionKeyModalRevealedKey(BuildContext context) => CatalogCase(
   key: const ValueKey('CopyEncryptionKeyModal/Revealed key'),
   id: 'CopyEncryptionKeyModal/Revealed key',
   variant: 'Revealed key',
-  prepare: PreviewAction.reveal,
-  host: PreviewHost.sheet,
+  prepare: .reveal,
+  host: .sheet,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) =>
@@ -64,8 +62,8 @@ Widget copyEncryptionKeyModalCopied(BuildContext context) => CatalogCase(
   key: const ValueKey('CopyEncryptionKeyModal/Copied'),
   id: 'CopyEncryptionKeyModal/Copied',
   variant: 'Copied',
-  prepare: PreviewAction.copyKey,
-  host: PreviewHost.sheet,
+  prepare: .copyKey,
+  host: .sheet,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) =>

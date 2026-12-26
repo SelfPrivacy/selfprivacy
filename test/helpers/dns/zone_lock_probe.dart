@@ -1,7 +1,7 @@
 import 'dart:io';
 
 Future<void> main(List<String> arguments) async {
-  final file = await File(arguments.single).open(mode: FileMode.append);
+  final file = await File(arguments.single).open(mode: .append);
   try {
     await file.lock(FileLock.exclusive);
   } on FileSystemException {

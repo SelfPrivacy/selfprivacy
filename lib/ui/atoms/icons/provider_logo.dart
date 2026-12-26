@@ -53,7 +53,7 @@ class ProviderLogo extends StatelessWidget {
       width: size,
       height: size,
       padding: EdgeInsets.all(size / 4),
-      decoration: BoxDecoration(color: background, shape: BoxShape.circle),
+      decoration: BoxDecoration(color: background, shape: .circle),
       child: logo,
     );
   }

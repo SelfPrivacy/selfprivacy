@@ -48,7 +48,7 @@ class _RecoverByNewDeviceKeyInputState
   void initState() {
     super.initState();
     _form = RecoveryDeviceForm(
-      tokenType: RecoveryDeviceTokenType.newDeviceKey,
+      tokenType: .newDeviceKey,
       onSubmit: (token) => context.read<ServerInstallationCubit>().tryToRecover(
         token,
         ServerRecoveryMethods.newDeviceKey,

@@ -9,7 +9,7 @@ Widget brandFabDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandFab/Default'),
   id: 'BrandFab/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 170,
   builder: (context, fixtures, controller, update) =>
@@ -21,7 +21,7 @@ Widget brandFabExtended(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandFab/Extended'),
   id: 'BrandFab/Extended',
   variant: 'Extended',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 170,
   builder: (context, fixtures, controller, update) => BrandFab(

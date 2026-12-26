@@ -140,7 +140,7 @@ void main() {
     );
     when(api.refreshDeviceApiToken).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('other-replacement'),
       ),
     );
@@ -268,7 +268,7 @@ void main() {
       final timestamp = old.cache.groups.value.updatedAt;
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('replacement'),
         ),
       );
@@ -302,14 +302,14 @@ void main() {
     final user = aMutationUser('CreateUser');
     when(api.refreshDeviceApiToken).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('replacement'),
       ),
     );
     when(replacement.getAllGroups).thenAnswer((_) async => ['sp.full_users']);
     when(() => replacement.createUser(any(), any(), any())).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(user),
       ),
     );
@@ -509,7 +509,7 @@ void main() {
     final old = hub.active!;
     when(() => api.createUser(any(), any(), any())).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(user),
       ),
     );
@@ -520,7 +520,7 @@ void main() {
     old.jobs.applyConfirmed(job, affectedDomains: [old.services.store]);
     when(api.refreshDeviceApiToken).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('replacement'),
       ),
     );
@@ -552,7 +552,7 @@ void main() {
       );
       response.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.indeterminate,
+          outcome: .indeterminate,
           payload: const ServerMutationPayload.unreadable(),
         ),
       );
@@ -625,7 +625,7 @@ void main() {
     final selectedApi = _Api();
     when(selectedApi.refreshDeviceApiToken).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('rotated-token'),
       ),
     );
@@ -658,7 +658,7 @@ void main() {
   }
 
   ServerMutationResult<String> confirmed(String token) => ServerMutationResult(
-    outcome: ServerMutationOutcome.confirmed,
+    outcome: .confirmed,
     payload: ServerMutationPayload.available(token),
     message: 'secret-sentinel',
   );
@@ -711,7 +711,7 @@ void main() {
       final connection = realHub();
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult<String>(
-          outcome: ServerMutationOutcome.indeterminate,
+          outcome: .indeterminate,
           payload: const ServerMutationPayload.unreadable(),
         ),
       );

@@ -119,8 +119,8 @@ class _ServicesPageState extends State<ServicesPage> {
                     enableSwitchAnimation: true,
                     child: FilledButton.tonal(
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: .center,
+                        mainAxisAlignment: .center,
                         children: [
                           const Icon(Icons.add_box_outlined, size: 18),
                           const Gap(8),
@@ -187,8 +187,8 @@ class _ServicesPageState extends State<ServicesPage> {
                     BrandOutlinedButton(
                       onPressed: toggleSystemServices,
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: .center,
+                        mainAxisAlignment: .center,
                         children: [
                           Icon(
                             _showSystemServices

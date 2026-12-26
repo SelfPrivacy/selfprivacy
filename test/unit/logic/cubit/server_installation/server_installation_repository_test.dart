@@ -112,7 +112,7 @@ void main() {
       servers: resources.servers,
       serverProviderCredentials: [
         for (final credential in resources.serverProviderCredentials)
-          TokenStatusWrapper(data: credential, status: TokenStatus.loading),
+          TokenStatusWrapper(data: credential, status: .loading),
       ],
       dnsProviderCredentials: const [],
       backupsCredentials: const [],
@@ -291,7 +291,7 @@ void main() {
       });
       final provider = DnsProviderFactory.createDnsProviderInterface(
         DnsProviderSettings(
-          provider: DnsProviderType.cloudflare,
+          provider: .cloudflare,
           token: token,
           isAuthorized: true,
         ),
@@ -412,7 +412,7 @@ void main() {
       () async {
         when(() => api.reboot()).thenAnswer(
           (_) async => ServerMutationResult<void>(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: const ServerMutationPayload.notExpected(),
           ),
         );
@@ -429,7 +429,7 @@ void main() {
     test('fails when the server refuses the reboot', () async {
       when(() => api.reboot()).thenAnswer(
         (_) async => ServerMutationResult<void>(
-          outcome: ServerMutationOutcome.rejected,
+          outcome: .rejected,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -500,22 +500,22 @@ void main() {
   group('unusable authorization results', () {
     final results = [
       ServerMutationResult<String>(
-        outcome: ServerMutationOutcome.rejected,
+        outcome: .rejected,
         payload: const ServerMutationPayload.available('secret-sentinel'),
         message: 'secret-sentinel',
       ),
       ServerMutationResult<String>(
-        outcome: ServerMutationOutcome.indeterminate,
+        outcome: .indeterminate,
         payload: const ServerMutationPayload.unreadable(),
         message: 'secret-sentinel',
       ),
       ServerMutationResult<String>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.missing(),
         message: 'secret-sentinel',
       ),
       ServerMutationResult<String>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available(''),
       ),
     ];
@@ -548,7 +548,7 @@ void main() {
         () async {
           when(api.createDeviceToken).thenAnswer(
             (_) async => ServerMutationResult<String>(
-              outcome: ServerMutationOutcome.confirmed,
+              outcome: .confirmed,
               payload: const ServerMutationPayload.available('device-key'),
             ),
           );
@@ -626,7 +626,7 @@ void main() {
     test('a new-device key produces a fresh token', () async {
       when(() => api.authorizeDevice(any())).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('fresh-token'),
         ),
       );
@@ -643,7 +643,7 @@ void main() {
     test('a recovery key produces a fresh token', () async {
       when(() => api.useRecoveryToken(any())).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('fresh-token'),
         ),
       );
@@ -660,13 +660,13 @@ void main() {
     test('a current API token is exchanged for a fresh device token', () async {
       when(() => api.createDeviceToken()).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('device-key'),
         ),
       );
       when(() => api.authorizeDevice(any())).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('fresh-token'),
         ),
       );

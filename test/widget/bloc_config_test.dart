@@ -32,7 +32,6 @@ import 'package:selfprivacy/logic/models/credential_policy.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/json/api_token.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
-import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
@@ -333,7 +332,7 @@ void main() {
             const DeveloperSettingsRoute(),
             const TokensRoute(),
             AddServerProviderTokenRoute(server: server),
-            AddProviderTokenRoute(kind: ProviderCredentialKind.backups),
+            AddProviderTokenRoute(kind: .backups),
             UserDetailsRoute(login: 'root'),
             const RecoveryKeyRoute(),
             const DevicesRoute(),
@@ -829,7 +828,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 500));
         when(api.refreshDeviceApiToken).thenAnswer(
           (_) async => ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: const ServerMutationPayload.available('replacement'),
           ),
         );
@@ -1237,7 +1236,7 @@ void main() {
           .read<ServicesBloc>();
       when(() => api.moveService('nextcloud', 'sdb')).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(
             aServiceMoveJob(uid: 'move-nextcloud'),
           ),
@@ -1258,7 +1257,7 @@ void main() {
       await tester.runAsync(() async {
         pending.complete(
           ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: ServerMutationPayload.available(aServiceMoveJob()),
           ),
         );
@@ -1445,7 +1444,7 @@ void main() {
 
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('replacement'),
         ),
       );

@@ -9,7 +9,7 @@ Widget legendDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('Legend/Default'),
   id: 'Legend/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => Legend(
@@ -23,7 +23,7 @@ Widget legendLongLabel(BuildContext context) => CatalogCase(
   key: const ValueKey('Legend/Long label'),
   id: 'Legend/Long label',
   variant: 'Long label',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => Legend(

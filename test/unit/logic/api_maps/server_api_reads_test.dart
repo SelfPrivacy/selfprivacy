@@ -410,7 +410,7 @@ void main() {
 
   test('response validation identifies absent data', () {
     final result = QueryResult<Object>(
-      source: QueryResultSource.network,
+      source: .network,
       options: QueryOptions<Object>(
         document: gql('query Test { field }'),
         parserFn: (data) => data,
@@ -472,7 +472,7 @@ void main() {
       graphqlErrors: const [GraphQLError(message: 'Failed')],
     );
     final result = QueryResult<Object>(
-      source: QueryResultSource.network,
+      source: .network,
       options: QueryOptions<Object>(
         document: gql('query Test { field }'),
         parserFn: (data) => data,

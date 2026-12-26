@@ -46,7 +46,7 @@ void main() {
   test('loads a root-only user list with no visible users', () async {
     await publish(
       CachedValue(
-        data: [User.fake(login: 'root', type: UserType.root)],
+        data: [User.fake(login: 'root', type: .root)],
       ),
     );
     expect(bloc.state, isA<UsersLoaded>());

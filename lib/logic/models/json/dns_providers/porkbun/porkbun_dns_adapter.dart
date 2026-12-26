@@ -45,7 +45,5 @@ DnsRecord _toDnsRecord(PorkbunDnsRecord porkbunRecord, String rootDomain) {
   );
 }
 
-ServerDomain _toServerDomain(PorkbunDomain porkbunDomain) => ServerDomain(
-  domainName: porkbunDomain.domain,
-  provider: DnsProviderType.porkbun,
-);
+ServerDomain _toServerDomain(PorkbunDomain porkbunDomain) =>
+    ServerDomain(domainName: porkbunDomain.domain, provider: .porkbun);

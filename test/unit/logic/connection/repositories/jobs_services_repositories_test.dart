@@ -13,7 +13,7 @@ import '../../../../helpers/fixtures/domain_mutation_fixtures.dart';
 class _Api extends Mock implements ServerApi {}
 
 ServerMutationResult<T> confirmed<T>(T value) => ServerMutationResult(
-  outcome: ServerMutationOutcome.confirmed,
+  outcome: .confirmed,
   payload: ServerMutationPayload.available(value),
 );
 
@@ -67,7 +67,7 @@ void main() {
           .thenAnswer((invocation) async {
             sent = invocation.positionalArguments[1] as Map<String, dynamic>;
             return ServerMutationResult<void>(
-              outcome: ServerMutationOutcome.confirmed,
+              outcome: .confirmed,
               payload: const ServerMutationPayload.notExpected(),
             );
           });
@@ -77,7 +77,7 @@ void main() {
       input['enable'] = false;
       pending.complete(
         ServerMutationResult<void>(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -129,13 +129,13 @@ void main() {
     connection.jobs.store.push([removed, retained, running]);
     when(() => api.removeApiJob('removed')).thenAnswer(
       (_) async => ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
     when(() => api.removeApiJob('retained')).thenAnswer(
       (_) async => ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.rejected,
+        outcome: .rejected,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );

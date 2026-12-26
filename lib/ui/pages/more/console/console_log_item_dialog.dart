@@ -98,7 +98,7 @@ class ConsoleItemDialog extends StatelessWidget {
     title: Text(log.title),
     contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
     content: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         const Divider(),
         Padding(
@@ -114,7 +114,7 @@ class ConsoleItemDialog extends StatelessWidget {
                 TextSpan(
                   text: '${log.timeString} (${log.fullUTCString})',
                   style: const TextStyle(
-                    fontWeight: FontWeight.w700,
+                    fontWeight: .w700,
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),
                 ),
@@ -169,7 +169,7 @@ class _SectionRow extends StatelessWidget {
       ),
       child: SelectableText(
         title.tr(context: context),
-        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
+        style: const TextStyle(fontWeight: .w800, fontSize: 20),
       ),
     ),
   );
@@ -199,7 +199,7 @@ class _KeyValueRow extends StatelessWidget {
               children: <TextSpan>[
                 TextSpan(
                   text: '$title: ',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontWeight: .bold),
                 ),
                 TextSpan(text: value ?? ''),
               ],
@@ -234,7 +234,7 @@ class _ObscuredKeyValueRowState extends State<_ObscuredKeyValueRow> {
               children: <TextSpan>[
                 TextSpan(
                   text: '${widget.title}: ',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                  style: const TextStyle(fontWeight: .bold),
                 ),
                 TextSpan(
                   text: _obscureValue
@@ -275,7 +275,7 @@ class _DataRow extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 12),
     child: SelectableText(
       data ?? 'null',
-      style: const TextStyle(fontWeight: FontWeight.w400),
+      style: const TextStyle(fontWeight: .w400),
     ),
   );
 }

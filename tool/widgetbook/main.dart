@@ -90,13 +90,13 @@ class CatalogApp extends StatelessWidget {
       child: ValueListenableBuilder<List<String>>(
         valueListenable: catalogActions,
         builder: (context, actions, child) => Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             const Text('SelfPrivacy components'),
             Text(
               actions.isEmpty ? 'Actions appear here' : actions.last,
               maxLines: 3,
-              overflow: TextOverflow.ellipsis,
+              overflow: .ellipsis,
             ),
             TextButton(
               onPressed: () => catalogActions.value = [],

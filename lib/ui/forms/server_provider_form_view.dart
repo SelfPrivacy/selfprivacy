@@ -38,14 +38,14 @@ class ServerProviderFormView extends StatelessWidget {
 
   Widget _fields(BuildContext context, CredentialCheckState checkState) =>
       Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           ReactiveTextField<String>(
             readOnly: checkState is CredentialCheckRunning,
             onChanged: (_) => onChanged?.call(),
             formControlName: ServerProviderForm.apiKeyControlName,
             autofocus: true,
-            scrollPadding: const EdgeInsets.only(bottom: 70),
+            scrollPadding: const .only(bottom: 70),
             decoration: legacy.InputDecoration(
               border: const legacy.OutlineInputBorder(),
               labelText: fieldLabel,

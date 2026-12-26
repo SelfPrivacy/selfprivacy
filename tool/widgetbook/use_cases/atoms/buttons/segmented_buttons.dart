@@ -15,7 +15,7 @@ Widget segmentedButtonsFirstSelected(BuildContext context) {
     key: const ValueKey('SegmentedButtons/First selected'),
     id: 'SegmentedButtons/First selected',
     variant: 'First selected',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 140,
     builder: (context, fixtures, controller, update) => SegmentedButtons(
@@ -35,7 +35,7 @@ Widget segmentedButtonsLastSelected(BuildContext context) {
     key: const ValueKey('SegmentedButtons/Last selected'),
     id: 'SegmentedButtons/Last selected',
     variant: 'Last selected',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 140,
     builder: (context, fixtures, controller, update) => SegmentedButtons(
@@ -59,7 +59,7 @@ Widget segmentedButtonsMultipleSelected(BuildContext context) {
     key: const ValueKey('SegmentedButtons/Multiple selected'),
     id: 'SegmentedButtons/Multiple selected',
     variant: 'Multiple selected',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 140,
     builder: (context, fixtures, controller, update) => SegmentedButtons(
@@ -79,7 +79,7 @@ Widget segmentedButtonsDisabled(BuildContext context) {
     key: const ValueKey('SegmentedButtons/Disabled'),
     id: 'SegmentedButtons/Disabled',
     variant: 'Disabled',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 140,
     builder: (context, fixtures, controller, update) => SegmentedButtons(

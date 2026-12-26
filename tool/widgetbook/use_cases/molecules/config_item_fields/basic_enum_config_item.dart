@@ -16,7 +16,7 @@ Widget basicEnumConfigItemDefault(BuildContext context) {
     key: const ValueKey('BasicEnumConfigItem/Default'),
     id: 'BasicEnumConfigItem/Default',
     variant: 'Default',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) => BasicEnumConfigItem(
@@ -46,7 +46,7 @@ Widget basicEnumConfigItemModified(BuildContext context) {
     key: const ValueKey('BasicEnumConfigItem/Modified'),
     id: 'BasicEnumConfigItem/Modified',
     variant: 'Modified',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) => BasicEnumConfigItem(
@@ -76,7 +76,7 @@ Widget basicEnumConfigItemInvalidStoredValue(BuildContext context) {
     key: const ValueKey('BasicEnumConfigItem/Invalid stored value'),
     id: 'BasicEnumConfigItem/Invalid stored value',
     variant: 'Invalid stored value',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) => BasicEnumConfigItem(

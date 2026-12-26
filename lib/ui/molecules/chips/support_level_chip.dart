@@ -205,14 +205,14 @@ class _SupportLevelDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AlertDialog(
     title: Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: .center,
       children: [
         Icon(icon),
         const SizedBox(height: 16),
         Text(
           title,
           style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
       ],
     ),

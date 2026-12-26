@@ -4,7 +4,7 @@ import 'package:selfprivacy/logic/models/service.dart';
 Service aService({
   String id = 'gitea',
   String displayName = 'Gitea',
-  ServiceStatus status = ServiceStatus.active,
+  ServiceStatus status = .active,
   List<ServiceConfigItem> configuration = const [],
 }) => Service(
   id: id,
@@ -24,7 +24,7 @@ Service aService({
   ),
   svgIcon: '',
   license: const [],
-  supportLevel: SupportLevel.unknown,
+  supportLevel: .unknown,
   dnsRecords: const [],
   configuration: configuration,
 );

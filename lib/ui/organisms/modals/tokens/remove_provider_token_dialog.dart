@@ -18,20 +18,20 @@ class RemoveProviderTokenDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AlertDialog(
     title: Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: .center,
       children: [
         const Icon(Icons.link_off_outlined),
         const SizedBox(height: 16),
         Text(
           context.tr('tokens.remove_token_confirmation'),
           style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
       ],
     ),
     content: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: .min,
+      crossAxisAlignment: .start,
       children: [
         Text(
           context.tr(

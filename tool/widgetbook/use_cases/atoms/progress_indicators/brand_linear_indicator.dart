@@ -13,7 +13,7 @@ Widget brandLinearIndicatorEmpty(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandLinearIndicator/Empty'),
   id: 'BrandLinearIndicator/Empty',
   variant: 'Empty',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => BrandLinearIndicator(
@@ -33,7 +33,7 @@ Widget brandLinearIndicatorPartial(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandLinearIndicator/Partial'),
   id: 'BrandLinearIndicator/Partial',
   variant: 'Partial',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => BrandLinearIndicator(
@@ -53,7 +53,7 @@ Widget brandLinearIndicatorFull(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandLinearIndicator/Full'),
   id: 'BrandLinearIndicator/Full',
   variant: 'Full',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => BrandLinearIndicator(

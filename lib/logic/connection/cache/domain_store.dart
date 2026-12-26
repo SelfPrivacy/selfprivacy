@@ -24,7 +24,7 @@ class DomainStore<T extends Object> {
     required this._fetch,
     required this.refreshInterval,
     Duration? staleAfter,
-    DomainSupport support = DomainSupport.unknown,
+    DomainSupport support = .unknown,
     DateTime Function()? now,
     CacheTimerFactory? createTimer,
   }) : staleAfter = staleAfter ?? refreshInterval * 2,
@@ -140,9 +140,7 @@ class DomainStore<T extends Object> {
     _ensureOpen();
     _revision++;
     _expiryTimer?.cancel();
-    _emit(
-      _value.copyWith(freshness: Freshness.stale, needsReconciliation: true),
-    );
+    _emit(_value.copyWith(freshness: .stale, needsReconciliation: true));
   }
 
   /// Records deferred work without superseding an active read.
@@ -206,7 +204,7 @@ class DomainStore<T extends Object> {
     _emit(
       _value.copyWith(
         support: support,
-        freshness: Freshness.stale,
+        freshness: .stale,
         needsReconciliation: true,
         isRefreshing: support == DomainSupport.supported && _refresh != null,
         lastError: () => null,
@@ -220,14 +218,14 @@ class DomainStore<T extends Object> {
       _value.copyWith(
         data: data,
         updatedAt: _now(),
-        freshness: Freshness.fresh,
+        freshness: .fresh,
         needsReconciliation: false,
         lastError: () => null,
       ),
     );
     _expiryTimer = _createTimer(staleAfter, () {
       if (!_disposed) {
-        _emit(_value.copyWith(freshness: Freshness.stale));
+        _emit(_value.copyWith(freshness: .stale));
       }
     });
   }

@@ -10,12 +10,12 @@ Widget servicesPageCardFailed(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/failed'),
   id: 'ServicesPageCard/failed',
   variant: 'failed',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.failed,
+      status: .failed,
       system: false,
       noIcon: false,
       id: 'nextcloud',
@@ -28,12 +28,12 @@ Widget servicesPageCardReloading(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/reloading'),
   id: 'ServicesPageCard/reloading',
   variant: 'reloading',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.reloading,
+      status: .reloading,
       system: false,
       noIcon: false,
       id: 'nextcloud',
@@ -46,12 +46,12 @@ Widget servicesPageCardActivating(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/activating'),
   id: 'ServicesPageCard/activating',
   variant: 'activating',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.activating,
+      status: .activating,
       system: false,
       noIcon: false,
       id: 'nextcloud',
@@ -64,12 +64,12 @@ Widget servicesPageCardActive(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/active'),
   id: 'ServicesPageCard/active',
   variant: 'active',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.active,
+      status: .active,
       system: false,
       noIcon: false,
       id: 'nextcloud',
@@ -86,12 +86,12 @@ Widget servicesPageCardDeactivating(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/deactivating'),
   id: 'ServicesPageCard/deactivating',
   variant: 'deactivating',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.deactivating,
+      status: .deactivating,
       system: false,
       noIcon: false,
       id: 'nextcloud',
@@ -104,12 +104,12 @@ Widget servicesPageCardInactive(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/inactive'),
   id: 'ServicesPageCard/inactive',
   variant: 'inactive',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.inactive,
+      status: .inactive,
       system: false,
       noIcon: false,
       id: 'nextcloud',
@@ -122,12 +122,12 @@ Widget servicesPageCardOff(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/off'),
   id: 'ServicesPageCard/off',
   variant: 'off',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.off,
+      status: .off,
       system: false,
       noIcon: false,
       id: 'nextcloud',
@@ -144,12 +144,12 @@ Widget servicesPageCardSystemService(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/System service'),
   id: 'ServicesPageCard/System service',
   variant: 'System service',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.active,
+      status: .active,
       system: true,
       noIcon: false,
       id: 'nextcloud',
@@ -162,12 +162,12 @@ Widget servicesPageCardNoIcon(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/No icon'),
   id: 'ServicesPageCard/No icon',
   variant: 'No icon',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.active,
+      status: .active,
       system: false,
       noIcon: true,
       id: 'nextcloud',
@@ -180,12 +180,12 @@ Widget servicesPageCardMail(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/Mail'),
   id: 'ServicesPageCard/Mail',
   variant: 'Mail',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.active,
+      status: .active,
       system: false,
       noIcon: false,
       id: 'simple-nixos-mailserver',
@@ -202,12 +202,12 @@ Widget servicesPageCardNotConfigured(BuildContext context) => CatalogCase(
   key: const ValueKey('ServicesPageCard/Not configured'),
   id: 'ServicesPageCard/Not configured',
   variant: 'Not configured',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 330,
   builder: (context, fixtures, controller, update) => ServicesPageCard(
     service: demoService(
-      status: ServiceStatus.active,
+      status: .active,
       system: false,
       noIcon: false,
       id: 'nextcloud',

@@ -17,7 +17,7 @@ Widget hostingTokenWithOneServer(BuildContext context) => _preview(
   ProviderTokenListItem(
     providerName: 'Hetzner Cloud',
     maskedTokenId: 'demo-id...',
-    status: TokenStatus.valid,
+    status: .valid,
     associatedServers: [demoServer().domain.domainName],
     onTap: () => catalogActions.record('Opened hosting token details'),
   ),
@@ -33,7 +33,7 @@ Widget hostingTokenCheckInProgress(BuildContext context) => _preview(
   const ProviderTokenListItem(
     providerName: 'Hetzner Cloud',
     maskedTokenId: 'demo-id...',
-    status: TokenStatus.loading,
+    status: .loading,
   ),
 );
 
@@ -47,7 +47,7 @@ Widget dnsTokenWithoutAccess(BuildContext context) => _preview(
   ProviderTokenListItem(
     providerName: 'Cloudflare',
     maskedTokenId: 'demo-id...',
-    status: TokenStatus.noAccess,
+    status: .noAccess,
     associatedServers: const ['cloud.example.org', 'mail.example.net'],
     onTap: () => catalogActions.record('Opened DNS token details'),
   ),
@@ -63,7 +63,7 @@ Widget invalidShortDnsToken(BuildContext context) => _preview(
   const ProviderTokenListItem(
     providerName: 'Cloudflare',
     maskedTokenId: '********...',
-    status: TokenStatus.invalid,
+    status: .invalid,
   ),
 );
 

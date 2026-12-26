@@ -13,7 +13,7 @@ Widget progressBarFirstStep(BuildContext context) => CatalogCase(
   key: const ValueKey('ProgressBar/First step'),
   id: 'ProgressBar/First step',
   variant: 'First step',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) =>
@@ -29,7 +29,7 @@ Widget progressBarMiddleStep(BuildContext context) => CatalogCase(
   key: const ValueKey('ProgressBar/Middle step'),
   id: 'ProgressBar/Middle step',
   variant: 'Middle step',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) =>
@@ -45,7 +45,7 @@ Widget progressBarLastStep(BuildContext context) => CatalogCase(
   key: const ValueKey('ProgressBar/Last step'),
   id: 'ProgressBar/Last step',
   variant: 'Last step',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) =>

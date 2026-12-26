@@ -36,7 +36,7 @@ class RadioSelectionCard extends StatelessWidget {
             : null,
         borderWidth: isSelected ? 3 : 1,
         child: InkResponse(
-          highlightShape: BoxShape.rectangle,
+          highlightShape: .rectangle,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -53,7 +53,7 @@ class RadioSelectionCard extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         title,

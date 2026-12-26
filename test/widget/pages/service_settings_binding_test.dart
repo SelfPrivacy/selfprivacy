@@ -47,7 +47,7 @@ void main() {
       final acceptedJob = aServiceMoveJob();
       when(api.upgrade).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(acceptedJob),
         ),
       );

@@ -52,12 +52,12 @@ class ConsoleLogItemWidget extends StatelessWidget {
             ),
             TextSpan(
               text: log.title,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontWeight: .bold),
             ),
           ],
         ),
       ),
-      subtitle: Text(log.content, overflow: TextOverflow.ellipsis, maxLines: 3),
+      subtitle: Text(log.content, overflow: .ellipsis, maxLines: 3),
       leading: Icon(log.resolveIcon()),
       iconColor: log.resolveColor(context),
       onTap: () => showDialog(

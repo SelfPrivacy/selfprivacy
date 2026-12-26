@@ -72,7 +72,7 @@ void main() {
       tester,
       MediaQuery(
         data: const MediaQueryData(
-          textScaler: TextScaler.linear(2),
+          textScaler: .linear(2),
           alwaysUse24HourFormat: true,
         ),
         child: RadioGroup<String>(

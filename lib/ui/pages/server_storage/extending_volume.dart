@@ -101,18 +101,18 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
         children: [
           const SizedBox(height: 16),
           Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: .center,
+            mainAxisSize: .max,
+            crossAxisAlignment: .center,
             children: [
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 130),
                 child: TextField(
                   readOnly: false,
-                  textAlign: TextAlign.start,
-                  textInputAction: TextInputAction.next,
+                  textAlign: .start,
+                  textInputAction: .next,
                   enabled: true,
-                  keyboardType: TextInputType.number,
+                  keyboardType: .number,
                   inputFormatters: [
                     FilteringTextInputFormatter(
                       RegExp(r'^[1-9][0-9]*$'),
@@ -146,8 +146,8 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
                 constraints: const BoxConstraints(maxWidth: 130),
                 child: TextField(
                   readOnly: true,
-                  textAlign: TextAlign.start,
-                  textInputAction: TextInputAction.next,
+                  textAlign: .start,
+                  textInputAction: .next,
                   enabled: true,
                   controller: _priceController,
                   decoration: InputDecoration(

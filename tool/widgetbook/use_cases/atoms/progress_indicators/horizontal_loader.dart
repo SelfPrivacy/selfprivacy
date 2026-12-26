@@ -13,7 +13,7 @@ Widget horizontalLoaderLoading(BuildContext context) => CatalogCase(
   key: const ValueKey('HorizontalLoader/Loading'),
   id: 'HorizontalLoader/Loading',
   variant: 'Loading',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => const HorizontalLoader(),

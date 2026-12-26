@@ -9,7 +9,7 @@ Widget notReadyCardDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('NotReadyCard/Default'),
   id: 'NotReadyCard/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => const NotReadyCard(),

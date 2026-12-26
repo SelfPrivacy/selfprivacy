@@ -13,7 +13,7 @@ Widget changeRotationQuotasModalFinite(BuildContext context) => CatalogCase(
   key: const ValueKey('ChangeRotationQuotasModal/Finite'),
   id: 'ChangeRotationQuotasModal/Finite',
   variant: 'Finite',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 750,
   builder: (context, fixtures, controller, update) =>
@@ -29,7 +29,7 @@ Widget changeRotationQuotasModalUnlimited(BuildContext context) => CatalogCase(
   key: const ValueKey('ChangeRotationQuotasModal/Unlimited'),
   id: 'ChangeRotationQuotasModal/Unlimited',
   variant: 'Unlimited',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 750,
   builder: (context, fixtures, controller, update) =>

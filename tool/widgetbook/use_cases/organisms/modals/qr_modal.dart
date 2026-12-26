@@ -9,7 +9,7 @@ Widget qrModalDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('QrModal/Default'),
   id: 'QrModal/Default',
   variant: 'Default',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 700,
   builder: (context, fixtures, controller, update) => QrModal(

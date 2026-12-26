@@ -118,7 +118,7 @@ void main() {
     final selected = aServerProviderCredential(uuid: 'selected');
     final unrelated = aServerProviderCredential(
       uuid: 'unrelated',
-      provider: ServerProviderType.digitalOcean,
+      provider: .digitalOcean,
     );
     await model.addServerProviderToken(selected);
     await model.addServerProviderToken(unrelated);
@@ -144,12 +144,12 @@ void main() {
   test('a Porkbun draft uses both halves of the saved DNS key', () async {
     final selected = aDnsProviderCredential(
       uuid: 'selected',
-      provider: DnsProviderType.porkbun,
+      provider: .porkbun,
       tokenId: 'selected-id',
     );
     final unrelated = aDnsProviderCredential(
       uuid: 'unrelated',
-      provider: DnsProviderType.porkbun,
+      provider: .porkbun,
       tokenId: 'unrelated-id',
     );
     await model.addDnsProviderToken(selected);

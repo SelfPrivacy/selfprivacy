@@ -209,7 +209,7 @@ void main() {
       final api = _Api();
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('replacement'),
         ),
       );
@@ -296,7 +296,7 @@ void main() {
       final api = _Api();
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('replacement'),
         ),
       );
@@ -341,7 +341,7 @@ void main() {
     final api = _Api();
     when(api.refreshDeviceApiToken).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('replacement'),
       ),
     );
@@ -374,7 +374,7 @@ void main() {
         final api = _Api();
         when(api.refreshDeviceApiToken).thenAnswer(
           (_) async => ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: const ServerMutationPayload.available('replacement'),
           ),
         );

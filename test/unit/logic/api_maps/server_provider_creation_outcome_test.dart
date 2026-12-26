@@ -103,40 +103,39 @@ void main() {
           status = 201;
         });
 
-        Dio clientFactory(BaseOptions options) =>
-            Dio(options)
-              ..interceptors.add(
-                InterceptorsWrapper(
-                  onRequest: (request, handler) {
-                    requests.add(request);
-                    if (status == null) {
-                      handler.reject(
-                        DioException(
-                          requestOptions: request,
-                          type: DioExceptionType.receiveTimeout,
-                        ),
-                      );
-                      return;
-                    }
-                    final reply = Response<dynamic>(
+        Dio clientFactory(BaseOptions options) => Dio(options)
+          ..interceptors.add(
+            InterceptorsWrapper(
+              onRequest: (request, handler) {
+                requests.add(request);
+                if (status == null) {
+                  handler.reject(
+                    DioException(
                       requestOptions: request,
-                      data: response,
-                      statusCode: status,
-                    );
-                    if (status! >= 400) {
-                      handler.reject(
-                        DioException(
-                          requestOptions: request,
-                          response: reply,
-                          type: DioExceptionType.badResponse,
-                        ),
-                      );
-                    } else {
-                      handler.resolve(reply);
-                    }
-                  },
-                ),
-              );
+                      type: .receiveTimeout,
+                    ),
+                  );
+                  return;
+                }
+                final reply = Response<dynamic>(
+                  requestOptions: request,
+                  data: response,
+                  statusCode: status,
+                );
+                if (status! >= 400) {
+                  handler.reject(
+                    DioException(
+                      requestOptions: request,
+                      response: reply,
+                      type: .badResponse,
+                    ),
+                  );
+                } else {
+                  handler.resolve(reply);
+                }
+              },
+            ),
+          );
 
         Future<ResourceCreationResult<Object>> create(
           WidgetTester tester,

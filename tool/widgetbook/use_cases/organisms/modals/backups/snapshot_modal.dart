@@ -5,8 +5,6 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 import '../../../../catalog_case.dart';
 import '../../../../fixtures.dart';
 
-import '../../../../preparation.dart';
-
 @UseCase(
   name: 'Default',
   type: SnapshotModal,
@@ -16,7 +14,7 @@ Widget snapshotModalDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Default'),
   id: 'SnapshotModal/Default',
   variant: 'Default',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 600,
   height: 1000,
   builder: (context, fixtures, controller, update) =>
@@ -28,7 +26,7 @@ Widget snapshotModalBusy(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Busy'),
   id: 'SnapshotModal/Busy',
   variant: 'Busy',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 600,
   height: 1000,
   builder: (context, fixtures, controller, update) =>
@@ -44,7 +42,7 @@ Widget snapshotModalMissingService(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Missing service'),
   id: 'SnapshotModal/Missing service',
   variant: 'Missing service',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 600,
   height: 1000,
   builder: (context, fixtures, controller, update) =>
@@ -60,8 +58,8 @@ Widget snapshotModalInplaceRestore(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Inplace restore'),
   id: 'SnapshotModal/Inplace restore',
   variant: 'Inplace restore',
-  prepare: PreviewAction.inplaceRestore,
-  host: PreviewHost.sheet,
+  prepare: .inplaceRestore,
+  host: .sheet,
   width: 600,
   height: 1000,
   builder: (context, fixtures, controller, update) =>

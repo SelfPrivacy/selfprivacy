@@ -49,7 +49,7 @@ class CreateBackupCheckboxItem extends StatelessWidget {
       onChanged: !busy ? onChanged : null,
       title: Text(service.displayName),
       subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: descriptionWidgets,
       ),
       isThreeLine: true,
@@ -59,7 +59,7 @@ class CreateBackupCheckboxItem extends StatelessWidget {
           service.svgIcon,
           height: 24,
           width: 24,
-          colorFilter: ColorFilter.mode(
+          colorFilter: .mode(
             busy
                 ? Theme.of(context).colorScheme.outlineVariant
                 : Theme.of(context).colorScheme.onSurface,

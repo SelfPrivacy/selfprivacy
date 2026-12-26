@@ -67,7 +67,7 @@ CatalogCase _example(String variant, double width) {
     key: ValueKey('BrandHeroScreen/$variant'),
     id: 'BrandHeroScreen/$variant',
     variant: variant == 'Jobs pending' ? 'Queued' : variant,
-    host: PreviewHost.screen,
+    host: .screen,
     width: width,
     height: 800,
     builder: (context, fixtures, controller, update) => LayoutRouterPreview(
@@ -98,7 +98,7 @@ CatalogCase _example(String variant, double width) {
                 ? TextField(
                     decoration: const InputDecoration(
                       hintText: 'City, time zone or GMT offset',
-                      border: InputBorder.none,
+                      border: .none,
                     ),
                     onChanged: (value) =>
                         update(() => filter = value.toLowerCase()),

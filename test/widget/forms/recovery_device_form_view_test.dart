@@ -21,7 +21,7 @@ void main() {
   group('RecoveryDeviceFormView', () {
     testWidgets('shows the required error after submission', (tester) async {
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.oldToken,
+        tokenType: .oldToken,
         onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
@@ -39,7 +39,7 @@ void main() {
 
     testWidgets('shows the method-specific mnemonic error', (tester) async {
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.newDeviceKey,
+        tokenType: .newDeviceKey,
         onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
@@ -60,7 +60,7 @@ void main() {
 
     testWidgets('shows the recovery-key mnemonic error', (tester) async {
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.recoveryKey,
+        tokenType: .recoveryKey,
         onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
@@ -85,7 +85,7 @@ void main() {
       final submitted = <String>[];
       final completer = Completer<void>();
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.newDeviceKey,
+        tokenType: .newDeviceKey,
         onSubmit: (token) {
           submitted.add(token);
           return completer.future;

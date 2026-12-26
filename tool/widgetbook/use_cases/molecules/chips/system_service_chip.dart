@@ -4,14 +4,12 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
 import '../../../catalog_case.dart';
 
-import '../../../preparation.dart';
-
 @UseCase(name: 'Default', type: SystemServiceChip, path: '[Molecules]/chips')
 Widget systemServiceChipDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('SystemServiceChip/Default'),
   id: 'SystemServiceChip/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
   builder: (context, fixtures, controller, update) =>
@@ -23,7 +21,7 @@ Widget systemServiceChipDense(BuildContext context) => CatalogCase(
   key: const ValueKey('SystemServiceChip/Dense'),
   id: 'SystemServiceChip/Dense',
   variant: 'Dense',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
   builder: (context, fixtures, controller, update) =>
@@ -39,8 +37,8 @@ Widget systemServiceChipExplanation(BuildContext context) => CatalogCase(
   key: const ValueKey('SystemServiceChip/Explanation'),
   id: 'SystemServiceChip/Explanation',
   variant: 'Explanation',
-  prepare: PreviewAction.chipDialog,
-  host: PreviewHost.content,
+  prepare: .chipDialog,
+  host: .content,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) =>

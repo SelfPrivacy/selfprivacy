@@ -8,7 +8,7 @@ class _ThemePicker extends StatelessWidget {
     final appController = InheritedAppController.of(context);
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         SwitchListTile.adaptive(
           title: Text(

@@ -88,7 +88,7 @@ class NetworkChart extends GenericLineChart {
     '${timeShown ? '' : DateFormat('HH:mm dd.MM.yyyy').format(date)} ${spot.barIndex == 0 ? context.tr('resource_chart.in') : context.tr('resource_chart.out')} ${DiskSize(byte: value.toInt())}',
     TextStyle(
       color: Theme.of(context).colorScheme.onSurface,
-      fontWeight: FontWeight.bold,
+      fontWeight: .bold,
     ),
   );
 

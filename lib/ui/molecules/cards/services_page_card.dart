@@ -45,16 +45,16 @@ class ServicesPageCard extends StatelessWidget {
     }
 
     return Card(
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: .antiAlias,
       child: InkResponse(
-        highlightShape: BoxShape.rectangle,
+        highlightShape: .rectangle,
         onTap: isReady
             ? () => context.pushRoute(ServiceRoute(serviceId: service.id))
             : null,
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Row(
                 children: [
@@ -67,7 +67,7 @@ class ServicesPageCard extends StatelessWidget {
                               service.svgIcon,
                               width: 32,
                               height: 32,
-                              colorFilter: const ColorFilter.mode(
+                              colorFilter: const .mode(
                                 Colors.white,
                                 BlendMode.srcIn,
                               ),
@@ -84,7 +84,7 @@ class ServicesPageCard extends StatelessWidget {
                 ],
               ),
               Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   const SizedBox(height: 8),
                   if (service.url != '' &&
@@ -150,7 +150,7 @@ class _ServiceLink extends StatelessWidget {
       url,
       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
         color: Theme.of(context).colorScheme.primary,
-        decoration: TextDecoration.underline,
+        decoration: .underline,
       ),
     ),
   );

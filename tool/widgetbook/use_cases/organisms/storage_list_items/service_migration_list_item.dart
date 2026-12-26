@@ -16,7 +16,7 @@ Widget serviceMigrationListItemSystemDisk(BuildContext context) {
     key: const ValueKey('ServiceMigrationListItem/System disk'),
     id: 'ServiceMigrationListItem/System disk',
     variant: 'System disk',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 340,
     builder: (context, fixtures, controller, update) =>
@@ -40,7 +40,7 @@ Widget serviceMigrationListItemDataDisk(BuildContext context) {
     key: const ValueKey('ServiceMigrationListItem/Data disk'),
     id: 'ServiceMigrationListItem/Data disk',
     variant: 'Data disk',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 340,
     builder: (context, fixtures, controller, update) =>

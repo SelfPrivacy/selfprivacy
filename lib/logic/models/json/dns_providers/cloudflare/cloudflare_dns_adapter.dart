@@ -62,7 +62,5 @@ DnsRecord _toDnsRecord(
   );
 }
 
-ServerDomain _toServerDomain(CloudflareZone cloudflareZone) => ServerDomain(
-  domainName: cloudflareZone.name,
-  provider: DnsProviderType.cloudflare,
-);
+ServerDomain _toServerDomain(CloudflareZone cloudflareZone) =>
+    ServerDomain(domainName: cloudflareZone.name, provider: .cloudflare);

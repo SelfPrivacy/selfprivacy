@@ -23,7 +23,7 @@ class ListTileOnSurfaceVariant extends StatelessWidget {
       return null;
     }
     if (disableSubtitleOverflow) {
-      return Text(subtitle!, maxLines: 1, overflow: TextOverflow.ellipsis);
+      return Text(subtitle!, maxLines: 1, overflow: .ellipsis);
     }
     return Text(subtitle!);
   }

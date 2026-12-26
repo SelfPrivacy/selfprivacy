@@ -10,7 +10,7 @@ Widget keyDisplaySelectable(BuildContext context) => CatalogCase(
   key: const ValueKey('KeyDisplay/Selectable'),
   id: 'KeyDisplay/Selectable',
   variant: 'Selectable',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 450,
   builder: (context, fixtures, controller, update) => KeyDisplay(
@@ -25,7 +25,7 @@ Widget keyDisplayReadOnly(BuildContext context) => CatalogCase(
   key: const ValueKey('KeyDisplay/Read only'),
   id: 'KeyDisplay/Read only',
   variant: 'Read only',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 450,
   builder: (context, fixtures, controller, update) => KeyDisplay(

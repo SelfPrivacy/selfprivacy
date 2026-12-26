@@ -75,7 +75,7 @@ void main() {
     ) async {
       await pumpForTest(tester, const SizedBox.shrink());
       final result = ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: payload,
         message: 'ignored',
       );

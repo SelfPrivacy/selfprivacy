@@ -119,7 +119,7 @@ void main() {
   }
 
   testWidgets('shows an empty state for a root-only user list', (tester) async {
-    final rootUser = User.fake(login: 'root', type: UserType.root);
+    final rootUser = User.fake(login: 'root', type: .root);
     when(() => usersBloc.state).thenReturn(UsersLoaded(users: [rootUser]));
     final router = _TestRouter(GlobalKey<NavigatorState>());
 

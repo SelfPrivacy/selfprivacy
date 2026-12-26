@@ -25,8 +25,8 @@ mixin BackupsApi on GraphQLApiMap {
     final client = await getClient();
     final response = await client.mutate$ForceSnapshotsReload(
       Options$Mutation$ForceSnapshotsReload(
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -40,8 +40,8 @@ mixin BackupsApi on GraphQLApiMap {
     final response = await client.mutate$StartBackup(
       Options$Mutation$StartBackup(
         variables: Variables$Mutation$StartBackup(serviceId: serviceId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -60,8 +60,8 @@ mixin BackupsApi on GraphQLApiMap {
       Options$Mutation$SetAutobackupPeriod(
         variables: Variables$Mutation$SetAutobackupPeriod(period: period),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -89,8 +89,8 @@ mixin BackupsApi on GraphQLApiMap {
           ),
         ),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -107,8 +107,8 @@ mixin BackupsApi on GraphQLApiMap {
     final response = await client.mutate$RemoveRepository(
       Options$Mutation$RemoveRepository(
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -136,8 +136,8 @@ mixin BackupsApi on GraphQLApiMap {
           ),
         ),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -160,8 +160,8 @@ mixin BackupsApi on GraphQLApiMap {
           snapshotId: snapshotId,
           strategy: strategy.toGraphQL,
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -177,8 +177,8 @@ mixin BackupsApi on GraphQLApiMap {
     final response = await client.mutate$ForgetSnapshot(
       Options$Mutation$ForgetSnapshot(
         variables: Variables$Mutation$ForgetSnapshot(snapshotId: snapshotId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(

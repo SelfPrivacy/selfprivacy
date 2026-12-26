@@ -16,7 +16,7 @@ Widget snapshotCreationReasonTileManual(BuildContext context) {
     key: const ValueKey('SnapshotCreationReasonTile/Manual'),
     id: 'SnapshotCreationReasonTile/Manual',
     variant: 'Manual',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 170,
     builder: (context, fixtures, controller, update) =>
@@ -38,7 +38,7 @@ Widget snapshotCreationReasonTileAutomatic(BuildContext context) {
     key: const ValueKey('SnapshotCreationReasonTile/Automatic'),
     id: 'SnapshotCreationReasonTile/Automatic',
     variant: 'Automatic',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 170,
     builder: (context, fixtures, controller, update) =>

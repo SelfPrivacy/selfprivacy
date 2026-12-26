@@ -9,7 +9,7 @@ Widget sectionHeadlineTitle(BuildContext context) => CatalogCase(
   key: const ValueKey('SectionHeadline/Title'),
   id: 'SectionHeadline/Title',
   variant: 'Title',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
   builder: (context, fixtures, controller, update) =>
@@ -21,7 +21,7 @@ Widget sectionHeadlineSubtitle(BuildContext context) => CatalogCase(
   key: const ValueKey('SectionHeadline/Subtitle'),
   id: 'SectionHeadline/Subtitle',
   variant: 'Subtitle',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
   builder: (context, fixtures, controller, update) => SectionHeadline(

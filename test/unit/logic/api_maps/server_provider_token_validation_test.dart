@@ -15,7 +15,6 @@ import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart
 import 'package:selfprivacy/logic/forms/checks/dns_provider_credential_check.dart';
 import 'package:selfprivacy/logic/forms/checks/server_provider_credential_check.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
-import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 
 import '../../../helpers/fixtures/credential_fixtures.dart';
 
@@ -40,7 +39,7 @@ class _StubHttpClientAdapter implements HttpClientAdapter {
     if (error != null) {
       throw DioException(
         requestOptions: options,
-        type: DioExceptionType.connectionError,
+        type: .connectionError,
         error: error,
       );
     }
@@ -263,7 +262,7 @@ void main() {
       );
       expect(
         await checkDnsProviderCredential(
-          aDnsProviderCredential(provider: DnsProviderType.digitalOcean),
+          aDnsProviderCredential(provider: .digitalOcean),
           clientFactory: createClient,
         ),
         expected,

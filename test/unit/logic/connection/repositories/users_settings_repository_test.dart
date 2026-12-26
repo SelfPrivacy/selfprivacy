@@ -46,7 +46,7 @@ void main() {
         () => api.createUser(user.login, user.displayName, user.directmemberof),
       ).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(user),
         ),
       );
@@ -70,7 +70,7 @@ void main() {
       () => api.createUser(user.login, user.displayName, user.directmemberof),
     ).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(user),
       ),
     );
@@ -78,7 +78,7 @@ void main() {
     final uuid = user.emailPasswordMetadata!.first.uuid;
     when(() => api.deleteEmailPassword(user.login, uuid)).thenAnswer(
       (_) async => ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -115,7 +115,7 @@ void main() {
     connection.users.store.push([user]);
     when(() => api.deleteUser(user.login)).thenAnswer(
       (_) async => ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -131,7 +131,7 @@ void main() {
       final call = add ? api.addSshKey : api.removeSshKey;
       when(() => call(user.login, 'submitted-key')).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(returned),
         ),
       );
@@ -151,7 +151,7 @@ void main() {
       () => api.updateUser(user.login, user.displayName, user.directmemberof),
     ).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.missing(),
       ),
     );
@@ -166,7 +166,7 @@ void main() {
     final before = connection.users.value;
     when(() => api.generatePasswordResetLink(user.login)).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available(
           'https://example.org/reset/secret',
         ),
@@ -189,13 +189,13 @@ void main() {
     final before = connection.settings.value;
     when(() => api.setSshSettings(any())).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(SshSettings(enable: false)),
       ),
     );
     when(() => api.setAutoUpgradeSettings(any())).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(
           AutoUpgradeSettings(enable: false, allowReboot: false),
         ),
@@ -218,7 +218,7 @@ void main() {
   test('pre-load timezone does not invent complete settings', () async {
     when(() => api.setTimezone('UTC')).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('UTC'),
       ),
     );
@@ -236,7 +236,7 @@ void main() {
         (await connection.users.createUser(user)).outcome,
         ServerMutationOutcome.rejected,
       );
-      final root = user.copyWith(login: 'root', type: UserType.root);
+      final root = user.copyWith(login: 'root', type: .root);
       expect(
         (await connection.users.deleteUser(root)).outcome,
         ServerMutationOutcome.rejected,
@@ -262,7 +262,7 @@ void main() {
       final before = connection.settings.value;
       when(() => api.setTimezone('Etc/UTC')).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('UTC'),
         ),
       );
@@ -291,7 +291,7 @@ void main() {
       () => api.updateUser(user.login, user.displayName, user.directmemberof),
     ).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(updated),
       ),
     );
@@ -310,7 +310,7 @@ void main() {
         () => api.createUser(user.login, user.displayName, user.directmemberof),
       ).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(user),
         ),
       );
@@ -327,7 +327,7 @@ void main() {
     final uuid = user.emailPasswordMetadata!.first.uuid;
     when(() => api.deleteEmailPassword(user.login, uuid)).thenAnswer(
       (_) async => ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -392,7 +392,7 @@ void main() {
     );
     response.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(user),
       ),
     );
@@ -409,7 +409,7 @@ void main() {
     connection.dispose();
     response.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(user),
       ),
     );

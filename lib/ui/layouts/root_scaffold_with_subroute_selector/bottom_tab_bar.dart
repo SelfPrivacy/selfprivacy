@@ -19,7 +19,7 @@ class _BottomTabBar extends SubrouteSelector {
       duration: const Duration(milliseconds: 500),
       height: hidden ? 0 : 80 + bottomPadding,
       curve: Curves.easeInOutCubicEmphasized,
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: .antiAlias,
       decoration: BoxDecoration(
         color: Theme.of(context).scaffoldBackgroundColor,
       ),
@@ -37,7 +37,7 @@ class _BottomTabBar extends SubrouteSelector {
             )
           : NavigationBar(
               selectedIndex: activeIndex,
-              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+              labelBehavior: .alwaysShow,
               onDestinationSelected: openSubpage(context),
               destinations: [
                 for (final destination in subroutes)

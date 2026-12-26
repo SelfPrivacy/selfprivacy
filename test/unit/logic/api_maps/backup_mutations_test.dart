@@ -4,7 +4,6 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
-import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/initialize_repository_input.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 
@@ -27,7 +26,7 @@ void main() {
     'RemoveRepository': (api) => api.removeRepository(),
     'InitializeRepository': (api) => api.initializeRepository(
       InitializeRepositoryInput(
-        provider: BackupsProviderType.backblaze,
+        provider: .backblaze,
         locationId: 'bucket-id',
         locationName: 'Backups',
         login: 'fixture-login',

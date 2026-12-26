@@ -367,7 +367,7 @@ BackupsBloc createBackupsBloc(
           : createProvider?.call(credential) ??
                 BackupsProviderFactory.createBackupsProviderInterface(
                   BackupsProviderSettings(
-                    provider: BackupsProviderType.backblaze,
+                    provider: .backblaze,
                     tokenId: credential.keyId,
                     token: credential.applicationKey,
                     isAuthorized: true,

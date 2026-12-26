@@ -31,14 +31,14 @@ void main() {
     isMovable: false,
     canBeBackedUp: false,
     backupDescription: '',
-    status: ServiceStatus.active,
+    status: .active,
     storageUsage: const ServiceStorageUsage(
       used: DiskSize(byte: 100),
       volume: 'root',
     ),
     svgIcon: '<svg viewBox="0 0 1 1"></svg>',
     license: const [],
-    supportLevel: SupportLevel.normal,
+    supportLevel: .normal,
     dnsRecords: const [],
     configuration: const [],
   );

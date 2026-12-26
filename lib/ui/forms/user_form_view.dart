@@ -36,7 +36,7 @@ class UserFormView extends StatelessWidget {
               labelText: context.tr('users.login'),
               suffixText: '@$domainName',
               border: const legacy.OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(8)),
+                borderRadius: .all(Radius.circular(8)),
               ),
             ),
             validationMessages: _validationMessages(context),
@@ -49,7 +49,7 @@ class UserFormView extends StatelessWidget {
             decoration: legacy.InputDecoration(
               labelText: context.tr('users.display_name'),
               border: const legacy.OutlineInputBorder(
-                borderRadius: BorderRadius.all(Radius.circular(8)),
+                borderRadius: .all(Radius.circular(8)),
               ),
             ),
             validationMessages: _validationMessages(context),

@@ -9,7 +9,7 @@ Widget infoBoxInformation(BuildContext context) => CatalogCase(
   key: const ValueKey('InfoBox/Information'),
   id: 'InfoBox/Information',
   variant: 'Information',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => InfoBox(
@@ -23,7 +23,7 @@ Widget infoBoxWarning(BuildContext context) => CatalogCase(
   key: const ValueKey('InfoBox/Warning'),
   id: 'InfoBox/Warning',
   variant: 'Warning',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => InfoBox(
@@ -37,7 +37,7 @@ Widget infoBoxLongText(BuildContext context) => CatalogCase(
   key: const ValueKey('InfoBox/Long text'),
   id: 'InfoBox/Long text',
   variant: 'Long text',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => InfoBox(

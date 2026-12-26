@@ -24,7 +24,7 @@ class OutlinedCard extends StatelessWidget {
         width: borderWidth ?? 1.0,
       ),
     ),
-    clipBehavior: Clip.antiAlias,
+    clipBehavior: .antiAlias,
     child: child,
   );
 }

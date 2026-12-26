@@ -23,7 +23,7 @@ GraphQLTransport createGraphQLTransport({
   GraphQLAuthFailureHandler? onAuthFailure,
   void Function(GraphQLTransportEvent)? onEvent,
   void Function()? beforeRequest,
-  TlsPolicy tlsPolicy = TlsPolicy.strict,
+  TlsPolicy tlsPolicy = .strict,
 }) => GraphQLTransport(
   domainProvider: domainProvider,
   tokenProvider: tokenProvider,

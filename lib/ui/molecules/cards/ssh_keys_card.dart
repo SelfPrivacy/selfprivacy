@@ -23,7 +23,7 @@ class SshKeysCard extends StatelessWidget {
 
     return FilledCard(
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Padding(
             padding: const EdgeInsets.all(16),
@@ -124,14 +124,14 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AlertDialog(
     title: Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: .center,
       children: [
         const Icon(Icons.link_off_outlined),
         const SizedBox(height: 16),
         Text(
           context.tr('ssh.delete'),
           style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
       ],
     ),

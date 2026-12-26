@@ -10,7 +10,7 @@ Widget serverBandwidthChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerBandwidthChart/Data'),
   id: 'ServerBandwidthChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>
@@ -26,7 +26,7 @@ Widget serverBandwidthChartNoData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerBandwidthChart/No data'),
   id: 'ServerBandwidthChart/No data',
   variant: 'No data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>

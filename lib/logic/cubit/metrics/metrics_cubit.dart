@@ -29,7 +29,7 @@ class MetricsCubit extends Cubit<MetricsState> {
   int _accessRevision = 0;
   Object? _inFlight;
   Timer? timer;
-  Period _requestedPeriod = Period.day;
+  Period _requestedPeriod = .day;
   bool get _canRead => !isClosed && (_access ?? false);
 
   @override

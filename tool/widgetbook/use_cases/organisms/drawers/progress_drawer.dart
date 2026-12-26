@@ -9,7 +9,7 @@ Widget progressDrawerFirstStep(BuildContext context) => CatalogCase(
   key: const ValueKey('ProgressDrawer/First step'),
   id: 'ProgressDrawer/First step',
   variant: 'First step',
-  host: PreviewHost.drawer,
+  host: .drawer,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => const ProgressDrawer(
@@ -26,7 +26,7 @@ Widget progressDrawerMiddleStep(BuildContext context) => CatalogCase(
   key: const ValueKey('ProgressDrawer/Middle step'),
   id: 'ProgressDrawer/Middle step',
   variant: 'Middle step',
-  host: PreviewHost.drawer,
+  host: .drawer,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => const ProgressDrawer(
@@ -43,7 +43,7 @@ Widget progressDrawerComplete(BuildContext context) => CatalogCase(
   key: const ValueKey('ProgressDrawer/Complete'),
   id: 'ProgressDrawer/Complete',
   variant: 'Complete',
-  host: PreviewHost.drawer,
+  host: .drawer,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => const ProgressDrawer(

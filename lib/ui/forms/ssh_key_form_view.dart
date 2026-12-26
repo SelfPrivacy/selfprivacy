@@ -15,8 +15,8 @@ class SshKeyFormView extends StatelessWidget {
   Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: sshKeyForm.form,
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
         ReactiveTextField<String>(
           formControlName: 'key',

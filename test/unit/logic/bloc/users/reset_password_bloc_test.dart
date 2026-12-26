@@ -83,7 +83,7 @@ void main() {
     await bloc.stream.firstWhere((state) => !state.isLoading);
     blocker.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(user),
       ),
     );
@@ -107,7 +107,7 @@ void main() {
     await cancelled;
     pending.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available(
           'https://auth.example.org/ui/reset?token=late-secret',
         ),

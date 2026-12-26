@@ -17,7 +17,7 @@ class PermissionsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FilledCard(
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Padding(
           padding: const EdgeInsets.all(16),
@@ -30,10 +30,10 @@ class PermissionsCard extends StatelessWidget {
         ),
         const Divider(height: 0),
         InkResponse(
-          highlightShape: BoxShape.rectangle,
+          highlightShape: .rectangle,
           onTap: () => context.pushRoute(NewUserRoute(user: user)),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               ...user.directmemberof?.map(
                     (String group) => ExplicitPermissionTile(group: group),
@@ -102,7 +102,7 @@ class ExplicitPermissionTile extends StatelessWidget {
                 service.svgIcon,
                 width: 24,
                 height: 24,
-                colorFilter: ColorFilter.mode(
+                colorFilter: .mode(
                   Theme.of(context).colorScheme.onSurfaceVariant,
                   BlendMode.srcIn,
                 ),

@@ -49,7 +49,7 @@ class User extends Equatable {
 
   User.fake({
     String login = 'fake_username',
-    UserType type = UserType.normal,
+    UserType type = .normal,
     String? password = 'fake',
     List<String> sshKeys = const [],
     bool isFoundOnServer = true,

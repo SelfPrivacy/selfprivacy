@@ -10,7 +10,7 @@ Widget serverJobCardCreated(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerJobCard/created'),
   id: 'ServerJobCard/created',
   variant: 'created',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) =>
@@ -22,7 +22,7 @@ Widget serverJobCardRunning(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerJobCard/running'),
   id: 'ServerJobCard/running',
   variant: 'running',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) =>
@@ -34,14 +34,14 @@ Widget serverJobCardRebuilding(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerJobCard/rebuilding'),
   id: 'ServerJobCard/rebuilding',
   variant: 'rebuilding',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) => ServerJobCard(
     serverJob: ServerJob(
       name: 'Upgrade system',
       description: 'Upgrading the system to the latest version.',
-      status: JobStatusEnum.running,
+      status: .running,
       uid: 'catalog-upgrade',
       typeId: 'system.nixos.upgrade',
       updatedAt: referenceTime,
@@ -57,7 +57,7 @@ Widget serverJobCardFinished(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerJobCard/finished'),
   id: 'ServerJobCard/finished',
   variant: 'finished',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) => ServerJobCard(
@@ -71,7 +71,7 @@ Widget serverJobCardError(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerJobCard/error'),
   id: 'ServerJobCard/error',
   variant: 'error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) => ServerJobCard(

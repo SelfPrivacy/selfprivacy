@@ -188,7 +188,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
     final unrecognizedGroups = groupsState.unrecognizedGroups;
     final isGroupsEmpty = groupsState.isEmpty;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         SectionTitle(title: context.tr('users.group')),
         const Gap(8),
@@ -230,7 +230,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
         const Gap(16),
         FilledCard(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               ListTileOnSurfaceVariant(
                 title: context.tr('users.explicit_permissions_title'),
@@ -272,7 +272,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                               service.svgIcon,
                               width: 24,
                               height: 24,
-                              colorFilter: ColorFilter.mode(
+                              colorFilter: .mode(
                                 Theme.of(context).colorScheme.onSurfaceVariant,
                                 BlendMode.srcIn,
                               ),

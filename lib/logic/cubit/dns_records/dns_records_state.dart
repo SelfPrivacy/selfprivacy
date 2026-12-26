@@ -4,7 +4,7 @@ enum DnsRecordsStatus { uninitialized, refreshing, good, error }
 
 class DnsRecordsState extends Equatable {
   DnsRecordsState({
-    this.dnsState = DnsRecordsStatus.uninitialized,
+    this.dnsState = .uninitialized,
     List<DesiredDnsRecord> dnsRecords = const [],
   }) : dnsRecords = List.unmodifiable(dnsRecords);
 

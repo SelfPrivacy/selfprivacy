@@ -121,7 +121,7 @@ void main() {
     await bloc.close();
     pending.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('late-secret'),
       ),
     );

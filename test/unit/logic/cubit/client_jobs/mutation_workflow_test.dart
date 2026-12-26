@@ -57,7 +57,7 @@ void main() {
     when(api.getDnsRecords).thenAnswer((_) async => []);
     when(() => api.setTimezone(any())).thenAnswer(
       (call) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(
           call.positionalArguments.single as String,
         ),
@@ -157,7 +157,7 @@ void main() {
   test('maintenance can be submitted after a rejected operation', () async {
     when(api.upgrade).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.rejected,
+        outcome: .rejected,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -205,7 +205,7 @@ void main() {
           });
       when(api.apply).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(aServiceMoveJob()),
         ),
       );
@@ -218,7 +218,7 @@ void main() {
       ]);
       receipt.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -334,7 +334,7 @@ void main() {
       final job = aServiceMoveJob();
       when(api.apply).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(job),
         ),
       );
@@ -344,7 +344,7 @@ void main() {
       await cubit.close();
       receipt.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('Europe/Helsinki'),
         ),
       );
@@ -362,7 +362,7 @@ void main() {
   test('recreating the UI cannot start another configuration batch while a job runs', () async {
     when(api.apply).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(aServiceMoveJob()),
       ),
     );
@@ -399,7 +399,7 @@ void main() {
           .thenAnswer((_) => response.future);
       when(api.apply).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(aServiceMoveJob()),
         ),
       );
@@ -442,7 +442,7 @@ void main() {
       expect(cubit.state.draft.map((job) => job.id), ['change_settings_gitea']);
       response.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -462,19 +462,19 @@ void main() {
     await pumpForTest(tester, const SizedBox.shrink());
     when(() => api.setServiceConfiguration('gitea', any())).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
     when(() => api.setTimezone('Europe/Helsinki')).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.indeterminate,
+        outcome: .indeterminate,
         payload: const ServerMutationPayload.missing(),
       ),
     );
     when(api.apply).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(aServiceMoveJob()),
       ),
     );
@@ -525,13 +525,13 @@ void main() {
     when(() => api.switchService(serviceId: 'gitea', needTurnOn: false))
         .thenAnswer(
           (_) async => ServerMutationResult<void>(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: const ServerMutationPayload.notExpected(),
           ),
         );
     when(api.apply).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(aServiceMoveJob()),
       ),
     );
@@ -556,7 +556,7 @@ void main() {
     await pumpForTest(tester, const SizedBox.shrink());
     when(api.reboot).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -606,7 +606,7 @@ void main() {
     final job = aServiceMoveJob();
     when(api.upgrade).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(job),
       ),
     );
@@ -637,7 +637,7 @@ void main() {
     when(() => api.setTimezone('Europe/Helsinki')).thenAnswer((_) async {
       hub.clear();
       return ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('Europe/Helsinki'),
       );
     });

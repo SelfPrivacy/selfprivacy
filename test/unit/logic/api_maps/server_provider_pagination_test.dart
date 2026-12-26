@@ -33,7 +33,7 @@ class _PaginationClientFactory {
             handler.reject(
               DioException(
                 requestOptions: request,
-                type: DioExceptionType.connectionError,
+                type: .connectionError,
                 error: 'second page failed',
               ),
             );

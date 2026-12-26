@@ -76,9 +76,9 @@ class _BasicStringConfigItemState extends State<BasicStringConfigItem> {
                     _controller.text = widget.configItem.value;
                   },
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisSize: .min,
+                    mainAxisAlignment: .end,
+                    crossAxisAlignment: .center,
                     children: [
                       Text(
                         context.tr('service_page.modified'),

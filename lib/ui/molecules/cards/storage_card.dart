@@ -55,24 +55,24 @@ class StorageCard extends StatelessWidget {
       enabled: diskStatus.diskVolumes.isEmpty,
       enableSwitchAnimation: true,
       child: Card(
-        clipBehavior: Clip.antiAlias,
+        clipBehavior: .antiAlias,
         child: InkResponse(
-          highlightShape: BoxShape.rectangle,
+          highlightShape: .rectangle,
           onTap: () => diskStatus.diskVolumes.isEmpty
               ? null
               : context.pushRoute(const ServerStorageRoute()),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: .spaceBetween,
+                  crossAxisAlignment: .start,
                   children: [
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: .start,
                         children: [
                           Skeleton.shade(
                             child: Text(

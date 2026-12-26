@@ -168,7 +168,7 @@ class ServiceMemoryConsumptionTile extends StatelessWidget {
               service!.svgIcon,
               width: 22,
               height: 24,
-              colorFilter: ColorFilter.mode(
+              colorFilter: .mode(
                 Theme.of(context).colorScheme.onSurface,
                 BlendMode.srcIn,
               ),

@@ -43,7 +43,7 @@ void main() {
       () async {
         var validationCalls = 0;
         final form = DnsProviderForm(
-          providerType: DnsProviderType.porkbun,
+          providerType: .porkbun,
           validateCredential: (_) async {
             validationCalls++;
             return const CredentialValidationValid();
@@ -70,7 +70,7 @@ void main() {
       DnsProviderCredential? checked;
       DnsProviderCredential? submitted;
       final form = DnsProviderForm(
-        providerType: DnsProviderType.porkbun,
+        providerType: .porkbun,
         validateCredential: (credential) async {
           checked = credential;
           return const CredentialValidationValid();

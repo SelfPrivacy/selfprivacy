@@ -33,11 +33,11 @@ class ServerJobCard extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: .center,
+                mainAxisAlignment: .spaceBetween,
                 children: [
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: 16),
@@ -45,7 +45,7 @@ class ServerJobCard extends StatelessWidget {
                   ),
                   Expanded(
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      crossAxisAlignment: .start,
                       children: [
                         Text(
                           serverJob.name,

@@ -101,7 +101,7 @@ class BrandHeroScreen extends StatelessWidget {
                                         .colorScheme
                                         .onSurface,
                                   ),
-                              textAlign: TextAlign.center,
+                              textAlign: .center,
                             ),
                           ]),
                         ),
@@ -210,19 +210,19 @@ class _HeroSliverAppBarState extends State<HeroSliverAppBar> {
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         color: Theme.of(context).colorScheme.onSurface,
                       ),
-                      overflow: TextOverflow.fade,
-                      textAlign: TextAlign.center,
+                      overflow: .fade,
+                      textAlign: .center,
                     ),
                   ),
                 ),
               ),
               expandedTitleScale: 1.2,
               centerTitle: true,
-              collapseMode: CollapseMode.pin,
+              collapseMode: .pin,
               titlePadding: const EdgeInsets.only(bottom: 12, top: 16),
               background: SafeArea(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisAlignment: .start,
                   children: [
                     const SizedBox(height: 72),
                     if (widget.hasHeroIcon) widget.heroIconWidget,

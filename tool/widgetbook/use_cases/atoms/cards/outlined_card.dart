@@ -23,7 +23,7 @@ Widget outlinedCardDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('OutlinedCard/Default'),
   id: 'OutlinedCard/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const OutlinedCard(
@@ -38,7 +38,7 @@ Widget outlinedCardCustomBorder(BuildContext context) => CatalogCase(
   key: const ValueKey('OutlinedCard/Custom border'),
   id: 'OutlinedCard/Custom border',
   variant: 'Custom border',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => OutlinedCard(

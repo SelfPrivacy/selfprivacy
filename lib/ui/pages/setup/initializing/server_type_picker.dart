@@ -77,7 +77,7 @@ class SelectLocationPage extends StatelessWidget {
         }
         return ResponsiveLayoutWithInfobox(
           topChild: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Text(
                 context.tr('initializing.choose_location_type'),
@@ -91,7 +91,7 @@ class SelectLocationPage extends StatelessWidget {
             ],
           ),
           primaryColumn: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               ...(snapshot.data! as List<ServerProviderLocation>).map(
                 (location) => Column(
@@ -99,16 +99,16 @@ class SelectLocationPage extends StatelessWidget {
                     SizedBox(
                       width: double.infinity,
                       child: Card(
-                        clipBehavior: Clip.antiAlias,
+                        clipBehavior: .antiAlias,
                         child: InkResponse(
-                          highlightShape: BoxShape.rectangle,
+                          highlightShape: .rectangle,
                           onTap: () {
                             callback(location);
                           },
                           child: Padding(
                             padding: const EdgeInsets.all(16),
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                              crossAxisAlignment: .start,
                               children: [
                                 Text(
                                   '${location.flag} ${location.title}',
@@ -177,7 +177,7 @@ class SelectTypePage extends StatelessWidget {
           if ((snapshot.data![0] as List<ServerType>).isEmpty ||
               (snapshot.data![1] as AdditionalPricing?) == null) {
             return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   context.tr('initializing.locations_not_found'),
@@ -219,7 +219,7 @@ class SelectTypePage extends StatelessWidget {
           final publicIpPrice = prices.perPublicIpv4.value;
           return ResponsiveLayoutWithInfobox(
             topChild: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(
                   context.tr('initializing.choose_server_type'),
@@ -233,7 +233,7 @@ class SelectTypePage extends StatelessWidget {
               ],
             ),
             primaryColumn: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 ...(snapshot.data![0] as List<ServerType>).map(
                   (type) => Column(
@@ -241,7 +241,7 @@ class SelectTypePage extends StatelessWidget {
                       SizedBox(
                         width: double.infinity,
                         child: Card(
-                          clipBehavior: Clip.antiAlias,
+                          clipBehavior: .antiAlias,
                           child: InkWell(
                             onTap: () async {
                               await serverInstallationCubit.setServerType(type);
@@ -249,7 +249,7 @@ class SelectTypePage extends StatelessWidget {
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: .start,
                                 children: [
                                   Text(
                                     type.title,
@@ -359,8 +359,7 @@ class SelectTypePage extends StatelessWidget {
                                         ),
                                         const SizedBox(width: 8),
                                         Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          crossAxisAlignment: .start,
                                           children: [
                                             Row(
                                               children: [

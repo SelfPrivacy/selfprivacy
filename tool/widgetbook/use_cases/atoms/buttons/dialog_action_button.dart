@@ -9,7 +9,7 @@ Widget dialogActionButtonDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('DialogActionButton/Default'),
   id: 'DialogActionButton/Default',
   variant: 'Default',
-  host: PreviewHost.dialog,
+  host: .dialog,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) => AlertDialog(
@@ -29,7 +29,7 @@ Widget dialogActionButtonDestructive(BuildContext context) => CatalogCase(
   key: const ValueKey('DialogActionButton/Destructive'),
   id: 'DialogActionButton/Destructive',
   variant: 'Destructive',
-  host: PreviewHost.dialog,
+  host: .dialog,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) => AlertDialog(

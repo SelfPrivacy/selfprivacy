@@ -50,7 +50,7 @@ void main() {
 
   test('fresh settings do not reconcile a stale credential policy', () async {
     connection.cache.credentialPolicy.push(CredentialPolicy.any);
-    final policy = ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa);
+    final policy = ChangeCredentialPolicyJob(policy: .mfa);
     connection.credentialPolicy.stageChange(policy);
     connection.settings.stageChange(ChangeSshSettingsJob(enable: false));
     connection.cache.credentialPolicy
@@ -70,7 +70,7 @@ void main() {
     final ssh = ChangeSshSettingsJob(enable: false);
     connection.settings.stageChange(ssh);
     connection.credentialPolicy.stageChange(
-      ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa),
+      ChangeCredentialPolicyJob(policy: .mfa),
     );
     connection.cache.settings
       ..push(aSystemSettings(ssh: false))

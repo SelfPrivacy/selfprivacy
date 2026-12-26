@@ -15,8 +15,8 @@ mixin VolumeApi on GraphQLApiMap {
     final response = await client.mutate$MountVolume(
       Options$Mutation$MountVolume(
         variables: Variables$Mutation$MountVolume(name: volumeName),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
 
@@ -31,8 +31,8 @@ mixin VolumeApi on GraphQLApiMap {
     final response = await client.mutate$UnmountVolume(
       Options$Mutation$UnmountVolume(
         variables: Variables$Mutation$UnmountVolume(name: volumeName),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
 
@@ -47,8 +47,8 @@ mixin VolumeApi on GraphQLApiMap {
     final response = await client.mutate$ResizeVolume(
       Options$Mutation$ResizeVolume(
         variables: Variables$Mutation$ResizeVolume(name: volumeName),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
 
@@ -74,8 +74,8 @@ mixin VolumeApi on GraphQLApiMap {
             pleromaBlockDevice: serviceToDisk['pleroma'] ?? fallbackDrive,
           ),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
 

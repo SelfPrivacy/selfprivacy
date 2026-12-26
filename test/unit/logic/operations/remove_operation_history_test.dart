@@ -3,7 +3,6 @@ import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/config/connection_blocs.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
-import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 import 'package:selfprivacy/logic/operations/remove_operation_history.dart';
 
@@ -69,7 +68,7 @@ void main() {
         ..observeJob('b', succeeded: true);
       final jobs = {
         for (final uid in ['a', 'b'])
-          uid: aBackupJob(uid: uid, status: JobStatusEnum.finished),
+          uid: aBackupJob(uid: uid, status: .finished),
       };
       var reject = true;
       final removed = <String>[];
@@ -77,14 +76,14 @@ void main() {
         final uid = invocation.positionalArguments.single as String;
         if (uid == 'b' && reject) {
           return ServerMutationResult(
-            outcome: ServerMutationOutcome.rejected,
+            outcome: .rejected,
             payload: const ServerMutationPayload.notExpected(),
           );
         }
         jobs.remove(uid);
         removed.add(uid);
         return ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         );
       });
@@ -124,8 +123,7 @@ void main() {
           queue: queue,
           jobs: connection.jobs,
           id: handle.id,
-          readJob: (_) async =>
-              aBackupJob(uid: 'a', status: JobStatusEnum.running),
+          readJob: (_) async => aBackupJob(uid: 'a', status: .running),
         ),
         isFalse,
       );

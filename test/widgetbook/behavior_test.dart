@@ -84,14 +84,10 @@ void main() {
           builder: (context, fixtures, controller, update) => SizedBox(
             height: 240,
             child: kind == 'CPU'
-                ? CpuChart(
-                    data: [series],
-                    period: Period.hour,
-                    start: referenceTime,
-                  )
+                ? CpuChart(data: [series], period: .hour, start: referenceTime)
                 : MemoryChart(
                     data: [series],
-                    period: Period.hour,
+                    period: .hour,
                     start: referenceTime,
                     isSwap: kind == 'swap',
                   ),

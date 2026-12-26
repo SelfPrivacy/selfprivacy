@@ -259,7 +259,7 @@ void main() {
       );
       when(api.reboot).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.indeterminate,
+          outcome: .indeterminate,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );

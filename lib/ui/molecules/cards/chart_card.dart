@@ -26,13 +26,13 @@ class ChartCard extends StatelessWidget {
     child: Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           ExcludeSemantics(
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: .center,
+              mainAxisSize: .max,
+              mainAxisAlignment: .spaceBetween,
               children: [
                 Flexible(
                   child: Text(
@@ -43,12 +43,12 @@ class ChartCard extends StatelessWidget {
                   ),
                 ),
                 Flexible(
-                  fit: FlexFit.loose,
+                  fit: .loose,
                   child: Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    alignment: WrapAlignment.end,
-                    runAlignment: WrapAlignment.end,
+                    alignment: .end,
+                    runAlignment: .end,
                     children: legendItems,
                   ),
                 ),

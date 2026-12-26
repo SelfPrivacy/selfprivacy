@@ -23,10 +23,10 @@ void main() {
 
   Future<void> show(
     WidgetTester tester, {
-    CredentialPolicy? current = CredentialPolicy.any,
+    CredentialPolicy? current = .any,
     CredentialPolicy? pending,
     bool applying = false,
-    Freshness freshness = Freshness.fresh,
+    Freshness freshness = .fresh,
     Object? error,
     bool refreshing = false,
   }) => pumpForTest(
@@ -37,7 +37,7 @@ void main() {
         channels: const CachedValue(),
         policy: CachedValue(
           data: current,
-          support: DomainSupport.supported,
+          support: .supported,
           freshness: freshness,
           lastError: error,
           isRefreshing: refreshing,
@@ -87,16 +87,16 @@ void main() {
   ) async {
     await show(tester);
     expect(find.text('Attested passkey'), findsNothing);
-    await show(tester, current: CredentialPolicy.unknown);
+    await show(tester, current: .unknown);
     expect(find.text('Attested passkey'), findsNothing);
-    await show(tester, pending: CredentialPolicy.attestedPasskey);
+    await show(tester, pending: .attestedPasskey);
     expect(find.text('Attested passkey'), findsNothing);
   });
 
   testWidgets('the current attested policy stays visible while editing', (
     tester,
   ) async {
-    await show(tester, current: CredentialPolicy.attestedPasskey);
+    await show(tester, current: .attestedPasskey);
     expect(
       tester
           .widget<RadioSelectionCard>(
@@ -115,7 +115,7 @@ void main() {
       isNull,
     );
 
-    await show(tester, current: CredentialPolicy.any);
+    await show(tester, current: .any);
     expect(find.text('Attested passkey'), findsNothing);
     expect(
       tester
@@ -135,11 +135,7 @@ void main() {
   testWidgets('updating a job queues the current attested policy directly', (
     tester,
   ) async {
-    await show(
-      tester,
-      current: CredentialPolicy.attestedPasskey,
-      pending: CredentialPolicy.mfa,
-    );
+    await show(tester, current: .attestedPasskey, pending: .mfa);
     await tapChoiceOrAction(tester, 'Attested passkey');
     await tester.pump();
     await tapChoiceOrAction(tester, 'Update queued change');
@@ -151,7 +147,7 @@ void main() {
   testWidgets('removing a queued choice restores the confirmed selection', (
     tester,
   ) async {
-    await show(tester, pending: CredentialPolicy.mfa);
+    await show(tester, pending: .mfa);
     expect(find.text('Not applied'), findsOneWidget);
     expect(find.text('Update queued change'), findsOneWidget);
     await show(tester);
@@ -165,7 +161,7 @@ void main() {
   });
 
   testWidgets('unknown policy never selects a known default', (tester) async {
-    await show(tester, current: CredentialPolicy.unknown);
+    await show(tester, current: .unknown);
     expect(find.text('Policy not recognized by this app'), findsOneWidget);
     expect(
       tester
@@ -182,7 +178,7 @@ void main() {
   testWidgets('refresh cards are actionable and suppress concurrent retries', (
     tester,
   ) async {
-    await show(tester, freshness: Freshness.stale);
+    await show(tester, freshness: .stale);
     await tester.tap(find.text('Showing cached data'));
     expect(refreshes, 2);
     await show(tester, current: null, error: StateError('offline'));

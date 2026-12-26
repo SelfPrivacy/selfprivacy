@@ -292,7 +292,7 @@ void main() {
     expect(calls, isEmpty);
     response.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -320,7 +320,7 @@ void main() {
       expect(await scheduler.refresh(cache.users), RefreshResult.deferred);
       response.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -347,7 +347,7 @@ void main() {
     expect(calls, isEmpty);
     response.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.rejected,
+        outcome: .rejected,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -764,7 +764,7 @@ void main() {
       show(visible: false);
       response.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );

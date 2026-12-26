@@ -9,7 +9,7 @@ RestApiClientFactory vcrRestApiClientFactory({
   required Mode mode,
   required CensorPolicy censorPolicy,
   RestApiClientFactory? liveClientFactory,
-  ReplayStrategy replayStrategy = ReplayStrategy.latest,
+  ReplayStrategy replayStrategy = .latest,
   MatchRules? matchRules,
 }) {
   final vcr = VCR(

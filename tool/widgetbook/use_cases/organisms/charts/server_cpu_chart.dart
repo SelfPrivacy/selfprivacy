@@ -10,7 +10,7 @@ Widget serverCpuChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerCpuChart/Data'),
   id: 'ServerCpuChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>
@@ -22,7 +22,7 @@ Widget serverCpuChartNoData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerCpuChart/No data'),
   id: 'ServerCpuChart/No data',
   variant: 'No data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>

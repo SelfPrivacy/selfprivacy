@@ -30,7 +30,7 @@ class Reachability {
   final ReachabilityTimerFactory _createTimer;
   final double Function() _random;
   final _changes = StreamController<ReachabilityStatus>.broadcast();
-  ReachabilityStatus _current = ReachabilityStatus.checking;
+  ReachabilityStatus _current = .checking;
   ReachabilityStatus get current => _current;
 
   Stream<ReachabilityStatus> get stream => _changes.stream;

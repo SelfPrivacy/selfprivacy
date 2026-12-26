@@ -9,7 +9,7 @@ Widget filledCardDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('FilledCard/Default'),
   id: 'FilledCard/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const FilledCard(
@@ -28,7 +28,7 @@ Widget filledCardSecondary(BuildContext context) => CatalogCase(
   key: const ValueKey('FilledCard/Secondary'),
   id: 'FilledCard/Secondary',
   variant: 'Secondary',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const FilledCard(
@@ -47,7 +47,7 @@ Widget filledCardTertiary(BuildContext context) => CatalogCase(
   key: const ValueKey('FilledCard/Tertiary'),
   id: 'FilledCard/Tertiary',
   variant: 'Tertiary',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const FilledCard(
@@ -66,7 +66,7 @@ Widget filledCardError(BuildContext context) => CatalogCase(
   key: const ValueKey('FilledCard/Error'),
   id: 'FilledCard/Error',
   variant: 'Error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const FilledCard(

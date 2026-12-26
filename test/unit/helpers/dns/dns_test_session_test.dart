@@ -67,7 +67,7 @@ void main() {
       Object? failure;
       try {
         await withDnsTestSession(
-          providerType: DnsProviderType.cloudflare,
+          providerType: .cloudflare,
           environment: {
             'VCR_MODE': 'record',
             'CLOUDFLARE_API_TOKEN': 'credential-sentinel',
@@ -146,7 +146,7 @@ void main() {
         });
         try {
           await withDnsTestSession(
-            providerType: DnsProviderType.digitalOcean,
+            providerType: .digitalOcean,
             environment: {
               'VCR_MODE': 'bypass',
               'DIGITAL_OCEAN_API_TOKEN': 'token-secret-sentinel',
@@ -220,7 +220,7 @@ void main() {
     });
     try {
       await withDnsTestSession(
-        providerType: DnsProviderType.cloudflare,
+        providerType: .cloudflare,
         environment: {
           'VCR_MODE': 'bypass',
           'CLOUDFLARE_API_TOKEN': 'credential-sentinel',

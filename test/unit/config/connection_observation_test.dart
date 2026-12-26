@@ -91,7 +91,7 @@ void main() {
         Future<ServerMutationResult<T>> response<T>(T value) async {
           mutations++;
           return ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: ServerMutationPayload.available(value),
           );
         }
@@ -161,7 +161,7 @@ void main() {
               ? pending.future
               : Future.value(
                   ServerMutationResult(
-                    outcome: ServerMutationOutcome.confirmed,
+                    outcome: .confirmed,
                     payload: ServerMutationPayload.available(
                       aServiceMoveJob(uid: id),
                     ),
@@ -185,7 +185,7 @@ void main() {
         }
         pending.complete(
           ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: ServerMutationPayload.available(
               aServiceMoveJob(uid: 'gitea'),
             ),
@@ -275,7 +275,7 @@ void main() {
       hub.active!.cache.groups.push(const ['sp.full_users']);
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('replacement'),
         ),
       );
@@ -299,7 +299,7 @@ void main() {
       addTearDown(bloc.close);
       when(() => api.generatePasswordResetLink('alex')).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available(
             'https://auth.example.org/ui/reset?token=abcd-0123-abcd-0123',
           ),
@@ -310,7 +310,7 @@ void main() {
       final link = (await generated).passwordResetLink;
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('replacement'),
         ),
       );
@@ -347,7 +347,7 @@ void main() {
     await pumpEventQueue();
     pending.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available(
           'https://auth.example.org/ui/reset?token=late-secret',
         ),

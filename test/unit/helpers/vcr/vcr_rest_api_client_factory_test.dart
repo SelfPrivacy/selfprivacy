@@ -63,7 +63,7 @@ void main() {
       var stage = 0;
       final record = vcrRestApiClientFactory(
         cassette: cassette,
-        mode: Mode.record,
+        mode: .record,
         censorPolicy: _censorPolicy,
         liveClientFactory: (options) =>
             Dio(options)
@@ -77,9 +77,9 @@ void main() {
       final network = _ResponseAdapter('must not reach the network');
       final replay = vcrRestApiClientFactory(
         cassette: cassette,
-        mode: Mode.replay,
+        mode: .replay,
         censorPolicy: _censorPolicy,
-        replayStrategy: ReplayStrategy.sequential,
+        replayStrategy: .sequential,
         liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = network,
       );
@@ -108,7 +108,7 @@ void main() {
       var stage = 0;
       final record = vcrRestApiClientFactory(
         cassette: cassette,
-        mode: Mode.record,
+        mode: .record,
         censorPolicy: _censorPolicy,
         liveClientFactory: (options) =>
             Dio(options)
@@ -121,9 +121,9 @@ void main() {
       }
       final replay = vcrRestApiClientFactory(
         cassette: cassette,
-        mode: Mode.replay,
+        mode: .replay,
         censorPolicy: _censorPolicy,
-        replayStrategy: ReplayStrategy.sequential,
+        replayStrategy: .sequential,
         matchRules: MatchRules().byMethod().byFullUrl().byBody(),
       );
       for (final entry in [('auth', 1), ('api', 0)]) {
@@ -150,7 +150,7 @@ void main() {
       );
       final recordFactory = vcrRestApiClientFactory(
         cassette: cassette,
-        mode: Mode.record,
+        mode: .record,
         censorPolicy: _censorPolicy,
         liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = recordAdapter,
@@ -177,7 +177,7 @@ void main() {
       final replayAdapter = _ResponseAdapter('must not be used');
       final replayFactory = vcrRestApiClientFactory(
         cassette: cassette,
-        mode: Mode.replay,
+        mode: .replay,
         censorPolicy: _censorPolicy,
         liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = replayAdapter,
@@ -202,7 +202,7 @@ void main() {
       final autoAdapter = _ResponseAdapter('must not be used');
       final autoFactory = vcrRestApiClientFactory(
         cassette: cassette,
-        mode: Mode.auto,
+        mode: .auto,
         censorPolicy: _censorPolicy,
         liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = autoAdapter,
@@ -228,7 +228,7 @@ void main() {
     final liveAdapter = _ResponseAdapter('{}');
     final factory = vcrRestApiClientFactory(
       cassette: cassette,
-      mode: Mode.bypass,
+      mode: .bypass,
       censorPolicy: _censorPolicy,
       liveClientFactory: (options) =>
           Dio(options)..httpClientAdapter = liveAdapter,

@@ -23,18 +23,18 @@ class QrModal extends StatelessWidget {
       Text(
         title,
         style: Theme.of(context).textTheme.headlineSmall,
-        textAlign: TextAlign.center,
+        textAlign: .center,
       ),
       const Gap(16),
       QrImageView(
         data: qrData,
         version: QrVersions.auto,
         dataModuleStyle: QrDataModuleStyle(
-          dataModuleShape: QrDataModuleShape.square,
+          dataModuleShape: .square,
           color: Theme.of(context).colorScheme.onSurface,
         ),
         eyeStyle: QrEyeStyle(
-          eyeShape: QrEyeShape.square,
+          eyeShape: .square,
           color: Theme.of(context).colorScheme.onSurface,
         ),
       ),

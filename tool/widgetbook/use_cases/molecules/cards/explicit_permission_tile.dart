@@ -13,7 +13,7 @@ Widget explicitPermissionTileFullUser(BuildContext context) => CatalogCase(
   key: const ValueKey('ExplicitPermissionTile/Full user'),
   id: 'ExplicitPermissionTile/Full user',
   variant: 'Full user',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) =>
@@ -25,7 +25,7 @@ Widget explicitPermissionTileAdmin(BuildContext context) => CatalogCase(
   key: const ValueKey('ExplicitPermissionTile/Admin'),
   id: 'ExplicitPermissionTile/Admin',
   variant: 'Admin',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) =>
@@ -37,7 +37,7 @@ Widget explicitPermissionTileEmail(BuildContext context) => CatalogCase(
   key: const ValueKey('ExplicitPermissionTile/Email'),
   id: 'ExplicitPermissionTile/Email',
   variant: 'Email',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) =>
@@ -53,7 +53,7 @@ Widget explicitPermissionTileService(BuildContext context) => CatalogCase(
   key: const ValueKey('ExplicitPermissionTile/Service'),
   id: 'ExplicitPermissionTile/Service',
   variant: 'Service',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) =>
@@ -70,7 +70,7 @@ Widget explicitPermissionTileMissingService(BuildContext context) =>
       key: const ValueKey('ExplicitPermissionTile/Missing service'),
       id: 'ExplicitPermissionTile/Missing service',
       variant: 'Missing service',
-      host: PreviewHost.content,
+      host: .content,
       width: 560,
       height: 220,
       builder: (context, fixtures, controller, update) =>
@@ -86,7 +86,7 @@ Widget explicitPermissionTileUnknown(BuildContext context) => CatalogCase(
   key: const ValueKey('ExplicitPermissionTile/Unknown'),
   id: 'ExplicitPermissionTile/Unknown',
   variant: 'Unknown',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) =>

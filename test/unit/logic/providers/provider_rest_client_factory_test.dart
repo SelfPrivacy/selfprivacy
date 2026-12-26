@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
-import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
@@ -84,13 +83,10 @@ void main() {
   });
 
   test('server provider authorization is derived from credentials', () {
-    expect(
-      ServerProviderSettings(provider: ServerProviderType.hetzner).isAuthorized,
-      isFalse,
-    );
+    expect(ServerProviderSettings(provider: .hetzner).isAuthorized, isFalse);
     expect(
       ServerProviderSettings(
-        provider: ServerProviderType.hetzner,
+        provider: .hetzner,
         credentials: const BearerTokenCredential(token: 'token'),
       ).isAuthorized,
       isTrue,
@@ -231,7 +227,7 @@ void main() {
     final clients = _RecordingClientFactory();
     final provider = BackupsProviderFactory.createBackupsProviderInterface(
       BackupsProviderSettings(
-        provider: BackupsProviderType.backblaze,
+        provider: .backblaze,
         token: 'loaded-token',
         tokenId: 'loaded-key-id',
         isAuthorized: true,
@@ -261,7 +257,7 @@ void main() {
     final clients = _RecordingClientFactory();
     final provider = DnsProviderFactory.createDnsProviderInterface(
       DnsProviderSettings(
-        provider: DnsProviderType.cloudflare,
+        provider: .cloudflare,
         token: 'loaded-token',
         isAuthorized: true,
       ),

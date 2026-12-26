@@ -49,8 +49,8 @@ class _AnimatedHiddenContentCardState extends State<AnimatedHiddenContentCard> {
               child: ColoredBox(
                 color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: .center,
+                  mainAxisAlignment: .center,
                   children: [
                     Icon(widget.buttonIcon, size: 18),
                     const SizedBox(width: 8),

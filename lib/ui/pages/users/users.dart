@@ -81,8 +81,8 @@ class UsersPage extends StatelessWidget {
                     enableSwitchAnimation: true,
                     child: FilledButton.tonal(
                       child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: .center,
+                        mainAxisAlignment: .center,
                         children: [
                           const Icon(Icons.person_add_outlined, size: 18),
                           const SizedBox(width: 8),
@@ -140,7 +140,7 @@ class _UsersNotLoaded extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             EmptyPagePlaceholder(
               title: context.tr('users.could_not_fetch_users'),
@@ -169,7 +169,7 @@ class _NoUsers extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 16),
     child: Center(
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: .center,
         children: [
           EmptyPagePlaceholder(
             title: context.tr('users.nobody_here'),

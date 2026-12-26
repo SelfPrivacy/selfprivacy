@@ -304,7 +304,7 @@ class AddProviderTokenBloc
     final credential = BackupsCredential.create(
       keyId: credentials.keyId,
       applicationKey: credentials.applicationKey,
-      provider: BackupsProviderType.backblaze,
+      provider: .backblaze,
     );
     await _saveToken(
       current,

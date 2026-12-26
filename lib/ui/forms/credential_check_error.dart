@@ -34,7 +34,7 @@ class CredentialCheckError extends StatelessWidget {
     final style = TextStyle(color: Theme.of(context).colorScheme.error);
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Text(error, style: style),
         if (providerMessage != null && providerMessage != error) ...[

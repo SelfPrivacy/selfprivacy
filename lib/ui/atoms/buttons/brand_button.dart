@@ -16,16 +16,11 @@ class BrandButton {
         key: key,
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          tapTargetSize: MaterialTapTargetSize.padded,
+          tapTargetSize: .padded,
           padding: const EdgeInsets.symmetric(horizontal: 16),
         ),
         child:
-            child ??
-            Text(
-              title ?? '',
-              textAlign: TextAlign.center,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child ?? Text(title ?? '', textAlign: .center, overflow: .ellipsis),
       ),
     );
   }

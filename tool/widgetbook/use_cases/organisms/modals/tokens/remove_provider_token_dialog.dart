@@ -13,7 +13,7 @@ Widget removeProviderTokenConfirmation(BuildContext context) => CatalogCase(
   key: const ValueKey('RemoveProviderTokenDialog/Confirmation'),
   id: 'RemoveProviderTokenDialog/Confirmation',
   variant: 'Confirmation',
-  host: PreviewHost.dialog,
+  host: .dialog,
   builder: (context, fixtures, controller, update) => RemoveProviderTokenDialog(
     providerName: 'Backblaze',
     maskedTokenId: '0123…cdef',

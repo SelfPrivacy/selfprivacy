@@ -5,8 +5,6 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 import '../../../catalog_case.dart';
 import '../../../fixtures.dart';
 
-import '../../../preparation.dart';
-
 @UseCase(
   name: 'Default',
   type: DomainStringConfigItem,
@@ -16,7 +14,7 @@ Widget domainStringConfigItemDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('DomainStringConfigItem/Default'),
   id: 'DomainStringConfigItem/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => DomainStringConfigItem(
@@ -44,7 +42,7 @@ Widget domainStringConfigItemModified(BuildContext context) => CatalogCase(
   key: const ValueKey('DomainStringConfigItem/Modified'),
   id: 'DomainStringConfigItem/Modified',
   variant: 'Modified',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => DomainStringConfigItem(
@@ -72,8 +70,8 @@ Widget domainStringConfigItemInvalidInput(BuildContext context) => CatalogCase(
   key: const ValueKey('DomainStringConfigItem/Invalid input'),
   id: 'DomainStringConfigItem/Invalid input',
   variant: 'Invalid input',
-  prepare: PreviewAction.invalidInput,
-  host: PreviewHost.content,
+  prepare: .invalidInput,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => DomainStringConfigItem(

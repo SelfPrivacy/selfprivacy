@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:selfprivacy/logic/models/state_types.dart';
 import 'package:selfprivacy/ui/atoms/masks/icon_status_mask.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -10,12 +9,12 @@ Widget iconStatusMaskUninitialized(BuildContext context) => CatalogCase(
   key: const ValueKey('IconStatusMask/uninitialized'),
   id: 'IconStatusMask/uninitialized',
   variant: 'uninitialized',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 120,
   builder: (context, fixtures, controller, update) => const IconStatusMask(
     icon: Icon(Icons.dns, color: Colors.white, size: 48),
-    status: StateType.uninitialized,
+    status: .uninitialized,
   ),
 );
 
@@ -24,12 +23,12 @@ Widget iconStatusMaskStable(BuildContext context) => CatalogCase(
   key: const ValueKey('IconStatusMask/stable'),
   id: 'IconStatusMask/stable',
   variant: 'stable',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 120,
   builder: (context, fixtures, controller, update) => const IconStatusMask(
     icon: Icon(Icons.dns, color: Colors.white, size: 48),
-    status: StateType.stable,
+    status: .stable,
   ),
 );
 
@@ -38,12 +37,12 @@ Widget iconStatusMaskWarning(BuildContext context) => CatalogCase(
   key: const ValueKey('IconStatusMask/warning'),
   id: 'IconStatusMask/warning',
   variant: 'warning',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 120,
   builder: (context, fixtures, controller, update) => const IconStatusMask(
     icon: Icon(Icons.dns, color: Colors.white, size: 48),
-    status: StateType.warning,
+    status: .warning,
   ),
 );
 
@@ -52,11 +51,11 @@ Widget iconStatusMaskError(BuildContext context) => CatalogCase(
   key: const ValueKey('IconStatusMask/error'),
   id: 'IconStatusMask/error',
   variant: 'error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 120,
   builder: (context, fixtures, controller, update) => const IconStatusMask(
     icon: Icon(Icons.dns, color: Colors.white, size: 48),
-    status: StateType.error,
+    status: .error,
   ),
 );

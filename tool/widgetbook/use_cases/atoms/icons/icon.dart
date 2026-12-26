@@ -10,7 +10,7 @@ Widget iconCreated(BuildContext context) => CatalogCase(
   key: const ValueKey('Icon/created'),
   id: 'Icon/created',
   variant: 'created',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => Icon(
@@ -25,7 +25,7 @@ Widget iconRunning(BuildContext context) => CatalogCase(
   key: const ValueKey('Icon/running'),
   id: 'Icon/running',
   variant: 'running',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => Icon(
@@ -40,7 +40,7 @@ Widget iconFinished(BuildContext context) => CatalogCase(
   key: const ValueKey('Icon/finished'),
   id: 'Icon/finished',
   variant: 'finished',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => Icon(
@@ -55,7 +55,7 @@ Widget iconError(BuildContext context) => CatalogCase(
   key: const ValueKey('Icon/error'),
   id: 'Icon/error',
   variant: 'error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => Icon(

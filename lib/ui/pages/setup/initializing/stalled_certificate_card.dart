@@ -14,10 +14,10 @@ class StalledCertificateCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Icon(
                   Icons.gpp_maybe_outlined,
@@ -27,7 +27,7 @@ class StalledCertificateCard extends StatelessWidget {
                 const SizedBox(width: 12),
                 Flexible(
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         context.tr('initializing.certificate_stalled_title'),

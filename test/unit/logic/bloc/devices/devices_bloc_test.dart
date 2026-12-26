@@ -136,7 +136,7 @@ void main() {
     final loaded = bloc.stream.firstWhere((state) => state is DevicesLoaded);
     pending.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -158,7 +158,7 @@ void main() {
     await pumpEventQueue();
     pending.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -185,7 +185,7 @@ void main() {
       connection.dispose();
       pending.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.rejected,
+          outcome: .rejected,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -252,7 +252,7 @@ void main() {
     await tester.runAsync(() async {
       when(() => api.deleteApiToken(device.name)).thenAnswer(
         (_) async => ServerMutationResult<void>(
-          outcome: ServerMutationOutcome.rejected,
+          outcome: .rejected,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );

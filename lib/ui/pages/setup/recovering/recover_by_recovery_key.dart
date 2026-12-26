@@ -19,7 +19,7 @@ class _RecoverByRecoveryKeyState extends State<RecoverByRecoveryKey> {
   void initState() {
     super.initState();
     _form = RecoveryDeviceForm(
-      tokenType: RecoveryDeviceTokenType.recoveryKey,
+      tokenType: .recoveryKey,
       onSubmit: (token) => context.read<ServerInstallationCubit>().tryToRecover(
         token,
         ServerRecoveryMethods.recoveryKey,

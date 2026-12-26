@@ -204,16 +204,12 @@ class LogEntryWidget extends StatelessWidget {
               ),
               TextSpan(
                 text: logEntry.systemdUnit,
-                style: TextStyle(fontWeight: FontWeight.bold, color: color),
+                style: TextStyle(fontWeight: .bold, color: color),
               ),
             ],
           ),
         ),
-        subtitle: Text(
-          logEntry.message,
-          overflow: TextOverflow.ellipsis,
-          maxLines: 6,
-        ),
+        subtitle: Text(logEntry.message, overflow: .ellipsis, maxLines: 6),
         onTap: () => showDialog(
           useRootNavigator: false,
           context: context,
@@ -237,7 +233,7 @@ class ServerLogEntryDialog extends StatelessWidget {
     title: Text(log.localTimeString),
     contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
     content: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         const Divider(),
         _KeyValueRow(
@@ -303,7 +299,7 @@ class _SectionRow extends StatelessWidget {
       ),
       child: SelectableText(
         title.tr(context: context),
-        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20),
+        style: const TextStyle(fontWeight: .w800, fontSize: 20),
       ),
     ),
   );
@@ -324,7 +320,7 @@ class _KeyValueRow extends StatelessWidget {
         children: <TextSpan>[
           TextSpan(
             text: '$title: ',
-            style: const TextStyle(fontWeight: FontWeight.bold),
+            style: const TextStyle(fontWeight: .bold),
           ),
           TextSpan(text: value ?? ''),
         ],
@@ -343,7 +339,7 @@ class _DataRow extends StatelessWidget {
     padding: const EdgeInsets.symmetric(horizontal: 12),
     child: SelectableText(
       data ?? 'null',
-      style: const TextStyle(fontWeight: FontWeight.w400),
+      style: const TextStyle(fontWeight: .w400),
     ),
   );
 }

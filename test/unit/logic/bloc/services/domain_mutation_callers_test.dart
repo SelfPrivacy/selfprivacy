@@ -177,7 +177,7 @@ void main() {
     connection.jobs.store.push([]);
     when(() => api.moveService(service.id, 'sdb')).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.missing(),
       ),
     );
@@ -201,7 +201,7 @@ void main() {
       ..invalidate();
     when(() => api.moveService(service.id, 'sdb')).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(updated),
       ),
     );
@@ -219,7 +219,7 @@ void main() {
     final job = aServiceMoveJob();
     when(() => api.moveService(service.id, 'sdb')).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(job),
       ),
     );
@@ -255,12 +255,8 @@ void main() {
               navigation.showSnackBar(any(), behavior: any(named: 'behavior')),
         );
       } else {
-        verify(
-          () => navigation.showSnackBar(
-            any(),
-            behavior: SnackBarBehavior.floating,
-          ),
-        ).called(1);
+        verify(() => navigation.showSnackBar(any(), behavior: .floating))
+            .called(1);
       }
     });
   }
@@ -278,7 +274,7 @@ void main() {
       (volume) => volume.root,
     );
     final result = ServerMutationResult(
-      outcome: ServerMutationOutcome.confirmed,
+      outcome: .confirmed,
       payload: ServerMutationPayload.available(aServiceMoveJob()),
     );
     when(() => api.migrateToBinds({}, root.name))
@@ -292,7 +288,7 @@ void main() {
     (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       final result = ServerMutationResult<ServerJob>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.missing(),
       );
       when(() => api.migrateToBinds({}, 'sda1'))
@@ -301,7 +297,7 @@ void main() {
       verify(
         () => navigation.showSnackBar(
           'server_mutation.payload_unavailable'.tr(),
-          behavior: SnackBarBehavior.floating,
+          behavior: .floating,
         ),
       ).called(1);
     },

@@ -13,7 +13,7 @@ Widget consumptionListItemDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('ConsumptionListItem/Default'),
   id: 'ConsumptionListItem/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ConsumptionListItem(
@@ -37,7 +37,7 @@ Widget consumptionListItemDetails(BuildContext context) => CatalogCase(
   key: const ValueKey('ConsumptionListItem/Details'),
   id: 'ConsumptionListItem/Details',
   variant: 'Details',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ConsumptionListItem(
@@ -61,7 +61,7 @@ Widget consumptionListItemDense(BuildContext context) => CatalogCase(
   key: const ValueKey('ConsumptionListItem/Dense'),
   id: 'ConsumptionListItem/Dense',
   variant: 'Dense',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ConsumptionListItem(

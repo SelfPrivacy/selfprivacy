@@ -44,7 +44,7 @@ class _CopyEncryptionKeyModalState extends State<CopyEncryptionKeyModal> {
           Text(
             context.tr('backup.backups_encryption_key'),
             style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
+            textAlign: .center,
           ),
           const SizedBox(height: 8),
           InfoBox(
@@ -62,13 +62,13 @@ class _CopyEncryptionKeyModalState extends State<CopyEncryptionKeyModal> {
         Text(
           context.tr('backup.backups_encryption_key'),
           style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
         const SizedBox(height: 8),
         Text(
           context.tr('backup.backups_encryption_key_description'),
           style: Theme.of(context).textTheme.bodyMedium,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
         const SizedBox(height: 8),
         AnimatedHiddenContentCard(

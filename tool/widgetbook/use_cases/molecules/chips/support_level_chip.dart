@@ -3,20 +3,17 @@ import 'package:selfprivacy/ui/molecules/chips/support_level_chip.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
 import '../../../catalog_case.dart';
-import '../../../fixtures.dart';
-
-import '../../../preparation.dart';
 
 @UseCase(name: 'normal', type: SupportLevelChip, path: '[Molecules]/chips')
 Widget supportLevelChipNormal(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/normal'),
   id: 'SupportLevelChip/normal',
   variant: 'normal',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
   builder: (context, fixtures, controller, update) =>
-      const SupportLevelChip(supportLevel: SupportLevel.normal, dense: false),
+      const SupportLevelChip(supportLevel: .normal, dense: false),
 );
 
 @UseCase(
@@ -28,13 +25,11 @@ Widget supportLevelChipExperimental(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/experimental'),
   id: 'SupportLevelChip/experimental',
   variant: 'experimental',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
-  builder: (context, fixtures, controller, update) => const SupportLevelChip(
-    supportLevel: SupportLevel.experimental,
-    dense: false,
-  ),
+  builder: (context, fixtures, controller, update) =>
+      const SupportLevelChip(supportLevel: .experimental, dense: false),
 );
 
 @UseCase(name: 'deprecated', type: SupportLevelChip, path: '[Molecules]/chips')
@@ -42,13 +37,11 @@ Widget supportLevelChipDeprecated(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/deprecated'),
   id: 'SupportLevelChip/deprecated',
   variant: 'deprecated',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
-  builder: (context, fixtures, controller, update) => const SupportLevelChip(
-    supportLevel: SupportLevel.deprecated,
-    dense: false,
-  ),
+  builder: (context, fixtures, controller, update) =>
+      const SupportLevelChip(supportLevel: .deprecated, dense: false),
 );
 
 @UseCase(name: 'community', type: SupportLevelChip, path: '[Molecules]/chips')
@@ -56,13 +49,11 @@ Widget supportLevelChipCommunity(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/community'),
   id: 'SupportLevelChip/community',
   variant: 'community',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
-  builder: (context, fixtures, controller, update) => const SupportLevelChip(
-    supportLevel: SupportLevel.community,
-    dense: false,
-  ),
+  builder: (context, fixtures, controller, update) =>
+      const SupportLevelChip(supportLevel: .community, dense: false),
 );
 
 @UseCase(name: 'unknown', type: SupportLevelChip, path: '[Molecules]/chips')
@@ -70,11 +61,11 @@ Widget supportLevelChipUnknown(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/unknown'),
   id: 'SupportLevelChip/unknown',
   variant: 'unknown',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
   builder: (context, fixtures, controller, update) =>
-      const SupportLevelChip(supportLevel: SupportLevel.unknown, dense: false),
+      const SupportLevelChip(supportLevel: .unknown, dense: false),
 );
 
 @UseCase(name: 'Dense', type: SupportLevelChip, path: '[Molecules]/chips')
@@ -82,11 +73,11 @@ Widget supportLevelChipDense(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/Dense'),
   id: 'SupportLevelChip/Dense',
   variant: 'Dense',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 160,
   builder: (context, fixtures, controller, update) =>
-      const SupportLevelChip(supportLevel: SupportLevel.normal, dense: true),
+      const SupportLevelChip(supportLevel: .normal, dense: true),
 );
 
 @UseCase(
@@ -98,12 +89,12 @@ Widget supportLevelChipNormalExplanation(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/Normal explanation'),
   id: 'SupportLevelChip/Normal explanation',
   variant: 'Normal explanation',
-  prepare: PreviewAction.chipDialog,
-  host: PreviewHost.content,
+  prepare: .chipDialog,
+  host: .content,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) =>
-      const SupportLevelChip(supportLevel: SupportLevel.normal, dense: false),
+      const SupportLevelChip(supportLevel: .normal, dense: false),
 );
 
 @UseCase(
@@ -116,15 +107,12 @@ Widget supportLevelChipExperimentalExplanation(BuildContext context) =>
       key: const ValueKey('SupportLevelChip/Experimental explanation'),
       id: 'SupportLevelChip/Experimental explanation',
       variant: 'Experimental explanation',
-      prepare: PreviewAction.chipDialog,
-      host: PreviewHost.content,
+      prepare: .chipDialog,
+      host: .content,
       width: 560,
       height: 600,
       builder: (context, fixtures, controller, update) =>
-          const SupportLevelChip(
-            supportLevel: SupportLevel.experimental,
-            dense: false,
-          ),
+          const SupportLevelChip(supportLevel: .experimental, dense: false),
     );
 
 @UseCase(
@@ -137,15 +125,12 @@ Widget supportLevelChipDeprecatedExplanation(BuildContext context) =>
       key: const ValueKey('SupportLevelChip/Deprecated explanation'),
       id: 'SupportLevelChip/Deprecated explanation',
       variant: 'Deprecated explanation',
-      prepare: PreviewAction.chipDialog,
-      host: PreviewHost.content,
+      prepare: .chipDialog,
+      host: .content,
       width: 560,
       height: 600,
       builder: (context, fixtures, controller, update) =>
-          const SupportLevelChip(
-            supportLevel: SupportLevel.deprecated,
-            dense: false,
-          ),
+          const SupportLevelChip(supportLevel: .deprecated, dense: false),
     );
 
 @UseCase(
@@ -158,15 +143,12 @@ Widget supportLevelChipCommunityExplanation(BuildContext context) =>
       key: const ValueKey('SupportLevelChip/Community explanation'),
       id: 'SupportLevelChip/Community explanation',
       variant: 'Community explanation',
-      prepare: PreviewAction.chipDialog,
-      host: PreviewHost.content,
+      prepare: .chipDialog,
+      host: .content,
       width: 560,
       height: 600,
       builder: (context, fixtures, controller, update) =>
-          const SupportLevelChip(
-            supportLevel: SupportLevel.community,
-            dense: false,
-          ),
+          const SupportLevelChip(supportLevel: .community, dense: false),
     );
 
 @UseCase(
@@ -178,10 +160,10 @@ Widget supportLevelChipUnknownExplanation(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportLevelChip/Unknown explanation'),
   id: 'SupportLevelChip/Unknown explanation',
   variant: 'Unknown explanation',
-  prepare: PreviewAction.chipDialog,
-  host: PreviewHost.content,
+  prepare: .chipDialog,
+  host: .content,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) =>
-      const SupportLevelChip(supportLevel: SupportLevel.unknown, dense: false),
+      const SupportLevelChip(supportLevel: .unknown, dense: false),
 );

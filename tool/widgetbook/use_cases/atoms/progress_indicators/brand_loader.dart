@@ -13,7 +13,7 @@ Widget brandLoaderHorizontalDeprecated(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandLoader/Horizontal (deprecated)'),
   id: 'BrandLoader/Horizontal (deprecated)',
   variant: 'Horizontal (deprecated)',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandLoader.horizontal(),

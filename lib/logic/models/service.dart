@@ -108,7 +108,7 @@ class Service extends Equatable {
     isMovable: false,
     canBeBackedUp: false,
     backupDescription: '',
-    status: ServiceStatus.off,
+    status: .off,
     storageUsage: ServiceStorageUsage(used: DiskSize(byte: 0), volume: ''),
     svgIcon: '',
     dnsRecords: [],
@@ -117,7 +117,7 @@ class Service extends Equatable {
     isInstalled: false,
     isSystemService: false,
     license: [],
-    supportLevel: SupportLevel.unknown,
+    supportLevel: .unknown,
   );
 
   final String id;

@@ -30,7 +30,7 @@ class ServerTextDetailsCard extends StatelessWidget {
         enableSwitchAnimation: true,
         child: FilledCard(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Padding(
                 padding: const EdgeInsets.all(16),

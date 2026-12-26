@@ -5,8 +5,6 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 import '../../../../catalog_case.dart';
 import '../../../../fixtures.dart';
 
-import '../../../../preparation.dart';
-
 @UseCase(
   name: 'Selected',
   type: CreateBackupsModal,
@@ -16,7 +14,7 @@ Widget createBackupsModalSelected(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Selected'),
   id: 'CreateBackupsModal/Selected',
   variant: 'Selected',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => CreateBackupsModal(
@@ -34,7 +32,7 @@ Widget createBackupsModalEmpty(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Empty'),
   id: 'CreateBackupsModal/Empty',
   variant: 'Empty',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) =>
@@ -50,7 +48,7 @@ Widget createBackupsModalBusy(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Busy'),
   id: 'CreateBackupsModal/Busy',
   variant: 'Busy',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => CreateBackupsModal(
@@ -68,8 +66,8 @@ Widget createBackupsModalUnselected(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Unselected'),
   id: 'CreateBackupsModal/Unselected',
   variant: 'Unselected',
-  prepare: PreviewAction.deselectBackups,
-  host: PreviewHost.sheet,
+  prepare: .deselectBackups,
+  host: .sheet,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => CreateBackupsModal(

@@ -33,7 +33,7 @@ void main() {
             operation: OperationSnapshot(
               id: 1,
               serverId: 'server',
-              kind: OperationKind.upgradeServer,
+              kind: .upgradeServer,
               events: [OperationEvent(job.createdAt, OperationStatus.accepted)],
               jobIds: [job.uid],
             ),
@@ -62,7 +62,7 @@ void main() {
     final operation = OperationSnapshot(
       id: 1,
       serverId: 'server',
-      kind: OperationKind.resizeVolume,
+      kind: .resizeVolume,
       events: [OperationEvent(DateTime.utc(2026), OperationStatus.succeeded)],
     );
     var removed = false;
@@ -97,7 +97,7 @@ void main() {
           operation: OperationSnapshot(
             id: 1,
             serverId: 'server',
-            kind: OperationKind.manageUsers,
+            kind: .manageUsers,
             events: [OperationEvent(DateTime.utc(2026), status)],
           ),
           onCancel: () {},

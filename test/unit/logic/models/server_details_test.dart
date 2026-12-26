@@ -13,7 +13,7 @@ void main() {
       ip4: '198.51.100.42',
       createTime: DateTime.utc(2026, 7, 1),
       volume: aServerProviderVolume(id: 'volume-uuid', serverId: '42'),
-      provider: ServerProviderType.digitalOcean,
+      provider: .digitalOcean,
       serverLocation: 'ams1',
     );
 

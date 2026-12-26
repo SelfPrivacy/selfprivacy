@@ -25,7 +25,7 @@ class ServerProviderPicker extends StatefulWidget {
 
 class _ServerProviderPickerState extends State<ServerProviderPicker> {
   late final ServerProviderForm serverProviderForm;
-  ServerProviderType selectedProvider = ServerProviderType.unknown;
+  ServerProviderType selectedProvider = .unknown;
 
   @override
   void initState() {
@@ -62,9 +62,9 @@ class _ServerProviderPickerState extends State<ServerProviderPicker> {
         return ProviderInputDataPage(
           serverProviderForm: serverProviderForm,
           providerInfo: ProviderPageInfo(
-            providerType: ServerProviderType.hetzner,
+            providerType: .hetzner,
             pathToHow: 'how_hetzner',
-            image: Image.asset('assets/images/logos/hetzner.png', width: 150),
+            image: .asset('assets/images/logos/hetzner.png', width: 150),
           ),
         );
 
@@ -72,12 +72,9 @@ class _ServerProviderPickerState extends State<ServerProviderPicker> {
         return ProviderInputDataPage(
           serverProviderForm: serverProviderForm,
           providerInfo: ProviderPageInfo(
-            providerType: ServerProviderType.digitalOcean,
+            providerType: .digitalOcean,
             pathToHow: 'how_digital_ocean',
-            image: Image.asset(
-              'assets/images/logos/digital_ocean.png',
-              width: 150,
-            ),
+            image: .asset('assets/images/logos/digital_ocean.png', width: 150),
           ),
         );
     }
@@ -109,7 +106,7 @@ class ProviderInputDataPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ResponsiveLayoutWithInfobox(
     topChild: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Text(
           context.tr(
@@ -126,7 +123,7 @@ class ProviderInputDataPage extends StatelessWidget {
       ],
     ),
     primaryColumn: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         ServerProviderFormView(
           serverProviderForm: serverProviderForm,
@@ -163,7 +160,7 @@ class ProviderSelectionPage extends StatelessWidget {
     width: double.infinity,
     child: ResponsiveLayoutWithInfobox(
       topChild: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Text(
             context.tr('initializing.connect_to_server'),

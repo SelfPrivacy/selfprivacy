@@ -14,7 +14,7 @@ Widget tokenRenewalSubtitleNoToken(BuildContext context) => CatalogCase(
   key: const ValueKey('TokenRenewalSubtitle/No token'),
   id: 'TokenRenewalSubtitle/No token',
   variant: 'No token',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) =>
@@ -30,7 +30,7 @@ Widget tokenRenewalSubtitleDueNow(BuildContext context) => CatalogCase(
   key: const ValueKey('TokenRenewalSubtitle/Due now'),
   id: 'TokenRenewalSubtitle/Due now',
   variant: 'Due now',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) =>
@@ -46,7 +46,7 @@ Widget tokenRenewalSubtitleScheduled(BuildContext context) => CatalogCase(
   key: const ValueKey('TokenRenewalSubtitle/Scheduled'),
   id: 'TokenRenewalSubtitle/Scheduled',
   variant: 'Scheduled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) =>
@@ -62,7 +62,7 @@ Widget tokenRenewalSubtitleOverdue(BuildContext context) => CatalogCase(
   key: const ValueKey('TokenRenewalSubtitle/Overdue'),
   id: 'TokenRenewalSubtitle/Overdue',
   variant: 'Overdue',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) =>

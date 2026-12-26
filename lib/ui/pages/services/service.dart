@@ -69,7 +69,7 @@ class _ServicePageState extends State<ServicePage> {
         service.svgIcon,
         width: 48,
         height: 48,
-        colorFilter: ColorFilter.mode(
+        colorFilter: .mode(
           Theme.of(context).colorScheme.onSurface,
           BlendMode.srcIn,
         ),
@@ -78,7 +78,7 @@ class _ServicePageState extends State<ServicePage> {
       heroSubtitle: service.isInstalled ? null : service.description,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: .center,
           children: [
             if (service.supportLevel != SupportLevel.normal)
               SupportLevelChip(supportLevel: service.supportLevel),

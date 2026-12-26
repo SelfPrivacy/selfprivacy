@@ -30,9 +30,8 @@ CatalogCase _example(String variant) {
     variant: variant,
     width: variant == 'Wide' ? 640 : 360,
     builder: (context, fixtures, controller, update) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        textScaler: TextScaler.linear(variant == 'Large text' ? 2 : 1),
-      ),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: .linear(variant == 'Large text' ? 2 : 1)),
       child: RadioGroup<String>(
         groupValue: selected,
         onChanged: (value) => update(() {

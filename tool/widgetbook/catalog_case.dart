@@ -76,7 +76,7 @@ class CatalogCase extends StatefulWidget {
     required this.variant,
     required this.builder,
     this.prepare,
-    this.host = PreviewHost.content,
+    this.host = .content,
     this.width = 560,
     this.height = 400,
     super.key,

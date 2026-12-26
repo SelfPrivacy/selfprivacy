@@ -54,7 +54,7 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
         Text(
           context.tr('backup.create_new_select_heading'),
           style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
         const SizedBox(height: 16),
         // Select all services tile

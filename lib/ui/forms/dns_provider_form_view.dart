@@ -40,7 +40,7 @@ class DnsProviderFormView extends StatelessWidget {
     BuildContext context,
     CredentialCheckState checkState,
   ) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: .start,
     children: [
       if (dnsProviderForm.providerType.requiredCredentials.requiresTokenId)
         _CredentialField(
@@ -128,7 +128,7 @@ class _CredentialField extends StatelessWidget {
     readOnly: readOnly,
     onChanged: (_) => onChanged?.call(),
     autofocus: true,
-    scrollPadding: const EdgeInsets.only(bottom: 70),
+    scrollPadding: const .only(bottom: 70),
     decoration: legacy.InputDecoration(
       border: const legacy.OutlineInputBorder(),
       labelText: label,

@@ -9,7 +9,7 @@ Widget jobsContentEmpty(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Empty'),
   id: 'JobsContent/Empty',
   variant: 'Empty',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>
@@ -21,7 +21,7 @@ Widget jobsContentLoading(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Loading'),
   id: 'JobsContent/Loading',
   variant: 'Loading',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>
@@ -33,7 +33,7 @@ Widget jobsContentFinished(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Finished'),
   id: 'JobsContent/Finished',
   variant: 'Finished',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>
@@ -45,7 +45,7 @@ Widget jobsContentBlocked(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Blocked'),
   id: 'JobsContent/Blocked',
   variant: 'Blocked',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>
@@ -57,7 +57,7 @@ Widget jobsContentQueued(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Queued'),
   id: 'JobsContent/Queued',
   variant: 'Queued',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>
@@ -69,7 +69,7 @@ Widget jobsContentFailed(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Failed'),
   id: 'JobsContent/Failed',
   variant: 'Failed',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>
@@ -81,7 +81,7 @@ Widget jobsContentPostponed(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Postponed'),
   id: 'JobsContent/Postponed',
   variant: 'Postponed',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>
@@ -93,7 +93,7 @@ Widget jobsContentNotconfigured(BuildContext context) => CatalogCase(
   key: const ValueKey('JobsContent/Not configured'),
   id: 'JobsContent/Not configured',
   variant: 'Not configured',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>

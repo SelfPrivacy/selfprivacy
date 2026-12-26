@@ -22,17 +22,17 @@ class ProvidersPageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
+    clipBehavior: .antiAlias,
     child: InkResponse(
-      highlightShape: BoxShape.rectangle,
+      highlightShape: .rectangle,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: .start,
               children: [
                 Skeleton.shade(
                   child: IconStatusMask(

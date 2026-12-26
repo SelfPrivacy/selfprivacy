@@ -58,7 +58,7 @@ Widget fadeThroughTransition(
   key: UniqueKey(),
   animation: animation,
   secondaryAnimation: secondaryAnimation,
-  transitionType: SharedAxisTransitionType.vertical,
+  transitionType: .vertical,
   child: child,
 );
 

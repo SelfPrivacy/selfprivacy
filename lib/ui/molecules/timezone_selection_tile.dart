@@ -49,7 +49,7 @@ class TimezoneSelectionTile extends StatelessWidget {
           enabled: enabled,
           title: Text(title ?? city),
           subtitle: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Text('${title == null ? '' : '$city · '}$name (GMT$offset)'),
               if (!inlineTime) timeLabel,

@@ -15,8 +15,8 @@ class RecoveryDomainFormView extends StatelessWidget {
   Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: recoveryDomainForm.form,
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         ReactiveTextField<String>(
           formControlName: RecoveryDomainForm.domainControlName,

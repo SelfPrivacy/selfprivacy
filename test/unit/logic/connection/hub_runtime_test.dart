@@ -134,7 +134,7 @@ void main() {
     });
     when(api.refreshDeviceApiToken).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('replacement'),
       ),
     );
@@ -231,9 +231,7 @@ void main() {
     final selection = hub.selectServer('other');
     await tester.pump();
     await selection;
-    jobSockets.first.add([
-      aBackupJob(uid: job.uid, status: JobStatusEnum.finished),
-    ]);
+    jobSockets.first.add([aBackupJob(uid: job.uid, status: .finished)]);
     await tester.pump();
     expect(await operation.completion, OperationStatus.succeeded);
     expect(first.operations.history.single.status, OperationStatus.succeeded);
@@ -316,10 +314,7 @@ void main() {
       await operation.result;
       expect(hub.active!.operations.pending, hasLength(1));
       verify(() => api.getServerJob('backup')).called(1);
-      final completed = aBackupJob(
-        uid: 'backup',
-        status: JobStatusEnum.finished,
-      );
+      final completed = aBackupJob(uid: 'backup', status: .finished);
       when(() => api.getServerJob('backup')).thenAnswer((_) async => completed);
       jobSockets.single.add([]);
       await tester.pump();
@@ -342,15 +337,13 @@ void main() {
           OperationReport(OperationStatus.accepted, jobIds: {'backup'}),
     );
     await tester.pump();
-    final running = aBackupJob(uid: 'backup', status: JobStatusEnum.running);
+    final running = aBackupJob(uid: 'backup', status: .running);
     jobSockets.single.add([running]);
     await tester.pump();
     lookup.complete(null);
     await tester.pump();
     expect(hub.active!.operations.pending, hasLength(1));
-    jobSockets.single.add([
-      aBackupJob(uid: 'backup', status: JobStatusEnum.finished),
-    ]);
+    jobSockets.single.add([aBackupJob(uid: 'backup', status: .finished)]);
     await tester.pump();
     expect(await operation.completion, OperationStatus.succeeded);
   });
@@ -360,7 +353,7 @@ void main() {
     (tester) async {
       start(tester);
       await tester.pump();
-      final running = aBackupJob(uid: 'backup', status: JobStatusEnum.running);
+      final running = aBackupJob(uid: 'backup', status: .running);
       hub.active!.cache.serverJobs.push([running]);
       var sent = 0;
       final operation = hub.active!.submit(
@@ -382,9 +375,7 @@ void main() {
       await tester.pump();
       expect(connection.operations.pending, hasLength(1));
       events['replacement']!(GraphQLTransportEvent.protectedSuccess);
-      jobSockets.last.add([
-        aBackupJob(uid: 'backup', status: JobStatusEnum.finished),
-      ]);
+      jobSockets.last.add([aBackupJob(uid: 'backup', status: .finished)]);
       await tester.pump();
       expect(await operation.completion, OperationStatus.succeeded);
       expect(sent, 1);
@@ -403,9 +394,7 @@ void main() {
       describe: (_) =>
           OperationReport(OperationStatus.accepted, jobIds: {'backup'}),
     );
-    jobSockets.single.add([
-      aBackupJob(uid: 'backup', status: JobStatusEnum.finished),
-    ]);
+    jobSockets.single.add([aBackupJob(uid: 'backup', status: .finished)]);
     await tester.pump();
     release.complete();
     await tester.pump();

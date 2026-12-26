@@ -86,7 +86,7 @@ class _CredentialPolicyPageState extends State<CredentialPolicyPage> {
               )
             else
               Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: .stretch,
                 children: [
                   if (state is ServerSettingsApplying)
                     StatusCard(

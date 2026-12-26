@@ -1,12 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:selfprivacy/logic/connection/lifecycle/token_rotation.dart';
 import 'package:selfprivacy/logic/models/json/api_token.dart';
 import 'package:selfprivacy/ui/molecules/list_items/device_item.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
 import '../../../catalog_case.dart';
 import '../../../fixtures.dart';
-import '../../../preparation.dart';
 
 @UseCase(
   name: 'Current device',
@@ -17,7 +15,7 @@ Widget deviceItemCurrentDevice(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Current device'),
   id: 'DeviceItem/Current device',
   variant: 'Current device',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -35,7 +33,7 @@ Widget deviceItemOtherDevice(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Other device'),
   id: 'DeviceItem/Other device',
   variant: 'Other device',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -53,8 +51,8 @@ Widget deviceItemRefreshDialog(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Refresh dialog'),
   id: 'DeviceItem/Refresh dialog',
   variant: 'Refresh dialog',
-  prepare: PreviewAction.deviceDialog,
-  host: PreviewHost.content,
+  prepare: .deviceDialog,
+  host: .content,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -76,8 +74,8 @@ Widget deviceItemRevokeDialog(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Revoke dialog'),
   id: 'DeviceItem/Revoke dialog',
   variant: 'Revoke dialog',
-  prepare: PreviewAction.deviceDialog,
-  host: PreviewHost.content,
+  prepare: .deviceDialog,
+  host: .content,
   width: 560,
   height: 600,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -91,7 +89,7 @@ Widget deviceItemPending(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Pending'),
   id: 'DeviceItem/Pending',
   variant: 'Pending',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -106,7 +104,7 @@ Widget deviceItemDisabled(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Disabled'),
   id: 'DeviceItem/Disabled',
   variant: 'Disabled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -125,7 +123,7 @@ Widget deviceItemWaiting(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Rotation waiting'),
   id: 'DeviceItem/Rotation waiting',
   variant: 'Rotation waiting',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -134,7 +132,7 @@ Widget deviceItemWaiting(BuildContext context) => CatalogCase(
       isCaller: true,
       date: referenceTime,
     ),
-    rotationStatus: RotationStatus.waiting,
+    rotationStatus: .waiting,
     onCancelRotation: () => catalogActions.record('Cancel token rotation'),
     onRotate: () => catalogActions.record('Rotate device token'),
   ),
@@ -145,7 +143,7 @@ Widget deviceItemRotating(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Rotating'),
   id: 'DeviceItem/Rotating',
   variant: 'Rotating',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -154,7 +152,7 @@ Widget deviceItemRotating(BuildContext context) => CatalogCase(
       isCaller: true,
       date: referenceTime,
     ),
-    rotationStatus: RotationStatus.rotating,
+    rotationStatus: .rotating,
     onCancelRotation: () => catalogActions.record('Cancel token rotation'),
     onRotate: () => catalogActions.record('Rotate device token'),
   ),
@@ -169,7 +167,7 @@ Widget deviceItemSuppressed(BuildContext context) => CatalogCase(
   key: const ValueKey('DeviceItem/Rotation uncertain'),
   id: 'DeviceItem/Rotation uncertain',
   variant: 'Rotation uncertain',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => DeviceItem(
@@ -178,7 +176,7 @@ Widget deviceItemSuppressed(BuildContext context) => CatalogCase(
       isCaller: true,
       date: referenceTime,
     ),
-    rotationStatus: RotationStatus.suppressed,
+    rotationStatus: .suppressed,
     onCancelRotation: () => catalogActions.record('Cancel token rotation'),
     onRotate: () => catalogActions.record('Rotate device token'),
   ),

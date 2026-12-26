@@ -67,8 +67,8 @@ void main() {
 
     states.add(
       const ServerInstallationRecovery(
-        currentStep: RecoveryStep.selecting,
-        recoveryCapabilities: ServerRecoveryCapabilities.none,
+        currentStep: .selecting,
+        recoveryCapabilities: .none,
       ),
     );
     await tester.pumpAndSettle();

@@ -61,7 +61,7 @@ CatalogCase _example(String variant) => CatalogCase(
   variant: variant,
   width: variant == 'Wide' ? 640 : 360,
   height: ['Loading', 'Error', 'Unsupported'].contains(variant) ? 800 : 1760,
-  host: PreviewHost.screen,
+  host: .screen,
   prepare: switch (variant) {
     'Invalid endpoint' => PreviewAction.invalidTelemetryEndpoint,
     'Header replacement' => PreviewAction.replaceTelemetryHeader,

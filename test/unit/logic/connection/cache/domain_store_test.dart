@@ -7,7 +7,7 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 DomainStore<T> createStore<T extends Object>(
   WidgetTester tester, {
   required Future<T> Function() fetch,
-  DomainSupport support = DomainSupport.supported,
+  DomainSupport support = .supported,
   Duration? staleAfter,
 }) {
   final store = DomainStore<T>(
@@ -484,7 +484,7 @@ void main() {
     var requests = 0;
     final store = createStore<int>(
       tester,
-      support: DomainSupport.unknown,
+      support: .unknown,
       fetch: () async => ++requests,
     );
     expect(await store.refresh(force: true), RefreshResult.unsupported);

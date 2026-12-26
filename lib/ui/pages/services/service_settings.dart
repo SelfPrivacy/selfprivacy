@@ -187,7 +187,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
           service.svgIcon,
           width: 48,
           height: 48,
-          colorFilter: ColorFilter.mode(
+          colorFilter: .mode(
             Theme.of(context).colorScheme.onSurface,
             BlendMode.srcIn,
           ),
@@ -200,7 +200,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
               children: [
                 Text(
                   context.tr('service_page.wait_for_jobs'),
-                  textAlign: TextAlign.center,
+                  textAlign: .center,
                 ),
                 const Gap(16),
                 const CircularProgressIndicator.adaptive(),
@@ -220,7 +220,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
         service.svgIcon,
         width: 48,
         height: 48,
-        colorFilter: ColorFilter.mode(
+        colorFilter: .mode(
           Theme.of(context).colorScheme.onSurface,
           BlendMode.srcIn,
         ),

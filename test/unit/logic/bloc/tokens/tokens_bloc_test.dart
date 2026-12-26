@@ -9,8 +9,6 @@ import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
-import 'package:selfprivacy/logic/models/hive/server_details.dart';
-import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.dart';
@@ -382,7 +380,7 @@ void main() {
         tokenId: null,
         credentials: null,
         legacyToken: 'provider-token',
-        provider: ServerProviderType.hetzner,
+        provider: .hetzner,
         associatedServerUuids: ['server-a'],
       ),
     );
@@ -395,7 +393,7 @@ void main() {
   test('checks Porkbun permissions for each associated domain', () async {
     await resourcesModel.addDnsProviderToken(
       aDnsProviderCredential(
-        provider: DnsProviderType.porkbun,
+        provider: .porkbun,
         tokenId: 'fixture-key-id',
         associatedDomainNames: ['enabled.example', 'disabled.example'],
       ),
@@ -478,9 +476,7 @@ void main() {
     final unassociatedServer = aServer(uuid: 'unassociated-server');
     final manualServer = aServer(
       uuid: 'manual-server',
-      hostingDetails: aServerHostingDetails(
-        provider: ServerProviderType.unknown,
-      ),
+      hostingDetails: aServerHostingDetails(provider: .unknown),
     );
     await resourcesModel.addServer(associatedServer);
     await resourcesModel.addServer(unassociatedServer);
@@ -491,7 +487,7 @@ void main() {
     final state = TokensChecked(
       servers: resourcesModel.servers,
       serverProviderCredentials: [
-        TokenStatusWrapper(data: credential, status: TokenStatus.valid),
+        TokenStatusWrapper(data: credential, status: .valid),
       ],
       dnsProviderCredentials: const [],
       backupsCredentials: const [],

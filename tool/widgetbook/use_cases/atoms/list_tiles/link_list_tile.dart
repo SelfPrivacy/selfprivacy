@@ -9,7 +9,7 @@ Widget linkListTileLink(BuildContext context) => CatalogCase(
   key: const ValueKey('LinkListTile/Link'),
   id: 'LinkListTile/Link',
   variant: 'Link',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => LinkListTile(
@@ -25,7 +25,7 @@ Widget linkListTileNoLink(BuildContext context) => CatalogCase(
   key: const ValueKey('LinkListTile/No link'),
   id: 'LinkListTile/No link',
   variant: 'No link',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => LinkListTile(
@@ -41,7 +41,7 @@ Widget linkListTileLongSubtitle(BuildContext context) => CatalogCase(
   key: const ValueKey('LinkListTile/Long subtitle'),
   id: 'LinkListTile/Long subtitle',
   variant: 'Long subtitle',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => LinkListTile(

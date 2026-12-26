@@ -51,7 +51,7 @@ class _ChangeAutobackupsPeriodModalState
         Text(
           context.tr('backup.autobackup_period_title'),
           style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
         const SizedBox(height: 16),
         // Select all services tile

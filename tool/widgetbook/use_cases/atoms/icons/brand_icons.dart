@@ -9,7 +9,7 @@ Widget brandIconsAllIcons(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandIcons/All icons'),
   id: 'BrandIcons/All icons',
   variant: 'All icons',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 120,
   builder: (context, fixtures, controller, update) => const Wrap(

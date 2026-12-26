@@ -17,7 +17,7 @@ Widget createBackupCheckboxItemSelected(BuildContext context) {
     key: const ValueKey('CreateBackupCheckboxItem/Selected'),
     id: 'CreateBackupCheckboxItem/Selected',
     variant: 'Selected',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) =>
@@ -42,7 +42,7 @@ Widget createBackupCheckboxItemUnselected(BuildContext context) {
     key: const ValueKey('CreateBackupCheckboxItem/Unselected'),
     id: 'CreateBackupCheckboxItem/Unselected',
     variant: 'Unselected',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) =>
@@ -67,7 +67,7 @@ Widget createBackupCheckboxItemBusy(BuildContext context) {
     key: const ValueKey('CreateBackupCheckboxItem/Busy'),
     id: 'CreateBackupCheckboxItem/Busy',
     variant: 'Busy',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) =>

@@ -17,9 +17,7 @@ class BrandOutlinedButton extends StatelessWidget {
     constraints: const BoxConstraints(minWidth: double.infinity),
     child: OutlinedButton(
       onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        tapTargetSize: MaterialTapTargetSize.padded,
-      ),
+      style: OutlinedButton.styleFrom(tapTargetSize: .padded),
       child:
           child ??
           Text(

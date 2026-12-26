@@ -73,16 +73,10 @@ void main() {
     await _pumpSettings(
       tester,
       state: ServerSettingsReady(
-        telemetry: const CachedValue(support: DomainSupport.unsupported),
-        policy: const CachedValue(
-          data: CredentialPolicy.any,
-          support: DomainSupport.supported,
-        ),
-        settings: CachedValue(
-          data: aSystemSettings(),
-          support: DomainSupport.supported,
-        ),
-        channels: const CachedValue(support: DomainSupport.unsupported),
+        telemetry: const CachedValue(support: .unsupported),
+        policy: const CachedValue(data: .any, support: .supported),
+        settings: CachedValue(data: aSystemSettings(), support: .supported),
+        channels: const CachedValue(support: .unsupported),
       ),
     );
     expect(
@@ -143,21 +137,21 @@ void main() {
         await _pumpSettings(
           tester,
           state: ServerSettingsReady(
-            policy: const CachedValue(support: DomainSupport.unsupported),
+            policy: const CachedValue(support: .unsupported),
             telemetry: CachedValue(
               data: aTelemetrySettings(),
-              support: DomainSupport.supported,
-              freshness: Freshness.stale,
+              support: .supported,
+              freshness: .stale,
             ),
             settings: CachedValue(
               data: aSystemSettings(),
-              support: DomainSupport.supported,
+              support: .supported,
               freshness: bothStale ? Freshness.stale : Freshness.fresh,
             ),
             channels: CachedValue(
               data: anUpdateChannels(),
-              support: DomainSupport.supported,
-              freshness: Freshness.fresh,
+              support: .supported,
+              freshness: .fresh,
               lastError: StateError('offline'),
               isRefreshing: !bothStale,
             ),
@@ -188,13 +182,13 @@ void main() {
     await _pumpSettings(
       tester,
       state: ServerSettingsReady(
-        policy: const CachedValue(support: DomainSupport.unsupported),
-        telemetry: const CachedValue(support: DomainSupport.unsupported),
+        policy: const CachedValue(support: .unsupported),
+        telemetry: const CachedValue(support: .unsupported),
         settings: CachedValue(
           data: aSystemSettings(autoUpgrade: false, allowReboot: true),
-          support: DomainSupport.supported,
+          support: .supported,
         ),
-        channels: const CachedValue(support: DomainSupport.unsupported),
+        channels: const CachedValue(support: .unsupported),
         draft: const [],
       ),
       onEvent: events.add,
@@ -216,13 +210,10 @@ void main() {
     await _pumpSettings(
       tester,
       state: ServerSettingsApplying(
-        policy: const CachedValue(support: DomainSupport.unsupported),
-        telemetry: const CachedValue(support: DomainSupport.unsupported),
-        settings: CachedValue(
-          data: aSystemSettings(),
-          support: DomainSupport.supported,
-        ),
-        channels: const CachedValue(support: DomainSupport.unsupported),
+        policy: const CachedValue(support: .unsupported),
+        telemetry: const CachedValue(support: .unsupported),
+        settings: CachedValue(data: aSystemSettings(), support: .supported),
+        channels: const CachedValue(support: .unsupported),
         draft: const [],
       ),
     );
@@ -240,16 +231,13 @@ void main() {
     await _pumpSettings(
       tester,
       state: ServerSettingsReady(
-        policy: const CachedValue(support: DomainSupport.unsupported),
-        telemetry: const CachedValue(support: DomainSupport.unsupported),
+        policy: const CachedValue(support: .unsupported),
+        telemetry: const CachedValue(support: .unsupported),
         settings: CachedValue(
-          support: DomainSupport.supported,
+          support: .supported,
           lastError: StateError('offline'),
         ),
-        channels: CachedValue(
-          support: DomainSupport.supported,
-          data: anUpdateChannels(),
-        ),
+        channels: CachedValue(support: .supported, data: anUpdateChannels()),
         draft: const [],
       ),
       onRefresh: () => refreshed = true,

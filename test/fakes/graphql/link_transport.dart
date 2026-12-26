@@ -9,8 +9,8 @@ GraphQLTransport transportWithLink(Link link) {
     cache: GraphQLCache(),
     link: link,
     defaultPolicies: DefaultPolicies(
-      query: Policies(fetch: FetchPolicy.noCache, error: ErrorPolicy.all),
-      subscribe: Policies(fetch: FetchPolicy.noCache, error: ErrorPolicy.all),
+      query: Policies(fetch: .noCache, error: .all),
+      subscribe: Policies(fetch: .noCache, error: .all),
     ),
   );
   final transport = _MockGraphQLTransport();

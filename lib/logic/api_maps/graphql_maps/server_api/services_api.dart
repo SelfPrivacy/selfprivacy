@@ -15,8 +15,8 @@ mixin ServicesApi on GraphQLApiMap {
     final response = await client.mutate$EnableService(
       Options$Mutation$EnableService(
         variables: Variables$Mutation$EnableService(serviceId: serviceId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -30,8 +30,8 @@ mixin ServicesApi on GraphQLApiMap {
     final response = await client.mutate$DisableService(
       Options$Mutation$DisableService(
         variables: Variables$Mutation$DisableService(serviceId: serviceId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -45,8 +45,8 @@ mixin ServicesApi on GraphQLApiMap {
     final response = await client.mutate$StopService(
       Options$Mutation$StopService(
         variables: Variables$Mutation$StopService(serviceId: serviceId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -60,8 +60,8 @@ mixin ServicesApi on GraphQLApiMap {
     final response = await client.mutate$StartService(
       Options$Mutation$StartService(
         variables: Variables$Mutation$StartService(serviceId: serviceId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -75,8 +75,8 @@ mixin ServicesApi on GraphQLApiMap {
     final response = await client.mutate$RestartService(
       Options$Mutation$RestartService(
         variables: Variables$Mutation$RestartService(serviceId: serviceId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -98,8 +98,8 @@ mixin ServicesApi on GraphQLApiMap {
             location: destination,
           ),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -124,8 +124,8 @@ mixin ServicesApi on GraphQLApiMap {
           ),
         ),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(

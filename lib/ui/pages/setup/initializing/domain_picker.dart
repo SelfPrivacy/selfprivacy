@@ -61,7 +61,7 @@ class _DomainPickerState extends State<DomainPicker> {
   Widget _buildContent(BuildContext context, DomainSetupState state) =>
       ResponsiveLayoutWithInfobox(
         topChild: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Text(
               (state is MoreThenOne)
@@ -79,7 +79,7 @@ class _DomainPickerState extends State<DomainPicker> {
           ],
         ),
         primaryColumn: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             if (state is Empty)
               Text(
@@ -114,15 +114,14 @@ class _DomainPickerState extends State<DomainPicker> {
                                   : null,
                               borderWidth: domain == selectedDomain ? 3 : 1,
                               child: InkResponse(
-                                highlightShape: BoxShape.rectangle,
+                                highlightShape: .rectangle,
                                 onTap: () => setState(() {
                                   selectedDomain = domain;
                                 }),
                                 child: Padding(
                                   padding: const EdgeInsets.all(8),
                                   child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
+                                    crossAxisAlignment: .center,
                                     children: [
                                       Radio<String>(value: domain),
                                       Expanded(
@@ -131,7 +130,7 @@ class _DomainPickerState extends State<DomainPicker> {
                                           style: Theme.of(context)
                                               .textTheme
                                               .bodyLarge,
-                                          overflow: TextOverflow.ellipsis,
+                                          overflow: .ellipsis,
                                           maxLines: 1,
                                         ),
                                       ),
@@ -162,9 +161,9 @@ class _DomainPickerState extends State<DomainPicker> {
               ),
             if (state is Loaded) ...[
               Row(
-                mainAxisSize: MainAxisSize.max,
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisSize: .max,
+                mainAxisAlignment: .center,
+                crossAxisAlignment: .center,
                 children: [
                   Expanded(
                     child: Text(
@@ -173,8 +172,8 @@ class _DomainPickerState extends State<DomainPicker> {
                           ?.copyWith(
                             color: Theme.of(context).colorScheme.onSurface,
                           ),
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
+                      textAlign: .center,
+                      overflow: .ellipsis,
                       maxLines: 1,
                     ),
                   ),
@@ -186,7 +185,7 @@ class _DomainPickerState extends State<DomainPicker> {
               BrandButton.filled(
                 onPressed: () => context.read<DomainSetupCubit>().load(),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: .center,
                   children: [
                     const Icon(Icons.refresh, color: Colors.white),
                     const SizedBox(width: 10),

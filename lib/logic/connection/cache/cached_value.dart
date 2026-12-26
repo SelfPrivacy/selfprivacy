@@ -7,9 +7,9 @@ class CachedValue<T extends Object> {
   const CachedValue({
     this.data,
     this.updatedAt,
-    this.freshness = Freshness.stale,
+    this.freshness = .stale,
     this.isRefreshing = false,
-    this.support = DomainSupport.unknown,
+    this.support = .unknown,
     this.lastError,
     this.needsReconciliation = false,
   });

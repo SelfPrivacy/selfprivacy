@@ -72,7 +72,7 @@ class ServiceConsumptionTitle extends StatelessWidget {
               service.svgIcon,
               width: 24,
               height: 24,
-              colorFilter: ColorFilter.mode(
+              colorFilter: .mode(
                 Theme.of(context).colorScheme.onSurface,
                 BlendMode.srcIn,
               ),

@@ -8,13 +8,13 @@ class TokenRenewalSchedule {
     required DateTime? rotatedAt,
   }) {
     if (token == null || token.isEmpty) {
-      return const TokenRenewalSchedule._(state: TokenRenewalState.noToken);
+      return const TokenRenewalSchedule._(state: .noToken);
     }
     if (rotatedAt == null) {
-      return const TokenRenewalSchedule._(state: TokenRenewalState.dueNow);
+      return const TokenRenewalSchedule._(state: .dueNow);
     }
     return TokenRenewalSchedule._(
-      state: TokenRenewalState.scheduled,
+      state: .scheduled,
       renewalAt: rotatedAt.add(interval),
     );
   }

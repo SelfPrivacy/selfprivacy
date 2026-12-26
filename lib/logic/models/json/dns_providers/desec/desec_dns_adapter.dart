@@ -59,4 +59,4 @@ DesecDomain _fromServerDomain(ServerDomain serverDomain) =>
     DesecDomain(name: serverDomain.domainName);
 
 ServerDomain _toServerDomain(DesecDomain desecDomain) =>
-    ServerDomain(domainName: desecDomain.name, provider: DnsProviderType.desec);
+    ServerDomain(domainName: desecDomain.name, provider: .desec);

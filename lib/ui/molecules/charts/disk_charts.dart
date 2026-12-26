@@ -56,7 +56,7 @@ class DiskChart extends GenericLineChart {
     '${timeShown ? '' : DateFormat('HH:mm dd.MM.yyyy').format(date)} ${diskData[spot.barIndex].volume.displayName} ${value.toInt()}%',
     TextStyle(
       color: Theme.of(context).colorScheme.onSurface,
-      fontWeight: FontWeight.bold,
+      fontWeight: .bold,
     ),
   );
 }

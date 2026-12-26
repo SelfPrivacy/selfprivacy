@@ -57,10 +57,7 @@ DnsRecord _toDnsRecord(
 }
 
 ServerDomain _toServerDomain(DigitalOceanDomain digitalOceanDomain) =>
-    ServerDomain(
-      domainName: digitalOceanDomain.name,
-      provider: DnsProviderType.digitalOcean,
-    );
+    ServerDomain(domainName: digitalOceanDomain.name, provider: .digitalOcean);
 
 DigitalOceanDomain _fromServerDomain(ServerDomain serverDomain) =>
     DigitalOceanDomain(name: serverDomain.domainName);

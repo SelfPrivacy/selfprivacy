@@ -19,7 +19,7 @@ class DnsProviderPicker extends StatefulWidget {
 }
 
 class _DnsProviderPickerState extends State<DnsProviderPicker> {
-  DnsProviderType selectedProvider = DnsProviderType.unknown;
+  DnsProviderType selectedProvider = .unknown;
 
   void setProvider(DnsProviderType provider) {
     setState(() {
@@ -39,7 +39,7 @@ class _DnsProviderPickerState extends State<DnsProviderPicker> {
       case DnsProviderType.cloudflare:
         return ProviderInputDataPage(
           providerInfo: const ProviderPageInfo(
-            providerType: DnsProviderType.cloudflare,
+            providerType: .cloudflare,
             pathToHow: 'how_cloudflare',
           ),
           serverInstallationCubit: widget.serverInstallationCubit,
@@ -48,7 +48,7 @@ class _DnsProviderPickerState extends State<DnsProviderPicker> {
       case DnsProviderType.digitalOcean:
         return ProviderInputDataPage(
           providerInfo: const ProviderPageInfo(
-            providerType: DnsProviderType.digitalOcean,
+            providerType: .digitalOcean,
             pathToHow: 'how_digital_ocean',
           ),
           serverInstallationCubit: widget.serverInstallationCubit,
@@ -57,7 +57,7 @@ class _DnsProviderPickerState extends State<DnsProviderPicker> {
       case DnsProviderType.desec:
         return ProviderInputDataPage(
           providerInfo: const ProviderPageInfo(
-            providerType: DnsProviderType.desec,
+            providerType: .desec,
             pathToHow: 'how_desec',
           ),
           serverInstallationCubit: widget.serverInstallationCubit,
@@ -66,7 +66,7 @@ class _DnsProviderPickerState extends State<DnsProviderPicker> {
       case DnsProviderType.porkbun:
         return ProviderInputDataPage(
           providerInfo: const ProviderPageInfo(
-            providerType: DnsProviderType.porkbun,
+            providerType: .porkbun,
             pathToHow: 'how_porkbun',
           ),
           serverInstallationCubit: widget.serverInstallationCubit,
@@ -117,7 +117,7 @@ class _ProviderInputDataPageState extends State<ProviderInputDataPage> {
 
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: .start,
     children: [
       Text(
         context.tr('initializing.connect_to_dns'),
@@ -160,7 +160,7 @@ class ProviderSelectionPage extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
 
       children: [
         Text(

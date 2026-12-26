@@ -43,7 +43,7 @@ Widget radioSelectionCardSelected(BuildContext context) {
     key: const ValueKey('RadioSelectionCard/Selected'),
     id: 'RadioSelectionCard/Selected',
     variant: 'Selected',
-    host: PreviewHost.content,
+    host: .content,
     width: 360,
     height: 240,
     builder: (context, fixtures, controller, update) => RadioSelectionCard(
@@ -66,7 +66,7 @@ Widget radioSelectionCardUnselected(BuildContext context) {
     key: const ValueKey('RadioSelectionCard/Unselected'),
     id: 'RadioSelectionCard/Unselected',
     variant: 'Unselected',
-    host: PreviewHost.content,
+    host: .content,
     width: 360,
     height: 240,
     builder: (context, fixtures, controller, update) => RadioSelectionCard(
@@ -85,7 +85,7 @@ Widget radioSelectionCardLongText(BuildContext context) {
     key: const ValueKey('RadioSelectionCard/Long text'),
     id: 'RadioSelectionCard/Long text',
     variant: 'Long text',
-    host: PreviewHost.content,
+    host: .content,
     width: 360,
     height: 240,
     builder: (context, fixtures, controller, update) => RadioSelectionCard(

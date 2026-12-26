@@ -177,7 +177,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
     final theme = Theme.of(context);
     final warningColor = theme.colorScheme.onTertiaryContainer;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         ReactiveSwitchListTile.adaptive(
           key: const ValueKey('telemetry_enable'),
@@ -190,7 +190,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Row(
                   children: [
@@ -266,7 +266,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
           formControlName: 'endpoint',
           autocorrect: false,
           enableSuggestions: false,
-          keyboardType: TextInputType.url,
+          keyboardType: .url,
           decoration: legacy.InputDecoration(
             border: const legacy.OutlineInputBorder(),
             labelText: context.tr('server.telemetry.fields.endpoint'),
@@ -341,7 +341,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
               Row(
                 children: [

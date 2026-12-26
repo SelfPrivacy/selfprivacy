@@ -81,7 +81,7 @@ void main() {
         for (final api in [firstApi, secondApi]) {
           when(() => api.initializeRepository(any())).thenAnswer(
             (_) async => ServerMutationResult(
-              outcome: ServerMutationOutcome.confirmed,
+              outcome: .confirmed,
               payload: ServerMutationPayload.available(aBackupConfiguration()),
             ),
           );

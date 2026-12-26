@@ -33,7 +33,7 @@ UpdateChannels demoUpdateChannels({bool custom = false, bool empty = false}) {
 }
 
 Service demoService({
-  ServiceStatus status = ServiceStatus.active,
+  ServiceStatus status = .active,
   String id = 'nextcloud',
   bool system = false,
   String? name,
@@ -56,7 +56,7 @@ Service demoService({
   ),
   svgIcon: noIcon ? '' : demoSvg,
   license: const [],
-  supportLevel: SupportLevel.normal,
+  supportLevel: .normal,
   dnsRecords: const [],
   configuration: const [],
   url: 'https://cloud.example.org',
@@ -74,15 +74,12 @@ DiskStatus demoDisks({bool full = false, bool empty = false}) => DiskStatus()
 Server demoServer({DateTime? rotatedAt, String token = 'catalog-token'}) =>
     Server(
       uuid: 'catalog-server',
-      domain: ServerDomain(
-        domainName: 'example.org',
-        provider: DnsProviderType.cloudflare,
-      ),
+      domain: ServerDomain(domainName: 'example.org', provider: .cloudflare),
       hostingDetails: ServerHostingDetails(
         providerId: '1',
         ip4: '192.0.2.10',
         apiToken: token,
-        provider: ServerProviderType.hetzner,
+        provider: .hetzner,
         createTime: referenceTime,
         apiTokenRotatedAt: rotatedAt,
         volume: ServerProviderVolume(
@@ -96,7 +93,7 @@ Server demoServer({DateTime? rotatedAt, String token = 'catalog-token'}) =>
     );
 Backup demoBackup({
   String serviceId = 'nextcloud',
-  Enum$BackupReason reason = Enum$BackupReason.EXPLICIT,
+  Enum$BackupReason reason = .EXPLICIT,
 }) => Backup(
   time: referenceTime,
   id: 'a1b2c3d4',
@@ -143,12 +140,12 @@ OperationSnapshot demoOperation(String variant) {
         const OperationStep(
           id: 'resize',
           titleKey: 'storage.extending_volume_title',
-          status: OperationStatus.succeeded,
+          status: .succeeded,
         ),
         const OperationStep(
           id: 'reboot',
           titleKey: 'storage.extending_volume_rebooting',
-          status: OperationStatus.succeeded,
+          status: .succeeded,
         ),
       ] else if (variant != 'Waiting') ...[
         OperationStep(

@@ -1,6 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:selfprivacy/logic/models/state_types.dart';
 import 'package:selfprivacy/ui/atoms/icons/brand_icons.dart';
 import 'package:selfprivacy/ui/molecules/cards/providers_page_card.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
@@ -16,11 +15,11 @@ Widget providersPageCardUninitialized(BuildContext context) => CatalogCase(
   key: const ValueKey('ProvidersPageCard/uninitialized'),
   id: 'ProvidersPageCard/uninitialized',
   variant: 'uninitialized',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ProvidersPageCard(
-    state: StateType.uninitialized,
+    state: .uninitialized,
     icon: BrandIcons.globe,
     title: 'domain.screen_title'.tr(),
     subtitle: 'example.org',
@@ -33,11 +32,11 @@ Widget providersPageCardStable(BuildContext context) => CatalogCase(
   key: const ValueKey('ProvidersPageCard/stable'),
   id: 'ProvidersPageCard/stable',
   variant: 'stable',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ProvidersPageCard(
-    state: StateType.stable,
+    state: .stable,
     icon: BrandIcons.globe,
     title: 'domain.screen_title'.tr(),
     subtitle: 'example.org',
@@ -50,11 +49,11 @@ Widget providersPageCardWarning(BuildContext context) => CatalogCase(
   key: const ValueKey('ProvidersPageCard/warning'),
   id: 'ProvidersPageCard/warning',
   variant: 'warning',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ProvidersPageCard(
-    state: StateType.warning,
+    state: .warning,
     icon: BrandIcons.globe,
     title: 'domain.screen_title'.tr(),
     subtitle: 'example.org',
@@ -67,11 +66,11 @@ Widget providersPageCardError(BuildContext context) => CatalogCase(
   key: const ValueKey('ProvidersPageCard/error'),
   id: 'ProvidersPageCard/error',
   variant: 'error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ProvidersPageCard(
-    state: StateType.error,
+    state: .error,
     icon: BrandIcons.globe,
     title: 'domain.screen_title'.tr(),
     subtitle: 'example.org',

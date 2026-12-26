@@ -46,9 +46,7 @@ void main() {
   setUpAll(() async {
     await setUpWidgetTestHarness();
     registerFallbackValue(InitializeBackupsRepository(aBackupsCredential()));
-    registerFallbackValue(
-      AddProviderTokenRoute(kind: ProviderCredentialKind.backups),
-    );
+    registerFallbackValue(AddProviderTokenRoute(kind: .backups));
   });
 
   Future<void> pumpBackupDetails(
@@ -79,7 +77,7 @@ void main() {
         dnsProviderCredentials: const [],
         backupsCredentials: [
           for (final credential in credentials)
-            TokenStatusWrapper(data: credential, status: TokenStatus.valid),
+            TokenStatusWrapper(data: credential, status: .valid),
         ],
       ),
     );

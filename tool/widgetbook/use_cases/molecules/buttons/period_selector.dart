@@ -7,12 +7,12 @@ import '../../../fixtures.dart';
 
 @UseCase(name: 'month', type: PeriodSelector, path: '[Molecules]/buttons')
 Widget periodSelectorMonth(BuildContext context) {
-  Period period = Period.month;
+  Period period = .month;
   return CatalogCase(
     key: const ValueKey('PeriodSelector/month'),
     id: 'PeriodSelector/month',
     variant: 'month',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 140,
     builder: (context, fixtures, controller, update) => PeriodSelector(
@@ -24,12 +24,12 @@ Widget periodSelectorMonth(BuildContext context) {
 
 @UseCase(name: 'day', type: PeriodSelector, path: '[Molecules]/buttons')
 Widget periodSelectorDay(BuildContext context) {
-  Period period = Period.day;
+  Period period = .day;
   return CatalogCase(
     key: const ValueKey('PeriodSelector/day'),
     id: 'PeriodSelector/day',
     variant: 'day',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 140,
     builder: (context, fixtures, controller, update) => PeriodSelector(
@@ -41,12 +41,12 @@ Widget periodSelectorDay(BuildContext context) {
 
 @UseCase(name: 'hour', type: PeriodSelector, path: '[Molecules]/buttons')
 Widget periodSelectorHour(BuildContext context) {
-  Period period = Period.hour;
+  Period period = .hour;
   return CatalogCase(
     key: const ValueKey('PeriodSelector/hour'),
     id: 'PeriodSelector/hour',
     variant: 'hour',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 140,
     builder: (context, fixtures, controller, update) => PeriodSelector(

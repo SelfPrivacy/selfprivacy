@@ -11,7 +11,7 @@ class HorizontalLoader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
+    mainAxisSize: .min,
     children: [
       Text(context.tr('basis.wait')),
       const SizedBox(height: 10),

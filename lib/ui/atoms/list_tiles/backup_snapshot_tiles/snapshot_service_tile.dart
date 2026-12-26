@@ -20,7 +20,7 @@ class SnapshotServiceTile extends StatelessWidget {
             service!.svgIcon,
             height: 24,
             width: 24,
-            colorFilter: ColorFilter.mode(
+            colorFilter: .mode(
               Theme.of(context).colorScheme.onSurface,
               BlendMode.srcIn,
             ),

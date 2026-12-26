@@ -19,7 +19,7 @@ Future<List<ServerMutationResult<ServerJob>>> moveServices(
         id: entry.key,
         titleKey: 'operations.kind.move_services',
         target: entry.key,
-        status: OperationStatus.running,
+        status: .running,
       ),
     );
     final result = await repository.move(entry.key, entry.value);

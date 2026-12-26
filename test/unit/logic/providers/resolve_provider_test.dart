@@ -2,8 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
-import 'package:selfprivacy/logic/models/hive/server_details.dart';
-import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/providers/resolve_provider.dart';
 import 'package:selfprivacy/logic/providers/resolve_provider_credentials.dart';
 
@@ -113,12 +111,12 @@ void main() {
       when(() => resources.servers).thenReturn([
         aServer(
           uuid: 'b',
-          domain: aServerDomain(provider: DnsProviderType.porkbun),
+          domain: aServerDomain(provider: .porkbun),
         ),
       ]);
       when(() => resources.dnsProviderCredentials).thenReturn([
         aDnsProviderCredential(
-          provider: DnsProviderType.porkbun,
+          provider: .porkbun,
           tokenId: tokenId,
           associatedDomainNames: ['example.org'],
         ),
@@ -143,7 +141,7 @@ void main() {
             ],
             _ => [
               aServerProviderCredential(
-                provider: ServerProviderType.digitalOcean,
+                provider: .digitalOcean,
                 associatedServerUuids: ['b'],
               ),
             ],
@@ -163,7 +161,7 @@ void main() {
             ],
             _ => [
               aDnsProviderCredential(
-                provider: DnsProviderType.desec,
+                provider: .desec,
                 associatedDomainNames: ['second.example'],
               ),
             ],

@@ -36,7 +36,7 @@ void main() {
     getIt.registerSingleton<ConsoleModel>(ConsoleModel());
     final factory = vcrRestApiClientFactory(
       cassette: Cassette(temporaryDirectory.path, 'porkbun_client'),
-      mode: Mode.record,
+      mode: .record,
       censorPolicy: porkbunCensorPolicy,
       liveClientFactory: (options) => Dio(options)
         ..httpClientAdapter = _ResponseAdapter('{"credentialsValid":true}', {}),
@@ -271,7 +271,7 @@ Future<String> _recordInteraction({
       options: Options(
         contentType: Headers.jsonContentType,
         headers: headers,
-        responseType: ResponseType.plain,
+        responseType: .plain,
       ),
     );
   } finally {

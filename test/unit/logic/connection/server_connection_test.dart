@@ -29,7 +29,7 @@ void main() {
   late List<ApiToken> tokens;
   late List<String> groupNames;
   final confirmed = ServerMutationResult<void>(
-    outcome: ServerMutationOutcome.confirmed,
+    outcome: .confirmed,
     payload: const ServerMutationPayload.notExpected(),
   );
 
@@ -109,7 +109,7 @@ void main() {
       when(() => api.setTimezone('UTC')).thenAnswer((_) async {
         timezoneSent = true;
         return ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('UTC'),
         );
       });
@@ -120,7 +120,7 @@ void main() {
       expect(timezoneSent, isFalse);
       pending.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(aServiceMoveJob()),
         ),
       );
@@ -170,7 +170,7 @@ void main() {
       when(api.fetchApiVersion).thenAnswer((_) => version.future);
       when(() => api.setTimezone('UTC')).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('UTC'),
         ),
       );

@@ -120,7 +120,7 @@ class OperationQueue {
               _recordReport(
                 id,
                 OperationReport(status, jobIds: report.jobIds),
-                reason: OperationReason.unavailable,
+                reason: .unavailable,
               );
               completion.complete(OperationResult(status));
             } catch (error, stackTrace) {
@@ -164,7 +164,7 @@ class OperationQueue {
       return false;
     }
     _pending.remove(id);
-    _record(id, OperationStatus.cancelled, reason: OperationReason.cancelled);
+    _record(id, OperationStatus.cancelled, reason: .cancelled);
     item.settle(OperationStatus.cancelled);
     return true;
   }
@@ -375,19 +375,11 @@ class OperationQueue {
     }
     rejectWaiting(OperationReason.connectionReplaced);
     for (final entry in _pending.entries) {
-      _record(
-        entry.key,
-        OperationStatus.unknown,
-        reason: OperationReason.connectionReplaced,
-      );
+      _record(entry.key, OperationStatus.unknown, reason: .connectionReplaced);
       entry.value.settle(OperationStatus.unknown);
     }
     for (final id in _remainingJobs.keys) {
-      _record(
-        id,
-        OperationStatus.unknown,
-        reason: OperationReason.connectionReplaced,
-      );
+      _record(id, OperationStatus.unknown, reason: .connectionReplaced);
     }
     _remainingJobs.clear();
     _jobReports.clear();

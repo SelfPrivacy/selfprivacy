@@ -84,7 +84,7 @@ class _DevicesInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<DevicesBloc>();
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         SectionTitle(title: context.tr('devices.main_screen.this_device')),
         if (devicesStatus.thisDevice case final device?)

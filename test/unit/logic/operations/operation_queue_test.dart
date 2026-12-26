@@ -78,7 +78,7 @@ void main() {
   test('a later exception does not abandon an accepted job', () async {
     final operation = queue.submit(OperationKind.createBackups, () {
       final result = ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(aBackupJob(uid: 'backup')),
       );
       OperationExecution.current!
@@ -104,7 +104,7 @@ void main() {
     final operation = queue.submit(OperationKind.createBackups, () {
       OperationExecution.current!.record(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(aBackupJob(uid: 'backup')),
         ),
       );

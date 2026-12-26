@@ -164,7 +164,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
       emit(
         (state as ServerInstallationRecovery).copyWith(
           providerApiToken: serverProviderKey,
-          currentStep: RecoveryStep.serverSelection,
+          currentStep: .serverSelection,
         ),
       );
       return;
@@ -549,7 +549,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   Future<void> submitDomainForAccessRecovery(String domain) async {
     final ServerDomain serverDomain = ServerDomain(
       domainName: domain,
-      provider: DnsProviderType.unknown,
+      provider: .unknown,
     );
     final ServerRecoveryCapabilities recoveryCapabilities = await repository
         .getRecoveryCapabilities(serverDomain);
@@ -561,7 +561,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
       ServerInstallationRecovery(
         serverDomain: serverDomain,
         recoveryCapabilities: recoveryCapabilities,
-        currentStep: RecoveryStep.selecting,
+        currentStep: .selecting,
       ),
     );
   }
@@ -571,11 +571,11 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
         state as ServerInstallationRecovery;
     switch (method) {
       case ServerRecoveryMethods.newDeviceKey:
-        emit(dataState.copyWith(currentStep: RecoveryStep.newDeviceKey));
+        emit(dataState.copyWith(currentStep: .newDeviceKey));
       case ServerRecoveryMethods.recoveryKey:
-        emit(dataState.copyWith(currentStep: RecoveryStep.recoveryKey));
+        emit(dataState.copyWith(currentStep: .recoveryKey));
       case ServerRecoveryMethods.oldToken:
-        emit(dataState.copyWith(currentStep: RecoveryStep.oldToken));
+        emit(dataState.copyWith(currentStep: .oldToken));
     }
   }
 
@@ -643,7 +643,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
         dataState.copyWith(
           serverDetails: newServerDetails,
           serverDomain: newServerDomain,
-          currentStep: RecoveryStep.serverProviderToken,
+          currentStep: .serverProviderToken,
         ),
       );
     } on ServerAuthorizationException {
@@ -672,10 +672,10 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
       case RecoveryStep.recoveryKey:
       case RecoveryStep.newDeviceKey:
       case RecoveryStep.oldToken:
-        emit(dataState.copyWith(currentStep: RecoveryStep.selecting));
+        emit(dataState.copyWith(currentStep: .selecting));
       case RecoveryStep.dnsProviderToken:
         await repository.deleteServerDetails();
-        emit(dataState.copyWith(currentStep: RecoveryStep.serverSelection));
+        emit(dataState.copyWith(currentStep: .serverSelection));
       // We won't revert steps after client is authorized
       case RecoveryStep.serverProviderToken:
       case RecoveryStep.serverSelection:
@@ -688,7 +688,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     emit(
       (state as ServerInstallationRecovery).copyWith(
         providerApiToken: null,
-        currentStep: RecoveryStep.dnsProviderToken,
+        currentStep: .dnsProviderToken,
       ),
     );
   }
@@ -747,7 +747,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
       dataState.copyWith(
         serverDetails: serverDetails,
         serverLocation: server.location,
-        currentStep: RecoveryStep.dnsProviderToken,
+        currentStep: .dnsProviderToken,
       ),
     );
   }

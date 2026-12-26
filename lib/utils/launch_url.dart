@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 Future<void> launchURL(String url) async {
   try {
     final Uri uri = Uri.parse(url);
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+    await launchUrl(uri, mode: .externalApplication);
   } catch (e) {
     if (kDebugMode) {
       print(e);

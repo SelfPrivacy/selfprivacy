@@ -22,7 +22,7 @@ void main() {
     final execution = OperationExecution()
       ..record(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(job),
         ),
       )

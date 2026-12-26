@@ -68,7 +68,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       pending.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available(
             'https://auth.example.org/ui/reset?token=late-secret',
           ),

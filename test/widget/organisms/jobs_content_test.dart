@@ -85,7 +85,7 @@ void main() {
       ..bind(
         fixtures.serverJobs,
         ServerJobsListWithJobsState(
-          serverJobList: [aBackupJob(status: JobStatusEnum.finished)],
+          serverJobList: [aBackupJob(status: .finished)],
         ),
       );
     final controller = ScrollController();
@@ -132,7 +132,7 @@ void main() {
   ) async {
     final fixtures = CatalogFixtures('Empty', (_) {});
     addTearDown(fixtures.dispose);
-    final jobs = [aBackupJob(uid: 'finished', status: JobStatusEnum.finished)];
+    final jobs = [aBackupJob(uid: 'finished', status: .finished)];
     fixtures.bind(
       fixtures.serverJobs,
       ServerJobsListWithJobsState(serverJobList: jobs),

@@ -42,7 +42,7 @@ void main() {
       when(() => serverInstallationCubit.state).thenReturn(
         ServerInstallationRecovery(
           currentStep: step,
-          recoveryCapabilities: ServerRecoveryCapabilities.loginTokens,
+          recoveryCapabilities: .loginTokens,
         ),
       );
     };

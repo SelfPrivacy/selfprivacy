@@ -141,11 +141,7 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
     }
     final result = await _migrate(Map.unmodifiable(serviceToDisk));
     if (_isActive) {
-      _report(
-        result,
-        requirePayload: true,
-        behavior: SnackBarBehavior.floating,
-      );
+      _report(result, requirePayload: true, behavior: .floating);
     }
   }
 

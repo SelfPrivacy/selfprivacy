@@ -43,7 +43,7 @@ void main() {
       tester,
       ProviderInputDataPage(
         providerInfo: const ProviderPageInfo(
-          providerType: DnsProviderType.porkbun,
+          providerType: .porkbun,
           pathToHow: 'how_porkbun',
         ),
         serverInstallationCubit: serverInstallationCubit,
@@ -59,11 +59,11 @@ void main() {
   testWidgets('recovery page owns and renders the DNS form', (tester) async {
     when(() => serverInstallationCubit.state).thenReturn(
       ServerInstallationRecovery(
-        currentStep: RecoveryStep.dnsProviderToken,
-        recoveryCapabilities: ServerRecoveryCapabilities.legacy,
+        currentStep: .dnsProviderToken,
+        recoveryCapabilities: .legacy,
         serverDomain: ServerDomain(
           domainName: 'example.com',
-          provider: DnsProviderType.porkbun,
+          provider: .porkbun,
         ),
       ),
     );

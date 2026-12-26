@@ -19,8 +19,8 @@ extension DurationFormatter on Duration {
 
   String toPrettyString(
     Locale locale, {
-    DurationTersity tersity = DurationTersity.second,
-    DurationTersity upperTersity = DurationTersity.week,
+    DurationTersity tersity = .second,
+    DurationTersity upperTersity = .week,
     int maxUnits = 0,
   }) => prettyDuration(
     this,

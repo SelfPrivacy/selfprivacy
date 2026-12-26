@@ -61,7 +61,7 @@ class _RecoverByOldTokenState extends State<RecoverByOldToken> {
   void initState() {
     super.initState();
     _form = RecoveryDeviceForm(
-      tokenType: RecoveryDeviceTokenType.oldToken,
+      tokenType: .oldToken,
       onSubmit: (token) => context.read<ServerInstallationCubit>().tryToRecover(
         token,
         ServerRecoveryMethods.oldToken,

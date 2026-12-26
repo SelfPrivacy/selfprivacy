@@ -10,7 +10,7 @@ Widget serverDiskChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerDiskChart/Data'),
   id: 'ServerDiskChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) => ServerDiskChart(
@@ -31,7 +31,7 @@ Widget serverDiskChartNoData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerDiskChart/No data'),
   id: 'ServerDiskChart/No data',
   variant: 'No data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) => ServerDiskChart(

@@ -10,7 +10,7 @@ Widget userListItemRegular(BuildContext context) => CatalogCase(
   key: const ValueKey('UserListItem/Regular'),
   id: 'UserListItem/Regular',
   variant: 'Regular',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => UserListItem(
@@ -24,7 +24,7 @@ Widget userListItemPrimary(BuildContext context) => CatalogCase(
   key: const ValueKey('UserListItem/Primary'),
   id: 'UserListItem/Primary',
   variant: 'Primary',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => UserListItem(
@@ -42,7 +42,7 @@ Widget userListItemDisplayName(BuildContext context) => CatalogCase(
   key: const ValueKey('UserListItem/Display name'),
   id: 'UserListItem/Display name',
   variant: 'Display name',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => UserListItem(
@@ -64,7 +64,7 @@ Widget userListItemMissingOnServer(BuildContext context) => CatalogCase(
   key: const ValueKey('UserListItem/Missing on server'),
   id: 'UserListItem/Missing on server',
   variant: 'Missing on server',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => UserListItem(

@@ -5,7 +5,6 @@ import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
-import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
@@ -185,7 +184,7 @@ class _DigitalOceanClientFactory {
 ServerProvider _provider(_DigitalOceanClientFactory clients) =>
     ServerProviderFactory.createServerProviderInterface(
       ServerProviderSettings(
-        provider: ServerProviderType.digitalOcean,
+        provider: .digitalOcean,
         credentials: const BearerTokenCredential(token: 'provider-token'),
       ),
       clientFactory: clients.call,
@@ -316,8 +315,8 @@ void main() {
       final clients = _DigitalOceanClientFactory();
       final result = await _provider(clients).deleteProvisionedResource(
         ProvisionedResource(
-          provider: ServerProviderType.digitalOcean,
-          kind: ProvisionedResourceKind.volume,
+          provider: .digitalOcean,
+          kind: .volume,
           id: '7724db7c-e098-11e5-b522-000f53304e51',
         ),
       );

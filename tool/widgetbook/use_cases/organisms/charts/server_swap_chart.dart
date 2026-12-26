@@ -10,7 +10,7 @@ Widget serverSwapChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerSwapChart/Data'),
   id: 'ServerSwapChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>
@@ -22,7 +22,7 @@ Widget serverSwapChartNoData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerSwapChart/No data'),
   id: 'ServerSwapChart/No data',
   variant: 'No data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>

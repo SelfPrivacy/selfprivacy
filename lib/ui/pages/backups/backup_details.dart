@@ -9,7 +9,6 @@ import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
-import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/logic/models/state_types.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
@@ -47,9 +46,7 @@ class BackupDetailsPage extends StatelessWidget {
 
     final credentials = context.read<TokensBloc>().state.backupsCredentials;
     if (credentials.isEmpty) {
-      await context.pushRoute<void>(
-        AddProviderTokenRoute(kind: ProviderCredentialKind.backups),
-      );
+      await context.pushRoute<void>(AddProviderTokenRoute(kind: .backups));
       return;
     }
 
@@ -309,7 +306,7 @@ class BackupDetailsPage extends StatelessWidget {
         const SizedBox(height: 8),
         if (backupJobs.isNotEmpty)
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               SectionHeadline(title: context.tr('backup.pending_jobs')),
               for (final job in backupJobs)
@@ -321,7 +318,7 @@ class BackupDetailsPage extends StatelessWidget {
           ),
         if (isBackupInitialized)
           Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               SectionHeadline(
                 title: context.tr('backup.latest_snapshots'),

@@ -10,7 +10,7 @@ Widget brandTimerRunning(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandTimer/Running'),
   id: 'BrandTimer/Running',
   variant: 'Running',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => BrandTimer(
@@ -25,7 +25,7 @@ Widget brandTimerExpired(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandTimer/Expired'),
   id: 'BrandTimer/Expired',
   variant: 'Expired',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) => BrandTimer(

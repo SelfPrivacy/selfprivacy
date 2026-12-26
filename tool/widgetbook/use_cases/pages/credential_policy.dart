@@ -43,7 +43,7 @@ CatalogCase _example(String variant) => CatalogCase(
   id: 'CredentialPolicyPage/$variant',
   variant: variant,
   width: variant == 'Wide' ? 640 : 360,
-  host: PreviewHost.screen,
+  host: .screen,
   height: 1040,
   builder: (context, fixtures, controller, update) {
     final snapshot = CachedValue(
@@ -73,8 +73,7 @@ CatalogCase _example(String variant) => CatalogCase(
         channels: const CachedValue(),
         policy: snapshot,
         draft: [
-          if (variant == 'Queued')
-            ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa),
+          if (variant == 'Queued') ChangeCredentialPolicyJob(policy: .mfa),
         ],
       ),
       onEvent: (event) => catalogActions.record(

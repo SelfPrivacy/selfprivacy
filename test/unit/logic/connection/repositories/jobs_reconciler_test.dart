@@ -48,7 +48,7 @@ void main() {
           }
           return List.unmodifiable(nextRead);
         },
-        support: DomainSupport.supported,
+        support: .supported,
         refreshInterval: const Duration(seconds: 10),
         now: tester.binding.clock.now,
       );
@@ -180,7 +180,7 @@ void main() {
       expect(store.value.data!.single.progress, 25);
       response.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(
             job(seconds: 10, progress: 50),
           ),
@@ -205,7 +205,7 @@ void main() {
     reconciler.receiveSnapshot([]);
     response.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.rejected,
+        outcome: .rejected,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );

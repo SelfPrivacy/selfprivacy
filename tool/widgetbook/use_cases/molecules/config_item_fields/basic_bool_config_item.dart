@@ -16,7 +16,7 @@ Widget basicBoolConfigItemOff(BuildContext context) {
     key: const ValueKey('BasicBoolConfigItem/Off'),
     id: 'BasicBoolConfigItem/Off',
     variant: 'Off',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) => BasicBoolConfigItem(
@@ -45,7 +45,7 @@ Widget basicBoolConfigItemOn(BuildContext context) {
     key: const ValueKey('BasicBoolConfigItem/On'),
     id: 'BasicBoolConfigItem/On',
     variant: 'On',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) => BasicBoolConfigItem(
@@ -74,7 +74,7 @@ Widget basicBoolConfigItemModified(BuildContext context) {
     key: const ValueKey('BasicBoolConfigItem/Modified'),
     id: 'BasicBoolConfigItem/Modified',
     variant: 'Modified',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 200,
     builder: (context, fixtures, controller, update) => BasicBoolConfigItem(

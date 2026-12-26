@@ -25,7 +25,7 @@ class LinkListTile extends StatelessWidget {
     title: Text(title),
     subtitle: Text(subtitle),
     onTap: uri != null
-        ? () => launchUrl(Uri.parse(uri!), mode: LaunchMode.externalApplication)
+        ? () => launchUrl(Uri.parse(uri!), mode: .externalApplication)
         : null,
     leading: Icon(icon),
     onLongPress: uri != null

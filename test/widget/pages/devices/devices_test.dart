@@ -123,7 +123,7 @@ void main() {
   testWidgets('new device displays a confirmed key', (tester) async {
     when(api.createDeviceToken).thenAnswer(
       (_) async => ServerMutationResult<String>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.available('fixture-device-key'),
       ),
     );
@@ -155,7 +155,7 @@ void main() {
     await tester.runAsync(() async {
       pending.complete(
         ServerMutationResult<String>(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('late-secret'),
         ),
       );
@@ -173,7 +173,7 @@ void main() {
     (tester) async {
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.available('rotated-token'),
         ),
       );
@@ -230,7 +230,7 @@ void main() {
       await tester.runAsync(() async {
         pending.complete(
           ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: const ServerMutationPayload.notExpected(),
           ),
         );
@@ -249,7 +249,7 @@ void main() {
         final device = tokens.firstWhere((token) => !token.isCaller);
         when(() => api.deleteApiToken(device.name)).thenAnswer(
           (_) async => ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: const ServerMutationPayload.notExpected(),
           ),
         );
@@ -266,7 +266,7 @@ void main() {
           } else {
             when(api.refreshDeviceApiToken).thenAnswer(
               (_) async => ServerMutationResult(
-                outcome: ServerMutationOutcome.confirmed,
+                outcome: .confirmed,
                 payload: const ServerMutationPayload.available('rotated-token'),
               ),
             );

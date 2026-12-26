@@ -19,7 +19,7 @@ class EmptyPagePlaceholder extends StatelessWidget {
   @override
   Widget build(BuildContext context) => showReadyCard
       ? Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: .stretch,
           children: [
             if (showReadyCard)
               const Padding(
@@ -57,8 +57,8 @@ class _ContentWidget extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 16),
     child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: .center,
+      crossAxisAlignment: .center,
       children: [
         Icon(
           iconData,
@@ -70,13 +70,13 @@ class _ContentWidget extends StatelessWidget {
           title,
           style: Theme.of(context).textTheme.headlineMedium
               ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
         if (description != null) const Gap(8),
         if (description != null)
           Text(
             description!,
-            textAlign: TextAlign.center,
+            textAlign: .center,
             style: Theme.of(context).textTheme.titleSmall
                 ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
           ),

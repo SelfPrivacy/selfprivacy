@@ -9,7 +9,7 @@ Widget serverOutdatedCardDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerOutdatedCard/Default'),
   id: 'ServerOutdatedCard/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => const ServerOutdatedCard(

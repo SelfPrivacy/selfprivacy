@@ -8,7 +8,7 @@ import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 ServerProviderCredential aServerProviderCredential({
   String uuid = 'server-credential-uuid',
   String token = 'srv-token',
-  ServerProviderType provider = ServerProviderType.hetzner,
+  ServerProviderType provider = .hetzner,
   String? tokenId,
   List<String> associatedServerUuids = const [],
   List<int> legacyAssociatedServerIds = const [],
@@ -24,7 +24,7 @@ ServerProviderCredential aServerProviderCredential({
 DnsProviderCredential aDnsProviderCredential({
   String uuid = 'dns-credential-uuid',
   String token = 'dns-token',
-  DnsProviderType provider = DnsProviderType.cloudflare,
+  DnsProviderType provider = .cloudflare,
   String? tokenId,
   List<String> associatedDomainNames = const [],
 }) => DnsProviderCredential(
@@ -39,7 +39,7 @@ BackupsCredential aBackupsCredential({
   String uuid = 'backups-credential-uuid',
   String keyId = 'key-id',
   String applicationKey = 'application-key',
-  BackupsProviderType provider = BackupsProviderType.backblaze,
+  BackupsProviderType provider = .backblaze,
 }) => BackupsCredential(
   uuid: uuid,
   keyId: keyId,

@@ -4,8 +4,6 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
 import '../../../catalog_case.dart';
 
-import '../../../preparation.dart';
-
 @UseCase(name: 'Finite', type: QuotaSelectionTile, path: '[Atoms]/list_tiles')
 Widget quotaSelectionTileFinite(BuildContext context) {
   int quota = 7;
@@ -13,7 +11,7 @@ Widget quotaSelectionTileFinite(BuildContext context) {
     key: const ValueKey('QuotaSelectionTile/Finite'),
     id: 'QuotaSelectionTile/Finite',
     variant: 'Finite',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 300,
     builder: (context, fixtures, controller, update) => QuotaSelectionTile(
@@ -38,7 +36,7 @@ Widget quotaSelectionTileUnlimited(BuildContext context) {
     key: const ValueKey('QuotaSelectionTile/Unlimited'),
     id: 'QuotaSelectionTile/Unlimited',
     variant: 'Unlimited',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 300,
     builder: (context, fixtures, controller, update) => QuotaSelectionTile(
@@ -59,7 +57,7 @@ Widget quotaSelectionTileManual(BuildContext context) {
     key: const ValueKey('QuotaSelectionTile/Manual'),
     id: 'QuotaSelectionTile/Manual',
     variant: 'Manual',
-    host: PreviewHost.content,
+    host: .content,
     width: 560,
     height: 300,
     builder: (context, fixtures, controller, update) => QuotaSelectionTile(
@@ -80,8 +78,8 @@ Widget quotaSelectionTileExpanded(BuildContext context) {
     key: const ValueKey('QuotaSelectionTile/Expanded'),
     id: 'QuotaSelectionTile/Expanded',
     variant: 'Expanded',
-    prepare: PreviewAction.expand,
-    host: PreviewHost.content,
+    prepare: .expand,
+    host: .content,
     width: 560,
     height: 300,
     builder: (context, fixtures, controller, update) => QuotaSelectionTile(
@@ -106,8 +104,8 @@ Widget quotaSelectionTileExpandedManual(BuildContext context) {
     key: const ValueKey('QuotaSelectionTile/Expanded manual'),
     id: 'QuotaSelectionTile/Expanded manual',
     variant: 'Expanded manual',
-    prepare: PreviewAction.expand,
-    host: PreviewHost.content,
+    prepare: .expand,
+    host: .content,
     width: 560,
     height: 300,
     builder: (context, fixtures, controller, update) => QuotaSelectionTile(

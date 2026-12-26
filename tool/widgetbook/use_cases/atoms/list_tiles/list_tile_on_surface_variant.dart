@@ -13,7 +13,7 @@ Widget listTileOnSurfaceVariantTitle(BuildContext context) => CatalogCase(
   key: const ValueKey('ListTileOnSurfaceVariant/Title'),
   id: 'ListTileOnSurfaceVariant/Title',
   variant: 'Title',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => ListTileOnSurfaceVariant(
@@ -34,7 +34,7 @@ Widget listTileOnSurfaceVariantSubtitle(BuildContext context) => CatalogCase(
   key: const ValueKey('ListTileOnSurfaceVariant/Subtitle'),
   id: 'ListTileOnSurfaceVariant/Subtitle',
   variant: 'Subtitle',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => ListTileOnSurfaceVariant(
@@ -58,7 +58,7 @@ Widget listTileOnSurfaceVariantIcon(BuildContext context) => CatalogCase(
   key: const ValueKey('ListTileOnSurfaceVariant/Icon'),
   id: 'ListTileOnSurfaceVariant/Icon',
   variant: 'Icon',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => ListTileOnSurfaceVariant(
@@ -82,7 +82,7 @@ Widget listTileOnSurfaceVariantEllipsis(BuildContext context) => CatalogCase(
   key: const ValueKey('ListTileOnSurfaceVariant/Ellipsis'),
   id: 'ListTileOnSurfaceVariant/Ellipsis',
   variant: 'Ellipsis',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => ListTileOnSurfaceVariant(

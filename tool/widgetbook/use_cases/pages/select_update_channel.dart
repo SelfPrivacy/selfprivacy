@@ -37,11 +37,11 @@ CatalogCase _example(String variant) => CatalogCase(
   id: 'SelectUpdateChannelPage/$variant',
   variant: variant,
   width: 360,
-  host: PreviewHost.screen,
+  host: .screen,
   height: 800,
   builder: (context, fixtures, controller, update) {
     final snapshot = CachedValue(
-      support: DomainSupport.supported,
+      support: .supported,
       data: variant == 'Loading' || variant == 'Error'
           ? null
           : demoUpdateChannels(

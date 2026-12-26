@@ -102,8 +102,8 @@ void main() {
     final timezone = ChangeServerTimezoneJob(timezone: 'UTC');
     connection.changeDraft.add(timezone);
     connection.credentialPolicy
-      ..stageChange(ChangeCredentialPolicyJob(policy: CredentialPolicy.passkey))
-      ..stageChange(ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa));
+      ..stageChange(ChangeCredentialPolicyJob(policy: .passkey))
+      ..stageChange(ChangeCredentialPolicyJob(policy: .mfa));
     final queued =
         connection.changeDraft.value.last as ChangeCredentialPolicyJob;
     expect(connection.changeDraft.value, [timezone, queued]);
@@ -113,7 +113,7 @@ void main() {
     expect(calls, isEmpty);
     expect(connection.credentialPolicy.value.data, CredentialPolicy.any);
     connection.credentialPolicy.stageChange(
-      ChangeCredentialPolicyJob(policy: CredentialPolicy.any),
+      ChangeCredentialPolicyJob(policy: .any),
     );
     expect(connection.changeDraft.value, [timezone]);
   });
@@ -121,7 +121,7 @@ void main() {
   test(
     'only an authoritative read reconciles a matching queued policy',
     () async {
-      final policy = ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa);
+      final policy = ChangeCredentialPolicyJob(policy: .mfa);
       connection.cache.credentialPolicy.push(CredentialPolicy.any);
       connection.credentialPolicy.stageChange(policy);
       final read = responses['GetCredentialPolicy'] as Map<String, dynamic>;
@@ -139,7 +139,7 @@ void main() {
       connection.cache.credentialPolicy.push(CredentialPolicy.any);
       expect(
         connection.credentialPolicy.stageChange(
-          ChangeCredentialPolicyJob(policy: CredentialPolicy.unknown),
+          ChangeCredentialPolicyJob(policy: .unknown),
         ),
         false,
       );
@@ -148,7 +148,7 @@ void main() {
       await connection.credentialPolicy.setPolicy(CredentialPolicy.mfa);
       expect(
         connection.credentialPolicy.stageChange(
-          ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa),
+          ChangeCredentialPolicyJob(policy: .mfa),
         ),
         false,
       );
@@ -157,7 +157,7 @@ void main() {
       await connection.credentialPolicy.setPolicy(CredentialPolicy.mfa);
       expect(
         connection.credentialPolicy.stageChange(
-          ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa),
+          ChangeCredentialPolicyJob(policy: .mfa),
         ),
         false,
       );
@@ -195,7 +195,7 @@ void main() {
         failure = scenario;
         final progress = <ConfigurationProgress>[];
         await configurationOperation(connection).run([
-          ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa),
+          ChangeCredentialPolicyJob(policy: .mfa),
         ], onProgress: progress.add);
         expect(calls, [
           'SystemSettings',

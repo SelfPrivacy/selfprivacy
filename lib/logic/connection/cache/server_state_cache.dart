@@ -51,7 +51,7 @@ class ServerStateCache {
       fetch: () async => Version.parse(await api().fetchApiVersion()),
       refreshInterval: const Duration(seconds: 60),
       staleAfter: staleAfterOverrides['apiVersion'],
-      support: DomainSupport.supported,
+      support: .supported,
       now: now,
       createTimer: createTimer,
     );

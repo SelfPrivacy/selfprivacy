@@ -46,7 +46,7 @@ class UsersRepository {
   );
 
   ServerMutationResult<T> _rejected<T>(String message) => ServerMutationResult(
-    outcome: ServerMutationOutcome.rejected,
+    outcome: .rejected,
     payload: const ServerMutationPayload.notExpected(),
     message: message,
   );

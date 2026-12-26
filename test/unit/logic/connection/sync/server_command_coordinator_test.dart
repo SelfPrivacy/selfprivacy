@@ -11,7 +11,7 @@ import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dar
 class _Api extends Mock implements ServerApi {}
 
 ServerMutationResult<int> result({
-  ServerMutationOutcome outcome = ServerMutationOutcome.confirmed,
+  ServerMutationOutcome outcome = .confirmed,
   ServerMutationPayload<int> payload = const ServerMutationPayload.available(2),
 }) => ServerMutationResult(outcome: outcome, payload: payload);
 
@@ -30,7 +30,7 @@ void main() {
       DomainStore<int> store(String name) => DomainStore(
         name: name,
         fetch: () async => 1,
-        support: DomainSupport.supported,
+        support: .supported,
         refreshInterval: const Duration(seconds: 10),
         now: tester.binding.clock.now,
       )..push(1);
@@ -408,7 +408,7 @@ void main() {
       final replacementStore = DomainStore<int>(
         name: 'users',
         fetch: () async => 10,
-        support: DomainSupport.supported,
+        support: .supported,
         refreshInterval: const Duration(seconds: 10),
       )..push(10);
       final replacement = ServerCommandCoordinator(

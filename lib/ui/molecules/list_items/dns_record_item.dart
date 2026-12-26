@@ -30,11 +30,7 @@ class DnsRecordItem extends StatelessWidget {
             : errorColor,
       ),
       title: Text(dnsRecord.displayName ?? dnsRecord.name),
-      subtitle: Text(
-        dnsRecord.content,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      subtitle: Text(dnsRecord.content, maxLines: 1, overflow: .ellipsis),
     );
   }
 }

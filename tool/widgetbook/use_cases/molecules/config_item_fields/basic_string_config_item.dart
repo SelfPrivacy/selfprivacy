@@ -5,8 +5,6 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 import '../../../catalog_case.dart';
 import '../../../fixtures.dart';
 
-import '../../../preparation.dart';
-
 @UseCase(
   name: 'Default',
   type: BasicStringConfigItem,
@@ -16,7 +14,7 @@ Widget basicStringConfigItemDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('BasicStringConfigItem/Default'),
   id: 'BasicStringConfigItem/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => BasicStringConfigItem(
@@ -44,7 +42,7 @@ Widget basicStringConfigItemModified(BuildContext context) => CatalogCase(
   key: const ValueKey('BasicStringConfigItem/Modified'),
   id: 'BasicStringConfigItem/Modified',
   variant: 'Modified',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => BasicStringConfigItem(
@@ -72,8 +70,8 @@ Widget basicStringConfigItemInvalidInput(BuildContext context) => CatalogCase(
   key: const ValueKey('BasicStringConfigItem/Invalid input'),
   id: 'BasicStringConfigItem/Invalid input',
   variant: 'Invalid input',
-  prepare: PreviewAction.invalidInput,
-  host: PreviewHost.content,
+  prepare: .invalidInput,
+  host: .content,
   width: 560,
   height: 200,
   builder: (context, fixtures, controller, update) => BasicStringConfigItem(

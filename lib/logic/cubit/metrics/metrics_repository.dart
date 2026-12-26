@@ -141,7 +141,7 @@ class MetricsRepository {
     return MetricsLoaded(
       period: period,
       metrics: result.data!,
-      source: MetricsDataSource.server,
+      source: .server,
       memoryMetrics: memoryResult.data,
       diskMetrics: diskResult.data,
     );
@@ -178,7 +178,7 @@ class MetricsRepository {
     return MetricsLoaded(
       period: period,
       metrics: result.data!,
-      source: MetricsDataSource.legacy,
+      source: .legacy,
     );
   }
 }

@@ -234,16 +234,16 @@ class DigitalOceanServerProvider extends ServerProvider {
     final pastServers = await getServers();
     if (!pastServers.success) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.discoverServers,
-        kind: ProvisioningFailureKind.unavailable,
+        stage: .discoverServers,
+        kind: .unavailable,
         resources: resources,
         code: pastServers.code,
       );
     }
     if (pastServers.data.any((server) => server.name == hostname)) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.discoverServers,
-        kind: ProvisioningFailureKind.nameConflict,
+        stage: .discoverServers,
+        kind: .nameConflict,
         resources: resources,
       );
     }
@@ -261,7 +261,7 @@ class DigitalOceanServerProvider extends ServerProvider {
       resources.add(
         ProvisionedResource(
           provider: type,
-          kind: ProvisionedResourceKind.server,
+          kind: .server,
           id: serverResult.resourceId,
         ),
       );
@@ -270,7 +270,7 @@ class DigitalOceanServerProvider extends ServerProvider {
         serverResult.data == null ||
         serverResult.outcome != ResourceCreationOutcome.confirmed) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.createServer,
+        stage: .createServer,
         kind: switch (serverResult.outcome) {
           ResourceCreationOutcome.confirmed =>
             ProvisioningFailureKind.unreadable,
@@ -292,7 +292,7 @@ class DigitalOceanServerProvider extends ServerProvider {
       resources.add(
         ProvisionedResource(
           provider: type,
-          kind: ProvisionedResourceKind.volume,
+          kind: .volume,
           id: volumeResult.resourceId,
         ),
       );
@@ -301,7 +301,7 @@ class DigitalOceanServerProvider extends ServerProvider {
         volumeResult.data == null ||
         volumeResult.outcome != ResourceCreationOutcome.confirmed) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.createVolume,
+        stage: .createVolume,
         kind: switch (volumeResult.outcome) {
           ResourceCreationOutcome.confirmed =>
             ProvisioningFailureKind.unreadable,
@@ -322,8 +322,8 @@ class DigitalOceanServerProvider extends ServerProvider {
     );
     if (!attachment.success || !attachment.data) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.attachVolume,
-        kind: ProvisioningFailureKind.actionFailed,
+        stage: .attachVolume,
+        kind: .actionFailed,
         resources: resources,
         code: attachment.code,
       );
@@ -350,8 +350,8 @@ class DigitalOceanServerProvider extends ServerProvider {
       }
     }
     return ProvisioningFailed(
-      stage: ProvisioningStage.awaitIpv4,
-      kind: ProvisioningFailureKind.unavailable,
+      stage: .awaitIpv4,
+      kind: .unavailable,
       resources: resources,
     );
   }
@@ -760,38 +760,38 @@ class DigitalOceanServerProvider extends ServerProvider {
 
       metadata = [
         ServerMetadataEntity(
-          type: MetadataType.id,
+          type: .id,
           trId: 'server.server_id',
           value: droplet['id'].toString(),
         ),
         ServerMetadataEntity(
-          type: MetadataType.status,
+          type: .status,
           trId: 'server.status',
           value: droplet['status'].toString().capitalize(),
         ),
         ServerMetadataEntity(
-          type: MetadataType.cpu,
+          type: .cpu,
           trId: 'server.cpu',
           value: droplet['vcpus'].toString(),
         ),
         ServerMetadataEntity(
-          type: MetadataType.ram,
+          type: .ram,
           trId: 'server.ram',
           value: "${droplet['memory']} MB",
         ),
         ServerMetadataEntity(
-          type: MetadataType.cost,
+          type: .cost,
           trId: 'server.monthly_cost',
           value:
               '${droplet['size']['price_monthly']} + ${(volumeSizeGigabytes * pricePerGb.value).toStringAsFixed(2)} ${currency.shortcode}',
         ),
         ServerMetadataEntity(
-          type: MetadataType.location,
+          type: .location,
           trId: 'server.location',
           value: '${droplet['region']['name']}',
         ),
         ServerMetadataEntity(
-          type: MetadataType.other,
+          type: .other,
           trId: 'server.server_provider',
           value: type.displayName,
         ),

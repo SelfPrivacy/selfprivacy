@@ -75,7 +75,7 @@ void main() {
       final name = tokens.firstWhere((token) => !token.isCaller).name;
       when(() => api.deleteApiToken(name)).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -138,7 +138,7 @@ void main() {
       expect(await reading, RefreshResult.disposed);
       mutation.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );

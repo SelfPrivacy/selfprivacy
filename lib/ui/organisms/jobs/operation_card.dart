@@ -40,7 +40,7 @@ class OperationCard extends StatelessWidget {
         leading: Icon(_icon(status), color: _color(status, theme.colorScheme)),
         title: Text(operation.kind.translationKey.tr(context: context)),
         subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Text(
               '${DateFormat.Hm(context.locale.toString()).format(operation.events.first.at.toLocal())} · ${status.translationKey.tr(context: context)}',

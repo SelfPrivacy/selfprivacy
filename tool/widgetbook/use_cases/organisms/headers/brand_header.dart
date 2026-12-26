@@ -9,7 +9,7 @@ Widget brandHeaderTitle(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandHeader/Title'),
   id: 'BrandHeader/Title',
   variant: 'Title',
-  host: PreviewHost.header,
+  host: .header,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => BrandHeader(
@@ -24,7 +24,7 @@ Widget brandHeaderBackButton(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandHeader/Back button'),
   id: 'BrandHeader/Back button',
   variant: 'Back button',
-  host: PreviewHost.header,
+  host: .header,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => BrandHeader(

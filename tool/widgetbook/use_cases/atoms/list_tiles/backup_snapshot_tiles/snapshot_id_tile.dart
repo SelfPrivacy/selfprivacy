@@ -13,7 +13,7 @@ Widget snapshotIdTileDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotIdTile/Default'),
   id: 'SnapshotIdTile/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 170,
   builder: (context, fixtures, controller, update) =>

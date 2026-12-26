@@ -10,7 +10,7 @@ Widget serverMemoryChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerMemoryChart/Data'),
   id: 'ServerMemoryChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>
@@ -22,7 +22,7 @@ Widget serverMemoryChartNoData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerMemoryChart/No data'),
   id: 'ServerMemoryChart/No data',
   variant: 'No data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 300,
   builder: (context, fixtures, controller, update) =>

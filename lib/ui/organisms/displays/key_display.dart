@@ -17,7 +17,7 @@ class KeyDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
+    crossAxisAlignment: .start,
     children: [
       const Divider(),
       const SizedBox(height: 16),
@@ -26,14 +26,14 @@ class KeyDisplay extends StatelessWidget {
           keyToDisplay,
           style: Theme.of(context).textTheme.bodyLarge!
               .copyWith(fontSize: 24, fontFamily: 'RobotoMono'),
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
       if (!canCopy)
         Text(
           keyToDisplay,
           style: Theme.of(context).textTheme.bodyLarge!
               .copyWith(fontSize: 24, fontFamily: 'RobotoMono'),
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
       const SizedBox(height: 16),
       const Divider(),

@@ -4,10 +4,7 @@ mixin ServerActionsApi on GraphQLApiMap {
   Future<ServerMutationResult<void>> reboot() async {
     final client = await getClient();
     final response = await client.mutate$RebootSystem(
-      Options$Mutation$RebootSystem(
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
-      ),
+      Options$Mutation$RebootSystem(errorPolicy: .all, fetchPolicy: .noCache),
     );
 
     return decodeServerMutation(
@@ -20,8 +17,8 @@ mixin ServerActionsApi on GraphQLApiMap {
     final client = await getClient();
     final response = await client.mutate$PullRepositoryChanges(
       Options$Mutation$PullRepositoryChanges(
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
 
@@ -35,16 +32,16 @@ mixin ServerActionsApi on GraphQLApiMap {
     final client = await getClient();
     final response = await client.mutate$RunSystemUpgrade(
       Options$Mutation$RunSystemUpgrade(
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     if (_needsLegacyJobFallback(response)) {
       return decodeServerMutation(
         await client.mutate$RunSystemUpgradeFallback(
           Options$Mutation$RunSystemUpgradeFallback(
-            errorPolicy: ErrorPolicy.all,
-            fetchPolicy: FetchPolicy.noCache,
+            errorPolicy: .all,
+            fetchPolicy: .noCache,
           ),
         ),
         select: (data) => data.system.runSystemUpgrade,
@@ -62,16 +59,16 @@ mixin ServerActionsApi on GraphQLApiMap {
     final client = await getClient();
     final response = await client.mutate$RunSystemRebuild(
       Options$Mutation$RunSystemRebuild(
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     if (_needsLegacyJobFallback(response)) {
       return decodeServerMutation(
         await client.mutate$RunSystemRebuildFallback(
           Options$Mutation$RunSystemRebuildFallback(
-            errorPolicy: ErrorPolicy.all,
-            fetchPolicy: FetchPolicy.noCache,
+            errorPolicy: .all,
+            fetchPolicy: .noCache,
           ),
         ),
         select: (data) => data.system.runSystemRebuild,
@@ -89,8 +86,8 @@ mixin ServerActionsApi on GraphQLApiMap {
     final client = await getClient();
     final response = await client.mutate$NixCollectGarbage(
       Options$Mutation$NixCollectGarbage(
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
 

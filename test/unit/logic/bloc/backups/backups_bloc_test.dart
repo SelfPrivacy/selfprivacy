@@ -165,7 +165,7 @@ void main() {
     final closing = firstBloc.close();
     response.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(
           aBackupConfiguration().copyWith(isInitialized: false),
         ),
@@ -233,7 +233,7 @@ void main() {
     await pumpEventQueue();
     response.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(aBackupConfiguration()),
       ),
     );
@@ -272,7 +272,7 @@ void main() {
     when(() => api.setAutobackupPeriod(period: any(named: 'period')))
         .thenAnswer(
           (_) async => ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: ServerMutationPayload.available(aBackupConfiguration()),
           ),
         );
@@ -376,7 +376,7 @@ void main() {
             'bucket-id',
           );
           return ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: ServerMutationPayload.available(aBackupConfiguration()),
           );
         });
@@ -396,7 +396,7 @@ void main() {
       await ready();
       when(api.removeRepository).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(
             aBackupConfiguration().copyWith(isInitialized: false),
           ),
@@ -425,7 +425,7 @@ void main() {
       );
       when(() => api.initializeRepository(any())).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(aBackupConfiguration()),
         ),
       );
@@ -482,7 +482,7 @@ void main() {
           });
           when(() => api.initializeRepository(any())).thenAnswer(
             (_) async => ServerMutationResult(
-              outcome: ServerMutationOutcome.confirmed,
+              outcome: .confirmed,
               payload: ServerMutationPayload.available(aBackupConfiguration()),
             ),
           );
@@ -540,7 +540,7 @@ void main() {
       final closing = bloc.close();
       pending.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.rejected,
+          outcome: .rejected,
           payload: const ServerMutationPayload.missing(),
         ),
       );
@@ -615,7 +615,7 @@ void main() {
         });
         when(() => api.initializeRepository(any())).thenAnswer(
           (_) async => ServerMutationResult(
-            outcome: ServerMutationOutcome.confirmed,
+            outcome: .confirmed,
             payload: ServerMutationPayload.available(aBackupConfiguration()),
           ),
         );
@@ -724,7 +724,7 @@ void main() {
       final closing = bloc.close();
       response.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(
             aBackupConfiguration().copyWith(isInitialized: false),
           ),
@@ -841,7 +841,7 @@ void main() {
       );
       when(() => api.setAutobackupPeriod(period: null)).thenAnswer(
         (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(returned),
         ),
       );
@@ -916,7 +916,7 @@ void main() {
           final job = jobs[index];
           when(() => api.startBackup(selected[index].id)).thenAnswer(
             (_) async => ServerMutationResult(
-              outcome: ServerMutationOutcome.confirmed,
+              outcome: .confirmed,
               payload: ServerMutationPayload.available(job),
             ),
           );
@@ -944,7 +944,7 @@ void main() {
     });
     when(() => api.startBackup(selected.last.id)).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(aBackupJob(uid: 'second')),
       ),
     );
@@ -953,7 +953,7 @@ void main() {
     final closing = bloc.close();
     first.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.indeterminate,
+        outcome: .indeterminate,
         payload: const ServerMutationPayload.missing(),
       ),
     );
@@ -1029,7 +1029,7 @@ void main() {
           }
           when(() => api.startBackup(any())).thenAnswer(
             (_) async => ServerMutationResult(
-              outcome: ServerMutationOutcome.confirmed,
+              outcome: .confirmed,
               payload: ServerMutationPayload.available(job),
             ),
           );
@@ -1140,7 +1140,7 @@ void main() {
       final id = connection.backups.value.data!.first.id;
       when(() => api.forgetSnapshot(id)).thenAnswer(
         (_) async => ServerMutationResult<void>(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -1149,7 +1149,7 @@ void main() {
       await dispatch(ForgetSnapshot(id));
       pending.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(aBackupConfiguration()),
         ),
       );
@@ -1179,7 +1179,7 @@ void main() {
       await pumpEventQueue();
       first.complete(
         ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: ServerMutationPayload.available(aBackupJob()),
         ),
       );

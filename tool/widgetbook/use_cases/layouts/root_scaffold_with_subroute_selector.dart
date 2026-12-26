@@ -159,7 +159,7 @@ CatalogCase _example(String variant, double width) => CatalogCase(
       : variant == 'Jobs pending'
       ? 'Queued'
       : variant,
-  host: PreviewHost.screen,
+  host: .screen,
   width: width,
   height: 800,
   builder: (context, fixtures, controller, update) => LayoutRouterPreview(
@@ -211,7 +211,7 @@ class _NavigationBodyState extends State<_NavigationBody> {
   @override
   Widget build(BuildContext context) => Center(
     child: Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         Text(
           getRouteTitle(widget.route).tr(),

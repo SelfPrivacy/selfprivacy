@@ -50,8 +50,8 @@ mixin UsersApi on GraphQLApiMap {
             directmemberof: directMemberOf,
           ),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -77,8 +77,8 @@ mixin UsersApi on GraphQLApiMap {
             directmemberof: directMemberOf,
           ),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -94,8 +94,8 @@ mixin UsersApi on GraphQLApiMap {
     final response = await client.mutate$DeleteUser(
       Options$Mutation$DeleteUser(
         variables: Variables$Mutation$DeleteUser(username: username),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -114,8 +114,8 @@ mixin UsersApi on GraphQLApiMap {
         variables: Variables$Mutation$AddSshKey(
           sshInput: Input$SshMutationInput(username: username, sshKey: sshKey),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -136,8 +136,8 @@ mixin UsersApi on GraphQLApiMap {
         variables: Variables$Mutation$RemoveSshKey(
           sshInput: Input$SshMutationInput(username: username, sshKey: sshKey),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -158,8 +158,8 @@ mixin UsersApi on GraphQLApiMap {
           username: username,
         ),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -180,8 +180,8 @@ mixin UsersApi on GraphQLApiMap {
           username: username,
           uuid: uuid,
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(

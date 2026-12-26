@@ -30,8 +30,7 @@ class SnapshotModal extends StatefulWidget {
 }
 
 class _SnapshotModalState extends State<SnapshotModal> {
-  BackupRestoreStrategy selectedStrategy =
-      BackupRestoreStrategy.downloadVerifyOverwrite;
+  BackupRestoreStrategy selectedStrategy = .downloadVerifyOverwrite;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +55,7 @@ class _SnapshotModalState extends State<SnapshotModal> {
           Text(
             context.tr('backup.snapshot_modal_heading'),
             style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
+            textAlign: .center,
           ),
           const SizedBox(height: 16),
           SnapshotServiceTile(

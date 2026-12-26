@@ -10,14 +10,14 @@ Widget memoryChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('MemoryChart/Data'),
   id: 'MemoryChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 330,
   builder: (context, fixtures, controller, update) => SizedBox(
     height: 240,
     child: MemoryChart(
       data: [demoSeries(flat: false)],
-      period: Period.hour,
+      period: .hour,
       start: referenceTime,
     ),
   ),
@@ -28,14 +28,14 @@ Widget memoryChartFlat(BuildContext context) => CatalogCase(
   key: const ValueKey('MemoryChart/Flat'),
   id: 'MemoryChart/Flat',
   variant: 'Flat',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 330,
   builder: (context, fixtures, controller, update) => SizedBox(
     height: 240,
     child: MemoryChart(
       data: [demoSeries(flat: true)],
-      period: Period.hour,
+      period: .hour,
       start: referenceTime,
     ),
   ),

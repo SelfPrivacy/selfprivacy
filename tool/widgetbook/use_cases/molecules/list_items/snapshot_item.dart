@@ -10,7 +10,7 @@ Widget snapshotItemDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Default'),
   id: 'SnapshotItem/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => SnapshotItem(
@@ -25,7 +25,7 @@ Widget snapshotItemDisabled(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Disabled'),
   id: 'SnapshotItem/Disabled',
   variant: 'Disabled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => SnapshotItem(
@@ -44,7 +44,7 @@ Widget snapshotItemMissingService(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Missing service'),
   id: 'SnapshotItem/Missing service',
   variant: 'Missing service',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => SnapshotItem(
@@ -63,7 +63,7 @@ Widget snapshotItemCustomColor(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Custom color'),
   id: 'SnapshotItem/Custom color',
   variant: 'Custom color',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => SnapshotItem(

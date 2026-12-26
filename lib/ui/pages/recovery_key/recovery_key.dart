@@ -155,7 +155,7 @@ class RecoveryKeyInformation extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         if (state.expiresAt != null)
           ListTile(
@@ -317,7 +317,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
             children: [
               const SizedBox(height: 8),
               TextField(
-                textInputAction: TextInputAction.next,
+                textInputAction: .next,
                 enabled: _isAmountToggled,
                 controller: _amountController,
                 decoration: InputDecoration(
@@ -325,7 +325,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
                   errorText: _isAmountError ? ' ' : null,
                   labelText: context.tr('recovery_key.key_amount_field_title'),
                 ),
-                keyboardType: TextInputType.number,
+                keyboardType: .number,
                 inputFormatters: <TextInputFormatter>[
                   FilteringTextInputFormatter.digitsOnly,
                 ], // Only numbers can be entered
@@ -354,7 +354,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
             children: [
               const SizedBox(height: 8),
               TextField(
-                textInputAction: TextInputAction.next,
+                textInputAction: .next,
                 enabled: _isExpirationToggled,
                 controller: _expirationController,
                 onTap: () async {
@@ -366,7 +366,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
                   errorText: _isExpirationError ? ' ' : null,
                   labelText: context.tr('recovery_key.key_duedate_field_title'),
                 ),
-                keyboardType: TextInputType.number,
+                keyboardType: .number,
                 inputFormatters: <TextInputFormatter>[
                   FilteringTextInputFormatter.digitsOnly,
                 ], // Only numbers can be entered

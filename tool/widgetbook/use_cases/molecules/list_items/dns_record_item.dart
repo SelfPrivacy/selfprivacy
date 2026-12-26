@@ -10,7 +10,7 @@ Widget dnsRecordItemSatisfied(BuildContext context) => CatalogCase(
   key: const ValueKey('DnsRecordItem/Satisfied'),
   id: 'DnsRecordItem/Satisfied',
   variant: 'Satisfied',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const DnsRecordItem(
@@ -29,7 +29,7 @@ Widget dnsRecordItemMismatch(BuildContext context) => CatalogCase(
   key: const ValueKey('DnsRecordItem/Mismatch'),
   id: 'DnsRecordItem/Mismatch',
   variant: 'Mismatch',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const DnsRecordItem(
@@ -52,7 +52,7 @@ Widget dnsRecordItemRefreshing(BuildContext context) => CatalogCase(
   key: const ValueKey('DnsRecordItem/Refreshing'),
   id: 'DnsRecordItem/Refreshing',
   variant: 'Refreshing',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => const DnsRecordItem(

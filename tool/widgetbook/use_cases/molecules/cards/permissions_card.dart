@@ -10,7 +10,7 @@ Widget permissionsCardEmailOnly(BuildContext context) => CatalogCase(
   key: const ValueKey('PermissionsCard/Email only'),
   id: 'PermissionsCard/Email only',
   variant: 'Email only',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) => PermissionsCard(
@@ -27,7 +27,7 @@ Widget permissionsCardAdministrator(BuildContext context) => CatalogCase(
   key: const ValueKey('PermissionsCard/Administrator'),
   id: 'PermissionsCard/Administrator',
   variant: 'Administrator',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) => PermissionsCard(
@@ -47,7 +47,7 @@ Widget permissionsCardServicePermissions(BuildContext context) => CatalogCase(
   key: const ValueKey('PermissionsCard/Service permissions'),
   id: 'PermissionsCard/Service permissions',
   variant: 'Service permissions',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) => PermissionsCard(

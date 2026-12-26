@@ -45,7 +45,7 @@ class ServerSettingsPage extends StatelessWidget {
                   snapshot.lastError != null),
         );
     Widget subtitle(String text, {required bool modified}) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [Text(text), if (modified) const NotAppliedLabel()],
     );
     Widget settingsRow(Widget child) => Skeletonizer(

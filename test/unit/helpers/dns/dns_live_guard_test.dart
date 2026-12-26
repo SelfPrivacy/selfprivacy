@@ -41,7 +41,7 @@ void main() {
       (_) async => const DnsReply({'credentialsValid': true}),
     );
     final guard = DnsLiveGuard(
-      providerType: DnsProviderType.porkbun,
+      providerType: .porkbun,
       scope: DnsRecordScope(zoneName: 'example.org'),
       beforeDispatch: () {
         entered.complete();

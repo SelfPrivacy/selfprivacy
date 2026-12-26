@@ -22,7 +22,7 @@ enum ConfigurationStage { change, dns, rebuild }
 
 OperationStep configurationStep(
   JobDraft change, {
-  OperationStatus status = OperationStatus.queued,
+  OperationStatus status = .queued,
   String? jobId,
   String? messageKey,
 }) => OperationStep(
@@ -159,8 +159,8 @@ class ApplyChangesOperation {
       _requireAttached();
       publish(
         ConfigurationProgress(
-          stage: ConfigurationStage.change,
-          status: OperationStatus.running,
+          stage: .change,
+          status: .running,
           changeId: change.id,
         ),
       );
@@ -180,16 +180,11 @@ class ApplyChangesOperation {
     }
     if (previousDns != null) {
       _requireAttached();
-      publish(
-        const ConfigurationProgress(
-          stage: ConfigurationStage.dns,
-          status: OperationStatus.running,
-        ),
-      );
+      publish(const ConfigurationProgress(stage: .dns, status: .running));
       final dns = await updateDns(previousDns);
       publish(
         ConfigurationProgress(
-          stage: ConfigurationStage.dns,
+          stage: .dns,
           status:
               dns == DnsUpdateOutcome.updated ||
                   dns == DnsUpdateOutcome.unchanged
@@ -206,12 +201,7 @@ class ApplyChangesOperation {
     }
     if (rebuildRequired) {
       _requireAttached();
-      publish(
-        const ConfigurationProgress(
-          stage: ConfigurationStage.rebuild,
-          status: OperationStatus.running,
-        ),
-      );
+      publish(const ConfigurationProgress(stage: .rebuild, status: .running));
       publish(
         ConfigurationProgress.fromResult(
           ConfigurationStage.rebuild,
@@ -273,7 +263,7 @@ class ApplyChangesOperation {
 
   Future<void> executeMaintenance(JobDraft job) async {
     OperationExecution.current?.recordStep(
-      configurationStep(job, status: OperationStatus.running),
+      configurationStep(job, status: .running),
     );
     final result = await execute(job);
     final progress = ConfigurationProgress.fromResult(

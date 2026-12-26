@@ -148,7 +148,7 @@ class _JobsContentState extends State<JobsContent> {
           Padding(
             padding: paddingH16V0.add(const EdgeInsets.all(8)),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: .spaceBetween,
               children: [
                 Expanded(
                   child: Text(

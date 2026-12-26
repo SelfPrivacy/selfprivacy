@@ -85,8 +85,8 @@ void main() {
       final hub = _ConnectionHub();
       getIt.registerSingleton<ServerConnectionHub>(hub);
       final dnsStep = ServerInstallationRecovery(
-        currentStep: RecoveryStep.dnsProviderToken,
-        recoveryCapabilities: ServerRecoveryCapabilities.legacy,
+        currentStep: .dnsProviderToken,
+        recoveryCapabilities: .legacy,
         serverDomain: domain,
         serverDetails: aServerHostingDetails(),
       );
@@ -238,8 +238,8 @@ void main() {
       await cubit.close();
       response.complete(
         ProvisioningFailed(
-          stage: ProvisioningStage.createServer,
-          kind: ProvisioningFailureKind.indeterminate,
+          stage: .createServer,
+          kind: .indeterminate,
           resources: [],
         ),
       );
@@ -269,8 +269,8 @@ void main() {
         final pending = cubit.createServerAndSetDnsRecords();
         when(() => repository.load()).thenAnswer(
           (_) async => const ServerInstallationRecovery(
-            currentStep: RecoveryStep.serverProviderToken,
-            recoveryCapabilities: ServerRecoveryCapabilities.none,
+            currentStep: .serverProviderToken,
+            recoveryCapabilities: .none,
           ),
         );
         await cubit.load();
@@ -338,7 +338,7 @@ void main() {
     test('records the reboot once the server accepts it', () async {
       when(() => repository.restart()).thenAnswer(
         (_) async => ServerMutationResult<void>(
-          outcome: ServerMutationOutcome.confirmed,
+          outcome: .confirmed,
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
@@ -406,7 +406,7 @@ void main() {
     // the previous one produced, exactly as runDelayed does in the real loop.
     Future<void> waitOut(
       int attempts, {
-      ServerProbeResult probeResult = ServerProbeResult.untrustedCertificate,
+      ServerProbeResult probeResult = .untrustedCertificate,
     }) async {
       when(() => repository.probeServer()).thenAnswer((_) async => probeResult);
 
@@ -436,7 +436,7 @@ void main() {
     test('unreachable probes do not count as certificate attempts', () async {
       await waitOut(
         ServerInstallationCubit.certificateAttemptsBeforePrompt + 3,
-        probeResult: ServerProbeResult.unreachable,
+        probeResult: .unreachable,
       );
 
       expect(current().certificateAttempts, 0);

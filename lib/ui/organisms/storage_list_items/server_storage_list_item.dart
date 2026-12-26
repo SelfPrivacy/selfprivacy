@@ -74,25 +74,25 @@ class ConsumptionListItem extends StatelessWidget {
         : Theme.of(context).textTheme.bodyMedium;
 
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
+      crossAxisAlignment: .center,
       children: [
         ?icon,
         if (icon != null) const SizedBox(width: 16),
         Expanded(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Row(
                 mainAxisAlignment: rightSideText != null
                     ? MainAxisAlignment.spaceBetween
                     : MainAxisAlignment.start,
                 children: [
-                  Text(title, style: titleStyle, textAlign: TextAlign.start),
+                  Text(title, style: titleStyle, textAlign: .start),
                   if (rightSideText != null)
                     Text(
                       rightSideText!,
                       style: Theme.of(context).textTheme.bodyMedium,
-                      textAlign: TextAlign.end,
+                      textAlign: .end,
                     ),
                 ],
               ),
@@ -105,11 +105,7 @@ class ConsumptionListItem extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               if (subtitle != null)
-                Text(
-                  subtitle!,
-                  style: subtitleStyle,
-                  textAlign: TextAlign.start,
-                ),
+                Text(subtitle!, style: subtitleStyle, textAlign: .start),
             ],
           ),
         ),

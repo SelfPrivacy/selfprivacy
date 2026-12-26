@@ -47,7 +47,7 @@ class DnsRecordsCubit extends Cubit<DnsRecordsState> {
     }
     final request = _request = Object();
     _requested = true;
-    emit(state.copyWith(dnsState: DnsRecordsStatus.refreshing));
+    emit(state.copyWith(dnsState: .refreshing));
     try {
       final result = await _read();
       if (_isActive && identical(_request, request)) {
@@ -62,7 +62,7 @@ class DnsRecordsCubit extends Cubit<DnsRecordsState> {
       }
     } catch (_) {
       if (_isActive && identical(_request, request)) {
-        emit(state.copyWith(dnsState: DnsRecordsStatus.error));
+        emit(state.copyWith(dnsState: .error));
       }
     }
   }
@@ -89,19 +89,19 @@ class DnsRecordsCubit extends Cubit<DnsRecordsState> {
     }
     _repairing = true;
     _request = Object();
-    emit(state.copyWith(dnsState: DnsRecordsStatus.refreshing));
+    emit(state.copyWith(dnsState: .refreshing));
     try {
       final result = await _repair();
       if (_isActive) {
         if (result != null) {
           _publish(result);
         } else {
-          emit(state.copyWith(dnsState: DnsRecordsStatus.error));
+          emit(state.copyWith(dnsState: .error));
         }
       }
     } catch (_) {
       if (_isActive) {
-        emit(state.copyWith(dnsState: DnsRecordsStatus.error));
+        emit(state.copyWith(dnsState: .error));
       }
     } finally {
       if (_isActive) {

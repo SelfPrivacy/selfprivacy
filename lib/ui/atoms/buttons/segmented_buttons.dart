@@ -38,7 +38,7 @@ class SegmentedButtons extends StatelessWidget {
         minWidth: (constraints.maxWidth - 8) / titles.length,
         minHeight: 40 + Theme.of(context).visualDensity.vertical * 4,
       ),
-      borderRadius: BorderRadius.circular(48),
+      borderRadius: .circular(48),
       borderColor: Theme.of(context).colorScheme.outline,
       selectedBorderColor: Theme.of(context).colorScheme.outline,
       fillColor: Theme.of(context).colorScheme.secondaryContainer,
@@ -78,7 +78,7 @@ class _ButtonSegment extends StatelessWidget {
         child: AnimatedScale(
           duration: const Duration(milliseconds: 200),
           curve: Curves.easeInOutCubicEmphasized,
-          alignment: Alignment.centerLeft,
+          alignment: .centerLeft,
           scale: isSelected ? 1 : 0,
           child: Icon(
             Icons.check,

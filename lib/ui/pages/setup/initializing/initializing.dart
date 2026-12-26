@@ -90,7 +90,7 @@ class InitializingPage extends StatelessWidget {
                   ],
                   title: Text(context.tr('more_page.configuration_wizard')),
                   bottom: PreferredSize(
-                    preferredSize: const Size.fromHeight(28),
+                    preferredSize: const .fromHeight(28),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       child: ProgressBar(
@@ -110,7 +110,7 @@ class InitializingPage extends StatelessWidget {
                     title: context.tr('more_page.configuration_wizard'),
                     constraints: constraints,
                     trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: .center,
                       children: [
                         if (cubit.state is ServerInstallationEmpty ||
                             cubit.state is ServerInstallationNotFinished &&
@@ -148,7 +148,7 @@ class InitializingPage extends StatelessWidget {
                   height: constraints.maxHeight,
                   child: SingleChildScrollView(
                     child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: .center,
                       children: [
                         Padding(
                           padding: Breakpoints.large.isActive(context)
@@ -161,7 +161,7 @@ class InitializingPage extends StatelessWidget {
                         ),
                         if (!Breakpoints.large.isActive(context))
                           Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisAlignment: .center,
                             children: [
                               Container(
                                 alignment: Alignment.center,
@@ -232,7 +232,7 @@ class InitializingPage extends StatelessWidget {
     return Builder(
       builder: (context) => ResponsiveLayoutWithInfobox(
         topChild: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Text(
               context.tr('initializing.final'),
@@ -316,7 +316,7 @@ class InitializingPage extends StatelessWidget {
         width: double.infinity,
         child: ResponsiveLayoutWithInfobox(
           topChild: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Text(
                 context.tr(
@@ -331,7 +331,7 @@ class InitializingPage extends StatelessWidget {
             ],
           ),
           primaryColumn: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               const SizedBox(height: 128),
               const SizedBox(height: 10),

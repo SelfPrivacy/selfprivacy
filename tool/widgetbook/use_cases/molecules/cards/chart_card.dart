@@ -12,7 +12,7 @@ Widget chartCardLoading(BuildContext context) => CatalogCase(
   key: const ValueKey('ChartCard/Loading'),
   id: 'ChartCard/Loading',
   variant: 'Loading',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 440,
   builder: (context, fixtures, controller, update) => ChartCard(
@@ -22,7 +22,7 @@ Widget chartCardLoading(BuildContext context) => CatalogCase(
       height: 200,
       child: CpuChart(
         data: [demoSeries()],
-        period: Period.hour,
+        period: .hour,
         start: referenceTime,
       ),
     ),
@@ -36,7 +36,7 @@ Widget chartCardChart(BuildContext context) => CatalogCase(
   key: const ValueKey('ChartCard/Chart'),
   id: 'ChartCard/Chart',
   variant: 'Chart',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 440,
   builder: (context, fixtures, controller, update) => ChartCard(
@@ -46,7 +46,7 @@ Widget chartCardChart(BuildContext context) => CatalogCase(
       height: 200,
       child: CpuChart(
         data: [demoSeries()],
-        period: Period.hour,
+        period: .hour,
         start: referenceTime,
       ),
     ),
@@ -60,7 +60,7 @@ Widget chartCardLegendAndAction(BuildContext context) => CatalogCase(
   key: const ValueKey('ChartCard/Legend and action'),
   id: 'ChartCard/Legend and action',
   variant: 'Legend and action',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 440,
   builder: (context, fixtures, controller, update) => ChartCard(
@@ -70,7 +70,7 @@ Widget chartCardLegendAndAction(BuildContext context) => CatalogCase(
       height: 200,
       child: CpuChart(
         data: [demoSeries()],
-        period: Period.hour,
+        period: .hour,
         start: referenceTime,
       ),
     ),

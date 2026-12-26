@@ -66,7 +66,7 @@ class ResetPasswordPage extends StatelessWidget {
                               ?.copyWith(
                                 color: Theme.of(context).colorScheme.onSurface,
                               ),
-                          overflow: TextOverflow.ellipsis,
+                          overflow: .ellipsis,
                           maxLines: 2,
                         ),
                       ),
@@ -114,7 +114,7 @@ class ResetPasswordPage extends StatelessWidget {
                     );
                   },
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: .center,
                     children: [
                       Icon(
                         Icons.qr_code_outlined,
@@ -134,7 +134,7 @@ class ResetPasswordPage extends StatelessWidget {
                     );
                   },
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisAlignment: .center,
                     children: [
                       Icon(
                         Icons.share_outlined,

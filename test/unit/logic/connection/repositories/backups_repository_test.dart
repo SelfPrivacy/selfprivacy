@@ -66,7 +66,7 @@ void main() {
     );
     when(() => api.setAutobackupPeriod(period: 15)).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(returned),
       ),
     );
@@ -125,7 +125,7 @@ void main() {
     attached = false;
     pending.complete(
       ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -141,7 +141,7 @@ void main() {
     final reading = connection.refresh(repository.store, force: true);
     when(() => api.forgetSnapshot(backups.first.id)).thenAnswer(
       (_) async => ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );
@@ -167,7 +167,7 @@ void main() {
     expect(await connection.jobs.refresh(), RefreshResult.deferred);
     pending.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(job),
       ),
     );

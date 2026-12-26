@@ -29,7 +29,7 @@ class ProgressDrawer extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
@@ -39,7 +39,7 @@ class ProgressDrawer extends StatelessWidget {
                 ),
               ),
               Flexible(
-                fit: FlexFit.tight,
+                fit: .tight,
                 child: SingleChildScrollView(
                   child: Column(
                     children: [

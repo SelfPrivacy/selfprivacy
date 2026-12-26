@@ -28,7 +28,7 @@ void main() {
   GraphQLTransport transport({
     GraphQLTokenProvider? tokenProvider,
     GraphQLAuthFailureHandler? onAuthFailure,
-    TlsPolicy tlsPolicy = TlsPolicy.strict,
+    TlsPolicy tlsPolicy = .strict,
     void Function(GraphQLTransportEvent)? onEvent,
     void Function()? beforeRequest,
   }) => GraphQLTransport(
@@ -162,12 +162,12 @@ void main() {
   });
 
   test('passes its TLS policy to the HTTP client', () async {
-    await query(transport(tlsPolicy: TlsPolicy.allowUnverified));
+    await query(transport(tlsPolicy: .allowUnverified));
 
     verify(
       () => tlsContext.clientFor(
         host: 'api.first.example',
-        policy: TlsPolicy.allowUnverified,
+        policy: .allowUnverified,
       ),
     ).called(1);
   });
@@ -175,7 +175,7 @@ void main() {
   test('refuses authenticated unverified clients', () {
     final unverified = transport(
       tokenProvider: () => token,
-      tlsPolicy: TlsPolicy.allowUnverified,
+      tlsPolicy: .allowUnverified,
     );
 
     expect(unverified.client, throwsStateError);

@@ -99,7 +99,7 @@ class ServerCommandCoordinator {
           (store) => store.value.support != DomainSupport.supported,
         )) {
       return ServerMutationResult<T>(
-        outcome: ServerMutationOutcome.indeterminate,
+        outcome: .indeterminate,
         payload: const ServerMutationPayload.notExpected(),
       );
     }
@@ -110,7 +110,7 @@ class ServerCommandCoordinator {
     );
     if (!isAttached || completion.application == CommandApplication.detached) {
       return ServerMutationResult<T>(
-        outcome: ServerMutationOutcome.indeterminate,
+        outcome: .indeterminate,
         payload: const ServerMutationPayload.unreadable(),
       );
     }
@@ -216,7 +216,7 @@ class ServerCommandCoordinator {
         rethrow;
       } catch (_) {
         result = ServerMutationResult<T>(
-          outcome: ServerMutationOutcome.indeterminate,
+          outcome: .indeterminate,
           payload: const ServerMutationPayload.unreadable(),
         );
       }

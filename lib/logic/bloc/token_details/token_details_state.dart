@@ -26,7 +26,7 @@ final class TokenDetailsAvailable extends TokenDetailsState {
     required this.usage,
     this.accounts = const TokenSectionHidden(),
     this.resources = const TokenSectionLoading(),
-    this.removal = TokenRemovalStatus.idle,
+    this.removal = .idle,
   });
 
   final ProviderIdentity provider;

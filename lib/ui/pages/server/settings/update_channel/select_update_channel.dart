@@ -161,7 +161,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
               )
             else
               Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: .stretch,
                 children: [
                   if (state is ServerSettingsApplying)
                     StatusCard(

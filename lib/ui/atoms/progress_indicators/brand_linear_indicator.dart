@@ -21,7 +21,7 @@ class BrandLinearIndicator extends StatelessWidget {
       child: Container(
         height: height,
         width: constraints.maxWidth,
-        clipBehavior: Clip.antiAlias,
+        clipBehavior: .antiAlias,
         decoration: BoxDecoration(
           color: backgroundColor,
           borderRadius: BorderRadius.circular(height),

@@ -27,7 +27,7 @@ void main() {
     WidgetTester tester, {
     UpdateChannels? data,
     Object? error,
-    Freshness freshness = Freshness.fresh,
+    Freshness freshness = .fresh,
     bool refreshing = false,
     String? pendingChannelId,
   }) => pumpForTest(
@@ -37,7 +37,7 @@ void main() {
         settings: const CachedValue(),
         channels: CachedValue(
           data: data,
-          support: DomainSupport.supported,
+          support: .supported,
           freshness: freshness,
           lastError: error,
           isRefreshing: refreshing,
@@ -106,16 +106,11 @@ void main() {
   testWidgets('cached data can be refreshed by clicking its card', (
     tester,
   ) async {
-    await show(tester, data: channels, freshness: Freshness.stale);
+    await show(tester, data: channels, freshness: .stale);
     expect(find.byIcon(Icons.chevron_right), findsNothing);
     await tester.tap(find.text('Showing cached data'));
     expect(refreshes, 2);
-    await show(
-      tester,
-      data: channels,
-      freshness: Freshness.stale,
-      refreshing: true,
-    );
+    await show(tester, data: channels, freshness: .stale, refreshing: true);
     await tester.tap(find.text('Showing cached data'));
     expect(refreshes, 2);
     expect(find.text('Stable channel'), findsOneWidget);

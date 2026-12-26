@@ -10,7 +10,7 @@ Widget storageCardHealthy(BuildContext context) => CatalogCase(
   key: const ValueKey('StorageCard/Healthy'),
   id: 'StorageCard/Healthy',
   variant: 'Healthy',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) =>
@@ -22,7 +22,7 @@ Widget storageCardFull(BuildContext context) => CatalogCase(
   key: const ValueKey('StorageCard/Full'),
   id: 'StorageCard/Full',
   variant: 'Full',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) =>
@@ -34,7 +34,7 @@ Widget storageCardLoading(BuildContext context) => CatalogCase(
   key: const ValueKey('StorageCard/Loading'),
   id: 'StorageCard/Loading',
   variant: 'Loading',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) =>
@@ -46,7 +46,7 @@ Widget storageCardNotConfigured(BuildContext context) => CatalogCase(
   key: const ValueKey('StorageCard/Not configured'),
   id: 'StorageCard/Not configured',
   variant: 'Not configured',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 400,
   builder: (context, fixtures, controller, update) =>

@@ -14,7 +14,7 @@ Widget serviceConsumptionTitleDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('ServiceConsumptionTitle/Default'),
   id: 'ServiceConsumptionTitle/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 110,
   builder: (context, fixtures, controller, update) =>

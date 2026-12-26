@@ -2,7 +2,6 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutati
 import 'package:selfprivacy/logic/connection/repositories/backups_repository.dart';
 import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/logic/models/hive/backblaze_bucket.dart';
-import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/initialize_repository_input.dart';
 import 'package:selfprivacy/logic/operations/operation_execution.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
@@ -75,12 +74,12 @@ class InitializeBackupsOperation {
       const OperationStep(
         id: 'configure',
         titleKey: 'operations.steps.configure_backups',
-        status: OperationStatus.running,
+        status: .running,
       ),
     );
     final result = await repository.initializeRepository(
       InitializeRepositoryInput(
-        provider: BackupsProviderType.backblaze,
+        provider: .backblaze,
         locationId: bucket.bucketId,
         locationName: bucket.bucketName,
         login: bucket.applicationKeyId,

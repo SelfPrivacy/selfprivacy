@@ -21,19 +21,19 @@ class ResponsiveLayoutWithInfobox extends StatelessWidget {
     if (Breakpoints.large.isActive(context)) {
       return LayoutBuilder(
         builder: (context, constraints) => Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             if (hasTopChild)
               Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisAlignment: .center,
                 children: [
                   SizedBox(width: constraints.maxWidth * 0.9, child: topChild),
                 ],
               ),
             if (hasTopChild) const SizedBox(height: 16),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: .center,
+              crossAxisAlignment: .start,
               children: [
                 SizedBox(
                   width: hasSecondaryColumn
@@ -54,7 +54,7 @@ class ResponsiveLayoutWithInfobox extends StatelessWidget {
       );
     }
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         if (hasTopChild) topChild!,
         const SizedBox(height: 16),

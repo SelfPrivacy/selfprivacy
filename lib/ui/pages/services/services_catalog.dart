@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/bloc/services/services_bloc.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/models/service.dart';
-import 'package:selfprivacy/logic/models/state_types.dart';
 import 'package:selfprivacy/ui/atoms/masks/icon_status_mask.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/molecules/cards/status_card.dart';
@@ -76,27 +75,24 @@ class _ServicesCatalogPageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Card(
-    clipBehavior: Clip.antiAlias,
+    clipBehavior: .antiAlias,
     child: InkResponse(
-      highlightShape: BoxShape.rectangle,
+      highlightShape: .rectangle,
       onTap: () => context.pushRoute(ServiceRoute(serviceId: service.id)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Row(
               children: [
                 IconStatusMask(
-                  status: StateType.stable,
+                  status: .stable,
                   icon: SvgPicture.string(
                     service.svgIcon,
                     width: 32,
                     height: 32,
-                    colorFilter: const ColorFilter.mode(
-                      Colors.white,
-                      BlendMode.srcIn,
-                    ),
+                    colorFilter: const .mode(Colors.white, BlendMode.srcIn),
                   ),
                 ),
                 const Gap(8),
@@ -109,7 +105,7 @@ class _ServicesCatalogPageCard extends StatelessWidget {
               ],
             ),
             Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 const SizedBox(height: 8),
                 Text(

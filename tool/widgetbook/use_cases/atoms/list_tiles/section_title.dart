@@ -9,7 +9,7 @@ Widget sectionTitleDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('SectionTitle/Default'),
   id: 'SectionTitle/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) =>
@@ -21,7 +21,7 @@ Widget sectionTitleError(BuildContext context) => CatalogCase(
   key: const ValueKey('SectionTitle/Error'),
   id: 'SectionTitle/Error',
   variant: 'Error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) =>

@@ -9,7 +9,7 @@ Widget supportDrawerArticle(BuildContext context) => CatalogCase(
   key: const ValueKey('SupportDrawer/Article'),
   id: 'SupportDrawer/Article',
   variant: 'Article',
-  host: PreviewHost.drawer,
+  host: .drawer,
   width: 600,
   height: 800,
   builder: (context, fixtures, controller, update) => const SupportDrawer(),

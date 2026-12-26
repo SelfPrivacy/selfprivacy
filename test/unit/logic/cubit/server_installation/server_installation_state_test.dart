@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
-import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/hive/wizards_data/server_installation_wizard_data.dart';
 
@@ -14,7 +13,7 @@ ServerInstallationWizardData _wizardData({
   serverTypeIdentifier: 'cx22',
   serverLocation: 'fsn1',
   dnsProviderToken: 'dns-token',
-  dnsProviderType: DnsProviderType.cloudflare,
+  dnsProviderType: .cloudflare,
   rootUser: User.fake(),
   serverDetails: aServerHostingDetails,
   serverDomain: aServerDomain,
@@ -58,7 +57,7 @@ void main() {
           serverTypeIdentifier: 'cx22',
           serverLocation: 'fsn1',
           dnsProviderToken: 'dns-token',
-          dnsProviderType: DnsProviderType.cloudflare,
+          dnsProviderType: .cloudflare,
           rootUser: User.fake(),
           serverDomain: aServerDomain,
         ),
@@ -108,12 +107,12 @@ void main() {
 
     test('recovery states compare by the step they are on', () {
       const first = ServerInstallationRecovery(
-        currentStep: RecoveryStep.selecting,
-        recoveryCapabilities: ServerRecoveryCapabilities.loginTokens,
+        currentStep: .selecting,
+        recoveryCapabilities: .loginTokens,
       );
       const second = ServerInstallationRecovery(
-        currentStep: RecoveryStep.recoveryKey,
-        recoveryCapabilities: ServerRecoveryCapabilities.loginTokens,
+        currentStep: .recoveryKey,
+        recoveryCapabilities: .loginTokens,
       );
 
       expect(first == second, isFalse);

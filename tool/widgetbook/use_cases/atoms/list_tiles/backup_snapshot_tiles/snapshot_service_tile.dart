@@ -14,7 +14,7 @@ Widget snapshotServiceTileKnownService(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotServiceTile/Known service'),
   id: 'SnapshotServiceTile/Known service',
   variant: 'Known service',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 170,
   builder: (context, fixtures, controller, update) => SnapshotServiceTile(
@@ -32,7 +32,7 @@ Widget snapshotServiceTileMissingService(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotServiceTile/Missing service'),
   id: 'SnapshotServiceTile/Missing service',
   variant: 'Missing service',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 170,
   builder: (context, fixtures, controller, update) => const SnapshotServiceTile(

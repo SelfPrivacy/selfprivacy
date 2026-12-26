@@ -8,7 +8,7 @@ enum ConsoleLogSeverity { normal, warning }
 
 /// Base entity for console logs.
 sealed class ConsoleLog {
-  ConsoleLog({String? customTitle, this.severity = ConsoleLogSeverity.normal})
+  ConsoleLog({String? customTitle, this.severity = .normal})
     : title =
           customTitle ??
           (severity == ConsoleLogSeverity.warning ? 'Error' : 'Log'),
@@ -47,7 +47,7 @@ class ManualConsoleLog extends ConsoleLog {
   ManualConsoleLog({required this.content, super.customTitle, super.severity});
 
   ManualConsoleLog.warning({required this.content, super.customTitle})
-    : super(severity: ConsoleLogSeverity.warning);
+    : super(severity: .warning);
 
   @override
   String content;

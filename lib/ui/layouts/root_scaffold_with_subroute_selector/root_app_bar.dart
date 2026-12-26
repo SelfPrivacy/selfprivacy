@@ -23,12 +23,7 @@ class _RootAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: SizedBox(
         key: ValueKey<String>(title),
         width: double.infinity,
-        child: Text(
-          title,
-          maxLines: 1,
-          textAlign: TextAlign.start,
-          overflow: TextOverflow.fade,
-        ),
+        child: Text(title, maxLines: 1, textAlign: .start, overflow: .fade),
       ),
     ),
     leading: (router ?? context.router).pageCount > 1

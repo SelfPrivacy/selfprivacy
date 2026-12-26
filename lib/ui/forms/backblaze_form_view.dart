@@ -27,14 +27,14 @@ class BackblazeFormView extends StatelessWidget {
   Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: backblazeForm.form,
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         ReactiveTextField<String>(
           readOnly: checkState is CredentialCheckRunning,
           onChanged: (_) => onChanged?.call(),
           formControlName: BackblazeForm.keyIdControlName,
           autofocus: true,
-          scrollPadding: const EdgeInsets.only(bottom: 70),
+          scrollPadding: const .only(bottom: 70),
           decoration: const legacy.InputDecoration(
             border: legacy.OutlineInputBorder(),
             labelText: 'Key ID',
@@ -49,7 +49,7 @@ class BackblazeFormView extends StatelessWidget {
           readOnly: checkState is CredentialCheckRunning,
           onChanged: (_) => onChanged?.call(),
           formControlName: BackblazeForm.applicationKeyControlName,
-          scrollPadding: const EdgeInsets.only(bottom: 70),
+          scrollPadding: const .only(bottom: 70),
           decoration: const legacy.InputDecoration(
             border: legacy.OutlineInputBorder(),
             labelText: 'Master Application Key',

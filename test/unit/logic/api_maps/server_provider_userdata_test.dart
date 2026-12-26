@@ -25,7 +25,7 @@ Dio _recordingClient(void Function(RequestOptions) record) {
                 'error': {'code': 'test_error'},
               },
             ),
-            type: DioExceptionType.badResponse,
+            type: .badResponse,
           ),
         );
       },

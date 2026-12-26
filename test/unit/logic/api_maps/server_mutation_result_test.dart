@@ -30,7 +30,7 @@ void main() {
     options: Options$Mutation$StartBackup(
       variables: Variables$Mutation$StartBackup(serviceId: 'outline'),
     ),
-    source: QueryResultSource.network,
+    source: .network,
     data: withoutData ? null : data,
     exception: errors.isEmpty && linkException == null
         ? null
@@ -302,7 +302,7 @@ void main() {
   test('diagnostics are immutable and stringification omits secrets', () {
     final diagnostics = [ServerMutationDiagnostic.graphql];
     final result = ServerMutationResult(
-      outcome: ServerMutationOutcome.confirmed,
+      outcome: .confirmed,
       payload: const ServerMutationPayload.available('secret payload'),
       message: 'secret message',
       diagnostics: diagnostics,

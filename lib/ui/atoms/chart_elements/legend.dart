@@ -8,8 +8,8 @@ class Legend extends StatelessWidget {
   final Color color;
   @override
   Widget build(BuildContext context) => Row(
-    mainAxisAlignment: MainAxisAlignment.end,
-    mainAxisSize: MainAxisSize.min,
+    mainAxisAlignment: .end,
+    mainAxisSize: .min,
     children: [
       ColoredCircle(color: color),
       const SizedBox(width: 4),

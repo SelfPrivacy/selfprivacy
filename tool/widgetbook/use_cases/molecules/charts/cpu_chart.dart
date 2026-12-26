@@ -10,14 +10,14 @@ Widget cpuChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('CpuChart/Data'),
   id: 'CpuChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 330,
   builder: (context, fixtures, controller, update) => SizedBox(
     height: 240,
     child: CpuChart(
       data: [demoSeries(flat: false)],
-      period: Period.hour,
+      period: .hour,
       start: referenceTime,
     ),
   ),
@@ -28,14 +28,14 @@ Widget cpuChartFlat(BuildContext context) => CatalogCase(
   key: const ValueKey('CpuChart/Flat'),
   id: 'CpuChart/Flat',
   variant: 'Flat',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 330,
   builder: (context, fixtures, controller, update) => SizedBox(
     height: 240,
     child: CpuChart(
       data: [demoSeries(flat: true)],
-      period: Period.hour,
+      period: .hour,
       start: referenceTime,
     ),
   ),

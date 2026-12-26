@@ -19,7 +19,7 @@ Future<List<ServerMutationResult<ServerJob>>> startBackups(
         id: id,
         titleKey: 'operations.kind.create_backups',
         target: id,
-        status: OperationStatus.running,
+        status: .running,
       ),
     );
     final result = await repository.startBackup(id);

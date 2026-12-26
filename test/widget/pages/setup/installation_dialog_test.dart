@@ -8,7 +8,6 @@ import 'package:selfprivacy/logic/cubit/server_installation/provisioning_dialog.
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_repository.dart';
 import 'package:selfprivacy/logic/models/callback_dialogue_branching.dart';
-import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/provisioning_request.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
@@ -96,7 +95,7 @@ void main() {
         await prepare(tester);
         when(() => provider.provisionServer(any())).thenAnswer(
           (_) async => ProvisioningFailed(
-            stage: ProvisioningStage.createServer,
+            stage: .createServer,
             kind: kind,
             resources: [],
           ),
@@ -125,8 +124,8 @@ void main() {
         (_) => ++calls == 1
             ? Future.value(
                 ProvisioningFailed(
-                  stage: ProvisioningStage.createServer,
-                  kind: ProvisioningFailureKind.rejected,
+                  stage: .createServer,
+                  kind: .rejected,
                   resources: [],
                 ),
               )
@@ -141,8 +140,8 @@ void main() {
       await cubit.close();
       response.complete(
         ProvisioningFailed(
-          stage: ProvisioningStage.createServer,
-          kind: ProvisioningFailureKind.indeterminate,
+          stage: .createServer,
+          kind: .indeterminate,
           resources: [],
         ),
       );
@@ -226,7 +225,7 @@ void main() {
     Future<GenericResult<void>> Function(ProvisionedResource)? deleteResource,
   }) => provisioningFailureDialog(
     failure: ProvisioningFailed(
-      stage: ProvisioningStage.createServer,
+      stage: .createServer,
       kind: kind,
       resources: resources,
     ),
@@ -328,16 +327,8 @@ void main() {
       () => failureDialog(
         ProvisioningFailureKind.rejected,
         resources: [
-          ProvisionedResource(
-            provider: ServerProviderType.hetzner,
-            kind: ProvisionedResourceKind.volume,
-            id: '41',
-          ),
-          ProvisionedResource(
-            provider: ServerProviderType.hetzner,
-            kind: ProvisionedResourceKind.server,
-            id: '7',
-          ),
+          ProvisionedResource(provider: .hetzner, kind: .volume, id: '41'),
+          ProvisionedResource(provider: .hetzner, kind: .server, id: '7'),
         ],
         onStop: () async {
           stopped = true;
@@ -386,11 +377,7 @@ void main() {
         () => failureDialog(
           ProvisioningFailureKind.indeterminate,
           resources: [
-            ProvisionedResource(
-              provider: ServerProviderType.hetzner,
-              kind: ProvisionedResourceKind.volume,
-              id: '41',
-            ),
+            ProvisionedResource(provider: .hetzner, kind: .volume, id: '41'),
           ],
           onStop: () async {
             stopped = true;
@@ -421,11 +408,7 @@ void main() {
     final dialog = failureDialog(
       ProvisioningFailureKind.rejected,
       resources: [
-        ProvisionedResource(
-          provider: ServerProviderType.hetzner,
-          kind: ProvisionedResourceKind.volume,
-          id: '41',
-        ),
+        ProvisionedResource(provider: .hetzner, kind: .volume, id: '41'),
       ],
       deleteResource: (_) {
         deletes++;
@@ -455,11 +438,7 @@ void main() {
         final dialog = failureDialog(
           ProvisioningFailureKind.unreadable,
           resources: [
-            ProvisionedResource(
-              provider: ServerProviderType.hetzner,
-              kind: ProvisionedResourceKind.volume,
-              id: id,
-            ),
+            ProvisionedResource(provider: .hetzner, kind: .volume, id: id),
           ],
           onStop: () async {
             stopped++;
@@ -493,16 +472,8 @@ void main() {
       final dialog = failureDialog(
         ProvisioningFailureKind.unreadable,
         resources: [
-          ProvisionedResource(
-            provider: ServerProviderType.hetzner,
-            kind: ProvisionedResourceKind.volume,
-            id: '41',
-          ),
-          ProvisionedResource(
-            provider: ServerProviderType.hetzner,
-            kind: ProvisionedResourceKind.server,
-            id: '7',
-          ),
+          ProvisionedResource(provider: .hetzner, kind: .volume, id: '41'),
+          ProvisionedResource(provider: .hetzner, kind: .server, id: '7'),
         ],
         onStop: () async {
           stopped = true;

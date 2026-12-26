@@ -5,14 +5,12 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
 import '../../../catalog_case.dart';
 
-import '../../../preparation.dart';
-
 @UseCase(name: 'Empty', type: NewSshKeyModal, path: '[Organisms]/modals')
 Widget newSshKeyModalEmpty(BuildContext context) => CatalogCase(
   key: const ValueKey('NewSshKeyModal/Empty'),
   id: 'NewSshKeyModal/Empty',
   variant: 'Empty',
-  host: PreviewHost.sheet,
+  host: .sheet,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => NewSshKeyModal(
@@ -26,8 +24,8 @@ Widget newSshKeyModalValidKey(BuildContext context) => CatalogCase(
   key: const ValueKey('NewSshKeyModal/Valid key'),
   id: 'NewSshKeyModal/Valid key',
   variant: 'Valid key',
-  prepare: PreviewAction.validKey,
-  host: PreviewHost.sheet,
+  prepare: .validKey,
+  host: .sheet,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => NewSshKeyModal(
@@ -41,8 +39,8 @@ Widget newSshKeyModalInvalidKey(BuildContext context) => CatalogCase(
   key: const ValueKey('NewSshKeyModal/Invalid key'),
   id: 'NewSshKeyModal/Invalid key',
   variant: 'Invalid key',
-  prepare: PreviewAction.invalidKey,
-  host: PreviewHost.sheet,
+  prepare: .invalidKey,
+  host: .sheet,
   width: 560,
   height: 650,
   builder: (context, fixtures, controller, update) => NewSshKeyModal(

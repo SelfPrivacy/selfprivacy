@@ -9,7 +9,7 @@ Widget brandButtonFilled(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandButton/Filled'),
   id: 'BrandButton/Filled',
   variant: 'Filled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandButton.filled(
@@ -23,7 +23,7 @@ Widget brandButtonDisabled(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandButton/Disabled'),
   id: 'BrandButton/Disabled',
   variant: 'Disabled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) =>
@@ -35,13 +35,13 @@ Widget brandButtonWithIcon(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandButton/With icon'),
   id: 'BrandButton/With icon',
   variant: 'With icon',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandButton.filled(
     onPressed: () => catalogActions.record('Pressed'),
     child: const Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [Icon(Icons.add), Text('Add service')],
     ),
   ),
@@ -52,7 +52,7 @@ Widget brandButtonLongLabel(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandButton/Long label'),
   id: 'BrandButton/Long label',
   variant: 'Long label',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandButton.filled(
@@ -69,7 +69,7 @@ Widget brandButtonText(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandButton/Text'),
   id: 'BrandButton/Text',
   variant: 'Text',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandButton.text(

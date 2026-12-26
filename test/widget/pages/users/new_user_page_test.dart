@@ -86,7 +86,7 @@ void main() {
     final router = _TestRouter(GlobalKey<NavigatorState>());
     when(() => usersBloc.saveUser(any(), create: false)).thenAnswer(
       (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
+        outcome: .confirmed,
         payload: ServerMutationPayload.available(user),
       ),
     );

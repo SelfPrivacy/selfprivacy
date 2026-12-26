@@ -11,7 +11,7 @@ Widget sshKeysCardEmpty(BuildContext context) => CatalogCase(
   key: const ValueKey('SshKeysCard/Empty'),
   id: 'SshKeysCard/Empty',
   variant: 'Empty',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 440,
   builder: (context, fixtures, controller, update) => SshKeysCard(
@@ -24,7 +24,7 @@ Widget sshKeysCardKeys(BuildContext context) => CatalogCase(
   key: const ValueKey('SshKeysCard/Keys'),
   id: 'SshKeysCard/Keys',
   variant: 'Keys',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 440,
   builder: (context, fixtures, controller, update) => SshKeysCard(
@@ -37,7 +37,7 @@ Widget sshKeysCardSSHDisabled(BuildContext context) => CatalogCase(
   key: const ValueKey('SshKeysCard/SSH disabled'),
   id: 'SshKeysCard/SSH disabled',
   variant: 'SSH disabled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 440,
   builder: (context, fixtures, controller, update) => SshKeysCard(

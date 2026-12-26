@@ -15,8 +15,8 @@ class RecoveryDeviceFormView extends StatelessWidget {
   Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: recoveryDeviceForm.form,
     child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         ReactiveTextField<String>(
           formControlName: RecoveryDeviceForm.tokenControlName,

@@ -51,7 +51,7 @@ class TlsContext {
 
   HttpClient httpClientFor({
     required String host,
-    TlsPolicy policy = TlsPolicy.strict,
+    TlsPolicy policy = .strict,
   }) => _isUnverified(host, policy) ? _permissiveFor(host) : _verifyingClient();
 
   /// Wraps the shared [HttpClient] in the `http` package interface.
@@ -59,10 +59,8 @@ class TlsContext {
   /// The returned client ignores `close()`, because `HttpLink.dispose()` closes
   /// the client it was given and that would force-close the [HttpClient] every
   /// other request in the app shares. Call [reset] to release it.
-  Client clientFor({
-    required String host,
-    TlsPolicy policy = TlsPolicy.strict,
-  }) => _SharedClient(IOClient(httpClientFor(host: host, policy: policy)));
+  Client clientFor({required String host, TlsPolicy policy = .strict}) =>
+      _SharedClient(IOClient(httpClientFor(host: host, policy: policy)));
 
   HttpClient _permissiveFor(String host) => _permissive.putIfAbsent(
     host,

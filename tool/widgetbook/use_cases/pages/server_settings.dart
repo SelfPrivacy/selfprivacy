@@ -44,7 +44,7 @@ CatalogCase _example(String variant) => CatalogCase(
   id: 'ServerSettingsPage/$variant',
   variant: variant,
   width: variant == 'Wide' ? 800 : 360,
-  host: PreviewHost.screen,
+  host: .screen,
   height: 1280,
   builder: (context, fixtures, controller, update) {
     final createState = switch (variant) {
@@ -55,7 +55,7 @@ CatalogCase _example(String variant) => CatalogCase(
     return SettingsPageScope(
       state: createState(
         settings: CachedValue(
-          support: DomainSupport.supported,
+          support: .supported,
           data: variant == 'Loading' || variant == 'Partial'
               ? null
               : aSystemSettings(
@@ -107,10 +107,7 @@ CatalogCase _example(String variant) => CatalogCase(
           if (variant == 'Modified') ...[
             ChangeSshSettingsJob(enable: false, id: 'ssh'),
             ChangeServerTimezoneJob(timezone: 'UTC', id: 'timezone'),
-            ChangeCredentialPolicyJob(
-              policy: CredentialPolicy.mfa,
-              id: 'policy',
-            ),
+            ChangeCredentialPolicyJob(policy: .mfa, id: 'policy'),
           ],
         ],
       ),

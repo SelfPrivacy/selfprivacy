@@ -28,12 +28,10 @@ void main() {
   test(
     'an empty loaded collection is distinct from absent and unsupported',
     () async {
-      source.add(
-        const CachedValue(data: <String>[], support: DomainSupport.supported),
-      );
+      source.add(const CachedValue(data: <String>[], support: .supported));
       await pumpEventQueue();
       expect(bloc.state, isA<GroupsLoaded>());
-      source.add(const CachedValue(support: DomainSupport.unsupported));
+      source.add(const CachedValue(support: .unsupported));
       await pumpEventQueue();
       expect(bloc.state, isA<GroupsUnsupported>());
       source.add(null);

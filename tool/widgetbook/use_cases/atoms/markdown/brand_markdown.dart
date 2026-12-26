@@ -9,7 +9,7 @@ Widget brandMarkdownArticle(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandMarkdown/Article'),
   id: 'BrandMarkdown/Article',
   variant: 'Article',
-  host: PreviewHost.scroll,
+  host: .scroll,
   width: 560,
   height: 800,
   builder: (context, fixtures, controller, update) =>

@@ -38,7 +38,7 @@ ServerHostingDetails aServerHostingDetails({
   String? providerId = '1',
   String ip4 = '203.0.113.10',
   String apiToken = 'api-token',
-  ServerProviderType provider = ServerProviderType.hetzner,
+  ServerProviderType provider = .hetzner,
   DateTime? createTime,
   DateTime? startTime,
   DateTime? apiTokenRotatedAt,
@@ -56,7 +56,7 @@ ServerHostingDetails aServerHostingDetails({
 
 ServerDomain aServerDomain({
   String domainName = 'example.org',
-  DnsProviderType provider = DnsProviderType.cloudflare,
+  DnsProviderType provider = .cloudflare,
 }) => ServerDomain(domainName: domainName, provider: provider);
 
 Server aServer({

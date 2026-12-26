@@ -9,7 +9,7 @@ Widget coloredCirclePrimary(BuildContext context) => CatalogCase(
   key: const ValueKey('ColoredCircle/Primary'),
   id: 'ColoredCircle/Primary',
   variant: 'Primary',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) =>
@@ -21,7 +21,7 @@ Widget coloredCircleError(BuildContext context) => CatalogCase(
   key: const ValueKey('ColoredCircle/Error'),
   id: 'ColoredCircle/Error',
   variant: 'Error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 100,
   builder: (context, fixtures, controller, update) =>

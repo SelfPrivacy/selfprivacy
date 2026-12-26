@@ -20,7 +20,7 @@ class _ProgressBarState extends State<ProgressBar> {
     final double progress = 1 / widget.steps * (widget.activeIndex + 0.3);
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Container(
           alignment: Alignment.centerLeft,

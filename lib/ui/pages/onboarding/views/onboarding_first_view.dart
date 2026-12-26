@@ -41,7 +41,7 @@ class OnboardingFirstView extends StatelessWidget {
           fileName: 'onboarding1',
           fileExtension: 'png',
         ),
-        fit: BoxFit.fitWidth,
+        fit: .fitWidth,
       ),
     ],
   );

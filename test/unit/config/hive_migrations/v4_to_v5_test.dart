@@ -45,7 +45,7 @@ void main() {
       await resources.put(BNames.servers, [
         aServer(
           hostingDetails: aServerHostingDetails(
-            provider: ServerProviderType.digitalOcean,
+            provider: .digitalOcean,
             volume: aServerProviderVolume(
               id: 'confirmed-volume-id',
               legacyId: 0,

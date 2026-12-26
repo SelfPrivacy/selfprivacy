@@ -32,7 +32,7 @@ class IconStatusMask extends StatelessWidget {
         begin: const Alignment(-1, -0.8),
         end: const Alignment(0.9, 0.9),
         colors: colors,
-        tileMode: TileMode.mirror,
+        tileMode: .mirror,
       ).createShader(bounds),
       child: icon,
     );

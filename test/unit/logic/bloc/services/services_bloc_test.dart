@@ -56,7 +56,7 @@ void main() {
         case 'error':
           source.add(CachedValue(lastError: StateError('unavailable')));
         case 'unsupported':
-          source.add(const CachedValue(support: DomainSupport.unsupported));
+          source.add(const CachedValue(support: .unsupported));
         case 'empty':
           source.add(const CachedValue(data: []));
       }
@@ -89,7 +89,7 @@ void main() {
     source.add(const CachedValue(data: []));
     await pumpEventQueue();
     expect(bloc.state, isA<ServicesLoaded>());
-    source.add(const CachedValue(support: DomainSupport.unsupported));
+    source.add(const CachedValue(support: .unsupported));
     await pumpEventQueue();
     expect(bloc.state, isA<ServicesUnsupported>());
   });
@@ -118,7 +118,7 @@ void main() {
     expect(bloc.state.lockedServices, isEmpty);
     pending.complete(
       ServerMutationResult(
-        outcome: ServerMutationOutcome.rejected,
+        outcome: .rejected,
         payload: const ServerMutationPayload.notExpected(),
       ),
     );

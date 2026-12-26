@@ -126,7 +126,7 @@ void main() {
       CatalogCase(
         id: 'BrandFab/Transitions',
         variant: 'Empty',
-        host: PreviewHost.screen,
+        host: .screen,
         height: 800,
         builder: (context, fixtures, controller, update) {
           when(() => fixtures.jobs.stream).thenAnswer((_) => states.stream);

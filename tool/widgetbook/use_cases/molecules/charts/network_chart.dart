@@ -10,14 +10,14 @@ Widget networkChartData(BuildContext context) => CatalogCase(
   key: const ValueKey('NetworkChart/Data'),
   id: 'NetworkChart/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 330,
   builder: (context, fixtures, controller, update) => SizedBox(
     height: 240,
     child: NetworkChart(
       data: [demoSeries(flat: false), demoSeries(scale: 0.5, flat: false)],
-      period: Period.hour,
+      period: .hour,
       start: referenceTime,
     ),
   ),
@@ -28,14 +28,14 @@ Widget networkChartFlat(BuildContext context) => CatalogCase(
   key: const ValueKey('NetworkChart/Flat'),
   id: 'NetworkChart/Flat',
   variant: 'Flat',
-  host: PreviewHost.content,
+  host: .content,
   width: 640,
   height: 330,
   builder: (context, fixtures, controller, update) => SizedBox(
     height: 240,
     child: NetworkChart(
       data: [demoSeries(flat: true), demoSeries(scale: 0.5, flat: true)],
-      period: Period.hour,
+      period: .hour,
       start: referenceTime,
     ),
   ),

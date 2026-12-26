@@ -19,7 +19,7 @@ class ServerMetadataEntity {
   ServerMetadataEntity({
     required this.trId,
     required this.value,
-    this.type = MetadataType.other,
+    this.type = .other,
   });
   final MetadataType type;
   final String trId;

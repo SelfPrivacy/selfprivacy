@@ -14,7 +14,7 @@ Widget serverStorageListItemRoot(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerStorageListItem/Root'),
   id: 'ServerStorageListItem/Root',
   variant: 'Root',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ServerStorageListItem(
@@ -33,7 +33,7 @@ Widget serverStorageListItemData(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerStorageListItem/Data'),
   id: 'ServerStorageListItem/Data',
   variant: 'Data',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ServerStorageListItem(
@@ -52,7 +52,7 @@ Widget serverStorageListItemFull(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerStorageListItem/Full'),
   id: 'ServerStorageListItem/Full',
   variant: 'Full',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ServerStorageListItem(
@@ -71,7 +71,7 @@ Widget serverStorageListItemDense(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerStorageListItem/Dense'),
   id: 'ServerStorageListItem/Dense',
   variant: 'Dense',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ServerStorageListItem(
@@ -90,7 +90,7 @@ Widget serverStorageListItemNoIcon(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerStorageListItem/No icon'),
   id: 'ServerStorageListItem/No icon',
   variant: 'No icon',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 220,
   builder: (context, fixtures, controller, update) => ServerStorageListItem(

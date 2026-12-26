@@ -204,7 +204,7 @@ class GraphQLTransport {
     this.onAuthFailure,
     this.onEvent,
     this.beforeRequest,
-    this.tlsPolicy = TlsPolicy.strict,
+    this.tlsPolicy = .strict,
   });
 
   final GraphQLDomainProvider domainProvider;

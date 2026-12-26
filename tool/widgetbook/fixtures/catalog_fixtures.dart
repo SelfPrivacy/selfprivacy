@@ -101,13 +101,13 @@ class CatalogFixtures {
       settings,
       variant == 'Settings unsupported'
           ? ServerSettingsUnavailable(
-              settings: const CachedValue(support: DomainSupport.unsupported),
-              channels: const CachedValue(support: DomainSupport.unsupported),
+              settings: const CachedValue(support: .unsupported),
+              channels: const CachedValue(support: .unsupported),
             )
           : ServerSettingsReady(
               settings: CachedValue(
                 data: aSystemSettings(ssh: variant != 'SSH disabled'),
-                support: DomainSupport.supported,
+                support: .supported,
               ),
               channels: const CachedValue(),
             ),

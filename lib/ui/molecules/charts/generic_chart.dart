@@ -62,7 +62,7 @@ abstract class GenericLineChart extends StatelessWidget {
     '${value.toStringAsFixed(2)}% at ${DateFormat('HH:mm dd.MM.yyyy').format(date)}',
     TextStyle(
       color: Theme.of(context).colorScheme.onSurface,
-      fontWeight: FontWeight.bold,
+      fontWeight: .bold,
     ),
   );
 
@@ -103,7 +103,7 @@ abstract class GenericLineChart extends StatelessWidget {
             touchTooltipData: LineTouchTooltipData(
               getTooltipColor: (LineBarSpot _) =>
                   Theme.of(context).colorScheme.surface,
-              tooltipPadding: const EdgeInsets.all(8),
+              tooltipPadding: const .all(8),
               getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
                 final List<LineTooltipItem> tooltipItems = [];
                 bool timeShown = false;

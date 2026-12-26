@@ -9,7 +9,7 @@ Widget brandOutlinedButtonEnabled(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandOutlinedButton/Enabled'),
   id: 'BrandOutlinedButton/Enabled',
   variant: 'Enabled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandOutlinedButton(
@@ -24,7 +24,7 @@ Widget brandOutlinedButtonDisabled(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandOutlinedButton/Disabled'),
   id: 'BrandOutlinedButton/Disabled',
   variant: 'Disabled',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandOutlinedButton(
@@ -39,13 +39,13 @@ Widget brandOutlinedButtonWithIcon(BuildContext context) => CatalogCase(
   key: const ValueKey('BrandOutlinedButton/With icon'),
   id: 'BrandOutlinedButton/With icon',
   variant: 'With icon',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 140,
   builder: (context, fixtures, controller, update) => BrandOutlinedButton(
     onPressed: () => catalogActions.record('Pressed'),
     child: Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         const Icon(Icons.add),
         const SizedBox(width: 8),

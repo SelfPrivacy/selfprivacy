@@ -59,7 +59,7 @@ class BackblazeApi extends RestApiMap {
     final BaseOptions options = BaseOptions(
       baseUrl: rootAddress,
       contentType: Headers.jsonContentType,
-      responseType: ResponseType.json,
+      responseType: .json,
     );
     if (isWithToken) {
       final encodedApiKey = encodedBackblazeKey(tokenId, token);

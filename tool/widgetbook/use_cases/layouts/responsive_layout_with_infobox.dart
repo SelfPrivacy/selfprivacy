@@ -66,7 +66,7 @@ CatalogCase _example(String variant, double width) => CatalogCase(
           child: Padding(
             padding: EdgeInsets.all(16),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text('System disk'),
                 SizedBox(height: 16),

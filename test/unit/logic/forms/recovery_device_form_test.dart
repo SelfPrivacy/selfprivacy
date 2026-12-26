@@ -11,7 +11,7 @@ void main() {
   group('RecoveryDeviceForm', () {
     test('requires a token', () async {
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.oldToken,
+        tokenType: .oldToken,
         onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
@@ -28,7 +28,7 @@ void main() {
     test('rejects a whitespace-only old token', () async {
       final submitted = <String>[];
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.oldToken,
+        tokenType: .oldToken,
         onSubmit: (token) async => submitted.add(token),
       );
       addTearDown(form.dispose);
@@ -43,7 +43,7 @@ void main() {
     test('accepts and normalizes an 18-word recovery key', () async {
       final submitted = <String>[];
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.recoveryKey,
+        tokenType: .recoveryKey,
         onSubmit: (token) async => submitted.add(token),
       );
       addTearDown(form.dispose);
@@ -60,7 +60,7 @@ void main() {
     test('accepts a 12-word new-device key', () async {
       final submitted = <String>[];
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.newDeviceKey,
+        tokenType: .newDeviceKey,
         onSubmit: (token) async => submitted.add(token),
       );
       addTearDown(form.dispose);
@@ -75,7 +75,7 @@ void main() {
 
     test('rejects a mnemonic with an unexpected word count', () {
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.recoveryKey,
+        tokenType: .recoveryKey,
         onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
@@ -95,7 +95,7 @@ void main() {
 
     test('rejects a mnemonic with an invalid checksum', () {
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.newDeviceKey,
+        tokenType: .newDeviceKey,
         onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
@@ -115,7 +115,7 @@ void main() {
 
     test('rejects an unknown mnemonic word', () {
       final form = RecoveryDeviceForm(
-        tokenType: RecoveryDeviceTokenType.newDeviceKey,
+        tokenType: .newDeviceKey,
         onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
@@ -135,7 +135,7 @@ void main() {
         final submitted = <String>[];
         final completer = Completer<void>();
         final form = RecoveryDeviceForm(
-          tokenType: RecoveryDeviceTokenType.oldToken,
+          tokenType: .oldToken,
           onSubmit: (token) {
             submitted.add(token);
             return completer.future;

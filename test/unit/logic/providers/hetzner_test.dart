@@ -5,7 +5,6 @@ import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
-import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
 import 'package:selfprivacy/logic/models/server_metadata.dart';
 import 'package:selfprivacy/logic/models/server_provider_location.dart';
@@ -79,7 +78,7 @@ class _HetznerInstallationClientFactory {
               handler.reject(
                 DioException(
                   requestOptions: request,
-                  type: DioExceptionType.connectionError,
+                  type: .connectionError,
                   error: 'reverse-dns-failed',
                 ),
               );
@@ -106,7 +105,7 @@ class _HetznerInstallationClientFactory {
         DioException(
           requestOptions: request,
           response: response,
-          type: DioExceptionType.badResponse,
+          type: .badResponse,
         ),
       );
     } else {
@@ -139,7 +138,7 @@ class _HetznerInstallationClientFactory {
                 'error': {'code': 'uniqueness_error'},
               },
             ),
-            type: DioExceptionType.badResponse,
+            type: .badResponse,
           ),
         );
       case _FailureStage.reverseDns:
@@ -273,7 +272,7 @@ ServerProvider _provider(
   _HetznerInstallationClientFactory? clients,
 }) => ServerProviderFactory.createServerProviderInterface(
   ServerProviderSettings(
-    provider: ServerProviderType.hetzner,
+    provider: .hetzner,
     credentials: const BearerTokenCredential(token: 'provider-token'),
   ),
   clientFactory:
@@ -283,7 +282,7 @@ ServerProvider _provider(
 ServerProvider _metadataProvider(_HetznerMetadataClientFactory clients) =>
     ServerProviderFactory.createServerProviderInterface(
       ServerProviderSettings(
-        provider: ServerProviderType.hetzner,
+        provider: .hetzner,
         credentials: const BearerTokenCredential(token: 'provider-token'),
       ),
       clientFactory: clients.call,

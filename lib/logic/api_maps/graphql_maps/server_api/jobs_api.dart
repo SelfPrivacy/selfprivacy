@@ -6,7 +6,7 @@ mixin JobsApi on GraphQLApiMap {
     final response = await client.query$GetApiJob(
       Options$Query$GetApiJob(
         variables: Variables$Query$GetApiJob(jobId: uid),
-        fetchPolicy: FetchPolicy.noCache,
+        fetchPolicy: .noCache,
       ),
     );
     final job = requireServerApiData(response).jobs.getJob;
@@ -99,8 +99,8 @@ mixin JobsApi on GraphQLApiMap {
     final response = await client.mutate$RemoveJob(
       Options$Mutation$RemoveJob(
         variables: Variables$Mutation$RemoveJob(jobId: uid),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(

@@ -86,13 +86,13 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
         Text(
           context.tr('backup.rotation_quotas_title'),
           style: Theme.of(context).textTheme.headlineSmall,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
         const SizedBox(height: 8),
         Text(
           context.tr('backup.quotas_only_applied_to_autobackups'),
           style: Theme.of(context).textTheme.bodyMedium,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
         const SizedBox(height: 16),
         // Accordions for each quota type. When tapped allows to enter a new int value

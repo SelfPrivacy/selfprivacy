@@ -181,10 +181,10 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
           appBarTitle: _searching
               ? TextField(
                   autofocus: true,
-                  textInputAction: TextInputAction.search,
+                  textInputAction: .search,
                   decoration: InputDecoration(
                     hintText: 'server.timezone_search_bar'.tr(),
-                    border: InputBorder.none,
+                    border: .none,
                   ),
                   onChanged: (value) =>
                       setState(() => _filter = value.toLowerCase()),
@@ -207,8 +207,8 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
             child: Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
               child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisSize: .min,
+                crossAxisAlignment: .stretch,
                 children: [
                   if (pending != null) ...[
                     const NotAppliedLabel(),

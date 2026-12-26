@@ -1,9 +1,5 @@
 class ServerStatus {
-  ServerStatus({
-    required this.http,
-    this.imap = StatusTypes.nodata,
-    this.smtp = StatusTypes.nodata,
-  });
+  ServerStatus({required this.http, this.imap = .nodata, this.smtp = .nodata});
   final StatusTypes http;
   final StatusTypes imap;
   final StatusTypes smtp;

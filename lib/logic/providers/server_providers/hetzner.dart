@@ -181,7 +181,7 @@ class HetznerServerProvider extends ServerProvider {
       resources.add(
         ProvisionedResource(
           provider: type,
-          kind: ProvisionedResourceKind.volume,
+          kind: .volume,
           id: volumeResult.resourceId,
         ),
       );
@@ -190,7 +190,7 @@ class HetznerServerProvider extends ServerProvider {
         volumeResult.data == null ||
         volumeResult.outcome != ResourceCreationOutcome.confirmed) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.createVolume,
+        stage: .createVolume,
         kind: switch (volumeResult.outcome) {
           ResourceCreationOutcome.confirmed =>
             ProvisioningFailureKind.unreadable,
@@ -218,7 +218,7 @@ class HetznerServerProvider extends ServerProvider {
       resources.add(
         ProvisionedResource(
           provider: type,
-          kind: ProvisionedResourceKind.server,
+          kind: .server,
           id: serverResult.resourceId,
         ),
       );
@@ -227,7 +227,7 @@ class HetznerServerProvider extends ServerProvider {
         serverResult.data == null ||
         serverResult.outcome != ResourceCreationOutcome.confirmed) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.createServer,
+        stage: .createServer,
         kind: switch (serverResult.outcome) {
           ResourceCreationOutcome.confirmed =>
             ProvisioningFailureKind.unreadable,
@@ -247,8 +247,8 @@ class HetznerServerProvider extends ServerProvider {
     final ipv4 = server.publicNet.ipv4?.ip;
     if (ipv4 == null) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.awaitIpv4,
-        kind: ProvisioningFailureKind.unreadable,
+        stage: .awaitIpv4,
+        kind: .unreadable,
         resources: resources,
       );
     }
@@ -260,8 +260,8 @@ class HetznerServerProvider extends ServerProvider {
     );
     if (!reverseDns.success) {
       return ProvisioningFailed(
-        stage: ProvisioningStage.setReverseDns,
-        kind: ProvisioningFailureKind.actionFailed,
+        stage: .setReverseDns,
+        kind: .actionFailed,
         resources: resources,
         code: reverseDns.code,
       );
@@ -669,39 +669,39 @@ class HetznerServerProvider extends ServerProvider {
 
       metadata = [
         ServerMetadataEntity(
-          type: MetadataType.id,
+          type: .id,
           trId: 'server.server_id',
           value: server.id.toString(),
         ),
         ServerMetadataEntity(
-          type: MetadataType.status,
+          type: .status,
           trId: 'server.status',
           value: server.status.toString().split('.')[1].capitalize(),
         ),
         ServerMetadataEntity(
-          type: MetadataType.cpu,
+          type: .cpu,
           trId: 'server.cpu',
           value: server.serverType.cores.toString(),
         ),
         ServerMetadataEntity(
-          type: MetadataType.ram,
+          type: .ram,
           trId: 'server.ram',
           value: '${server.serverType.memory} GB',
         ),
         ServerMetadataEntity(
-          type: MetadataType.cost,
+          type: .cost,
           trId: 'server.monthly_cost',
           value:
               // TODO(NaiJi): Make more descriptive
               '${serverPrice.monthly.toStringAsFixed(2)} + ${(volume.size * pricePerGb.value).toStringAsFixed(2)} + ${pricePerIp.value.toStringAsFixed(2)} ${currency.shortcode}',
         ),
         ServerMetadataEntity(
-          type: MetadataType.location,
+          type: .location,
           trId: 'server.location',
           value: '${server.location.city}, ${server.location.country}',
         ),
         ServerMetadataEntity(
-          type: MetadataType.other,
+          type: .other,
           trId: 'server.server_provider',
           value: type.displayName,
         ),

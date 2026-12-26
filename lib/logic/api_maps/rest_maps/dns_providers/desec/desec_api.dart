@@ -28,7 +28,7 @@ class DesecApi extends RestApiMap {
     final BaseOptions options = BaseOptions(
       baseUrl: rootAddress,
       contentType: Headers.jsonContentType,
-      responseType: ResponseType.json,
+      responseType: .json,
     );
     if (isWithToken) {
       assert(

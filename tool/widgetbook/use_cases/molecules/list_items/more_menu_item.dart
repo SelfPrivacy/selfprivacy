@@ -10,7 +10,7 @@ Widget moreMenuItemDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('MoreMenuItem/Default'),
   id: 'MoreMenuItem/Default',
   variant: 'Default',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => MoreMenuItem(
@@ -27,7 +27,7 @@ Widget moreMenuItemSubtitle(BuildContext context) => CatalogCase(
   key: const ValueKey('MoreMenuItem/Subtitle'),
   id: 'MoreMenuItem/Subtitle',
   variant: 'Subtitle',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => MoreMenuItem(
@@ -44,7 +44,7 @@ Widget moreMenuItemAccent(BuildContext context) => CatalogCase(
   key: const ValueKey('MoreMenuItem/Accent'),
   id: 'MoreMenuItem/Accent',
   variant: 'Accent',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 180,
   builder: (context, fixtures, controller, update) => MoreMenuItem(

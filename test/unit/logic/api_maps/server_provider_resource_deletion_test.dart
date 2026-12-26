@@ -32,7 +32,7 @@ void main() {
                               requestOptions: request,
                               statusCode: status,
                             ),
-                            type: DioExceptionType.badResponse,
+                            type: .badResponse,
                           ),
                         );
                       },

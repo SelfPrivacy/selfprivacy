@@ -9,7 +9,7 @@ Widget serverTextDetailsCardLoaded(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Loaded'),
   id: 'ServerTextDetailsCard/Loaded',
   variant: 'Loaded',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 850,
   builder: (context, fixtures, controller, update) =>
@@ -25,7 +25,7 @@ Widget serverTextDetailsCardLoading(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Loading'),
   id: 'ServerTextDetailsCard/Loading',
   variant: 'Loading',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 850,
   builder: (context, fixtures, controller, update) =>
@@ -41,7 +41,7 @@ Widget serverTextDetailsCardNotReady(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Not ready'),
   id: 'ServerTextDetailsCard/Not ready',
   variant: 'Not ready',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 850,
   builder: (context, fixtures, controller, update) =>
@@ -53,7 +53,7 @@ Widget serverTextDetailsCardError(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Error'),
   id: 'ServerTextDetailsCard/Error',
   variant: 'Error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 850,
   builder: (context, fixtures, controller, update) =>
@@ -70,7 +70,7 @@ Widget serverTextDetailsCardSettingsUnsupported(BuildContext context) =>
       key: const ValueKey('ServerTextDetailsCard/Settings unsupported'),
       id: 'ServerTextDetailsCard/Settings unsupported',
       variant: 'Settings unsupported',
-      host: PreviewHost.content,
+      host: .content,
       width: 560,
       height: 850,
       builder: (context, fixtures, controller, update) =>

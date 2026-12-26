@@ -66,7 +66,7 @@ void main() {
   test('allowUnverified accepts an untrusted certificate', () async {
     final HttpClient client = tls.httpClientFor(
       host: 'localhost',
-      policy: TlsPolicy.allowUnverified,
+      policy: .allowUnverified,
     );
 
     expect(await _get(client, url), 'ok');
@@ -101,7 +101,7 @@ void main() {
   test('clientFor wraps the same decision for the http package', () async {
     final Client client = tls.clientFor(
       host: 'localhost',
-      policy: TlsPolicy.allowUnverified,
+      policy: .allowUnverified,
     );
 
     expect(await client.read(url), 'ok');
@@ -112,7 +112,7 @@ void main() {
     // HttpClient is shared by every other request in the app.
     final Client disposed = tls.clientFor(
       host: 'localhost',
-      policy: TlsPolicy.allowUnverified,
+      policy: .allowUnverified,
     );
     expect(await disposed.read(url), 'ok');
 
@@ -120,7 +120,7 @@ void main() {
 
     final Client next = tls.clientFor(
       host: 'localhost',
-      policy: TlsPolicy.allowUnverified,
+      policy: .allowUnverified,
     );
     expect(await next.read(url), 'ok');
   });
@@ -128,7 +128,7 @@ void main() {
   test('an unverified client refuses certificates from a host it was not built for', () async {
     final HttpClient client = tls.httpClientFor(
       host: 'someone.else',
-      policy: TlsPolicy.allowUnverified,
+      policy: .allowUnverified,
     );
 
     await expectLater(_get(client, url), throwsA(isA<HandshakeException>()));

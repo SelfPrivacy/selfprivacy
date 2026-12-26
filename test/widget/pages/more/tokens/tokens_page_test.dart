@@ -20,7 +20,6 @@ import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/hive/provider_credentials.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
-import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
@@ -147,7 +146,7 @@ void main() {
         tokenId: null,
         credentials: null,
         legacyToken: 'legacy-token-value',
-        provider: ServerProviderType.hetzner,
+        provider: .hetzner,
         associatedServerUuids: const [],
       ),
     ];
@@ -155,7 +154,7 @@ void main() {
       serverProviderCredentials: credentials
           .map(
             (credential) =>
-                TokenStatusWrapper(data: credential, status: TokenStatus.valid),
+                TokenStatusWrapper(data: credential, status: .valid),
           )
           .toList(),
       dnsProviderCredentials: const [],
@@ -188,7 +187,7 @@ void main() {
                   token: id,
                   associatedServerUuids: [server.uuid],
                 ),
-                status: TokenStatus.valid,
+                status: .valid,
               ),
           ],
           dnsProviderCredentials: const [],
@@ -453,14 +452,10 @@ void main() {
     when(() => tokensBloc.state).thenReturn(
       TokensChecked(
         serverProviderCredentials: [
-          TokenStatusWrapper(data: hosting, status: TokenStatus.valid),
+          TokenStatusWrapper(data: hosting, status: .valid),
         ],
-        dnsProviderCredentials: [
-          TokenStatusWrapper(data: dns, status: TokenStatus.valid),
-        ],
-        backupsCredentials: [
-          TokenStatusWrapper(data: backups, status: TokenStatus.valid),
-        ],
+        dnsProviderCredentials: [TokenStatusWrapper(data: dns, status: .valid)],
+        backupsCredentials: [TokenStatusWrapper(data: backups, status: .valid)],
       ),
     );
     final router = PreviewRouter();
@@ -808,9 +803,7 @@ void main() {
         tester,
         BlocProvider(
           create: (_) => bloc,
-          child: const AddProviderTokenPage(
-            kind: ProviderCredentialKind.backups,
-          ),
+          child: const AddProviderTokenPage(kind: .backups),
         ),
       );
       await tester.tap(find.widgetWithText(FilledButton, 'Select'));
@@ -863,7 +856,7 @@ void main() {
               ),
             ),
         ),
-        child: const AddProviderTokenPage(kind: ProviderCredentialKind.backups),
+        child: const AddProviderTokenPage(kind: .backups),
       ),
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Select'));
@@ -889,8 +882,7 @@ void main() {
       tester,
       Builder(
         builder: (context) =>
-            const AddProviderTokenPage(kind: ProviderCredentialKind.backups)
-                .wrappedRoute(context),
+            const AddProviderTokenPage(kind: .backups).wrappedRoute(context),
       ),
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Select'));
@@ -1063,9 +1055,9 @@ void main() {
                 data: aDnsProviderCredential(
                   uuid: id,
                   tokenId: id,
-                  provider: DnsProviderType.porkbun,
+                  provider: .porkbun,
                 ),
-                status: TokenStatus.valid,
+                status: .valid,
               ),
           ],
           backupsCredentials: const [],
@@ -1104,7 +1096,7 @@ void main() {
                 token: scenario.token,
                 tokenId: scenario.tokenId,
               ),
-              status: TokenStatus.valid,
+              status: .valid,
             ),
           ],
           backupsCredentials: const [],

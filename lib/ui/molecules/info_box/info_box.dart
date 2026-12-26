@@ -10,7 +10,7 @@ class InfoBox extends StatelessWidget {
   Widget build(BuildContext context) => Wrap(
     spacing: 8,
     runSpacing: 16,
-    crossAxisAlignment: WrapCrossAlignment.center,
+    crossAxisAlignment: .center,
     children: [
       Icon(
         isWarning ? Icons.warning_amber_outlined : Icons.info_outline,

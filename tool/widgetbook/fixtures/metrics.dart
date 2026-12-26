@@ -1,4 +1,3 @@
-import 'package:selfprivacy/logic/common_enum/common_enum.dart';
 import 'package:selfprivacy/logic/cubit/metrics/metrics_cubit.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 
@@ -14,7 +13,7 @@ List<TimeSeriesData> demoSeries({double scale = 1, bool flat = false}) =>
     );
 MetricsLoaded demoMetrics({bool legacy = false, bool flat = false}) =>
     MetricsLoaded(
-      period: Period.hour,
+      period: .hour,
       source: legacy ? MetricsDataSource.legacy : MetricsDataSource.server,
       metrics: ServerMetrics(
         stepsInSecond: 300,

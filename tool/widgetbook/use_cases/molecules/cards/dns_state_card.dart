@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:selfprivacy/logic/cubit/dns_records/dns_records_cubit.dart';
 import 'package:selfprivacy/ui/molecules/cards/dns_state_card.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 
@@ -10,11 +9,11 @@ Widget dnsStateCardUninitialized(BuildContext context) => CatalogCase(
   key: const ValueKey('DnsStateCard/uninitialized'),
   id: 'DnsStateCard/uninitialized',
   variant: 'uninitialized',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) => DnsStateCard(
-    dnsState: DnsRecordsStatus.uninitialized,
+    dnsState: .uninitialized,
     fixCallback: () => catalogActions.record('Fix DNS'),
   ),
 );
@@ -24,11 +23,11 @@ Widget dnsStateCardRefreshing(BuildContext context) => CatalogCase(
   key: const ValueKey('DnsStateCard/refreshing'),
   id: 'DnsStateCard/refreshing',
   variant: 'refreshing',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) => DnsStateCard(
-    dnsState: DnsRecordsStatus.refreshing,
+    dnsState: .refreshing,
     fixCallback: () => catalogActions.record('Fix DNS'),
   ),
 );
@@ -38,11 +37,11 @@ Widget dnsStateCardGood(BuildContext context) => CatalogCase(
   key: const ValueKey('DnsStateCard/good'),
   id: 'DnsStateCard/good',
   variant: 'good',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) => DnsStateCard(
-    dnsState: DnsRecordsStatus.good,
+    dnsState: .good,
     fixCallback: () => catalogActions.record('Fix DNS'),
   ),
 );
@@ -52,11 +51,11 @@ Widget dnsStateCardError(BuildContext context) => CatalogCase(
   key: const ValueKey('DnsStateCard/error'),
   id: 'DnsStateCard/error',
   variant: 'error',
-  host: PreviewHost.content,
+  host: .content,
   width: 560,
   height: 250,
   builder: (context, fixtures, controller, update) => DnsStateCard(
-    dnsState: DnsRecordsStatus.error,
+    dnsState: .error,
     fixCallback: () => catalogActions.record('Fix DNS'),
   ),
 );

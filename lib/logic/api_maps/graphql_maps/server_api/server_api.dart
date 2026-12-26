@@ -150,8 +150,8 @@ class ServerApi extends GraphQLApiMap
             enableAutoUpgrade: settings.enable,
           ),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -169,8 +169,8 @@ class ServerApi extends GraphQLApiMap
     final response = await client.mutate$ChangeTimezone(
       Options$Mutation$ChangeTimezone(
         variables: Variables$Mutation$ChangeTimezone(timezone: timezone),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -189,8 +189,8 @@ class ServerApi extends GraphQLApiMap
         variables: Variables$Mutation$ChangeSshSettings(
           settings: Input$SSHSettingsInput(enable: settings.enable),
         ),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -221,8 +221,8 @@ class ServerApi extends GraphQLApiMap
     final response = await client.mutate$SetUpdateChannel(
       Options$Mutation$SetUpdateChannel(
         variables: Variables$Mutation$SetUpdateChannel(channelId: channelId),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -249,8 +249,8 @@ class ServerApi extends GraphQLApiMap
       await client.mutate$SetCredentialPolicy(
         Options$Mutation$SetCredentialPolicy(
           variables: Variables$Mutation$SetCredentialPolicy(policy: value),
-          errorPolicy: ErrorPolicy.all,
-          fetchPolicy: FetchPolicy.noCache,
+          errorPolicy: .all,
+          fetchPolicy: .noCache,
         ),
       ),
       select: (data) => data.users.setKanidmMinimumCredentialType,
@@ -293,8 +293,8 @@ class ServerApi extends GraphQLApiMap
             ).copyWith(endpoint: settings.endpoint),
           ),
           context: sensitiveGraphQLContext,
-          errorPolicy: ErrorPolicy.all,
-          fetchPolicy: FetchPolicy.noCache,
+          errorPolicy: .all,
+          fetchPolicy: .noCache,
         ),
       ),
       select: (data) => data.system.changeOpenTelemetrySettings,
@@ -323,8 +323,8 @@ class ServerApi extends GraphQLApiMap
           ),
         ),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -361,8 +361,8 @@ class ServerApi extends GraphQLApiMap
     final response = await client.mutate$DeleteDeviceApiToken(
       Options$Mutation$DeleteDeviceApiToken(
         variables: Variables$Mutation$DeleteDeviceApiToken(device: name),
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -376,8 +376,8 @@ class ServerApi extends GraphQLApiMap
     final response = await client.mutate$GetNewDeviceApiKey(
       Options$Mutation$GetNewDeviceApiKey(
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -392,8 +392,8 @@ class ServerApi extends GraphQLApiMap
     final response = await client.mutate$RefreshDeviceApiToken(
       Options$Mutation$RefreshDeviceApiToken(
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -435,8 +435,8 @@ class ServerApi extends GraphQLApiMap
           ),
         ),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(
@@ -459,8 +459,8 @@ class ServerApi extends GraphQLApiMap
           ),
         ),
         context: sensitiveGraphQLContext,
-        errorPolicy: ErrorPolicy.all,
-        fetchPolicy: FetchPolicy.noCache,
+        errorPolicy: .all,
+        fetchPolicy: .noCache,
       ),
     );
     return decodeServerMutation(

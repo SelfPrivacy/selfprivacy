@@ -96,7 +96,7 @@ class DiskConsumptionOverview extends StatelessWidget {
   Widget build(BuildContext context) {
     final List<Service> services = context.watch<ServicesBloc>().state.services;
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         ServerStorageSection(
           volume: volume,
@@ -127,7 +127,7 @@ class ServerStorageSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
+    mainAxisSize: .min,
     children: [
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -187,7 +187,7 @@ class ServerConsumptionListTile extends StatelessWidget {
           service.svgIcon,
           width: 22,
           height: 24,
-          colorFilter: ColorFilter.mode(
+          colorFilter: .mode(
             Theme.of(context).colorScheme.onSurface,
             BlendMode.srcIn,
           ),

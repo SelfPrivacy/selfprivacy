@@ -161,7 +161,7 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
         color: Theme.of(context).colorScheme.onSurface,
       ),
       subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           Row(
             children: [
@@ -207,20 +207,20 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
     context: context,
     builder: (context) => AlertDialog(
       title: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: .center,
         children: [
           const Icon(Icons.warning_amber_outlined),
           const SizedBox(height: 16),
           Text(
             context.tr('recovering.modal_confirmation_title'),
             style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
+            textAlign: .center,
           ),
         ],
       ),
       content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: .min,
+        crossAxisAlignment: .start,
         children: <Widget>[
           Text(
             context.tr('recovering.modal_confirmation_description'),
@@ -232,7 +232,7 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
           Text(
             server.name,
             style: Theme.of(context).textTheme.titleMedium,
-            textAlign: TextAlign.start,
+            textAlign: .start,
           ),
           const SizedBox(height: 8),
           IsValidStringDisplay(
@@ -285,7 +285,7 @@ class IsValidStringDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.center,
+    crossAxisAlignment: .center,
     children: [
       if (isValid)
         Icon(Icons.check, color: Theme.of(context).colorScheme.onSurface)

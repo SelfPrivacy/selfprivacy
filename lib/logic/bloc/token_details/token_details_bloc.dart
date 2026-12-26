@@ -238,7 +238,7 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
     if (current is! TokenDetailsAvailable) {
       return;
     }
-    emit(current.copyWith(removal: TokenRemovalStatus.removing));
+    emit(current.copyWith(removal: .removing));
     try {
       final usage = await _resources.removeProviderCredential(_reference);
       if (emit.isDone) {
@@ -247,13 +247,11 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
       if (usage.canRemove) {
         emit(const TokenDetailsRemoved());
       } else if (state case final TokenDetailsAvailable latest) {
-        emit(
-          latest.copyWith(usage: usage, removal: TokenRemovalStatus.blocked),
-        );
+        emit(latest.copyWith(usage: usage, removal: .blocked));
       }
     } catch (_) {
       if (state case final TokenDetailsAvailable latest when !emit.isDone) {
-        emit(latest.copyWith(removal: TokenRemovalStatus.failed));
+        emit(latest.copyWith(removal: .failed));
       }
     }
   }

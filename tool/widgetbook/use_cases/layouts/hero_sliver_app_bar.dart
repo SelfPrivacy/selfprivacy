@@ -32,7 +32,7 @@ CatalogCase _example(String variant, double width) => CatalogCase(
   key: ValueKey('HeroSliverAppBar/$variant'),
   id: 'HeroSliverAppBar/$variant',
   variant: variant == 'Jobs pending' ? 'Queued' : variant,
-  host: PreviewHost.screen,
+  host: .screen,
   width: width,
   height: 800,
   builder: (context, fixtures, controller, update) => LayoutRouterPreview(

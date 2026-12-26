@@ -60,7 +60,7 @@ class _NewSshKeyModalState extends State<NewSshKeyModal> {
       Text(
         widget.user.login,
         style: Theme.of(context).textTheme.headlineSmall,
-        textAlign: TextAlign.center,
+        textAlign: .center,
       ),
       const Gap(16),
       SshKeyFormView(sshKeyForm: form),

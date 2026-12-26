@@ -47,7 +47,7 @@ void main() {
     bool telemetryEnabled = false,
     bool memoryTracingEnabled = false,
     Object? error,
-    Freshness freshness = Freshness.fresh,
+    Freshness freshness = .fresh,
   }) async {
     final settings = aTelemetrySettings(
       enable: telemetryEnabled,
@@ -55,7 +55,7 @@ void main() {
     );
     final snapshot = CachedValue(
       data: loaded ? settings : null,
-      support: DomainSupport.supported,
+      support: .supported,
       freshness: freshness,
       lastError: error,
     );
@@ -238,7 +238,7 @@ void main() {
   testWidgets('stale telemetry can be refreshed without a gesture', (
     tester,
   ) async {
-    await show(tester, freshness: Freshness.stale);
+    await show(tester, freshness: .stale);
     final initial = refreshes;
     await tester.tap(find.byType(StatusCard));
     expect(refreshes, initial + 1);
@@ -274,11 +274,7 @@ void main() {
     tester.view.physicalSize = const Size(320, 800);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
-    await show(
-      tester,
-      telemetryEnabled: true,
-      textScaler: const TextScaler.linear(2),
-    );
+    await show(tester, telemetryEnabled: true, textScaler: const .linear(2));
     expect(tester.takeException(), isNull);
     final secret = headerValue;
     await tester.ensureVisible(secret);

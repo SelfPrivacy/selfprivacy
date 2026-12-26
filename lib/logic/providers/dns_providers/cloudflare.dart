@@ -127,7 +127,7 @@ class CloudflareDnsProvider extends DnsProvider {
       return syncZoneIdResult;
     }
 
-    return _adapter.api().createMultipleDnsRecords(
+    return await _adapter.api().createMultipleDnsRecords(
       zoneId: _adapter.cachedZoneId,
       records: records
           .map<CloudflareDnsRecord>(
@@ -176,7 +176,7 @@ class CloudflareDnsProvider extends DnsProvider {
         ),
       );
 
-    return _adapter.api().removeSimilarRecords(
+    return await _adapter.api().removeSimilarRecords(
       zoneId: _adapter.cachedZoneId,
       records: cloudflareRecords,
     );
@@ -226,7 +226,7 @@ class CloudflareDnsProvider extends DnsProvider {
       return syncZoneIdResult;
     }
 
-    return _adapter.api().createMultipleDnsRecords(
+    return await _adapter.api().createMultipleDnsRecords(
       zoneId: _adapter.cachedZoneId,
       records: [CloudflareDnsRecord.fromDnsRecord(record, domain.domainName)],
     );
@@ -313,7 +313,7 @@ class CloudflareDnsProvider extends DnsProvider {
       }
     }
 
-    return _adapter.api().createMultipleDnsRecords(
+    return await _adapter.api().createMultipleDnsRecords(
       zoneId: _adapter.cachedZoneId,
       records: newSelfprivacyRecords,
     );

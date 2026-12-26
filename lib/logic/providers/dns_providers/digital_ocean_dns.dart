@@ -140,7 +140,7 @@ class DigitalOceanDnsProvider extends DnsProvider {
         ),
       );
 
-    return _adapter.api().removeSimilarRecords(
+    return await _adapter.api().removeSimilarRecords(
       domainName: domain.domainName,
       records: oceanRecords,
     );
@@ -216,7 +216,7 @@ class DigitalOceanDnsProvider extends DnsProvider {
       }
     }
 
-    return _adapter.api().createMultipleDnsRecords(
+    return await _adapter.api().createMultipleDnsRecords(
       domainName: domain.domainName,
       records: newSelfprivacyRecords,
     );

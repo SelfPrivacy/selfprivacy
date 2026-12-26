@@ -163,6 +163,6 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
     }
     _recipients.clear();
     await _subscription.cancel();
-    return super.close();
+    await super.close();
   }
 }

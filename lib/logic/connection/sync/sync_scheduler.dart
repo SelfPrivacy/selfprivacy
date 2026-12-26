@@ -226,7 +226,7 @@ class SyncScheduler {
         value.lastError == null) {
       return RefreshResult.current;
     }
-    return _request(entry);
+    return await _request(entry);
   }
 
   Future<RefreshResult> _request(_ScheduledDomain entry) {

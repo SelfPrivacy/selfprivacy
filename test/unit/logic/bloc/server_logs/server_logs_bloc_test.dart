@@ -23,7 +23,7 @@ class _DelayedApi extends ServerApi {
     acquiring?.complete();
     acquiring = null;
     await waiting?.future;
-    return super.getClient();
+    return await super.getClient();
   }
 }
 

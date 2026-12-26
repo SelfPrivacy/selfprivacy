@@ -201,6 +201,6 @@ class ServerLogsBloc extends Bloc<ServerLogsEvent, ServerLogsState> {
     _view = Object();
     await _accessSubscription.cancel();
     await _entriesSubscription?.cancel();
-    return super.close();
+    await super.close();
   }
 }

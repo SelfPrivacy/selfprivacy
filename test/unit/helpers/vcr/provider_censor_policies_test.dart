@@ -278,7 +278,7 @@ Future<String> _recordInteraction({
     dio.close(force: true);
   }
 
-  return File('${directory.path}/$cassetteName.json').readAsString();
+  return await File('${directory.path}/$cassetteName.json').readAsString();
 }
 
 class _ResponseAdapter implements HttpClientAdapter {

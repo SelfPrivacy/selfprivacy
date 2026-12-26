@@ -43,6 +43,7 @@ linter:
     always_use_package_imports: true
     annotate_overrides: true
     annotate_redeclares: true
+    async_return_with_no_await: true
     avoid_annotating_with_dynamic: true
     avoid_bool_literals_in_conditional_expressions: true
     avoid_catches_without_on_clauses: false

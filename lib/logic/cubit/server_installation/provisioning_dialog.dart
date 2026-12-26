@@ -51,7 +51,7 @@ CallbackDialogueBranching provisioningFailureDialog({
         );
       }
     }
-    return retry ? onRetry() : stop();
+    return await (retry ? onRetry() : stop());
   }
 
   if (failure.kind == ProvisioningFailureKind.indeterminate) {

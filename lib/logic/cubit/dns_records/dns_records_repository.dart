@@ -34,7 +34,7 @@ class DnsRecordsRepository {
     _requireCurrent();
     return records == null
         ? GenericResult(success: false, data: [])
-        : _validate(records);
+        : await _validate(records);
   }
 
   Future<GenericResult<List<DesiredDnsRecord>>> repair() async {
@@ -82,7 +82,9 @@ class DnsRecordsRepository {
     );
     OperationExecution.current?.recordCompletion(succeeded: created.success);
     _requireCurrent();
-    return created.success ? read() : GenericResult(success: false, data: []);
+    return created.success
+        ? await read()
+        : GenericResult(success: false, data: []);
   }
 
   Future<GenericResult<List<DesiredDnsRecord>>> _validate(

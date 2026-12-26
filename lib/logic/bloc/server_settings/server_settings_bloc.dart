@@ -119,6 +119,6 @@ class ServerSettingsBloc
     for (final subscription in _subscriptions) {
       await subscription.cancel();
     }
-    return super.close();
+    await super.close();
   }
 }

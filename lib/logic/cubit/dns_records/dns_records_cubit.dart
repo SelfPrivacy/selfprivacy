@@ -115,6 +115,6 @@ class DnsRecordsCubit extends Cubit<DnsRecordsState> {
     _access = null;
     _request = null;
     await _subscription.cancel();
-    return super.close();
+    await super.close();
   }
 }

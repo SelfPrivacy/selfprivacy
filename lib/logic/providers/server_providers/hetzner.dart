@@ -294,8 +294,8 @@ class HetznerServerProvider extends ServerProvider {
       return GenericResult(success: false, data: null);
     }
     return switch (resource.kind) {
-      ProvisionedResourceKind.server => deleteServer(resource.id!),
-      ProvisionedResourceKind.volume => _adapter.api().deleteVolume(id),
+      ProvisionedResourceKind.server => await deleteServer(resource.id!),
+      ProvisionedResourceKind.volume => await _adapter.api().deleteVolume(id),
     };
   }
 
@@ -305,7 +305,7 @@ class HetznerServerProvider extends ServerProvider {
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: null);
     }
-    return _adapter.api().deleteServer(serverId: id);
+    return await _adapter.api().deleteServer(serverId: id);
   }
 
   @override
@@ -561,7 +561,7 @@ class HetznerServerProvider extends ServerProvider {
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: null);
     }
-    return _adapter.api().deleteVolume(id);
+    return await _adapter.api().deleteVolume(id);
   }
 
   @override
@@ -573,7 +573,7 @@ class HetznerServerProvider extends ServerProvider {
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: false);
     }
-    return _adapter.api().resizeVolume(
+    return await _adapter.api().resizeVolume(
       HetznerVolume(
         id,
         volume.sizeByte,
@@ -595,7 +595,7 @@ class HetznerServerProvider extends ServerProvider {
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: false);
     }
-    return _adapter.api().attachVolume(
+    return await _adapter.api().attachVolume(
       HetznerVolume(
         id,
         volume.sizeByte,
@@ -614,7 +614,7 @@ class HetznerServerProvider extends ServerProvider {
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: false);
     }
-    return _adapter.api().detachVolume(id);
+    return await _adapter.api().detachVolume(id);
   }
 
   @override

@@ -283,6 +283,6 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   Future<void> close() async {
     await _resourceChanges.cancel();
     await _tokenChanges.cancel();
-    return super.close();
+    await super.close();
   }
 }

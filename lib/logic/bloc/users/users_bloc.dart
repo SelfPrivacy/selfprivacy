@@ -73,6 +73,6 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
   Future<void> close() async {
     _latest = null;
     await _subscription.cancel();
-    return super.close();
+    await super.close();
   }
 }

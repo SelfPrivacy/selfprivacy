@@ -160,7 +160,7 @@ MetricsCubit createMetricsCubit(
         ? serverProvider()
         : resolveServerProvider(resources, connection.serverId);
     await connection.refresh(connection.cache.apiVersion);
-    return MetricsRepository(
+    return await MetricsRepository(
       api: connection.api,
       version: connection.cache.apiVersion.value.data,
       isAvailable: () => connection.isAttached && connection.canRead,
@@ -191,7 +191,7 @@ ServerLogsBloc createServerLogsBloc(ServerConnection connection) =>
                 ),
               );
             }
-            return connection.api.getServerLogs(
+            return await connection.api.getServerLogs(
               limit: limit,
               downCursor: downCursor,
               slice: slice,

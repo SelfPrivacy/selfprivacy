@@ -132,6 +132,6 @@ class JobsCubit extends Cubit<JobsState> {
   @override
   Future<void> close() async {
     await _draftSubscription.cancel();
-    return super.close();
+    await super.close();
   }
 }

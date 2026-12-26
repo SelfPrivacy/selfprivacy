@@ -109,7 +109,7 @@ void main() {
     final graphQLTransport = transport(tokenProvider: () => token);
     final pending = recipient.protect(() async {
       await prepared.future;
-      return query(graphQLTransport);
+      return await query(graphQLTransport);
     });
     final rejected = expectLater(pending, throwsA(isA<OperationNotSent>()));
     recipient.dispose();

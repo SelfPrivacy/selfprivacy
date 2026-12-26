@@ -206,6 +206,6 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
     _latest = null;
     await _subscription.cancel();
     await _providerSubscription.cancel();
-    return super.close();
+    await super.close();
   }
 }

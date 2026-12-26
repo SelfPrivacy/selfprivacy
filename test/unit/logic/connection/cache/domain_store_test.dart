@@ -535,7 +535,7 @@ void main() {
       tester,
       fetch: () async {
         requests++;
-        return requests == 1 ? response.future : 2;
+        return requests == 1 ? await response.future : 2;
       },
     );
     final refresh = store.refresh();

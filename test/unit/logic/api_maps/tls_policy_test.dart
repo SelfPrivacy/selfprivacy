@@ -29,7 +29,7 @@ Future<HttpServer> _startSelfSignedServer() async {
 Future<String> _get(HttpClient client, Uri url) async {
   final HttpClientRequest request = await client.getUrl(url);
   final HttpClientResponse response = await request.close();
-  return response.transform(const SystemEncoding().decoder).join();
+  return await response.transform(const SystemEncoding().decoder).join();
 }
 
 void main() {

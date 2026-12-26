@@ -364,8 +364,8 @@ class DigitalOceanServerProvider extends ServerProvider {
       return GenericResult(success: false, data: null);
     }
     return switch (resource.kind) {
-      ProvisionedResourceKind.server => deleteServer(resource.id!),
-      ProvisionedResourceKind.volume => _adapter.api().deleteVolume(
+      ProvisionedResourceKind.server => await deleteServer(resource.id!),
+      ProvisionedResourceKind.volume => await _adapter.api().deleteVolume(
         resource.id!,
       ),
     };
@@ -377,7 +377,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: null);
     }
-    return _adapter.api().deleteServer(id);
+    return await _adapter.api().deleteServer(id);
   }
 
   @override
@@ -658,7 +658,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     if (id == null || id.trim().isEmpty) {
       return GenericResult(success: false, data: false);
     }
-    return _adapter.api().attachVolume(
+    return await _adapter.api().attachVolume(
       uuid: id,
       serverId: int.parse(providerId),
       region: volume.location!,
@@ -671,7 +671,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     if (id == null || id.trim().isEmpty) {
       return GenericResult(success: false, data: false);
     }
-    return _adapter.api().detachVolume(
+    return await _adapter.api().detachVolume(
       uuid: id,
       serverId: int.parse(volume.serverId!),
       region: volume.location!,
@@ -684,7 +684,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     if (id == null || id.trim().isEmpty) {
       return GenericResult(success: false, data: null);
     }
-    return _adapter.api().deleteVolume(id);
+    return await _adapter.api().deleteVolume(id);
   }
 
   @override
@@ -696,7 +696,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     if (id == null || id.trim().isEmpty) {
       return GenericResult(success: false, data: false);
     }
-    return _adapter.api().resizeVolume(
+    return await _adapter.api().resizeVolume(
       uuid: id,
       gb: size.gibibyte.toInt(),
       region: volume.location!,

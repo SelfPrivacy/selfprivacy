@@ -145,7 +145,8 @@ class AppController with ChangeNotifier {
     _locale = newLocale;
 
     if (newLocale == Localization.systemLocale) {
-      return resetLocale();
+      await resetLocale();
+      return;
     }
 
     /// update locale delegate, which in turn should update deps

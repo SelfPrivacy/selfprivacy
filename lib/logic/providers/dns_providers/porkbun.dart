@@ -77,7 +77,10 @@ class PorkbunDnsProvider extends DnsProvider {
       );
     }
     final api = _adapter.api(getInitialized: false);
-    return api.isApiTokenValid(credential.token, credential.tokenId ?? '');
+    return await api.isApiTokenValid(
+      credential.token,
+      credential.tokenId ?? '',
+    );
   }
 
   @override
@@ -151,7 +154,7 @@ class PorkbunDnsProvider extends DnsProvider {
       }
     }
 
-    return _adapter.api().createMultipleDnsRecords(
+    return await _adapter.api().createMultipleDnsRecords(
       domainName: domain.domainName,
       records: porkbunRecords,
     );
@@ -190,7 +193,7 @@ class PorkbunDnsProvider extends DnsProvider {
         ),
       );
 
-    return _adapter.api().removeRecords(
+    return await _adapter.api().removeRecords(
       domainName: domain.domainName,
       records: porkbunRecords,
     );
@@ -270,7 +273,7 @@ class PorkbunDnsProvider extends DnsProvider {
       }
     }
 
-    return _adapter.api().createMultipleDnsRecords(
+    return await _adapter.api().createMultipleDnsRecords(
       domainName: domain.domainName,
       records: newSelfprivacyRecords,
     );

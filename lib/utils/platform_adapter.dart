@@ -26,33 +26,26 @@ class PlatformAdapter {
   static Future<String> get deviceName async {
     final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     if (kIsWeb) {
-      return deviceInfo.webBrowserInfo.then(
-        (WebBrowserInfo value) => '${value.browserName} ${value.platform}',
-      );
-    } else {
-      if (Platform.isAndroid) {
-        return deviceInfo.androidInfo.then(
-          (AndroidDeviceInfo value) =>
-              '${value.model} ${value.version.release}',
-        );
-      } else if (Platform.isIOS) {
-        return deviceInfo.iosInfo.then(
-          (IosDeviceInfo value) =>
-              '${value.utsname.machine} ${value.systemName} ${value.systemVersion}',
-        );
-      } else if (Platform.isLinux) {
-        return deviceInfo.linuxInfo.then(
-          (LinuxDeviceInfo value) => value.prettyName,
-        );
-      } else if (Platform.isMacOS) {
-        return deviceInfo.macOsInfo.then(
-          (MacOsDeviceInfo value) => '${value.hostName} ${value.computerName}',
-        );
-      } else if (Platform.isWindows) {
-        return deviceInfo.windowsInfo.then(
-          (WindowsDeviceInfo value) => value.computerName,
-        );
-      }
+      final info = await deviceInfo.webBrowserInfo;
+      return '${info.browserName} ${info.platform}';
+    }
+    if (Platform.isAndroid) {
+      final info = await deviceInfo.androidInfo;
+      return '${info.model} ${info.version.release}';
+    }
+    if (Platform.isIOS) {
+      final info = await deviceInfo.iosInfo;
+      return '${info.utsname.machine} ${info.systemName} ${info.systemVersion}';
+    }
+    if (Platform.isLinux) {
+      return (await deviceInfo.linuxInfo).prettyName;
+    }
+    if (Platform.isMacOS) {
+      final info = await deviceInfo.macOsInfo;
+      return '${info.hostName} ${info.computerName}';
+    }
+    if (Platform.isWindows) {
+      return (await deviceInfo.windowsInfo).computerName;
     }
 
     return 'Unidentified';

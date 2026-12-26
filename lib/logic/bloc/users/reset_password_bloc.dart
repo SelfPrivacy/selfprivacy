@@ -104,7 +104,7 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
   Future<void> close() async {
     _recipient.dispose();
     await _subscription.cancel();
-    return super.close();
+    await super.close();
   }
 }
 

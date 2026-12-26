@@ -48,7 +48,7 @@ class DevicesRepository {
             false)) {
       return null;
     }
-    return commands.submit<void>(
+    return await commands.submit<void>(
       domains: [_store],
       send: (api) => api.deleteApiToken(name),
       applyConfirmed: (_) {

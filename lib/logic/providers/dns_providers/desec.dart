@@ -154,7 +154,7 @@ class DesecDnsProvider extends DnsProvider {
       bulkRecords.add(DesecDnsRecord.fromDnsRecord(record, domain.domainName));
     }
 
-    return _adapter.api().putRecords(
+    return await _adapter.api().putRecords(
       domainName: domain.domainName,
       records: bulkRecords,
     );

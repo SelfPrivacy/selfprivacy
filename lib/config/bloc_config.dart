@@ -135,7 +135,7 @@ class _ServerBlocConfigState extends State<ServerBlocConfig> {
         if (server == null) {
           return [];
         }
-        return fetchServerMetadata(
+        return await fetchServerMetadata(
           server: server,
           serverProvider: resolveServerProvider(
             getIt<ResourcesModel>(),

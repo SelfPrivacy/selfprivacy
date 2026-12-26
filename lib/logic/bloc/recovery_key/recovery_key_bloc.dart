@@ -97,7 +97,7 @@ class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
     }
     _recipients.clear();
     await _subscription.cancel();
-    return super.close();
+    await super.close();
   }
 }
 

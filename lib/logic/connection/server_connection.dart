@@ -222,7 +222,7 @@ class ServerConnection {
   }) async {
     if (_isAdmitted) {
       _checkDispatch();
-      return action(this);
+      return await action(this);
     }
     final result = await submit(kind, action).result;
     if (result.status == OperationStatus.notSent ||

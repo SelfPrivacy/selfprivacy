@@ -301,6 +301,6 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   @override
   Future<void> close() async {
     await _resourcesModelSubscription.cancel();
-    return super.close();
+    await super.close();
   }
 }

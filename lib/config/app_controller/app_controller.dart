@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:material_color_utilities/material_color_utilities.dart'
-    as color_utils;
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/config/preferences_repository/preferences_repository.dart';
@@ -32,8 +30,6 @@ class AppController with ChangeNotifier {
   ThemeData get lightTheme => _lightTheme;
   late ThemeData _darkTheme;
   ThemeData get darkTheme => _darkTheme;
-  late color_utils.CorePalette _corePalette;
-  color_utils.CorePalette get corePalette => _corePalette;
 
   late bool _systemThemeModeActive;
   bool get systemThemeModeActive => _systemThemeModeActive;
@@ -54,7 +50,6 @@ class AppController with ChangeNotifier {
     // required final AppPreferencesRepository repo,
     required final ThemeData lightThemeData,
     required final ThemeData darkThemeData,
-    required final color_utils.CorePalette colorPalette,
   }) async {
     // _repo = repo;
 
@@ -78,7 +73,6 @@ class AppController with ChangeNotifier {
       () async {
         _lightTheme = lightThemeData;
         _darkTheme = darkThemeData;
-        _corePalette = colorPalette;
         _darkThemeModeActive = await _repo.getDarkThemeModeFlag();
         _systemThemeModeActive = await _repo.getSystemThemeModeFlag();
       }(),

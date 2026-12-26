@@ -1,19 +1,21 @@
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
-import 'package:material_color_utilities/palettes/core_palette.dart';
+import 'package:material_color_utilities/material_color_utilities.dart';
 
 // max_width coefficient is 1
 class StrayDeerPainter extends CustomPainter {
-  StrayDeerPainter({required this.colorPalette, required this.colorScheme});
+  const StrayDeerPainter({required this.colorScheme});
 
-  final CorePalette colorPalette;
   final ColorScheme colorScheme;
 
   @override
   void paint(final Canvas canvas, final Size size) {
-    final Color deerTracks = Color(colorPalette.tertiary.get(70));
-    final Color mailBag = Color(colorPalette.tertiary.get(80));
-    final Color contourColor = Color(colorPalette.tertiary.get(10));
+    final tertiaryPalette = TonalPalette.fromHct(
+      Hct.fromInt(colorScheme.tertiary.toARGB32()),
+    );
+    final Color deerTracks = Color(tertiaryPalette.get(70));
+    final Color mailBag = Color(tertiaryPalette.get(80));
+    final Color contourColor = Color(tertiaryPalette.get(10));
     final Color deerSkin = const Color(
       0xffe0ac9c,
     ).harmonizeWith(colorScheme.primary);
@@ -2893,5 +2895,6 @@ class StrayDeerPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant final StrayDeerPainter oldDelegate) =>
-      colorPalette != oldDelegate.colorPalette;
+      colorScheme.primary != oldDelegate.colorScheme.primary ||
+      colorScheme.tertiary != oldDelegate.colorScheme.tertiary;
 }

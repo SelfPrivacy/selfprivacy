@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:material_color_utilities/material_color_utilities.dart'
-    as color_utils;
 import 'package:selfprivacy/config/app_controller/app_controller.dart';
 import 'package:selfprivacy/config/brand_colors.dart';
 import 'package:selfprivacy/config/preferences_repository/inherited_preferences_repository.dart';
@@ -50,32 +48,12 @@ class _InheritedAppControllerState extends State<InheritedAppController> {
   }
 
   Future<void> initialize() async {
-    late final ThemeData lightThemeData;
-    late final ThemeData darkThemeData;
-    late final color_utils.CorePalette colorPalette;
-
-    await Future.wait(<Future<void>>[
-      () async {
-        lightThemeData = await AppThemeFactory.create(
-          isDark: false,
-          fallbackColor: BrandColors.primary,
-        );
-      }(),
-      () async {
-        darkThemeData = await AppThemeFactory.create(
-          isDark: true,
-          fallbackColor: BrandColors.primary,
-        );
-      }(),
-      () async {
-        colorPalette =
-            (await AppThemeFactory.getCorePalette()) ??
-            color_utils.CorePalette.of(BrandColors.primary.toARGB32());
-      }(),
-    ]);
+    final (lightThemeData, darkThemeData) = await (
+      AppThemeFactory.create(isDark: false, fallbackColor: BrandColors.primary),
+      AppThemeFactory.create(isDark: true, fallbackColor: BrandColors.primary),
+    ).wait;
 
     await controller.init(
-      colorPalette: colorPalette,
       lightThemeData: lightThemeData,
       darkThemeData: darkThemeData,
     );

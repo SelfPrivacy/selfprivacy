@@ -1,7 +1,6 @@
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:material_color_utilities/palettes/core_palette.dart';
 
 abstract class AppThemeFactory {
   AppThemeFactory._();
@@ -106,14 +105,6 @@ abstract class AppThemeFactory {
   static Future<Color?> _getAccentColor() {
     try {
       return DynamicColorPlugin.getAccentColor();
-    } on PlatformException {
-      return Future.value(null);
-    }
-  }
-
-  static Future<CorePalette?> getCorePalette() async {
-    try {
-      return await DynamicColorPlugin.getCorePalette();
     } on PlatformException {
       return Future.value(null);
     }

@@ -465,23 +465,26 @@ void main() {
     expect(result.data, isEmpty);
   });
 
-  test('getServers excludes malformed public IPv4 entries', () async {
-    final response = loadJsonFixture(
-      'server_providers/digital_ocean/droplets.json',
-    );
-    final droplet =
-        (response['droplets'] as List<dynamic>).single as Map<String, dynamic>;
-    final networks = droplet['networks'] as Map<String, dynamic>;
-    final ipv4 =
-        (networks['v4'] as List<dynamic>).single as Map<String, dynamic>;
-    ipv4['ip_address'] = 'not-an-ip-address';
-    final clients = _DigitalOceanClientFactory(dropletsResponse: response);
+  for (final address in ['not-an-ip-address', '192.0.002.1', '192.0.2.256']) {
+    test('getServers excludes invalid public IPv4 $address', () async {
+      final response = loadJsonFixture(
+        'server_providers/digital_ocean/droplets.json',
+      );
+      final droplet =
+          (response['droplets'] as List<dynamic>).single
+              as Map<String, dynamic>;
+      final networks = droplet['networks'] as Map<String, dynamic>;
+      final ipv4 =
+          (networks['v4'] as List<dynamic>).single as Map<String, dynamic>;
+      ipv4['ip_address'] = address;
+      final clients = _DigitalOceanClientFactory(dropletsResponse: response);
 
-    final result = await _provider(clients).getServers();
+      final result = await _provider(clients).getServers();
 
-    expect(result.success, isTrue);
-    expect(result.data, isEmpty);
-  });
+      expect(result.success, isTrue);
+      expect(result.data, isEmpty);
+    });
+  }
 
   test('getServers excludes IPv4 entries with omitted fields', () async {
     for (final field in ['type', 'ip_address']) {

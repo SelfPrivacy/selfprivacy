@@ -15,15 +15,12 @@ analyzer:
     - lib/generated_plugin_registrant.dart
     - lib/**.g.dart
     - lib/**.graphql.dart
-  plugins:
-    - custom_lint
-
-#custom_lint:
-#  debug: true
-#  verbose: true
-#  rules:
-#    - route_page_class_name:
-#      suffix: 'Page'
+    - build/**
+    - android/**
+    - ios/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the

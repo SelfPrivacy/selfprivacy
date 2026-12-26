@@ -127,37 +127,49 @@
         # Named dependencies
         ourJava = pkgs.openjdk17_headless;
         ourXcode = pkgs.darwin.xcode_27_2;
-        # nixpkgs 26.11 ships 3.44.4. Reuse its Dart SDK, tool dependencies
-        # and patches until flutter344 includes our patch release.
+        # nixpkgs 26.11 has 3.47.4. Only dds and devtools_shared changed in
+        # the Flutter tool lockfile between that release and 3.47.9.
         ourFlutter =
           let
-            base = lib.importJSON (pkgs.path + "/pkgs/development/compilers/flutter/versions/3_44/data.json");
+            base = lib.importJSON (pkgs.path + "/pkgs/development/compilers/flutter/versions/3_47/data.json");
           in
           pkgs.flutterPackages.wrapFlutter (
             pkgs.flutterPackages.mkFlutter {
-              inherit (base)
-                channel
-                dartVersion
-                dartHash
-                pubspecLock
-                ;
-              inherit (pkgs.flutter344.unwrapped) patches;
-              version = "3.44.9";
-              engineVersion = "5a2a6a42cce67f965cf540fcecf616faca624aa1";
-              flutterHash = "sha256-XLOyEkCUHSWR30hCsRnV5kZV+XdyFqvQUUDoGL/papk=";
+              inherit (base) channel;
+              inherit (pkgs.flutter347.unwrapped) patches;
+              version = "3.47.9";
+              engineVersion = "89c39edfdfae2949f6806e4a315c0c08522238b7";
+              flutterHash = "sha256-JBauGMdb1lmply2yAekkeonIX7+duVFixiHEREg+EG8=";
+              dartVersion = "3.13.7";
+              dartHash = {
+                x86_64-linux = "sha256-65mu0mbvvLYVxq4hwS9Sz+k1ufIIvMxf6n9kwh6Gcik=";
+                aarch64-linux = "sha256-iHy7djvEodbz18NKbqCPDwUhGAer+YwG1uQmOQfMrBo=";
+                aarch64-darwin = "sha256-n5cu4eETnLT4RfNcfHe+8mndLscnsjn7F6Lry2bQ+y8=";
+              };
+              pubspecLock = lib.recursiveUpdate base.pubspecLock {
+                packages.dds = {
+                  version = "5.4.0";
+                  description.sha256 = "f8e875dcd7b5e5073a7bfe54095144c70487f18e2f8e47fa51c09dd67eccfb0c";
+                };
+                packages.devtools_shared = {
+                  version = "13.1.0";
+                  description.sha256 = "13df2c17d5f21dd7c92d08145386d45e1153364c04e531e994afb0ee7b67554b";
+                };
+              };
               artifactHashes = {
-                android.aarch64-darwin = "sha256-wPrcae3sB5XqC/Qd3jXDaaMstRYYQtseMCXIm1QIk3w=";
-                android.x86_64-linux = "sha256-OaTSrKgldgpnW0MhmzzVZyIrSeAXOIiBjgvan0RLPzM=";
-                ios.aarch64-darwin = "sha256-ASrBTIV7E9G61J3mKTlYunTQtuJoz9l91+uBSKgYC4o=";
-                linux.aarch64-linux = "sha256-x+gVY1wtHo5ppVJp5Q0Bj147gjeCwVjwBFxKEicKKR0=";
-                linux.aarch64-darwin = "sha256-x+gVY1wtHo5ppVJp5Q0Bj147gjeCwVjwBFxKEicKKR0=";
-                linux.x86_64-linux = "sha256-WSEuT4l4E9NxduKl7PxcMHIS+bPdeio2r9dZ4kxSFnU=";
-                macos.aarch64-darwin = "sha256-+JwIvB/bbWS8N9DYDtvorqkom2MIwSkgqdxvN/uHKao=";
-                universal.aarch64-darwin = "sha256-wwyYss+FJHBgoyyc6o+2dCwM3H/F3ISncbpiEjM1uEY=";
-                universal.aarch64-linux = "sha256-mgEckimQIZxsq5ZhS+OaRrUFVpAAi9HFj84LbVyPZ/Q=";
-                universal.x86_64-linux = "sha256-oyueHEoGptZu5W6mA22SlYb+G20C0ITfBy5qg4BGpk4=";
+                android.aarch64-darwin = "sha256-qfXiKzuI5g2/5FA5L4g9IGxm5qFLcfkLt21ZkeVFfQY=";
+                android.aarch64-linux = "sha256-/c6sB60g+84ReArjuHR6/c514dzc4UHJhpvbAeX3E1c=";
+                android.x86_64-linux = "sha256-/c6sB60g+84ReArjuHR6/c514dzc4UHJhpvbAeX3E1c=";
+                ios.aarch64-darwin = "sha256-vR46/GLZHIJI59MqHkksRkMoPhWGiTZdXA5bN0+CB1g=";
+                linux.aarch64-linux = "sha256-VPtSLsMJe55gokxBOTsiAjbCA4a/d4Zrx/DSuBnXfDY=";
+                linux.aarch64-darwin = "sha256-VPtSLsMJe55gokxBOTsiAjbCA4a/d4Zrx/DSuBnXfDY=";
+                linux.x86_64-linux = "sha256-Zv772L5KvosN3HVc8VSC6JF6+7b46QaKbETddtt6krg=";
+                macos.aarch64-darwin = "sha256-yruoaCNIKgN/DVwyt1pG105yqhDTBEzK2XnjxQUx5Xk=";
+                universal.aarch64-darwin = "sha256-8pMwMLn0dlI7gLOxvWn0sz0kwoR91Oj9KfsjzfIZjlk=";
+                universal.aarch64-linux = "sha256-y1TDnNELwBJuo7BcxWfZw0h7q15XHQcESrbm/FEt/Ss=";
+                universal.x86_64-linux = "sha256-W0gnbSYZCHIHEVuL+AdOoAqcl4SJnFiB6AYQgjvk3s8=";
                 web = lib.genAttrs [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (
-                  _: "sha256-iihWTghbJXWiGQqSV0qWu6bTdCFl0+KUZ8LfEMLfgXA="
+                  _: "sha256-lVVYFRLp5dC+pbyqGfrevM4/nLebVdPWougr64AS26I="
                 );
               };
             }

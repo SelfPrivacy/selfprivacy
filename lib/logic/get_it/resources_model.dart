@@ -352,13 +352,14 @@ class ResourcesModel {
     final previousServers = _servers;
     final updatedServers = [
       for (final entry in previousServers)
-        identical(entry, current) ? updatedServer : entry,
+        if (identical(entry, current)) updatedServer else entry,
     ];
     final updatedTokens = [
       for (final key in _serverProviderTokens)
-        identical(key, stored)
-            ? _withServerAssociation(stored, current.uuid)
-            : key,
+        if (identical(key, stored))
+          _withServerAssociation(stored, current.uuid)
+        else
+          key,
     ];
     await _box.putAll({
       BNames.servers: updatedServers,

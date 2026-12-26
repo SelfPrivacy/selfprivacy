@@ -8,15 +8,13 @@ import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart
 
 import 'preview_router.dart';
 
-class SettingsPageScope extends StatefulWidget {
-  const SettingsPageScope({
-    required this.state,
-    required this.child,
-    this.onEvent,
-    this.onRefresh,
-    super.key,
-  });
-
+class const SettingsPageScope({
+  required this.state,
+  required this.child,
+  this.onEvent,
+  this.onRefresh,
+  super.key,
+}) extends StatefulWidget {
   final ServerSettingsState state;
   final Widget child;
   final ValueChanged<ServerSettingsEvent>? onEvent;
@@ -26,7 +24,7 @@ class SettingsPageScope extends StatefulWidget {
   State<SettingsPageScope> createState() => _SettingsPageScopeState();
 }
 
-class _SettingsPageScopeState extends State<SettingsPageScope> {
+class _SettingsPageScopeState() extends State<SettingsPageScope> {
   late final _SettingsBloc bloc = _SettingsBloc(() => widget);
   final router = PreviewRouter();
 
@@ -55,8 +53,7 @@ class _SettingsPageScopeState extends State<SettingsPageScope> {
   }
 }
 
-class _SettingsBloc extends Mock implements ServerSettingsBloc {
-  _SettingsBloc(this.scope);
+class _SettingsBloc(this.scope) extends Mock implements ServerSettingsBloc {
   final SettingsPageScope Function() scope;
   final states = StreamController<ServerSettingsState>.broadcast();
 

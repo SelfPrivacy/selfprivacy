@@ -12,22 +12,23 @@ import 'package:selfprivacy/logic/connection/lifecycle/token_rotation.dart';
 import 'package:selfprivacy/logic/connection/server_connection.dart';
 import 'package:selfprivacy/logic/get_it/resources_model.dart';
 
-class ServerConnectionHub {
-  ServerConnectionHub({
-    required ResourcesModel resourcesModel,
-    ConnectionApiFactory? createApi,
-    this._activeServerUuid,
-    this._persistSelection,
-    bool Function()? automaticRotationEnabled,
-    DateTime Function()? now,
-  }) : _resources = resourcesModel,
-       _createApi = createApi ?? _productionApi,
-       _now = now ?? DateTime.now,
-       _automaticRotationEnabled =
-           automaticRotationEnabled ??
-           (() =>
-               getIt.isRegistered<DeveloperSettingsModel>() &&
-               getIt<DeveloperSettingsModel>().automaticGraphqlTokenRefresh) {
+class ServerConnectionHub({
+  required ResourcesModel resourcesModel,
+  ConnectionApiFactory? createApi,
+  this._activeServerUuid,
+  this._persistSelection,
+  bool Function()? automaticRotationEnabled,
+  DateTime Function()? now,
+}) {
+  this
+    : _resources = resourcesModel,
+      _createApi = createApi ?? _productionApi,
+      _now = now ?? DateTime.now,
+      _automaticRotationEnabled =
+          automaticRotationEnabled ??
+          (() =>
+              getIt.isRegistered<DeveloperSettingsModel>() &&
+              getIt<DeveloperSettingsModel>().automaticGraphqlTokenRefresh) {
     _resourcesSubscription = resourcesModel.statusStream.listen(
       (_) => _synchronize(),
     );

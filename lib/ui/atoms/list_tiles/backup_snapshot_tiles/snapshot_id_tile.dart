@@ -3,9 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 
-class SnapshotIdTile extends StatelessWidget {
-  const SnapshotIdTile({required this.snapshotId, super.key});
-
+class const SnapshotIdTile({required this.snapshotId, super.key})
+    extends StatelessWidget {
   final String snapshotId;
 
   @override

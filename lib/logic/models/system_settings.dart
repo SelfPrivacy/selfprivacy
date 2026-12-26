@@ -2,13 +2,11 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_settings.g
 import 'package:selfprivacy/logic/models/auto_upgrade_settings.dart';
 import 'package:selfprivacy/logic/models/ssh_settings.dart';
 
-class SystemSettings {
-  SystemSettings({
-    required this.sshSettings,
-    required this.autoUpgradeSettings,
-    required this.timezone,
-  });
-
+class SystemSettings({
+  required this.sshSettings,
+  required this.autoUpgradeSettings,
+  required this.timezone,
+}) {
   SystemSettings.fromGraphQL(Query$SystemSettings$system system)
     : this(
         sshSettings: SshSettings.fromGraphQL(system.settings.ssh),

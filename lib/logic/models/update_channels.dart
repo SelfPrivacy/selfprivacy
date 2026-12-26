@@ -1,13 +1,11 @@
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_settings.graphql.dart';
 
-class UpdateChannel {
-  const UpdateChannel({
-    required this.id,
-    required this.updateUrl,
-    required this.name,
-    required this.description,
-  });
-
+class const UpdateChannel({
+  required this.id,
+  required this.updateUrl,
+  required this.name,
+  required this.description,
+}) {
   UpdateChannel.fromGraphQL(Fragment$updateChannelFields channel)
     : this(
         id: channel.id,
@@ -22,11 +20,11 @@ class UpdateChannel {
   final String description;
 }
 
-class UpdateChannels {
-  UpdateChannels({
-    required this.currentChannel,
-    required Iterable<UpdateChannel> channels,
-  }) : channels = List.unmodifiable(channels);
+class UpdateChannels({
+  required this.currentChannel,
+  required Iterable<UpdateChannel> channels,
+}) {
+  this : channels = List.unmodifiable(channels);
 
   UpdateChannels.fromGraphQL(Query$GetUpdateChannels$system$updates updates)
     : this(

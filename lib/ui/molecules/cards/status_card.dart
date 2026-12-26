@@ -2,17 +2,15 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 
-class StatusCard extends StatelessWidget {
-  const StatusCard({
-    required this.icon,
-    required this.message,
-    this.title,
-    this.onTap,
-    this.isNavigation = false,
-    this.isError = false,
-    super.key,
-  });
-
+class const StatusCard({
+  required this.icon,
+  required this.message,
+  this.title,
+  this.onTap,
+  this.isNavigation = false,
+  this.isError = false,
+  super.key,
+}) extends StatelessWidget {
   factory StatusCard.stale({
     required BuildContext context,
     required VoidCallback onRefresh,

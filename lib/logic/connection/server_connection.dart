@@ -43,14 +43,14 @@ typedef ConnectionApiFactory = ServerApi Function(
 );
 
 /// Owns domain stores and coordinates commands for one server connection.
-class ServerConnection {
-  ServerConnection({
-    required this.api,
-    required this.serverId,
-    required this._isAttached,
-    DateTime Function()? now,
-    CacheTimerFactory? createTimer,
-  }) {
+class ServerConnection({
+  required this.api,
+  required this.serverId,
+  required this._isAttached,
+  DateTime Function()? now,
+  CacheTimerFactory? createTimer,
+}) {
+  this {
     operations = OperationQueue(serverId: serverId, now: now);
     changeDraft = ChangeDraft(isAttached: () => isAttached);
     cache = ServerStateCache(

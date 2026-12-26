@@ -13,10 +13,11 @@ import 'package:selfprivacy/ui/router/router.dart';
 
 import '../../../helpers/widget_harness.dart';
 
-class _MockServerInstallationCubit extends Mock
+class _MockServerInstallationCubit()
+    extends Mock
     implements ServerInstallationCubit;
 
-class _MockSupportSystemCubit extends Mock implements SupportSystemCubit;
+class _MockSupportSystemCubit() extends Mock implements SupportSystemCubit;
 
 String _validMnemonic(int entropyBytes) =>
     Mnemonic(List<int>.filled(entropyBytes, 0), Language.english).sentence;

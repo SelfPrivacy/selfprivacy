@@ -9,16 +9,17 @@ import 'package:selfprivacy/ui/atoms/buttons/outlined_button.dart';
 import 'package:selfprivacy/ui/forms/dns_provider_form_view.dart';
 import 'package:selfprivacy/ui/molecules/cards/provider_selection_card.dart';
 
-class DnsProviderPicker extends StatefulWidget {
-  const DnsProviderPicker({required this.serverInstallationCubit, super.key});
-
+class const DnsProviderPicker({
+  required this.serverInstallationCubit,
+  super.key,
+}) extends StatefulWidget {
   final ServerInstallationCubit serverInstallationCubit;
 
   @override
   State<DnsProviderPicker> createState() => _DnsProviderPickerState();
 }
 
-class _DnsProviderPickerState extends State<DnsProviderPicker> {
+class _DnsProviderPickerState() extends State<DnsProviderPicker> {
   DnsProviderType selectedProvider = .unknown;
 
   void setProvider(DnsProviderType provider) {
@@ -75,20 +76,19 @@ class _DnsProviderPickerState extends State<DnsProviderPicker> {
   }
 }
 
-class ProviderPageInfo {
-  const ProviderPageInfo({required this.providerType, required this.pathToHow});
-
+class const ProviderPageInfo({
+  required this.providerType,
+  required this.pathToHow,
+}) {
   final String pathToHow;
   final DnsProviderType providerType;
 }
 
-class ProviderInputDataPage extends StatefulWidget {
-  const ProviderInputDataPage({
-    required this.providerInfo,
-    required this.serverInstallationCubit,
-    super.key,
-  });
-
+class const ProviderInputDataPage({
+  required this.providerInfo,
+  required this.serverInstallationCubit,
+  super.key,
+}) extends StatefulWidget {
   final ProviderPageInfo providerInfo;
   final ServerInstallationCubit serverInstallationCubit;
 
@@ -96,7 +96,7 @@ class ProviderInputDataPage extends StatefulWidget {
   State<ProviderInputDataPage> createState() => _ProviderInputDataPageState();
 }
 
-class _ProviderInputDataPageState extends State<ProviderInputDataPage> {
+class _ProviderInputDataPageState() extends State<ProviderInputDataPage> {
   late final DnsProviderForm dnsProviderForm;
 
   @override
@@ -146,13 +146,11 @@ class _ProviderInputDataPageState extends State<ProviderInputDataPage> {
   );
 }
 
-class ProviderSelectionPage extends StatelessWidget {
-  const ProviderSelectionPage({
-    required this.callback,
-    required this.serverInstallationCubit,
-    super.key,
-  });
-
+class const ProviderSelectionPage({
+  required this.callback,
+  required this.serverInstallationCubit,
+  super.key,
+}) extends StatelessWidget {
   final Function(DnsProviderType) callback;
   final ServerInstallationCubit serverInstallationCubit;
 

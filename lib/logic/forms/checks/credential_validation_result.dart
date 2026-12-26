@@ -2,9 +2,7 @@ import 'dart:io';
 
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
-sealed class CredentialValidationResult {
-  const CredentialValidationResult();
-
+sealed class const CredentialValidationResult() {
   factory CredentialValidationResult.fromAuthentication(
     GenericResult<bool> result,
   ) {
@@ -26,13 +24,11 @@ sealed class CredentialValidationResult {
   }
 }
 
-final class CredentialValidationValid extends CredentialValidationResult {
-  const CredentialValidationValid();
-}
+final class const CredentialValidationValid()
+    extends CredentialValidationResult;
 
-sealed class CredentialValidationFailure extends CredentialValidationResult {
-  const CredentialValidationFailure({this.providerMessage});
-
+sealed class const CredentialValidationFailure({this.providerMessage})
+    extends CredentialValidationResult {
   factory CredentialValidationFailure.fromResourceStatus(
     int? code, {
     String? message,
@@ -45,15 +41,11 @@ sealed class CredentialValidationFailure extends CredentialValidationResult {
   final String? providerMessage;
 }
 
-final class CredentialValidationRejected extends CredentialValidationFailure {
-  const CredentialValidationRejected({super.providerMessage});
-}
+final class const CredentialValidationRejected({super.providerMessage})
+    extends CredentialValidationFailure;
 
-final class CredentialValidationUnavailable
-    extends CredentialValidationFailure {
-  const CredentialValidationUnavailable({super.providerMessage});
-}
+final class const CredentialValidationUnavailable({super.providerMessage})
+    extends CredentialValidationFailure;
 
-final class CredentialValidationNoAccess extends CredentialValidationFailure {
-  const CredentialValidationNoAccess({super.providerMessage});
-}
+final class const CredentialValidationNoAccess({super.providerMessage})
+    extends CredentialValidationFailure;

@@ -8,7 +8,8 @@ import 'package:selfprivacy/ui/pages/setup/initializing/server_type_picker.dart'
 
 import '../../../helpers/widget_harness.dart';
 
-class _MockServerInstallationCubit extends Mock
+class _MockServerInstallationCubit()
+    extends Mock
     implements ServerInstallationCubit;
 
 void main() {

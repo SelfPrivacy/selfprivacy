@@ -7,16 +7,15 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class BrandMarkdown extends StatefulWidget {
-  const BrandMarkdown({required this.fileName, super.key});
-
+class const BrandMarkdown({required this.fileName, super.key})
+    extends StatefulWidget {
   final String fileName;
 
   @override
   State<BrandMarkdown> createState() => _BrandMarkdownState();
 }
 
-class _BrandMarkdownState extends State<BrandMarkdown> {
+class _BrandMarkdownState() extends State<BrandMarkdown> {
   String _mdContent = '';
 
   String? _loadedPath;

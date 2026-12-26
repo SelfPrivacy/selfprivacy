@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/console_log.dart';
 
-class ConsoleModel extends ChangeNotifier {
+class ConsoleModel() extends ChangeNotifier {
   /// limit for history, so logs won't affect memory and overflow
   static const logBufferLimit = 500;
 

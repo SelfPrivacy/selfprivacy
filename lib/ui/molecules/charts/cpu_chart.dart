@@ -2,14 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/charts/generic_chart.dart';
 
-class CpuChart extends GenericLineChart {
-  const CpuChart({
-    required super.data,
-    required super.period,
-    required super.start,
-    super.key,
-  });
-
+class const CpuChart({
+  required super.data,
+  required super.period,
+  required super.start,
+  super.key,
+}) extends GenericLineChart {
   @override
   String screenReaderDescription(BuildContext context) {
     final lastData = data.first.last;

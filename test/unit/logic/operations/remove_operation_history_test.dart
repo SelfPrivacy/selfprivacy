@@ -9,7 +9,7 @@ import 'package:selfprivacy/logic/operations/remove_operation_history.dart';
 import '../../../helpers/connection_fixture.dart';
 import '../../../helpers/fixtures/backup_fixtures.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 void main() {
   test('failed cleanup at capacity retains the operation for retry', () async {

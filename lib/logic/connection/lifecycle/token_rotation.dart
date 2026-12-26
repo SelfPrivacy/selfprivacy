@@ -1,6 +1,11 @@
-enum RotationStatus { idle, waiting, rotating, suppressed }
+enum RotationStatus() {
+  idle,
+  waiting,
+  rotating,
+  suppressed,
+}
 
-enum RotationOutcome {
+enum RotationOutcome() {
   succeeded,
   rejected,
   unknown,
@@ -9,13 +14,12 @@ enum RotationOutcome {
   detached,
 }
 
-class RotationState {
-  const RotationState(this.status);
+class const RotationState(this.status) {
   final RotationStatus status;
   bool get canCancel => status == RotationStatus.waiting;
 }
 
-class TokenRotationHistory {
+class TokenRotationHistory() {
   final suppressedTokens = <String?>{};
   String? unsavedToken;
   (String?, DateTime)? lastAttempt;

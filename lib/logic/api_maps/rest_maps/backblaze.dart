@@ -11,15 +11,13 @@ import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
-class BackblazeApiAuth {
-  BackblazeApiAuth({
-    required this.accountId,
-    required this.authorizationToken,
-    required this.apiUrl,
-    required this.canConfigureBackups,
-    this.bucketId,
-  });
-
+class BackblazeApiAuth({
+  required this.accountId,
+  required this.authorizationToken,
+  required this.apiUrl,
+  required this.canConfigureBackups,
+  this.bucketId,
+}) {
   final String accountId;
   final String authorizationToken;
   final String apiUrl;
@@ -27,26 +25,25 @@ class BackblazeApiAuth {
   final String? bucketId;
 }
 
-class BackblazeApplicationKey {
-  BackblazeApplicationKey({
-    required this.applicationKeyId,
-    required this.applicationKey,
-  });
-
+class BackblazeApplicationKey({
+  required this.applicationKeyId,
+  required this.applicationKey,
+}) {
   final String applicationKeyId;
   final String applicationKey;
 }
 
-class BackblazeApi extends RestApiMap {
-  BackblazeApi({
-    this.token = '',
-    this.tokenId = '',
-    this.isWithToken = true,
-    super.clientFactory,
-  }) : assert(
-         !isWithToken || token.isNotEmpty && tokenId.isNotEmpty,
-         'Backblaze API requires token and tokenId to be set when isWithToken is true.',
-       );
+class BackblazeApi({
+  this.token = '',
+  this.tokenId = '',
+  this.isWithToken = true,
+  super.clientFactory,
+}) extends RestApiMap {
+  this
+    : assert(
+        !isWithToken || token.isNotEmpty && tokenId.isNotEmpty,
+        'Backblaze API requires token and tokenId to be set when isWithToken is true.',
+      );
 
   @override
   bool isWithToken;

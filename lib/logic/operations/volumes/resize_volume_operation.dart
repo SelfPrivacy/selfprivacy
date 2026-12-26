@@ -6,11 +6,14 @@ import 'package:selfprivacy/logic/operations/operation_execution.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 
-enum VolumeResizeStage { started, providerWaiting, serverWaiting, rebooting }
+enum VolumeResizeStage() {
+  started,
+  providerWaiting,
+  serverWaiting,
+  rebooting,
+}
 
-class ResizeVolumeOperation {
-  ResizeVolumeOperation({required this.volumes, required this.provider});
-
+class ResizeVolumeOperation({required this.volumes, required this.provider}) {
   final VolumesRepository volumes;
   final ServerProvider provider;
 

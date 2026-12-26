@@ -5,13 +5,11 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 import 'package:selfprivacy/logic/models/json/server_disk_volume.dart';
 
-class VolumesRepository {
-  VolumesRepository({
-    required this.commands,
-    required this.reader,
-    required this.servicesStore,
-  });
-
+class VolumesRepository({
+  required this.commands,
+  required this.reader,
+  required this.servicesStore,
+}) {
   final ServerCommandCoordinator commands;
   final DomainReader<List<ServerDiskVolume>> reader;
   DomainStore<List<ServerDiskVolume>> get store => reader.store;

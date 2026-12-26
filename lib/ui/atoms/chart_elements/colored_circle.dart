@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-class ColoredCircle extends StatelessWidget {
-  const ColoredCircle({required this.color, super.key});
-
+class const ColoredCircle({required this.color, super.key})
+    extends StatelessWidget {
   final Color color;
 
   @override

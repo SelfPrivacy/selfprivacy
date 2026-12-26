@@ -3,18 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/connection/lifecycle/token_rotation.dart';
 import 'package:selfprivacy/logic/models/json/api_token.dart';
 
-class DeviceItem extends StatelessWidget {
-  const DeviceItem({
-    required this.device,
-    this.pending = false,
-    this.enabled = true,
-    this.onRevoke,
-    this.onRotate,
-    this.rotationStatus = .idle,
-    this.onCancelRotation,
-    super.key,
-  });
-
+class const DeviceItem({
+  required this.device,
+  this.pending = false,
+  this.enabled = true,
+  this.onRevoke,
+  this.onRotate,
+  this.rotationStatus = .idle,
+  this.onCancelRotation,
+  super.key,
+}) extends StatelessWidget {
   final ApiToken device;
   final bool pending;
   final bool enabled;

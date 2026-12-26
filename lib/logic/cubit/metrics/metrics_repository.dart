@@ -6,31 +6,26 @@ import 'package:selfprivacy/logic/common_enum/common_enum.dart';
 import 'package:selfprivacy/logic/cubit/metrics/metrics_cubit.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 
-class MetricsLoadException implements Exception {
-  MetricsLoadException(this.message);
+class MetricsLoadException(this.message) implements Exception {
   final String message;
 }
 
-class MetricsUnsupportedException implements Exception {
-  MetricsUnsupportedException(this.message);
+class MetricsUnsupportedException(this.message) implements Exception {
   final String message;
 }
 
-class MetricsStateUpdate {
-  MetricsStateUpdate(this.newState, this.nextCheckInSeconds);
+class MetricsStateUpdate(this.newState, this.nextCheckInSeconds) {
   final MetricsState newState;
   final int nextCheckInSeconds;
 }
 
-class MetricsRepository {
-  MetricsRepository({
-    required this._api,
-    required this._version,
-    required this._isAvailable,
-    this._provider,
-    this._providerId,
-  });
-
+class MetricsRepository({
+  required this._api,
+  required this._version,
+  required this._isAvailable,
+  this._provider,
+  this._providerId,
+}) {
   final ServerApi _api;
   final Version? _version;
   final bool Function() _isAvailable;

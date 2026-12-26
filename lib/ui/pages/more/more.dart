@@ -11,9 +11,7 @@ import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/breakpoints.dart';
 
 @RoutePage()
-class MorePage extends StatelessWidget {
-  const MorePage({super.key});
-
+class const MorePage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isReady =

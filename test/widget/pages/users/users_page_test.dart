@@ -16,20 +16,21 @@ import 'package:selfprivacy/ui/router/router.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 import '../../../helpers/widget_harness.dart';
 
-class _MockUsersBloc extends Mock implements UsersBloc;
+class _MockUsersBloc() extends Mock implements UsersBloc;
 
-class _MockGroupsBloc extends Mock implements GroupsBloc;
+class _MockGroupsBloc() extends Mock implements GroupsBloc;
 
-class _MockServicesBloc extends Mock implements ServicesBloc;
+class _MockServicesBloc() extends Mock implements ServicesBloc;
 
-class _MockAppReadinessCubit extends Mock implements AppReadinessCubit;
+class _MockAppReadinessCubit() extends Mock implements AppReadinessCubit;
 
-class _MockOutdatedServerCheckerBloc extends Mock
+class _MockOutdatedServerCheckerBloc()
+    extends Mock
     implements OutdatedServerCheckerBloc;
 
-class _TestRouter extends RootStackRouter {
-  _TestRouter(GlobalKey<NavigatorState> navigatorKey)
-    : super(navigatorKey: navigatorKey);
+class _TestRouter(GlobalKey<NavigatorState> navigatorKey)
+    extends RootStackRouter {
+  this : super(navigatorKey: navigatorKey);
 
   @override
   final List<AutoRoute> routes = [

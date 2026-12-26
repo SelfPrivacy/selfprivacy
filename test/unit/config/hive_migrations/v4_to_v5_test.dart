@@ -8,7 +8,7 @@ import 'package:selfprivacy/logic/models/hive/wizards_data/server_installation_w
 import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _V4VolumeAdapter extends ServerProviderVolumeAdapter {
+class _V4VolumeAdapter() extends ServerProviderVolumeAdapter {
   @override
   void write(BinaryWriter writer, ServerProviderVolume volume) {
     writer

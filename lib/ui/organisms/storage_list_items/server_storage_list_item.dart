@@ -3,14 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/disk_status.dart';
 import 'package:selfprivacy/ui/atoms/progress_indicators/brand_linear_indicator.dart';
 
-class ServerStorageListItem extends StatelessWidget {
-  const ServerStorageListItem({
-    required this.volume,
-    this.showIcon = true,
-    this.dense = false,
-    super.key,
-  });
-
+class const ServerStorageListItem({
+  required this.volume,
+  this.showIcon = true,
+  this.dense = false,
+  super.key,
+}) extends StatelessWidget {
   final DiskVolume volume;
   final bool showIcon;
   final bool dense;
@@ -41,19 +39,17 @@ class ServerStorageListItem extends StatelessWidget {
   );
 }
 
-class ConsumptionListItem extends StatelessWidget {
-  const ConsumptionListItem({
-    required this.title,
-    required this.color,
-    required this.backgroundColor,
-    required this.percentage,
-    this.subtitle,
-    this.rightSideText,
-    this.icon,
-    this.dense = false,
-    super.key,
-  });
-
+class const ConsumptionListItem({
+  required this.title,
+  required this.color,
+  required this.backgroundColor,
+  required this.percentage,
+  this.subtitle,
+  this.rightSideText,
+  this.icon,
+  this.dense = false,
+  super.key,
+}) extends StatelessWidget {
   final String title;
   final String? subtitle;
   final String? rightSideText;

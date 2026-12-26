@@ -5,8 +5,8 @@ import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_check_state.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 
-class ServerProviderForm {
-  ServerProviderForm({required this.onSubmit, this.validateCredential}) {
+class ServerProviderForm({required this.onSubmit, this.validateCredential}) {
+  this {
     if (validateCredential == null) {
       return;
     }

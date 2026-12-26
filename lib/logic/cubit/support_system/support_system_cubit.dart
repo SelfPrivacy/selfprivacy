@@ -4,8 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 part 'support_system_state.dart';
 
-class SupportSystemCubit extends Cubit<SupportSystemState> {
-  SupportSystemCubit() : super(const SupportSystemState('about'));
+class SupportSystemCubit() extends Cubit<SupportSystemState> {
+  this : super(const SupportSystemState('about'));
 
   void showArticle({required String article, BuildContext? context}) {
     emit(SupportSystemState(article));

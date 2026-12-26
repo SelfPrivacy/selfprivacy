@@ -1,14 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/utils/breakpoints.dart';
 
-class ResponsiveLayoutWithInfobox extends StatelessWidget {
-  const ResponsiveLayoutWithInfobox({
-    required this.primaryColumn,
-    this.topChild,
-    this.secondaryColumn,
-    super.key,
-  });
-
+class const ResponsiveLayoutWithInfobox({
+  required this.primaryColumn,
+  this.topChild,
+  this.secondaryColumn,
+  super.key,
+}) extends StatelessWidget {
   final Widget? topChild;
   final Widget primaryColumn;
   final Widget? secondaryColumn;

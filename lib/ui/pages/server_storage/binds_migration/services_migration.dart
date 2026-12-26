@@ -17,14 +17,12 @@ import 'package:selfprivacy/ui/organisms/storage_list_items/service_migration_li
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
 @RoutePage()
-class ServicesMigrationPage extends StatefulWidget {
-  const ServicesMigrationPage({
-    required this.isMigration,
-    this.services,
-    this.diskStatus,
-    super.key,
-  });
-
+class const ServicesMigrationPage({
+  required this.isMigration,
+  this.services,
+  this.diskStatus,
+  super.key,
+}) extends StatefulWidget {
   final DiskStatus? diskStatus;
   final List<Service>? services;
   final bool isMigration;
@@ -33,7 +31,7 @@ class ServicesMigrationPage extends StatefulWidget {
   State<ServicesMigrationPage> createState() => _ServicesMigrationPageState();
 }
 
-class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
+class _ServicesMigrationPageState() extends State<ServicesMigrationPage> {
   late final services =
       widget.services ??
       context

@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:selfprivacy/logic/connection/lifecycle/network_connectivity.dart';
 
-enum ReachabilityStatus {
+enum ReachabilityStatus() {
   checking,
   reachable,
   serverUnreachable,
@@ -16,14 +16,15 @@ typedef ReachabilityTimerFactory = Timer Function(
   void Function() callback,
 );
 
-class Reachability {
-  Reachability({
-    required this._connectivity,
-    required this._probe,
-    ReachabilityTimerFactory? createTimer,
-    double Function()? random,
-  }) : _createTimer = createTimer ?? Timer.new,
-       _random = random ?? Random().nextDouble;
+class Reachability({
+  required this._connectivity,
+  required this._probe,
+  ReachabilityTimerFactory? createTimer,
+  double Function()? random,
+}) {
+  this
+    : _createTimer = createTimer ?? Timer.new,
+      _random = random ?? Random().nextDouble;
 
   final NetworkConnectivitySource _connectivity;
   final Future<bool> Function() _probe;

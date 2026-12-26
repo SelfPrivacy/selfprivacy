@@ -3,15 +3,13 @@ import 'package:hive_ce/hive.dart';
 part 'backblaze_bucket.g.dart';
 
 @HiveType(typeId: 6)
-class BackblazeBucket {
-  BackblazeBucket({
-    required this.bucketId,
-    required this.bucketName,
-    required this.applicationKeyId,
-    required this.applicationKey,
-    required this.encryptionKey,
-  });
-
+class BackblazeBucket({
+  required this.bucketId,
+  required this.bucketName,
+  required this.applicationKeyId,
+  required this.applicationKey,
+  required this.encryptionKey,
+}) {
   @HiveField(0)
   final String bucketId;
 

@@ -3,9 +3,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
-class RecoveryDomainForm {
-  RecoveryDomainForm({required this.validateDomain, required this.onSubmit});
-
+class RecoveryDomainForm({
+  required this.validateDomain,
+  required this.onSubmit,
+}) {
   static const domainControlName = 'domain';
   static const errDomainNotFound = 'domainNotFound';
 

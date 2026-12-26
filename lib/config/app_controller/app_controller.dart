@@ -7,9 +7,7 @@ import 'package:selfprivacy/config/preferences_repository/preferences_repository
 /// configuration, update it, or listen to its changes.
 ///
 /// AppController uses repo to change persistent data.
-class AppController with ChangeNotifier {
-  AppController(this._repo);
-
+class AppController(this._repo) with ChangeNotifier {
   /// repo encapsulates retrieval and storage of preferences
   final PreferencesRepository _repo;
 

@@ -11,9 +11,8 @@ import 'package:selfprivacy/ui/atoms/list_tiles/list_tile_on_surface_variant.dar
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
 import 'package:selfprivacy/ui/organisms/modals/new_ssh_key_modal.dart';
 
-class SshKeysCard extends StatelessWidget {
-  const SshKeysCard({required this.user, super.key});
-
+class const SshKeysCard({required this.user, super.key})
+    extends StatelessWidget {
   final User user;
 
   @override
@@ -106,15 +105,13 @@ class SshKeysCard extends StatelessWidget {
   }
 }
 
-class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
-  const _DeleteSshKeyConfirmationDialog({
-    required this.fullKey,
-    required this.keyName,
-    required this.keyType,
-    required this.publicKey,
-    required this.user,
-  });
-
+class const _DeleteSshKeyConfirmationDialog({
+  required this.fullKey,
+  required this.keyName,
+  required this.keyType,
+  required this.publicKey,
+  required this.user,
+}) extends StatelessWidget {
   final String fullKey;
   final String keyName;
   final String keyType;

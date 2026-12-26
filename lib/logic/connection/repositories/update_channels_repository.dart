@@ -9,12 +9,12 @@ import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 import 'package:selfprivacy/logic/operations/change_draft.dart';
 
-class UpdateChannelsRepository {
-  UpdateChannelsRepository({
-    required this.reader,
-    required this.commands,
-    required this._draft,
-  }) {
+class UpdateChannelsRepository({
+  required this.reader,
+  required this.commands,
+  required this._draft,
+}) {
+  this {
     if (!commands.owns(reader.store)) {
       throw ArgumentError('Channels store belongs to another connection.');
     }

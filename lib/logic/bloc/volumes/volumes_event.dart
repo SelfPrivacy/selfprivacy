@@ -1,25 +1,19 @@
 part of 'volumes_bloc.dart';
 
-sealed class VolumesEvent extends Equatable {
-  const VolumesEvent();
-}
+sealed class const VolumesEvent() extends Equatable;
 
-class _VolumesObserved extends VolumesEvent {
-  const _VolumesObserved(this.observation);
+class const _VolumesObserved(this.observation) extends VolumesEvent {
   final CachedValue<List<ServerDiskVolume>>? observation;
   @override
   List<Object?> get props => [observation];
 }
 
-class _LoadProviderVolumes extends VolumesEvent {
-  const _LoadProviderVolumes();
+class const _LoadProviderVolumes() extends VolumesEvent {
   @override
   List<Object> get props => [];
 }
 
-class VolumeResize extends VolumesEvent {
-  const VolumeResize(this.volume, this.newSize);
-
+class const VolumeResize(this.volume, this.newSize) extends VolumesEvent {
   final DiskVolume volume;
   final DiskSize newSize;
   @override

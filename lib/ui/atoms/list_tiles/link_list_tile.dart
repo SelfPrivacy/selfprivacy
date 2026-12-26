@@ -4,16 +4,14 @@ import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class LinkListTile extends StatelessWidget {
-  const LinkListTile({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    this.uri,
-    this.longPressText,
-    super.key,
-  });
-
+class const LinkListTile({
+  required this.title,
+  required this.subtitle,
+  required this.icon,
+  this.uri,
+  this.longPressText,
+  super.key,
+}) extends StatelessWidget {
   final String title;
   final String subtitle;
   final String? uri;

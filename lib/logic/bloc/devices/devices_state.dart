@@ -1,12 +1,12 @@
 part of 'devices_bloc.dart';
 
-sealed class DevicesState extends Equatable {
-  DevicesState({
-    required List<ApiToken> devices,
-    this.hasError = false,
-    this.isRefreshing = false,
-    this.pendingDeviceName,
-  }) : devices = List.unmodifiable(devices);
+sealed class DevicesState({
+  required List<ApiToken> devices,
+  this.hasError = false,
+  this.isRefreshing = false,
+  this.pendingDeviceName,
+}) extends Equatable {
+  this : devices = List.unmodifiable(devices);
 
   final List<ApiToken> devices;
 
@@ -30,22 +30,22 @@ sealed class DevicesState extends Equatable {
   ];
 }
 
-class DevicesInitial extends DevicesState {
-  DevicesInitial() : super(devices: const []);
+class DevicesInitial() extends DevicesState {
+  this : super(devices: const []);
 }
 
-class DevicesLoaded extends DevicesState {
-  DevicesLoaded({required super.devices, super.hasError, super.isRefreshing});
+class DevicesLoaded({
+  required super.devices,
+  super.hasError,
+  super.isRefreshing,
+}) extends DevicesState;
+
+class DevicesError() extends DevicesState {
+  this : super(devices: const [], hasError: true);
 }
 
-class DevicesError extends DevicesState {
-  DevicesError() : super(devices: const [], hasError: true);
-}
-
-class DevicesDeleting extends DevicesState {
-  DevicesDeleting({
-    required super.devices,
-    required super.pendingDeviceName,
-    super.hasError,
-  });
-}
+class DevicesDeleting({
+  required super.devices,
+  required super.pendingDeviceName,
+  super.hasError,
+}) extends DevicesState;

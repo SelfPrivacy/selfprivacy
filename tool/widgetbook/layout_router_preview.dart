@@ -4,13 +4,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/ui/router/root_destinations.dart';
 
-class LayoutRouterPreview extends StatefulWidget {
-  const LayoutRouterPreview({
-    required this.builder,
-    this.initialRoute = 'ProvidersRoute',
-    this.detail = false,
-    super.key,
-  });
+class const LayoutRouterPreview({
+  required this.builder,
+  this.initialRoute = 'ProvidersRoute',
+  this.detail = false,
+  super.key,
+}) extends StatefulWidget {
   final Widget Function(BuildContext context, String route) builder;
   final String initialRoute;
   final bool detail;
@@ -19,7 +18,7 @@ class LayoutRouterPreview extends StatefulWidget {
   State<LayoutRouterPreview> createState() => _LayoutRouterPreviewState();
 }
 
-class _LayoutRouterPreviewState extends State<LayoutRouterPreview> {
+class _LayoutRouterPreviewState() extends State<LayoutRouterPreview> {
   late final router = RootStackRouter.build(
     routes: [
       for (final name in [

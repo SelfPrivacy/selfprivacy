@@ -22,9 +22,9 @@ import '../../../helpers/fixtures/update_channels_fixtures.dart';
 import '../../../helpers/settings_page_scope.dart';
 import '../../../helpers/widget_harness.dart';
 
-class _Jobs extends Mock implements JobsCubit;
+class _Jobs() extends Mock implements JobsCubit;
 
-class _Router extends Mock implements StackRouter {
+class _Router() extends Mock implements StackRouter {
   final pushed = <PageRouteInfo>[];
 
   @override
@@ -37,7 +37,7 @@ class _Router extends Mock implements StackRouter {
   }
 }
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 Future<void> _pumpSettings(
   WidgetTester tester, {

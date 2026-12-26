@@ -11,14 +11,12 @@ part 'backups_credential.g.dart';
 
 // TODO(inex): Make a constant type.
 @HiveType(typeId: 4)
-class BackupsCredential implements StoredProviderCredential {
-  BackupsCredential({
-    required this.uuid,
-    required this.keyId,
-    required this.applicationKey,
-    required this.provider,
-  });
-
+class BackupsCredential({
+  required this.uuid,
+  required this.keyId,
+  required this.applicationKey,
+  required this.provider,
+}) implements StoredProviderCredential {
   factory BackupsCredential.create({
     required String keyId,
     required String applicationKey,

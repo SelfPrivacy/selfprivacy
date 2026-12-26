@@ -8,12 +8,10 @@ import 'package:selfprivacy/ui/atoms/markdown/brand_md.dart';
 import 'package:selfprivacy/ui/forms/recovery_device_form_view.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
-class RecoverByOldTokenInstruction extends StatelessWidget {
-  const RecoverByOldTokenInstruction({
-    required this.instructionFilename,
-    super.key,
-  });
-
+class const RecoverByOldTokenInstruction({
+  required this.instructionFilename,
+  super.key,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       BlocListener<ServerInstallationCubit, ServerInstallationState>(
@@ -47,14 +45,12 @@ class RecoverByOldTokenInstruction extends StatelessWidget {
   final String instructionFilename;
 }
 
-class RecoverByOldToken extends StatefulWidget {
-  const RecoverByOldToken({super.key});
-
+class const RecoverByOldToken({super.key}) extends StatefulWidget {
   @override
   State<RecoverByOldToken> createState() => _RecoverByOldTokenState();
 }
 
-class _RecoverByOldTokenState extends State<RecoverByOldToken> {
+class _RecoverByOldTokenState() extends State<RecoverByOldToken> {
   late final RecoveryDeviceForm _form;
 
   @override

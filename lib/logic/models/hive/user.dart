@@ -10,27 +10,28 @@ import 'package:selfprivacy/utils/color_utils.dart';
 part 'user.g.dart';
 
 @HiveType(typeId: 1)
-class User extends Equatable {
-  User({
-    required this.login,
-    required this.type,
-    this.password,
-    List<String> sshKeys = const [],
-    this.isFoundOnServer = true,
-    this.note,
-    this.email,
-    this.displayName,
-    List<String>? directmemberof,
-    List<String>? memberof,
-    List<EmailPasswordMetadata>? emailPasswordMetadata,
-  }) : sshKeys = List.unmodifiable(sshKeys),
-       directmemberof = directmemberof == null
-           ? null
-           : List.unmodifiable(directmemberof),
-       memberof = memberof == null ? null : List.unmodifiable(memberof),
-       emailPasswordMetadata = emailPasswordMetadata == null
-           ? null
-           : List.unmodifiable(emailPasswordMetadata);
+class User({
+  required this.login,
+  required this.type,
+  this.password,
+  List<String> sshKeys = const [],
+  this.isFoundOnServer = true,
+  this.note,
+  this.email,
+  this.displayName,
+  List<String>? directmemberof,
+  List<String>? memberof,
+  List<EmailPasswordMetadata>? emailPasswordMetadata,
+}) extends Equatable {
+  this
+    : sshKeys = List.unmodifiable(sshKeys),
+      directmemberof = directmemberof == null
+          ? null
+          : List.unmodifiable(directmemberof),
+      memberof = memberof == null ? null : List.unmodifiable(memberof),
+      emailPasswordMetadata = emailPasswordMetadata == null
+          ? null
+          : List.unmodifiable(emailPasswordMetadata);
 
   User.fromGraphQL(Fragment$userFields user)
     : this(

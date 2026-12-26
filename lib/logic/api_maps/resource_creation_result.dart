@@ -1,6 +1,10 @@
 import 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
-enum ResourceCreationOutcome { confirmed, rejected, indeterminate }
+enum ResourceCreationOutcome() {
+  confirmed,
+  rejected,
+  indeterminate,
+}
 
 ResourceCreationOutcome resourceCreationOutcomeForStatus(int? statusCode) =>
     switch (statusCode) {
@@ -16,16 +20,14 @@ ResourceCreationOutcome resourceCreationOutcomeForStatus(int? statusCode) =>
       _ => ResourceCreationOutcome.indeterminate,
     };
 
-class ResourceCreationResult<T> extends GenericResult<T?> {
-  ResourceCreationResult({
-    required super.success,
-    required super.data,
-    required this.outcome,
-    this.resourceId,
-    super.message,
-    super.code,
-  });
-
+class ResourceCreationResult<T>({
+  required super.success,
+  required super.data,
+  required this.outcome,
+  this.resourceId,
+  super.message,
+  super.code,
+}) extends GenericResult<T?> {
   final ResourceCreationOutcome outcome;
   final String? resourceId;
 

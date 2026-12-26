@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-enum MetadataType {
+enum MetadataType({required this.icon}) {
   id(icon: Icons.numbers_outlined),
   status(icon: Icons.mode_standby_outlined),
   cpu(icon: Icons.memory_outlined),
@@ -10,17 +10,14 @@ enum MetadataType {
 
   other(icon: Icons.info_outlined);
 
-  MetadataType({required this.icon});
-
   final IconData icon;
 }
 
-class ServerMetadataEntity {
-  ServerMetadataEntity({
-    required this.trId,
-    required this.value,
-    this.type = .other,
-  });
+class ServerMetadataEntity({
+  required this.trId,
+  required this.value,
+  this.type = .other,
+}) {
   final MetadataType type;
   final String trId;
   final String value;

@@ -1,14 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-class OutlinedCard extends StatelessWidget {
-  const OutlinedCard({
-    required this.child,
-    this.backgroundColor,
-    this.borderColor,
-    this.borderWidth,
-    super.key,
-  });
-
+class const OutlinedCard({
+  required this.child,
+  this.backgroundColor,
+  this.borderColor,
+  this.borderWidth,
+  super.key,
+}) extends StatelessWidget {
   final Widget child;
   final Color? backgroundColor;
   final Color? borderColor;

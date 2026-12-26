@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:selfprivacy/logic/connection/lifecycle/network_connectivity.dart';
 import 'package:selfprivacy/logic/connection/lifecycle/reachability.dart';
 
-class _Network implements NetworkConnectivitySource {
+class _Network() implements NetworkConnectivitySource {
   final events = StreamController<NetworkConnectivity>();
   Future<NetworkConnectivity>? initial;
   @override

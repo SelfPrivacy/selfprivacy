@@ -1,8 +1,6 @@
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_settings.graphql.dart';
 
-class AutoUpgradeSettings {
-  AutoUpgradeSettings({required this.enable, required this.allowReboot});
-
+class AutoUpgradeSettings({required this.enable, required this.allowReboot}) {
   AutoUpgradeSettings.fromGraphQL(
     Query$SystemSettings$system$settings$autoUpgrade autoUpgrade,
   ) : this(enable: autoUpgrade.enable, allowReboot: autoUpgrade.allowReboot);

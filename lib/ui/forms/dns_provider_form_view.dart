@@ -8,16 +8,14 @@ import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/credential_check_error.dart';
 import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
-class DnsProviderFormView extends StatelessWidget {
-  const DnsProviderFormView({
-    required this.dnsProviderForm,
-    required this.tokenLabel,
-    required this.submitLabel,
-    this.checkState,
-    this.onChanged,
-    super.key,
-  });
-
+class const DnsProviderFormView({
+  required this.dnsProviderForm,
+  required this.tokenLabel,
+  required this.submitLabel,
+  this.checkState,
+  this.onChanged,
+  super.key,
+}) extends StatelessWidget {
   final DnsProviderForm dnsProviderForm;
   final String tokenLabel;
   final String submitLabel;
@@ -109,14 +107,12 @@ class DnsProviderFormView extends StatelessWidget {
   );
 }
 
-class _CredentialField extends StatelessWidget {
-  const _CredentialField({
-    required this.controlName,
-    required this.label,
-    required this.readOnly,
-    required this.onChanged,
-  });
-
+class const _CredentialField({
+  required this.controlName,
+  required this.label,
+  required this.readOnly,
+  required this.onChanged,
+}) extends StatelessWidget {
   final String controlName;
   final String label;
   final bool readOnly;

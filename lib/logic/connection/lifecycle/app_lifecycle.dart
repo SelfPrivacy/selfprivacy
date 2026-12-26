@@ -2,9 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
-class AppLifecycle with WidgetsBindingObserver {
-  AppLifecycle({WidgetsBinding? binding})
-    : _binding = binding ?? WidgetsBinding.instance {
+class AppLifecycle({WidgetsBinding? binding}) with WidgetsBindingObserver {
+  this : _binding = binding ?? WidgetsBinding.instance {
     _isForeground = _isVisible(_binding.lifecycleState);
     _binding.addObserver(this);
   }

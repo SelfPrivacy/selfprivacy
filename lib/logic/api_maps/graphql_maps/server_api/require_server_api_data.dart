@@ -18,9 +18,7 @@ T requireServerApiData<T extends Object>(QueryResult<T> response) {
   return data;
 }
 
-class MissingServerApiData implements Exception {
-  const MissingServerApiData();
-
+class const MissingServerApiData() implements Exception {
   @override
   String toString() => 'The server response contains no required data.';
 }

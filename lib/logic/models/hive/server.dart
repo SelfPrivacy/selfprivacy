@@ -7,13 +7,11 @@ part 'server.g.dart';
 
 // TODO(inex): Make a constant type.
 @HiveType(typeId: 9)
-class Server {
-  Server({
-    required this.uuid,
-    required this.hostingDetails,
-    required this.domain,
-  });
-
+class Server({
+  required this.uuid,
+  required this.hostingDetails,
+  required this.domain,
+}) {
   factory Server.create({
     required ServerHostingDetails hostingDetails,
     required ServerDomain domain,

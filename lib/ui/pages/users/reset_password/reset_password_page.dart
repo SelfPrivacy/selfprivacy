@@ -18,9 +18,8 @@ import 'package:selfprivacy/utils/platform_adapter.dart';
 import 'package:share_plus/share_plus.dart';
 
 @RoutePage()
-class ResetPasswordPage extends StatelessWidget {
-  const ResetPasswordPage({required this.user, super.key});
-
+class const ResetPasswordPage({required this.user, super.key})
+    extends StatelessWidget {
   final User user;
 
   @override

@@ -1,24 +1,18 @@
 part of 'server_jobs_bloc.dart';
 
-sealed class ServerJobsEvent extends Equatable {
-  const ServerJobsEvent();
-
+sealed class const ServerJobsEvent() extends Equatable {
   @override
   List<Object?> get props => [];
 }
 
-class _JobsObserved extends ServerJobsEvent {
-  const _JobsObserved(this.observation);
-
+class const _JobsObserved(this.observation) extends ServerJobsEvent {
   final JobsSnapshot? observation;
 
   @override
   List<Object?> get props => [observation];
 }
 
-class RemoveServerJob extends ServerJobsEvent {
-  const RemoveServerJob(this.uid, {this.result});
-
+class const RemoveServerJob(this.uid, {this.result}) extends ServerJobsEvent {
   final String uid;
   final Completer<bool>? result;
 
@@ -26,4 +20,4 @@ class RemoveServerJob extends ServerJobsEvent {
   List<Object?> get props => [uid, result];
 }
 
-class RemoveAllFinishedJobs extends ServerJobsEvent;
+class RemoveAllFinishedJobs() extends ServerJobsEvent;

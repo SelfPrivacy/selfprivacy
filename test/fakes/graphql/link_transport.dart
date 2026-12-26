@@ -2,7 +2,7 @@ import 'package:graphql/client.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 
-class _MockGraphQLTransport extends Mock implements GraphQLTransport;
+class _MockGraphQLTransport() extends Mock implements GraphQLTransport;
 
 GraphQLTransport transportWithLink(Link link) {
   final client = GraphQLClient(

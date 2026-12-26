@@ -1,14 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Basically a [TextButton] to be used in dialogs
-class DialogActionButton extends StatelessWidget {
-  const DialogActionButton({
-    super.key,
-    this.text,
-    this.onPressed,
-    this.isRed = false,
-  });
-
+class const DialogActionButton({
+  super.key,
+  this.text,
+  this.onPressed,
+  this.isRed = false,
+}) extends StatelessWidget {
   final VoidCallback? onPressed;
   final String? text;
   final bool isRed;

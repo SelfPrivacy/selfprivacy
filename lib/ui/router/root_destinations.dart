@@ -3,14 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/icons/brand_icons.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
-class RouteDestination {
-  const RouteDestination({
-    required this.route,
-    required this.icon,
-    required this.label,
-    required this.title,
-  });
-
+class const RouteDestination({
+  required this.route,
+  required this.icon,
+  required this.label,
+  required this.title,
+}) {
   final PageRouteInfo route;
   final IconData icon;
   final String label;

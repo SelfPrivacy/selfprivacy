@@ -13,7 +13,7 @@ typedef GraphQLLocaleProvider = String Function();
 typedef GraphQLAuthFailureHandler = void Function();
 typedef ConsoleLogSink = void Function(ConsoleLog);
 
-enum GraphQLTransportEvent {
+enum GraphQLTransportEvent() {
   requestStarted,
   requestFinished,
   reachable,
@@ -22,13 +22,9 @@ enum GraphQLTransportEvent {
   networkFailure,
 }
 
-class GraphQLDispatchDeferred implements Exception {
-  const GraphQLDispatchDeferred();
-}
+class const GraphQLDispatchDeferred() implements Exception;
 
-class GraphQLDispatchGuard {
-  GraphQLDispatchGuard(this.check);
-
+class GraphQLDispatchGuard(this.check) {
   static final _zoneKey = Object();
   static GraphQLDispatchGuard? get current =>
       Zone.current[_zoneKey] as GraphQLDispatchGuard?;
@@ -38,14 +34,13 @@ class GraphQLDispatchGuard {
       runZoned(action, zoneValues: {_zoneKey: this});
 }
 
-class PublicGraphQLRequest extends ContextEntry {
-  const PublicGraphQLRequest();
+class const PublicGraphQLRequest() extends ContextEntry {
   @override
   List<Object?> get fieldsForEquality => const [];
 }
 
-class _RequestFeedbackLink extends Link {
-  _RequestFeedbackLink(this.transport, {this.subscription = false});
+class _RequestFeedbackLink(this.transport, {this.subscription = false})
+    extends Link {
   final GraphQLTransport transport;
   final bool subscription;
 
@@ -78,8 +73,7 @@ class _RequestFeedbackLink extends Link {
   }
 }
 
-class _SocketStateLink extends Link {
-  _SocketStateLink(this.socket, this.onState);
+class _SocketStateLink(this.socket, this.onState) extends Link {
   final WebSocketLink socket;
   final void Function({required bool connected})? onState;
   StreamSubscription<SocketConnectionState>? _subscription;
@@ -106,9 +100,7 @@ const String _unauthenticatedErrorCode = 'UNAUTHENTICATED';
 const String _legacyUnauthenticatedErrorMessage =
     'You must be authenticated to access this resource.';
 
-class SensitiveGraphQLRequest extends ContextEntry {
-  const SensitiveGraphQLRequest();
-
+class const SensitiveGraphQLRequest() extends ContextEntry {
   @override
   List<Object?> get fieldsForEquality => const [];
 }
@@ -117,9 +109,7 @@ final sensitiveGraphQLContext = const Context().withEntry(
   const SensitiveGraphQLRequest(),
 );
 
-class GraphQLLoggingLink extends Link {
-  GraphQLLoggingLink({required this._consoleLog});
-
+class GraphQLLoggingLink({required this._consoleLog}) extends Link {
   final ConsoleLogSink _consoleLog;
 
   @override
@@ -194,19 +184,17 @@ class GraphQLLoggingLink extends Link {
   }
 }
 
-class GraphQLTransport {
-  GraphQLTransport({
-    required this.domainProvider,
-    required this.localeProvider,
-    required this.tlsContext,
-    required this.consoleLog,
-    this.tokenProvider,
-    this.onAuthFailure,
-    this.onEvent,
-    this.beforeRequest,
-    this.tlsPolicy = .strict,
-  });
-
+class GraphQLTransport({
+  required this.domainProvider,
+  required this.localeProvider,
+  required this.tlsContext,
+  required this.consoleLog,
+  this.tokenProvider,
+  this.onAuthFailure,
+  this.onEvent,
+  this.beforeRequest,
+  this.tlsPolicy = .strict,
+}) {
   final GraphQLDomainProvider domainProvider;
   final GraphQLTokenProvider? tokenProvider;
   final GraphQLLocaleProvider localeProvider;

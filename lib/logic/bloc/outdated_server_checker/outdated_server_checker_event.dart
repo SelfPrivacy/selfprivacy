@@ -1,12 +1,9 @@
 part of 'outdated_server_checker_bloc.dart';
 
-sealed class OutdatedServerCheckerEvent extends Equatable {
-  const OutdatedServerCheckerEvent();
-}
+sealed class const OutdatedServerCheckerEvent() extends Equatable;
 
-class _ServerApiVersionObserved extends OutdatedServerCheckerEvent {
-  const _ServerApiVersionObserved(this.observation);
-
+class const _ServerApiVersionObserved(this.observation)
+    extends OutdatedServerCheckerEvent {
   final CachedValue<Version>? observation;
 
   @override

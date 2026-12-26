@@ -10,12 +10,12 @@ import 'package:selfprivacy/logic/models/ssh_settings.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/operations/change_draft.dart';
 
-class SettingsRepository {
-  SettingsRepository({
-    required this.commands,
-    required this.reader,
-    required this._draft,
-  }) {
+class SettingsRepository({
+  required this.commands,
+  required this.reader,
+  required this._draft,
+}) {
+  this {
     if (!commands.owns(store)) {
       throw ArgumentError('Settings store belongs to another connection.');
     }

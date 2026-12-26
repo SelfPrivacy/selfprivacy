@@ -20,8 +20,12 @@ import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider_factory.dart';
 
-class AddProviderTokenBloc
-    extends Bloc<AddProviderTokenEvent, AddProviderTokenState> {
+class AddProviderTokenBloc._(
+  this._resources, {
+  Server? server,
+  this._clientFactory,
+  this._createProvider = ServerProviderFactory.createServerProviderInterface,
+}) extends Bloc<AddProviderTokenEvent, AddProviderTokenState> {
   AddProviderTokenBloc(
     ResourcesModel resources, {
     RestApiClientFactory? clientFactory,
@@ -34,17 +38,13 @@ class AddProviderTokenBloc
         ServerProviderFactory.createServerProviderInterface,
   }) : this._(resources, server: server, createProvider: createProvider);
 
-  AddProviderTokenBloc._(
-    this._resources, {
-    Server? server,
-    this._clientFactory,
-    this._createProvider = ServerProviderFactory.createServerProviderInterface,
-  }) : _server = server,
-       super(
-         server == null
-             ? const AddProviderTokenPicking()
-             : HostingTokenFormState(server.hostingDetails.provider),
-       ) {
+  this
+    : _server = server,
+      super(
+        server == null
+            ? const AddProviderTokenPicking()
+            : HostingTokenFormState(server.hostingDetails.provider),
+      ) {
     on<HostingProviderSelected>(_selectHostingProvider);
     on<DnsProviderSelected>(_selectDnsProvider);
     on<BackupsProviderSelected>(_selectBackupsProvider);

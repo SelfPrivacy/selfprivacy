@@ -1,21 +1,20 @@
 part of 'server_connection.dart';
 
-class _Rotation {
-  _Rotation(this.id);
+class _Rotation(this.id) {
   final int id;
   final completion = Completer<RotationOutcome>();
   bool sent = false;
 }
 
-class _Session {
-  _Session({
-    required Server server,
-    required this.resources,
-    required this.createApiFactory,
-    required this.history,
-    required this.automaticRotationEnabled,
-    required this.now,
-  }) : binding = ServerConnectionBinding(server) {
+class _Session({
+  required Server server,
+  required this.resources,
+  required this.createApiFactory,
+  required this.history,
+  required this.automaticRotationEnabled,
+  required this.now,
+}) {
+  this : binding = ServerConnectionBinding(server) {
     history.acceptCredential(binding.token);
   }
 

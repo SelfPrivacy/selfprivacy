@@ -4,17 +4,15 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/operations/operation.dart';
 import 'package:selfprivacy/ui/molecules/cards/server_job_card.dart';
 
-class OperationCard extends StatelessWidget {
-  const OperationCard({
-    required this.operation,
-    this.jobs = const [],
-    this.expanded = false,
-    this.removing = false,
-    this.onCancel,
-    this.onRemove,
-    super.key,
-  });
-
+class const OperationCard({
+  required this.operation,
+  this.jobs = const [],
+  this.expanded = false,
+  this.removing = false,
+  this.onCancel,
+  this.onRemove,
+  super.key,
+}) extends StatelessWidget {
   final OperationSnapshot operation;
   final List<ServerJob> jobs;
   final bool expanded;

@@ -29,9 +29,7 @@ import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
 
 @RoutePage()
-class InitializingPage extends StatelessWidget {
-  const InitializingPage({super.key});
-
+class const InitializingPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.watch<ServerInstallationCubit>();
@@ -385,16 +383,15 @@ class InitializingPage extends StatelessWidget {
   }
 }
 
-class AddSshKey extends StatefulWidget {
-  const AddSshKey(this.serverInstallationCubit, {super.key});
-
+class const AddSshKey(this.serverInstallationCubit, {super.key})
+    extends StatefulWidget {
   final ServerInstallationCubit serverInstallationCubit;
 
   @override
   State<AddSshKey> createState() => _AddSshKeyState();
 }
 
-class _AddSshKeyState extends State<AddSshKey> {
+class _AddSshKeyState() extends State<AddSshKey> {
   late final SshKeyForm form = SshKeyForm(
     onSubmit: (key) async {
       await widget.serverInstallationCubit.setCustomSshKey(key);

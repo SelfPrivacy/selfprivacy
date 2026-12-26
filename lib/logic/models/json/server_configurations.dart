@@ -4,12 +4,10 @@ import 'package:json_annotation/json_annotation.dart';
 part 'server_configurations.g.dart';
 
 @JsonSerializable(createToJson: true)
-class AutoUpgradeConfigurations extends Equatable {
-  const AutoUpgradeConfigurations({
-    required this.enable,
-    required this.allowReboot,
-  });
-
+class const AutoUpgradeConfigurations({
+  required this.enable,
+  required this.allowReboot,
+}) extends Equatable {
   factory AutoUpgradeConfigurations.fromJson(Map<String, dynamic> json) =>
       _$AutoUpgradeConfigurationsFromJson(json);
 

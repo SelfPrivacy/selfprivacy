@@ -5,12 +5,10 @@ import 'package:selfprivacy/logic/bloc/server_jobs/server_jobs_bloc.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/utils/extensions/duration.dart';
 
-class ChangeAutobackupsPeriodModal extends StatefulWidget {
-  const ChangeAutobackupsPeriodModal({
-    required this.scrollController,
-    super.key,
-  });
-
+class const ChangeAutobackupsPeriodModal({
+  required this.scrollController,
+  super.key,
+}) extends StatefulWidget {
   final ScrollController scrollController;
 
   @override
@@ -18,7 +16,7 @@ class ChangeAutobackupsPeriodModal extends StatefulWidget {
       _ChangeAutobackupsPeriodModalState();
 }
 
-class _ChangeAutobackupsPeriodModalState
+class _ChangeAutobackupsPeriodModalState()
     extends State<ChangeAutobackupsPeriodModal> {
   Duration? selectedPeriod;
 

@@ -13,8 +13,7 @@ import '../../../../fakes/graphql/link_transport.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
 import '../../../../helpers/operation_fixture.dart';
 
-class _DelayedApi extends ServerApi {
-  _DelayedApi({required super.transport});
+class _DelayedApi({required super.transport}) extends ServerApi {
   Completer<void>? waiting;
   Completer<void>? acquiring;
 

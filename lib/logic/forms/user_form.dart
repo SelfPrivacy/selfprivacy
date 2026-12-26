@@ -2,13 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 
-class UserForm {
-  UserForm({
-    required this.initialUser,
-    required this.isLoginRegistered,
-    required this.onSubmit,
-  });
-
+class UserForm({
+  required this.initialUser,
+  required this.isLoginRegistered,
+  required this.onSubmit,
+}) {
   static const loginControlName = 'login';
   static const displayNameControlName = 'displayName';
   static const groupsControlName = 'groups';

@@ -13,11 +13,12 @@ const List<String> _stagingRootAssets = [
   'assets/certs/letsencrypt-stg-root-yr.pem',
 ];
 
-enum TlsPolicy { strict, allowUnverified }
+enum TlsPolicy() {
+  strict,
+  allowUnverified,
+}
 
-class TlsContext {
-  TlsContext(this._developerSettings, {this._consoleLog});
-
+class TlsContext(this._developerSettings, {this._consoleLog}) {
   final void Function(ConsoleLog)? _consoleLog;
 
   final DeveloperSettingsModel _developerSettings;
@@ -110,9 +111,7 @@ class TlsContext {
   }
 }
 
-class _SharedClient extends BaseClient {
-  _SharedClient(this._inner);
-
+class _SharedClient(this._inner) extends BaseClient {
   final Client _inner;
 
   @override

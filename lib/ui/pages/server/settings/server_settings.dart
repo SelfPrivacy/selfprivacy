@@ -23,9 +23,7 @@ import 'package:timezone/timezone.dart';
 part 'timezone/select_timezone.dart';
 
 @RoutePage()
-class ServerSettingsPage extends StatelessWidget {
-  const ServerSettingsPage({super.key});
-
+class const ServerSettingsPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bloc = context.watch<ServerSettingsBloc>();
@@ -268,13 +266,12 @@ class ServerSettingsPage extends StatelessWidget {
   }
 }
 
-class _SettingsStatus extends StatelessWidget {
-  const _SettingsStatus({
-    required this.snapshot,
-    required this.title,
-    required this.errorTitle,
-    required this.onRefresh,
-  });
+class const _SettingsStatus({
+  required this.snapshot,
+  required this.title,
+  required this.errorTitle,
+  required this.onRefresh,
+}) extends StatelessWidget {
   final CachedValue<Object> snapshot;
   final String title;
   final String errorTitle;

@@ -1,7 +1,8 @@
 part of 'recovery_key_bloc.dart';
 
-sealed class RecoveryKeyState extends Equatable {
-  const RecoveryKeyState({RecoveryKeyStatus? keyStatus})
+sealed class const RecoveryKeyState({RecoveryKeyStatus? keyStatus})
+    extends Equatable {
+  this
     : _status =
           keyStatus ?? const RecoveryKeyStatus(exists: false, valid: false);
 
@@ -20,18 +21,11 @@ sealed class RecoveryKeyState extends Equatable {
   List<Object> get props => [_status];
 }
 
-class RecoveryKeyInitial extends RecoveryKeyState {
-  const RecoveryKeyInitial();
-}
+class const RecoveryKeyInitial() extends RecoveryKeyState;
 
-class RecoveryKeyRefreshing extends RecoveryKeyState {
-  const RecoveryKeyRefreshing({super.keyStatus});
-}
+class const RecoveryKeyRefreshing({super.keyStatus}) extends RecoveryKeyState;
 
-class RecoveryKeyLoaded extends RecoveryKeyState {
-  const RecoveryKeyLoaded({required super.keyStatus});
-}
+class const RecoveryKeyLoaded({required super.keyStatus})
+    extends RecoveryKeyState;
 
-class RecoveryKeyError extends RecoveryKeyState {
-  const RecoveryKeyError({super.keyStatus});
-}
+class const RecoveryKeyError({super.keyStatus}) extends RecoveryKeyState;

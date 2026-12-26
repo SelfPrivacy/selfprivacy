@@ -14,7 +14,7 @@ import 'package:selfprivacy/utils/platform_adapter.dart';
 import 'package:selfprivacy/utils/secure_storage.dart';
 import 'package:uuid/uuid.dart';
 
-class HiveConfig {
+class HiveConfig() {
   /// bump on schema changes
   static const version = 5;
 
@@ -439,7 +439,7 @@ class HiveConfig {
 }
 
 /// Mappings for the different boxes and their keys
-class BNames {
+class BNames() {
   /// App settings box. Contains app settings like [darkThemeModeOn], [shouldShowOnboarding]
   static String appSettingsBox = 'appSettings';
 

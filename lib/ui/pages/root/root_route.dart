@@ -11,9 +11,9 @@ import 'package:selfprivacy/ui/router/root_destinations.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
-class RootPage extends StatefulWidget implements AutoRouteWrapper {
-  const RootPage({super.key});
-
+class const RootPage({super.key})
+    extends StatefulWidget
+    implements AutoRouteWrapper {
   @override
   State<RootPage> createState() => _RootPageState();
 
@@ -21,7 +21,7 @@ class RootPage extends StatefulWidget implements AutoRouteWrapper {
   Widget wrappedRoute(BuildContext context) => this;
 }
 
-class _RootPageState extends State<RootPage> with TickerProviderStateMixin {
+class _RootPageState() extends State<RootPage> with TickerProviderStateMixin {
   final _hub = getIt<ServerConnectionHub>();
   PageRouteInfo _section = const ProvidersRoute();
   ServerConnection? _connection;
@@ -62,13 +62,11 @@ class _RootPageState extends State<RootPage> with TickerProviderStateMixin {
   );
 }
 
-class _ServerNavigation extends StatefulWidget {
-  const _ServerNavigation({
-    required this.initialSection,
-    required this.onSectionChanged,
-    super.key,
-  });
-
+class const _ServerNavigation({
+  required this.initialSection,
+  required this.onSectionChanged,
+  super.key,
+}) extends StatefulWidget {
   final PageRouteInfo? initialSection;
   final ValueChanged<PageRouteInfo> onSectionChanged;
 
@@ -76,7 +74,7 @@ class _ServerNavigation extends StatefulWidget {
   State<_ServerNavigation> createState() => _ServerNavigationState();
 }
 
-class _ServerNavigationState extends State<_ServerNavigation> {
+class _ServerNavigationState() extends State<_ServerNavigation> {
   bool _restoring = false;
   late bool _restored = widget.initialSection == null;
 

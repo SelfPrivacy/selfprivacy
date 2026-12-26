@@ -7,22 +7,20 @@ import 'package:selfprivacy/logic/operations/operation_execution.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.dart';
 
-enum BackupStorageFailure implements Exception {
+enum BackupStorageFailure() implements Exception {
   missingEncryptionKey,
   insufficientPermissions,
   createStorage,
   createApplicationKey,
 }
 
-class InitializeBackupsOperation {
-  InitializeBackupsOperation({
-    required this.repository,
-    required this.provider,
-    required this.bucketName,
-    required this.existingBucket,
-    required this.saveBucket,
-  });
-
+class InitializeBackupsOperation({
+  required this.repository,
+  required this.provider,
+  required this.bucketName,
+  required this.existingBucket,
+  required this.saveBucket,
+}) {
   final BackupsRepository repository;
   final BackupsProvider? provider;
   final String bucketName;

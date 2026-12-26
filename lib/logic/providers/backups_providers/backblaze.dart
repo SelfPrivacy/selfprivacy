@@ -7,8 +7,8 @@ import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.dart';
 
-class ApiAdapter {
-  ApiAdapter({String? token, String? tokenId, this.clientFactory})
+class ApiAdapter({String? token, String? tokenId, this.clientFactory}) {
+  this
     : _api = BackblazeApi(
         isWithToken: true,
         token: token ?? '',

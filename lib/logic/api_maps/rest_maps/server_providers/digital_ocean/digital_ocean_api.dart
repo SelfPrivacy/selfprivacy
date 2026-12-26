@@ -12,15 +12,16 @@ import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/json/digital_ocean_server_info.dart';
 import 'package:selfprivacy/utils/password_generator.dart';
 
-class DigitalOceanApi extends RestApiMap {
-  DigitalOceanApi({
-    this.token = '',
-    this.isWithToken = true,
-    super.clientFactory,
-  }) : assert(
-         !isWithToken || token.isNotEmpty,
-         'DigitalOcean API requires a token to be set when isWithToken is true.',
-       );
+class DigitalOceanApi({
+  this.token = '',
+  this.isWithToken = true,
+  super.clientFactory,
+}) extends RestApiMap {
+  this
+    : assert(
+        !isWithToken || token.isNotEmpty,
+        'DigitalOcean API requires a token to be set when isWithToken is true.',
+      );
 
   @override
   bool isWithToken;

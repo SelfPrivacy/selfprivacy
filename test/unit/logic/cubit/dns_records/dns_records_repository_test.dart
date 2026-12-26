@@ -13,9 +13,9 @@ import '../../../../helpers/fixtures/dns_record_fixtures.dart';
 import '../../../../helpers/fixtures/dns_txt_values.dart';
 import '../../../../helpers/fixtures/server_fixtures.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
-class _Provider extends Mock implements DnsProvider;
+class _Provider() extends Mock implements DnsProvider;
 
 void main() {
   final domain = aServerDomain();

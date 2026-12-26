@@ -6,9 +6,10 @@ import 'package:selfprivacy/logic/cubit/server_installation/server_installation_
 import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/quota_selection_tile.dart';
 
-class ChangeRotationQuotasModal extends StatefulWidget {
-  const ChangeRotationQuotasModal({required this.scrollController, super.key});
-
+class const ChangeRotationQuotasModal({
+  required this.scrollController,
+  super.key,
+}) extends StatefulWidget {
   final ScrollController scrollController;
 
   @override
@@ -16,9 +17,16 @@ class ChangeRotationQuotasModal extends StatefulWidget {
       _ChangeRotationQuotasModalState();
 }
 
-enum QuotaUnits { last, daily, weekly, monthly, yearly }
+enum QuotaUnits() {
+  last,
+  daily,
+  weekly,
+  monthly,
+  yearly,
+}
 
-class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
+class _ChangeRotationQuotasModalState()
+    extends State<ChangeRotationQuotasModal> {
   AutobackupQuotas selectedQuotas = const AutobackupQuotas(
     last: 3,
     daily: 7,

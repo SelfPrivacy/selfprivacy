@@ -4,7 +4,7 @@ final Random _rnd = Random.secure();
 
 typedef StringGeneratorFunction = String Function();
 
-class StringGenerators {
+class StringGenerators() {
   static final List<String> letters = 'abcdefghijklmnopqrstuvwxyz'.split('');
   static final List<String> upperCaseLetters = 'abcdefghijklmnopqrstuvwxyz'
       .toUpperCase()

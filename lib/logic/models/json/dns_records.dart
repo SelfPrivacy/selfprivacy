@@ -5,17 +5,15 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_settings.g
 part 'dns_records.g.dart';
 
 @JsonSerializable()
-class DnsRecord extends Equatable {
-  const DnsRecord({
-    required this.type,
-    required this.name,
-    required this.content,
-    this.displayName,
-    this.ttl = 3600,
-    this.priority = 10,
-    this.proxied = false,
-  });
-
+class const DnsRecord({
+  required this.type,
+  required this.name,
+  required this.content,
+  this.displayName,
+  this.ttl = 3600,
+  this.priority = 10,
+  this.proxied = false,
+}) extends Equatable {
   DnsRecord.fromGraphQL(Fragment$fragmentDnsRecords record)
     : this(
         type: record.recordType,

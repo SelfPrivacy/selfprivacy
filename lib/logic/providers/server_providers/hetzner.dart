@@ -18,8 +18,8 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider.dar
 import 'package:selfprivacy/utils/extensions/string_extensions.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
 
-class ApiAdapter {
-  ApiAdapter({bool isWithToken = true, String? token, this.clientFactory})
+class ApiAdapter({bool isWithToken = true, String? token, this.clientFactory}) {
+  this
     : _api = HetznerApi(
         isWithToken: isWithToken,
         token: token ?? '',

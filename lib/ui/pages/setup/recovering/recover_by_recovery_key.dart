@@ -5,14 +5,12 @@ import 'package:selfprivacy/logic/forms/recovery_device_form.dart';
 import 'package:selfprivacy/ui/forms/recovery_device_form_view.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
-class RecoverByRecoveryKey extends StatefulWidget {
-  const RecoverByRecoveryKey({super.key});
-
+class const RecoverByRecoveryKey({super.key}) extends StatefulWidget {
   @override
   State<RecoverByRecoveryKey> createState() => _RecoverByRecoveryKeyState();
 }
 
-class _RecoverByRecoveryKeyState extends State<RecoverByRecoveryKey> {
+class _RecoverByRecoveryKeyState() extends State<RecoverByRecoveryKey> {
   late final RecoveryDeviceForm _form;
 
   @override

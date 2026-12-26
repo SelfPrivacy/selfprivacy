@@ -1,1 +1,6 @@
-enum StateType { uninitialized, stable, warning, error }
+enum StateType() {
+  uninitialized,
+  stable,
+  warning,
+  error,
+}

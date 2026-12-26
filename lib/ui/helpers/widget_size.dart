@@ -8,9 +8,10 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The [onChange] callback is called after the widget is rendered, and the
 /// size of the widget is different from the previous render.
-class WidgetSize extends StatefulWidget {
+class const WidgetSize({required this.onChange, required this.child, super.key})
+    extends StatefulWidget {
   /// Creates a helper widget that calls a callback when its size changes.
-  const WidgetSize({required this.onChange, required this.child, super.key});
+  this;
 
   /// The child widget, the size of which is to be measured.
   final Widget child;
@@ -22,7 +23,7 @@ class WidgetSize extends StatefulWidget {
   State<WidgetSize> createState() => _WidgetSizeState();
 }
 
-class _WidgetSizeState extends State<WidgetSize> {
+class _WidgetSizeState() extends State<WidgetSize> {
   @override
   Widget build(BuildContext context) {
     SchedulerBinding.instance.addPostFrameCallback(postFrameCallback);

@@ -1,10 +1,15 @@
 part of 'tokens_bloc.dart';
 
-enum TokenStatus { loading, valid, invalid, noAccess, unavailable }
+enum TokenStatus() {
+  loading,
+  valid,
+  invalid,
+  noAccess,
+  unavailable,
+}
 
-class TokenStatusWrapper<T> extends Equatable {
-  const TokenStatusWrapper({required this.data, required this.status});
-
+class const TokenStatusWrapper<T>({required this.data, required this.status})
+    extends Equatable {
   final T data;
   final TokenStatus status;
 
@@ -12,14 +17,12 @@ class TokenStatusWrapper<T> extends Equatable {
   List<Object?> get props => [data, status];
 }
 
-sealed class TokensState extends Equatable {
-  const TokensState._({
-    this.servers = const [],
-    this.serverProviderCredentials = const [],
-    this.dnsProviderCredentials = const [],
-    this.backupsCredentials = const [],
-  });
-
+sealed class const TokensState._({
+  this.servers = const [],
+  this.serverProviderCredentials = const [],
+  this.dnsProviderCredentials = const [],
+  this.backupsCredentials = const [],
+}) extends Equatable {
   TokensState._snapshot({
     required List<Server> servers,
     required List<TokenStatusWrapper<ServerProviderCredential>>
@@ -72,11 +75,11 @@ final class TokensInitial extends TokensState {
   }) : super._snapshot();
 }
 
-final class TokensChecked extends TokensState {
-  TokensChecked({
-    required super.serverProviderCredentials,
-    required super.dnsProviderCredentials,
-    required super.backupsCredentials,
-    super.servers = const [],
-  }) : super._snapshot();
+final class TokensChecked({
+  required super.serverProviderCredentials,
+  required super.dnsProviderCredentials,
+  required super.backupsCredentials,
+  super.servers = const [],
+}) extends TokensState {
+  this : super._snapshot();
 }

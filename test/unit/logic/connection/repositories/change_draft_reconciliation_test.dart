@@ -11,7 +11,7 @@ import '../../../../helpers/fixtures/system_settings_fixtures.dart';
 import '../../../../helpers/fixtures/update_channels_fixtures.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

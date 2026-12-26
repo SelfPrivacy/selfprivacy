@@ -4,8 +4,9 @@ import 'package:selfprivacy/logic/cubit/server_installation/server_installation_
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
 
-class DomainSetupCubit extends Cubit<DomainSetupState> {
-  DomainSetupCubit(this.serverInstallationCubit) : super(Initial());
+class DomainSetupCubit(this.serverInstallationCubit)
+    extends Cubit<DomainSetupState> {
+  this : super(Initial());
 
   final ServerInstallationCubit serverInstallationCubit;
 
@@ -44,32 +45,31 @@ class DomainSetupCubit extends Cubit<DomainSetupState> {
   }
 }
 
-abstract class DomainSetupState;
+abstract class DomainSetupState();
 
-class Initial extends DomainSetupState;
+class Initial() extends DomainSetupState;
 
-class Empty extends DomainSetupState;
+class Empty() extends DomainSetupState;
 
-class MoreThenOne extends DomainSetupState {
-  MoreThenOne(this.domains);
+class MoreThenOne(this.domains) extends DomainSetupState {
   final List<String> domains;
 }
 
-class Loading extends DomainSetupState {
-  Loading(this.type);
+class Loading(this.type) extends DomainSetupState {
   final LoadingTypes type;
 }
 
-enum LoadingTypes { loadingDomain, saving }
+enum LoadingTypes() {
+  loadingDomain,
+  saving,
+}
 
-class Loaded extends DomainSetupState {
-  Loaded(this.domain);
+class Loaded(this.domain) extends DomainSetupState {
   final String domain;
 }
 
-class DomainSet extends DomainSetupState;
+class DomainSet() extends DomainSetupState;
 
-class DomainAccessDenied extends DomainSetupState {
-  DomainAccessDenied(this.domainName);
+class DomainAccessDenied(this.domainName) extends DomainSetupState {
   final String domainName;
 }

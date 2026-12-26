@@ -4,14 +4,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/utils/named_font_weight.dart';
 
-class BrandTimer extends StatefulWidget {
-  const BrandTimer({
-    required this.startDateTime,
-    required this.duration,
-    this.now = DateTime.now,
-    super.key,
-  });
-
+class const BrandTimer({
+  required this.startDateTime,
+  required this.duration,
+  this.now = DateTime.now,
+  super.key,
+}) extends StatefulWidget {
   final DateTime startDateTime;
   final Duration duration;
 
@@ -21,7 +19,7 @@ class BrandTimer extends StatefulWidget {
   State<BrandTimer> createState() => _BrandTimerState();
 }
 
-class _BrandTimerState extends State<BrandTimer> {
+class _BrandTimerState() extends State<BrandTimer> {
   late String _seconds;
   late Timer timer;
 

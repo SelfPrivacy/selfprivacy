@@ -9,9 +9,8 @@ import 'package:selfprivacy/ui/molecules/placeholders/empty_page_placeholder.dar
 import 'package:selfprivacy/utils/platform_adapter.dart';
 
 @RoutePage()
-class ServerLogsPage extends StatefulWidget {
-  const ServerLogsPage({this.serviceId, this.unitId, super.key});
-
+class const ServerLogsPage({this.serviceId, this.unitId, super.key})
+    extends StatefulWidget {
   final String? serviceId;
   final String? unitId;
 
@@ -19,7 +18,7 @@ class ServerLogsPage extends StatefulWidget {
   State<ServerLogsPage> createState() => _ServerLogsPageState();
 }
 
-class _ServerLogsPageState extends State<ServerLogsPage> {
+class _ServerLogsPageState() extends State<ServerLogsPage> {
   final ScrollController _scrollController = ScrollController();
   late ServerLogsBloc _serverLogsBloc;
 
@@ -175,9 +174,8 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
   }
 }
 
-class LogEntryWidget extends StatelessWidget {
-  const LogEntryWidget({required this.logEntry, super.key});
-
+class const LogEntryWidget({required this.logEntry, super.key})
+    extends StatelessWidget {
   final ServerLogEntry logEntry;
 
   @override
@@ -222,9 +220,8 @@ class LogEntryWidget extends StatelessWidget {
 }
 
 /// dialog with detailed log content
-class ServerLogEntryDialog extends StatelessWidget {
-  const ServerLogEntryDialog({required this.log, super.key});
-
+class const ServerLogEntryDialog({required this.log, super.key})
+    extends StatelessWidget {
   final ServerLogEntry log;
 
   @override
@@ -280,9 +277,7 @@ class ServerLogEntryDialog extends StatelessWidget {
   );
 }
 
-class _SectionRow extends StatelessWidget {
-  const _SectionRow(this.title);
-
+class const _SectionRow(this.title) extends StatelessWidget {
   final String title;
 
   @override
@@ -305,9 +300,7 @@ class _SectionRow extends StatelessWidget {
   );
 }
 
-class _KeyValueRow extends StatelessWidget {
-  const _KeyValueRow(this.title, this.value);
-
+class const _KeyValueRow(this.title, this.value) extends StatelessWidget {
   final String title;
   final String? value;
 
@@ -329,9 +322,7 @@ class _KeyValueRow extends StatelessWidget {
   );
 }
 
-class _DataRow extends StatelessWidget {
-  const _DataRow(this.data);
-
+class const _DataRow(this.data) extends StatelessWidget {
   final String? data;
 
   @override

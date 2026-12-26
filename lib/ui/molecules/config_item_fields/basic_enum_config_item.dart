@@ -2,14 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class BasicEnumConfigItem extends StatefulWidget {
-  const BasicEnumConfigItem({
-    required this.configItem,
-    required this.onChanged,
-    this.newValue,
-    super.key,
-  });
-
+class const BasicEnumConfigItem({
+  required this.configItem,
+  required this.onChanged,
+  this.newValue,
+  super.key,
+}) extends StatefulWidget {
   final EnumServiceConfigItem configItem;
   final Function(String) onChanged;
   final String? newValue;
@@ -18,7 +16,7 @@ class BasicEnumConfigItem extends StatefulWidget {
   State<BasicEnumConfigItem> createState() => _BasicEnumConfigItemState();
 }
 
-class _BasicEnumConfigItemState extends State<BasicEnumConfigItem> {
+class _BasicEnumConfigItemState() extends State<BasicEnumConfigItem> {
   @override
   Widget build(BuildContext context) {
     final List<DropdownMenuItem<String>> options = widget.configItem.options

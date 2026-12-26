@@ -1,13 +1,7 @@
 part of 'server_metadata_bloc.dart';
 
-sealed class ServerMetadataEvent {
-  const ServerMetadataEvent();
-}
+sealed class const ServerMetadataEvent();
 
-class ServerMetadataRequested extends ServerMetadataEvent {
-  const ServerMetadataRequested();
-}
+class const ServerMetadataRequested() extends ServerMetadataEvent;
 
-class _MetadataDetached extends ServerMetadataEvent {
-  const _MetadataDetached();
-}
+class const _MetadataDetached() extends ServerMetadataEvent;

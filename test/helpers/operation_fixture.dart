@@ -7,7 +7,7 @@ import 'package:selfprivacy/logic/get_it/resources_model.dart';
 
 import 'fixtures/server_fixtures.dart';
 
-class _Resources extends Mock implements ResourcesModel;
+class _Resources() extends Mock implements ResourcesModel;
 
 ServerConnectionHub fixtureHub(ServerApi api) {
   final resources = _Resources();

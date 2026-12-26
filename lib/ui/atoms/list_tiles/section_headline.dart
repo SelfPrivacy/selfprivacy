@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-class SectionHeadline extends StatelessWidget {
-  const SectionHeadline({required this.title, this.subtitle, super.key});
-
+class const SectionHeadline({required this.title, this.subtitle, super.key})
+    extends StatelessWidget {
   final String title;
   final String? subtitle;
 

@@ -1,12 +1,9 @@
 part of 'server_logs_bloc.dart';
 
-sealed class ServerLogsEvent extends Equatable {
-  const ServerLogsEvent();
-}
+sealed class const ServerLogsEvent() extends Equatable;
 
-final class ServerLogsFetch extends ServerLogsEvent {
-  const ServerLogsFetch({this.serviceId, this.unitId});
-
+final class const ServerLogsFetch({this.serviceId, this.unitId})
+    extends ServerLogsEvent {
   final String? serviceId;
   final String? unitId;
 
@@ -14,14 +11,12 @@ final class ServerLogsFetch extends ServerLogsEvent {
   List<Object> get props => [];
 }
 
-final class ServerLogsFetchMore extends ServerLogsEvent {
+final class ServerLogsFetchMore() extends ServerLogsEvent {
   @override
   List<Object> get props => [];
 }
 
-final class _LogReceived extends ServerLogsEvent {
-  const _LogReceived(this.entry, this.view);
-
+final class const _LogReceived(this.entry, this.view) extends ServerLogsEvent {
   final ServerLogEntry entry;
   final Object view;
 
@@ -29,8 +24,7 @@ final class _LogReceived extends ServerLogsEvent {
   List<Object> get props => [entry, view];
 }
 
-final class _ReadLogs extends ServerLogsEvent {
-  const _ReadLogs(this.event, this.view);
+final class const _ReadLogs(this.event, this.view) extends ServerLogsEvent {
   final ServerLogsEvent event;
 
   final Object view;
@@ -38,14 +32,13 @@ final class _ReadLogs extends ServerLogsEvent {
   List<Object?> get props => [event, view];
 }
 
-final class _ResetLogs extends ServerLogsEvent {
-  const _ResetLogs(this.view);
+final class const _ResetLogs(this.view) extends ServerLogsEvent {
   final Object view;
   @override
   List<Object> get props => [view];
 }
 
-final class ServerLogsDisconnect extends ServerLogsEvent {
+final class ServerLogsDisconnect() extends ServerLogsEvent {
   @override
   List<Object> get props => [];
 }

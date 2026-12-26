@@ -8,26 +8,24 @@ import 'package:selfprivacy/ui/organisms/drawers/support_drawer.dart';
 import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
-class BrandHeroScreen extends StatelessWidget {
-  const BrandHeroScreen({
-    required this.children,
-    super.key,
-    this.hasBackButton = true,
-    this.hasFlashButton = false,
-    this.heroIcon,
-    this.heroIconWidget,
-    this.heroTitle = '',
-    this.heroSubtitle,
-    this.onBackButtonPressed,
-    this.bodyPadding = const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-    this.ignoreBreakpoints = false,
-    this.hasSupportDrawer = false,
-    this.actions = const [],
-    this.appBarTitle,
-    this.pinned = false,
-    this.bottomBar,
-  });
-
+class const BrandHeroScreen({
+  required this.children,
+  super.key,
+  this.hasBackButton = true,
+  this.hasFlashButton = false,
+  this.heroIcon,
+  this.heroIconWidget,
+  this.heroTitle = '',
+  this.heroSubtitle,
+  this.onBackButtonPressed,
+  this.bodyPadding = const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+  this.ignoreBreakpoints = false,
+  this.hasSupportDrawer = false,
+  this.actions = const [],
+  this.appBarTitle,
+  this.pinned = false,
+  this.bottomBar,
+}) extends StatelessWidget {
   final List<Widget> children;
   final bool hasBackButton;
   final bool hasFlashButton;
@@ -124,21 +122,19 @@ class BrandHeroScreen extends StatelessWidget {
   }
 }
 
-class HeroSliverAppBar extends StatefulWidget {
-  const HeroSliverAppBar({
-    required this.heroTitle,
-    required this.hasHeroIcon,
-    required this.hasBackButton,
-    required this.onBackButtonPressed,
-    required this.heroIconWidget,
-    required this.hasFlashButton,
-    required this.ignoreBreakpoints,
-    super.key,
-    this.actions = const [],
-    this.title,
-    this.pinned = false,
-  });
-
+class const HeroSliverAppBar({
+  required this.heroTitle,
+  required this.hasHeroIcon,
+  required this.hasBackButton,
+  required this.onBackButtonPressed,
+  required this.heroIconWidget,
+  required this.hasFlashButton,
+  required this.ignoreBreakpoints,
+  super.key,
+  this.actions = const [],
+  this.title,
+  this.pinned = false,
+}) extends StatefulWidget {
   final String heroTitle;
   final bool hasHeroIcon;
   final bool hasBackButton;
@@ -154,7 +150,7 @@ class HeroSliverAppBar extends StatefulWidget {
   State<HeroSliverAppBar> createState() => _HeroSliverAppBarState();
 }
 
-class _HeroSliverAppBarState extends State<HeroSliverAppBar> {
+class _HeroSliverAppBarState() extends State<HeroSliverAppBar> {
   Size _size = Size.zero;
   @override
   Widget build(BuildContext context) {

@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/desired_dns_record.dart';
 
-class DnsRecordItem extends StatelessWidget {
-  const DnsRecordItem({
-    required this.dnsRecord,
-    required this.refreshing,
-    super.key,
-  });
-
+class const DnsRecordItem({
+  required this.dnsRecord,
+  required this.refreshing,
+  super.key,
+}) extends StatelessWidget {
   final DesiredDnsRecord dnsRecord;
   final bool refreshing;
   @override

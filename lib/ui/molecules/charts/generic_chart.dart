@@ -5,14 +5,12 @@ import 'package:selfprivacy/logic/common_enum/common_enum.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/theming/harmonized_basic_colors.dart';
 
-abstract class GenericLineChart extends StatelessWidget {
-  const GenericLineChart({
-    required this.data,
-    required this.period,
-    required this.start,
-    super.key,
-  });
-
+abstract class const GenericLineChart({
+  required this.data,
+  required this.period,
+  required this.start,
+  super.key,
+}) extends StatelessWidget {
   final List<List<TimeSeriesData>> data;
   final Period period;
   final DateTime start;

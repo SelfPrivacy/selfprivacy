@@ -18,14 +18,12 @@ import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
 @RoutePage()
-class ServerStoragePage extends StatefulWidget {
-  const ServerStoragePage({super.key});
-
+class const ServerStoragePage({super.key}) extends StatefulWidget {
   @override
   State<ServerStoragePage> createState() => _ServerStoragePageState();
 }
 
-class _ServerStoragePageState extends State<ServerStoragePage> {
+class _ServerStoragePageState() extends State<ServerStoragePage> {
   @override
   Widget build(BuildContext context) {
     final bool isReady =
@@ -82,13 +80,11 @@ class _ServerStoragePageState extends State<ServerStoragePage> {
   }
 }
 
-class DiskConsumptionOverview extends StatelessWidget {
-  const DiskConsumptionOverview({
-    required this.volume,
-    required this.diskStatus,
-    super.key,
-  });
-
+class const DiskConsumptionOverview({
+  required this.volume,
+  required this.diskStatus,
+  super.key,
+}) extends StatelessWidget {
   final DiskVolume volume;
   final DiskStatus diskStatus;
 
@@ -113,14 +109,12 @@ class DiskConsumptionOverview extends StatelessWidget {
   }
 }
 
-class ServerStorageSection extends StatelessWidget {
-  const ServerStorageSection({
-    required this.volume,
-    required this.diskStatus,
-    required this.services,
-    super.key,
-  });
-
+class const ServerStorageSection({
+  required this.volume,
+  required this.diskStatus,
+  required this.services,
+  super.key,
+}) extends StatelessWidget {
   final DiskVolume volume;
   final DiskStatus diskStatus;
   final List<Service> services;
@@ -164,14 +158,12 @@ class ServerStorageSection extends StatelessWidget {
   );
 }
 
-class ServerConsumptionListTile extends StatelessWidget {
-  const ServerConsumptionListTile({
-    required this.service,
-    required this.volume,
-    required this.onTap,
-    super.key,
-  });
-
+class const ServerConsumptionListTile({
+  required this.service,
+  required this.volume,
+  required this.onTap,
+  super.key,
+}) extends StatelessWidget {
   final Service service;
   final DiskVolume volume;
   final VoidCallback onTap;

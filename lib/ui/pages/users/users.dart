@@ -18,9 +18,7 @@ import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
-class UsersPage extends StatelessWidget {
-  const UsersPage({super.key});
-
+class const UsersPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isReady =
@@ -128,9 +126,7 @@ class UsersPage extends StatelessWidget {
   }
 }
 
-class _UsersNotLoaded extends StatelessWidget {
-  const _UsersNotLoaded();
-
+class const _UsersNotLoaded() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => RefreshIndicator(
     onRefresh: () async {
@@ -161,9 +157,7 @@ class _UsersNotLoaded extends StatelessWidget {
   );
 }
 
-class _NoUsers extends StatelessWidget {
-  const _NoUsers();
-
+class const _NoUsers() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 16),

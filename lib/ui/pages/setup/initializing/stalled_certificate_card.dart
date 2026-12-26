@@ -3,9 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/pages/more/about_application.dart';
 
-class StalledCertificateCard extends StatelessWidget {
-  const StalledCertificateCard({super.key});
-
+class const StalledCertificateCard({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     width: double.infinity,

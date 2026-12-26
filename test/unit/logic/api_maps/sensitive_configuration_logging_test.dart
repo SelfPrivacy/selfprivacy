@@ -15,7 +15,7 @@ import 'package:selfprivacy/logic/models/initialize_repository_input.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 import '../../../helpers/fixtures/telemetry_fixtures.dart';
 
-class _TlsContext extends Mock implements TlsContext;
+class _TlsContext() extends Mock implements TlsContext;
 
 void main() {
   setUpAll(() => registerFallbackValue(TlsPolicy.strict));

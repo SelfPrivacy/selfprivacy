@@ -17,9 +17,9 @@ import 'package:selfprivacy/ui/pages/users/reset_password/reset_password_page.da
 import '../../../helpers/operation_fixture.dart';
 import '../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
-class _Jobs extends Mock implements JobsCubit;
+class _Jobs() extends Mock implements JobsCubit;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

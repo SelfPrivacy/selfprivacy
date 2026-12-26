@@ -13,7 +13,7 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider_fac
 import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 
-class _RecordingClientFactory {
+class _RecordingClientFactory() {
   final List<BaseOptions> options = [];
   final List<RequestOptions> requests = [];
 

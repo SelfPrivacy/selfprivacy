@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/chart_elements/colored_circle.dart';
 
-class Legend extends StatelessWidget {
-  const Legend({required this.color, required this.text, super.key});
-
+class const Legend({required this.color, required this.text, super.key})
+    extends StatelessWidget {
   final String text;
   final Color color;
   @override

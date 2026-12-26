@@ -1,5 +1,8 @@
-class ServerStatus {
-  ServerStatus({required this.http, this.imap = .nodata, this.smtp = .nodata});
+class ServerStatus({
+  required this.http,
+  this.imap = .nodata,
+  this.smtp = .nodata,
+}) {
   final StatusTypes http;
   final StatusTypes imap;
   final StatusTypes smtp;
@@ -33,7 +36,7 @@ StatusTypes statusTypeFromNumber(int? number) {
   }
 }
 
-enum StatusTypes {
+enum StatusTypes() {
   ok,
   error,
   wrongArgument,

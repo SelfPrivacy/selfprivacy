@@ -17,12 +17,12 @@ typedef FetchServerLogs =
       String? unit,
     });
 
-class ServerLogsBloc extends Bloc<ServerLogsEvent, ServerLogsState> {
-  ServerLogsBloc({
-    required Stream<bool?> access,
-    required this._fetch,
-    required this._entries,
-  }) : super(ServerLogsInitial()) {
+class ServerLogsBloc({
+  required Stream<bool?> access,
+  required this._fetch,
+  required this._entries,
+}) extends Bloc<ServerLogsEvent, ServerLogsState> {
+  this : super(ServerLogsInitial()) {
     on<_ReadLogs>(_read, transformer: restartable());
     on<_ResetLogs>((event, emit) {
       if (identical(event.view, _view)) {

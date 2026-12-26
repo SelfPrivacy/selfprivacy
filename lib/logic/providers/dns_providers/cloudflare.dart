@@ -7,18 +7,19 @@ import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
-class ApiAdapter {
-  ApiAdapter({
-    bool isWithToken = true,
-    String? token,
-    this.clientFactory,
-    this.cachedDomain = '',
-    this.cachedZoneId = '',
-  }) : _api = CloudflareApi(
-         isWithToken: isWithToken,
-         token: token ?? '',
-         clientFactory: clientFactory,
-       );
+class ApiAdapter({
+  bool isWithToken = true,
+  String? token,
+  this.clientFactory,
+  this.cachedDomain = '',
+  this.cachedZoneId = '',
+}) {
+  this
+    : _api = CloudflareApi(
+        isWithToken: isWithToken,
+        token: token ?? '',
+        clientFactory: clientFactory,
+      );
 
   CloudflareApi api({bool getInitialized = true}) => getInitialized
       ? _api

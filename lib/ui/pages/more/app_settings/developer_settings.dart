@@ -13,14 +13,12 @@ import 'package:selfprivacy/ui/molecules/list_items/token_renewal_subtitle.dart'
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
-class DeveloperSettingsPage extends StatefulWidget {
-  const DeveloperSettingsPage({super.key});
-
+class const DeveloperSettingsPage({super.key}) extends StatefulWidget {
   @override
   State<DeveloperSettingsPage> createState() => _DeveloperSettingsPageState();
 }
 
-class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
+class _DeveloperSettingsPageState() extends State<DeveloperSettingsPage> {
   DeveloperSettingsModel get _settings => getIt<DeveloperSettingsModel>();
   final _hub = getIt<ServerConnectionHub>();
   late final _reachability = observeReachability(_hub);

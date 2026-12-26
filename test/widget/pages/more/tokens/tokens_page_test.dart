@@ -41,11 +41,11 @@ import '../../../../helpers/fixtures/server_fixtures.dart';
 import '../../../../helpers/preview_router.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _MockTokensBloc extends Mock implements TokensBloc;
+class _MockTokensBloc() extends Mock implements TokensBloc;
 
-class _Box extends Mock implements Box<dynamic>;
+class _Box() extends Mock implements Box<dynamic>;
 
-class _MockServerProvider extends Mock implements ServerProvider;
+class _MockServerProvider() extends Mock implements ServerProvider;
 
 void main() {
   setUpAll(() async {

@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 
 /// it's ui helpers use only for ui components, don't use for logic components.
 
-class UiHelpers {
+class UiHelpers() {
   static final _formatter = NumberFormat()..minimumFractionDigits = 0;
 
   static String formatWithPrecision(double value, {int fraction = 2}) {

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/logic/connection/lifecycle/network_connectivity.dart';
 
-class _Connectivity extends Mock implements Connectivity;
+class _Connectivity() extends Mock implements Connectivity;
 
 void main() {
   for (final entry in <List<ConnectivityResult>, NetworkConnectivity>{

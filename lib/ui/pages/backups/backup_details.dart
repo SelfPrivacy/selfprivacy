@@ -26,9 +26,7 @@ import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/extensions/duration.dart';
 
 @RoutePage()
-class BackupDetailsPage extends StatelessWidget {
-  const BackupDetailsPage({super.key});
-
+class const BackupDetailsPage({super.key}) extends StatelessWidget {
   Future<void> _setUpBackupStorage(BuildContext context) async {
     final server = context.read<AppReadinessCubit>().state;
     final backups = context.read<BackupsBloc>();

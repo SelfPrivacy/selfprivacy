@@ -28,11 +28,11 @@ import '../../../../helpers/fixtures/update_channels_fixtures.dart';
 import '../../../../helpers/operation_fixture.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
-class _Resources extends Mock implements ResourcesModel;
+class _Resources() extends Mock implements ResourcesModel;
 
-class _DnsProvider extends Mock implements DnsProvider;
+class _DnsProvider() extends Mock implements DnsProvider;
 
 void main() {
   setUpAll(() async {

@@ -24,9 +24,9 @@ import '../../../../helpers/fixtures/server_fixtures.dart';
 import '../../../../helpers/operation_fixture.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
-class _Provider extends Mock implements ServerProvider;
+class _Provider() extends Mock implements ServerProvider;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

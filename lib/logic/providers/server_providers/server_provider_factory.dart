@@ -6,12 +6,11 @@ import 'package:selfprivacy/logic/providers/server_providers/digital_ocean.dart'
 import 'package:selfprivacy/logic/providers/server_providers/hetzner.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 
-class UnknownProviderException implements Exception {
-  UnknownProviderException(this.message);
+class UnknownProviderException(this.message) implements Exception {
   final String message;
 }
 
-class ServerProviderFactory {
+class ServerProviderFactory() {
   static ServerProvider createServerProviderInterface(
     ServerProviderSettings settings, {
     RestApiClientFactory? clientFactory,

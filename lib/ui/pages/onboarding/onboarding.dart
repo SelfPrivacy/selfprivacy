@@ -7,14 +7,12 @@ import 'package:selfprivacy/ui/pages/onboarding/views/views.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
-class OnboardingPage extends StatefulWidget {
-  const OnboardingPage({super.key});
-
+class const OnboardingPage({super.key}) extends StatefulWidget {
   @override
   State<OnboardingPage> createState() => _OnboardingPageState();
 }
 
-class _OnboardingPageState extends State<OnboardingPage> {
+class _OnboardingPageState() extends State<OnboardingPage> {
   PageController pageController = PageController();
 
   @override

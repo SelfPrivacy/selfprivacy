@@ -4,13 +4,11 @@ import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class UserListItem extends StatelessWidget {
-  const UserListItem({
-    required this.user,
-    required this.isPrimaryUser,
-    super.key,
-  });
-
+class const UserListItem({
+  required this.user,
+  required this.isPrimaryUser,
+  super.key,
+}) extends StatelessWidget {
   final User user;
   final bool isPrimaryUser;
 

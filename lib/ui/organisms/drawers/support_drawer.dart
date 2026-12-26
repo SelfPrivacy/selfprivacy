@@ -4,9 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/cubit/support_system/support_system_cubit.dart';
 import 'package:selfprivacy/ui/atoms/markdown/brand_md.dart';
 
-class SupportDrawer extends StatelessWidget {
-  const SupportDrawer({super.key});
-
+class const SupportDrawer({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentArticle = context

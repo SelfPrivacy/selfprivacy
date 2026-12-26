@@ -15,12 +15,12 @@ typedef DnsProviderCredentials = ({
   String? secondaryToken,
 });
 
-class DnsProviderForm {
-  DnsProviderForm({
-    required this.providerType,
-    required this.onSubmit,
-    this.validateCredential,
-  }) {
+class DnsProviderForm({
+  required this.providerType,
+  required this.onSubmit,
+  this.validateCredential,
+}) {
+  this {
     if (validateCredential == null) {
       return;
     }

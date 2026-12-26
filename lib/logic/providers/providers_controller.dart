@@ -6,7 +6,7 @@ import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider_factory.dart';
 
-class ProvidersController {
+class ProvidersController() {
   static ServerProvider? get currentServerProvider => _serverProvider;
   static DnsProvider? get currentDnsProvider => _dnsProvider;
   static BackupsProvider? get currentBackupsProvider => _backupsProvider;

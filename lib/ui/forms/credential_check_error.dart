@@ -3,13 +3,11 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 
-class CredentialCheckError extends StatelessWidget {
-  const CredentialCheckError({
-    required this.failure,
-    required this.rejectedMessage,
-    super.key,
-  });
-
+class const CredentialCheckError({
+  required this.failure,
+  required this.rejectedMessage,
+  super.key,
+}) extends StatelessWidget {
   final CredentialValidationFailure failure;
   final String rejectedMessage;
 

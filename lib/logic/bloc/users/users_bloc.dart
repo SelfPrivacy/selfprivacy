@@ -10,12 +10,12 @@ import 'package:selfprivacy/logic/models/hive/user.dart';
 part 'users_event.dart';
 part 'users_state.dart';
 
-class UsersBloc extends Bloc<UsersEvent, UsersState> {
-  UsersBloc({
-    required Stream<CachedValue<List<User>>?> users,
-    required this._refresh,
-    required this._save,
-  }) : super(UsersInitial()) {
+class UsersBloc({
+  required Stream<CachedValue<List<User>>?> users,
+  required this._refresh,
+  required this._save,
+}) extends Bloc<UsersEvent, UsersState> {
+  this : super(UsersInitial()) {
     on<_UsersObserved>(_observe, transformer: sequential());
     on<UsersListRefresh>(_reload, transformer: droppable());
     _subscription = users.listen((observation) {

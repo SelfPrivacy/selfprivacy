@@ -22,7 +22,7 @@ const Set<TargetPlatform> _mobile = <TargetPlatform>{
 /// See also:
 ///
 ///  * [AdaptiveScaffold], which uses some of these Breakpoints as defaults.
-class Breakpoints {
+class Breakpoints() {
   /// This is a standard breakpoint that can be used as a fallthrough in the
   /// case that no other breakpoint is active.
   ///
@@ -90,9 +90,10 @@ class Breakpoints {
 
 /// A class that can be used to quickly generate [Breakpoint]s that depend on
 /// the screen width and the platform.
-class WidthPlatformBreakpoint extends Breakpoint {
+class const WidthPlatformBreakpoint({this.begin, this.end, this.platform})
+    extends Breakpoint {
   /// Returns a const [Breakpoint] with the given constraints.
-  const WidthPlatformBreakpoint({this.begin, this.end, this.platform});
+  this;
 
   /// The beginning width dp value. If left null then the [Breakpoint] will have
   /// no lower bound.
@@ -139,9 +140,9 @@ class WidthPlatformBreakpoint extends Breakpoint {
 ///
 ///  * [SlotLayout.config], which uses breakpoints to dictate the layout of the
 ///    screen.
-abstract class Breakpoint {
+abstract class const Breakpoint() {
   /// Returns a const [Breakpoint].
-  const Breakpoint();
+  this;
 
   /// A method that returns true based on conditions related to the context of
   /// the screen such as MediaQuery.of(context).size.width.

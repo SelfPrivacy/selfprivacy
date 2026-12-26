@@ -1,12 +1,13 @@
 part of 'volumes_bloc.dart';
 
-sealed class VolumesState extends Equatable {
-  VolumesState({
-    required this.diskStatus,
-    required serverVolumesHashCode,
-    List<ServerProviderVolume> providerVolumes = const [],
-  }) : providerVolumes = List.unmodifiable(providerVolumes),
-       _serverVolumesHashCode = serverVolumesHashCode;
+sealed class VolumesState({
+  required this.diskStatus,
+  required serverVolumesHashCode,
+  List<ServerProviderVolume> providerVolumes = const [],
+}) extends Equatable {
+  this
+    : providerVolumes = List.unmodifiable(providerVolumes),
+      _serverVolumesHashCode = serverVolumesHashCode;
 
   final DiskStatus diskStatus;
 
@@ -33,9 +34,8 @@ sealed class VolumesState extends Equatable {
   });
 }
 
-class VolumesInitial extends VolumesState {
-  VolumesInitial()
-    : super(diskStatus: DiskStatus(), serverVolumesHashCode: null);
+class VolumesInitial() extends VolumesState {
+  this : super(diskStatus: DiskStatus(), serverVolumesHashCode: null);
 
   @override
   List<Object?> get props => [providerVolumes, _serverVolumesHashCode];
@@ -48,9 +48,9 @@ class VolumesInitial extends VolumesState {
   }) => VolumesInitial();
 }
 
-class VolumesUnavailable extends VolumesState {
-  VolumesUnavailable({required this.isUnsupported, super.providerVolumes})
-    : super(diskStatus: DiskStatus(), serverVolumesHashCode: null);
+class VolumesUnavailable({required this.isUnsupported, super.providerVolumes})
+    extends VolumesState {
+  this : super(diskStatus: DiskStatus(), serverVolumesHashCode: null);
 
   final bool isUnsupported;
 
@@ -68,15 +68,16 @@ class VolumesUnavailable extends VolumesState {
   );
 }
 
-class VolumesLoading extends VolumesState {
-  VolumesLoading({
-    super.serverVolumesHashCode,
-    DiskStatus? diskStatus,
-    List<ServerProviderVolume>? providerVolumes,
-  }) : super(
-         diskStatus: diskStatus ?? DiskStatus(),
-         providerVolumes: providerVolumes ?? const [],
-       );
+class VolumesLoading({
+  super.serverVolumesHashCode,
+  DiskStatus? diskStatus,
+  List<ServerProviderVolume>? providerVolumes,
+}) extends VolumesState {
+  this
+    : super(
+        diskStatus: diskStatus ?? DiskStatus(),
+        providerVolumes: providerVolumes ?? const [],
+      );
 
   @override
   List<Object?> get props => [providerVolumes, _serverVolumesHashCode];
@@ -93,12 +94,12 @@ class VolumesLoading extends VolumesState {
   );
 }
 
-class VolumesLoaded extends VolumesState {
-  VolumesLoaded({
-    required super.serverVolumesHashCode,
-    required super.diskStatus,
-    List<ServerProviderVolume>? providerVolumes,
-  }) : super(providerVolumes: providerVolumes ?? const []);
+class VolumesLoaded({
+  required super.serverVolumesHashCode,
+  required super.diskStatus,
+  List<ServerProviderVolume>? providerVolumes,
+}) extends VolumesState {
+  this : super(providerVolumes: providerVolumes ?? const []);
 
   @override
   List<Object?> get props => [providerVolumes, _serverVolumesHashCode];
@@ -115,12 +116,12 @@ class VolumesLoaded extends VolumesState {
   );
 }
 
-class VolumesResizing extends VolumesState {
-  VolumesResizing({
-    required super.serverVolumesHashCode,
-    required super.diskStatus,
-    List<ServerProviderVolume>? providerVolumes,
-  }) : super(providerVolumes: providerVolumes ?? const []);
+class VolumesResizing({
+  required super.serverVolumesHashCode,
+  required super.diskStatus,
+  List<ServerProviderVolume>? providerVolumes,
+}) extends VolumesState {
+  this : super(providerVolumes: providerVolumes ?? const []);
 
   @override
   List<Object?> get props => [providerVolumes, _serverVolumesHashCode];

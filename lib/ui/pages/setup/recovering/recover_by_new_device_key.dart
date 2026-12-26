@@ -8,9 +8,8 @@ import 'package:selfprivacy/ui/forms/recovery_device_form_view.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/utils/route_transitions/basic.dart';
 
-class RecoverByNewDeviceKeyInstruction extends StatelessWidget {
-  const RecoverByNewDeviceKeyInstruction({super.key});
-
+class const RecoverByNewDeviceKeyInstruction({super.key})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('recovering.recovery_main_header'),
@@ -32,15 +31,13 @@ class RecoverByNewDeviceKeyInstruction extends StatelessWidget {
   );
 }
 
-class RecoverByNewDeviceKeyInput extends StatefulWidget {
-  const RecoverByNewDeviceKeyInput({super.key});
-
+class const RecoverByNewDeviceKeyInput({super.key}) extends StatefulWidget {
   @override
   State<RecoverByNewDeviceKeyInput> createState() =>
       _RecoverByNewDeviceKeyInputState();
 }
 
-class _RecoverByNewDeviceKeyInputState
+class _RecoverByNewDeviceKeyInputState()
     extends State<RecoverByNewDeviceKeyInput> {
   late final RecoveryDeviceForm _form;
 

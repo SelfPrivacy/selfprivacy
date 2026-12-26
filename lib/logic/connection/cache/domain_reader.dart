@@ -5,13 +5,11 @@ import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/sync/sync_scheduler.dart';
 
-class DomainReader<T extends Object> {
-  DomainReader({
-    required this.store,
-    required this._apiVersion,
-    required this._dispatcher,
-  });
-
+class DomainReader<T extends Object>({
+  required this.store,
+  required this._apiVersion,
+  required this._dispatcher,
+}) {
   final DomainStore<T> store;
   final DomainStore<Version> _apiVersion;
   final SyncScheduler _dispatcher;

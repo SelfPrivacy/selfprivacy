@@ -9,9 +9,7 @@ import 'package:selfprivacy/ui/atoms/list_tiles/list_tile_on_surface_variant.dar
 import 'package:selfprivacy/utils/fake_data.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class ServerTextDetailsCard extends StatelessWidget {
-  const ServerTextDetailsCard({super.key});
-
+class const ServerTextDetailsCard({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final details = context.watch<ServerMetadataBloc>().state;
@@ -60,9 +58,8 @@ class ServerTextDetailsCard extends StatelessWidget {
   }
 }
 
-class _ServerTextDetailTile extends StatelessWidget {
-  const _ServerTextDetailTile({required this.metadata});
-
+class const _ServerTextDetailTile({required this.metadata})
+    extends StatelessWidget {
   final ServerMetadataEntity metadata;
 
   @override
@@ -73,9 +70,7 @@ class _ServerTextDetailTile extends StatelessWidget {
   );
 }
 
-class _TempMessage extends StatelessWidget {
-  const _TempMessage({required this.message});
-
+class const _TempMessage({required this.message}) extends StatelessWidget {
   final String message;
   @override
   Widget build(BuildContext context) => SizedBox(

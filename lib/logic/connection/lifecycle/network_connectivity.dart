@@ -1,15 +1,19 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-enum NetworkConnectivity { unknown, available, offline }
+enum NetworkConnectivity() {
+  unknown,
+  available,
+  offline,
+}
 
-abstract interface class NetworkConnectivitySource {
+abstract interface class NetworkConnectivitySource() {
   Future<NetworkConnectivity> check();
   Stream<NetworkConnectivity> get changes;
 }
 
-class OsNetworkConnectivity implements NetworkConnectivitySource {
-  OsNetworkConnectivity({Connectivity? connectivity})
-    : _connectivity = connectivity ?? Connectivity();
+class OsNetworkConnectivity({Connectivity? connectivity})
+    implements NetworkConnectivitySource {
+  this : _connectivity = connectivity ?? Connectivity();
 
   final Connectivity _connectivity;
 

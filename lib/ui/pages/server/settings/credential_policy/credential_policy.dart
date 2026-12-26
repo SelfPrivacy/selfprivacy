@@ -17,14 +17,12 @@ import 'package:selfprivacy/utils/show_jobs_modal.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
-class CredentialPolicyPage extends StatefulWidget {
-  const CredentialPolicyPage({super.key});
-
+class const CredentialPolicyPage({super.key}) extends StatefulWidget {
   @override
   State<CredentialPolicyPage> createState() => _CredentialPolicyPageState();
 }
 
-class _CredentialPolicyPageState extends State<CredentialPolicyPage> {
+class _CredentialPolicyPageState() extends State<CredentialPolicyPage> {
   CredentialPolicy? _selected;
   CredentialPolicy? _previousPending;
 

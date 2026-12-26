@@ -1,9 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-class Localization extends StatelessWidget {
-  const Localization({required this.child, super.key});
-
+class const Localization({required this.child, super.key})
+    extends StatelessWidget {
   // EasyLocalization supplies delegates for the bundled Material and Cupertino
   // libraries. Standalone widgets look up their own localization types.
   static List<LocalizationsDelegate<dynamic>> delegates(BuildContext context) =>

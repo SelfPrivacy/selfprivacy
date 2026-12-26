@@ -16,14 +16,12 @@ import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
 @RoutePage()
-class MainShellPage extends StatefulWidget {
-  const MainShellPage({super.key});
-
+class const MainShellPage({super.key}) extends StatefulWidget {
   @override
   State<MainShellPage> createState() => _MainShellPageState();
 }
 
-class _MainShellPageState extends State<MainShellPage> {
+class _MainShellPageState() extends State<MainShellPage> {
   bool _hasShownNavigation = false;
 
   @override

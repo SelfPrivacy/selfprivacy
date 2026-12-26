@@ -20,7 +20,7 @@ import '../../tool/widgetbook/use_cases/forms/server_provider_form_view.dart';
 import '../../tool/widgetbook/use_cases/forms/user_form_view.dart';
 import 'behavior_test.dart' show pumpCase;
 
-class _Context extends Mock implements BuildContext;
+class _Context() extends Mock implements BuildContext;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

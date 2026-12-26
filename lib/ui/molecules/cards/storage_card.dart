@@ -11,9 +11,8 @@ import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/fake_data.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class StorageCard extends StatelessWidget {
-  const StorageCard({required this.diskStatus, super.key});
-
+class const StorageCard({required this.diskStatus, super.key})
+    extends StatelessWidget {
   final DiskStatus diskStatus;
 
   @override

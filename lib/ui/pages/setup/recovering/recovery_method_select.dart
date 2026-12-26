@@ -8,9 +8,7 @@ import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recover_by_old_token.dart';
 import 'package:selfprivacy/utils/route_transitions/basic.dart';
 
-class RecoveryMethodSelect extends StatelessWidget {
-  const RecoveryMethodSelect({super.key});
-
+class const RecoveryMethodSelect({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('recovering.recovery_main_header'),
@@ -58,9 +56,7 @@ class RecoveryMethodSelect extends StatelessWidget {
   );
 }
 
-class RecoveryFallbackMethodSelect extends StatelessWidget {
-  const RecoveryFallbackMethodSelect({super.key});
-
+class const RecoveryFallbackMethodSelect({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       BlocListener<ServerInstallationCubit, ServerInstallationState>(

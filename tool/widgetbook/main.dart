@@ -24,8 +24,8 @@ ThemeData catalogTheme(Brightness brightness) =>
       ),
     );
 
-class CatalogLocaleAddon extends WidgetbookAddon<Locale> {
-  CatalogLocaleAddon() : super(name: 'Language');
+class CatalogLocaleAddon() extends WidgetbookAddon<Locale> {
+  this : super(name: 'Language');
   @override
   List<Field> get fields => [
     ObjectDropdownField<Locale>(
@@ -43,12 +43,11 @@ class CatalogLocaleAddon extends WidgetbookAddon<Locale> {
       CatalogLocalization(locale: setting, child: child);
 }
 
-class CatalogLocalization extends StatelessWidget {
-  const CatalogLocalization({
-    required this.child,
-    this.locale = const Locale('en'),
-    super.key,
-  });
+class const CatalogLocalization({
+  required this.child,
+  this.locale = const Locale('en'),
+  super.key,
+}) extends StatelessWidget {
   final Widget child;
   final Locale locale;
   @override
@@ -65,8 +64,8 @@ class CatalogLocalization extends StatelessWidget {
 }
 
 @annotation.App()
-class CatalogApp extends StatelessWidget {
-  const CatalogApp({this.initialRoute = '/', super.key});
+class const CatalogApp({this.initialRoute = '/', super.key})
+    extends StatelessWidget {
   final String initialRoute;
   @override
   Widget build(BuildContext context) => Widgetbook.material(

@@ -10,10 +10,10 @@ part 'outdated_server_checker_state.dart';
 
 const String requiredServerVersion = '>=3.9.2';
 
-class OutdatedServerCheckerBloc
-    extends Bloc<OutdatedServerCheckerEvent, OutdatedServerCheckerState> {
-  OutdatedServerCheckerBloc({required Stream<CachedValue<Version>?> versions})
-    : super(OutdatedServerCheckerInitial()) {
+class OutdatedServerCheckerBloc({
+  required Stream<CachedValue<Version>?> versions,
+}) extends Bloc<OutdatedServerCheckerEvent, OutdatedServerCheckerState> {
+  this : super(OutdatedServerCheckerInitial()) {
     on<_ServerApiVersionObserved>((event, emit) {
       final currentVersion = event.observation?.data;
       if (currentVersion == null) {

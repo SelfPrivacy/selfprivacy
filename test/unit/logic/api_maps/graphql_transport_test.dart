@@ -13,7 +13,7 @@ import 'package:selfprivacy/logic/models/console_log.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 import 'package:selfprivacy/logic/operations/secret_recipient.dart';
 
-class _MockTlsContext extends Mock implements TlsContext;
+class _MockTlsContext() extends Mock implements TlsContext;
 
 void main() {
   late _MockTlsContext tlsContext;

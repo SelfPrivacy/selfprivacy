@@ -4,13 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/metrics.dart';
 import 'package:selfprivacy/ui/molecules/charts/generic_chart.dart';
 
-class DiskChart extends GenericLineChart {
-  DiskChart({
-    required this.diskData,
-    required super.period,
-    required super.start,
-    super.key,
-  }) : super(data: diskData.map((e) => e.diskData).toList());
+class DiskChart({
+  required this.diskData,
+  required super.period,
+  required super.start,
+  super.key,
+}) extends GenericLineChart {
+  this : super(data: diskData.map((e) => e.diskData).toList());
 
   final List<DiskGraphData> diskData;
 

@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-class AnimatedHiddenContentCard extends StatefulWidget {
-  const AnimatedHiddenContentCard({
-    required this.hiddenText,
-    required this.buttonText,
-    this.buttonIcon = Icons.visibility_outlined,
-    super.key,
-  });
-
+class const AnimatedHiddenContentCard({
+  required this.hiddenText,
+  required this.buttonText,
+  this.buttonIcon = Icons.visibility_outlined,
+  super.key,
+}) extends StatefulWidget {
   final String hiddenText;
   final String buttonText;
   final IconData buttonIcon;
@@ -17,7 +15,8 @@ class AnimatedHiddenContentCard extends StatefulWidget {
       _AnimatedHiddenContentCardState();
 }
 
-class _AnimatedHiddenContentCardState extends State<AnimatedHiddenContentCard> {
+class _AnimatedHiddenContentCardState()
+    extends State<AnimatedHiddenContentCard> {
   bool isKeyVisible = false;
 
   @override

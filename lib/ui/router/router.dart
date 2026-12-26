@@ -66,9 +66,9 @@ Widget fadeThroughTransition(
   // transitionsBuilder: fadeThroughTransition,
   replaceInRouteName: 'Page|Screen,Route',
 )
-class RootRouter extends RootStackRouter {
-  RootRouter(GlobalKey<NavigatorState> navigatorKey)
-    : super(navigatorKey: navigatorKey);
+class RootRouter(GlobalKey<NavigatorState> navigatorKey)
+    extends RootStackRouter {
+  this : super(navigatorKey: navigatorKey);
 
   @override
   RouteType get defaultRouteType => const RouteType.material();

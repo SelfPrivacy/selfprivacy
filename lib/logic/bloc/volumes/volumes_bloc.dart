@@ -26,15 +26,15 @@ typedef ResizeVolume =
       void Function(VolumeResizeStage) onProgress,
     );
 
-class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
-  VolumesBloc({
-    required Stream<CachedValue<List<ServerDiskVolume>>?> volumes,
-    required Stream<void> providerChanges,
-    required this._loadProviderVolumes,
-    required this._loadPrice,
-    required this._resize,
-    required this._showMessage,
-  }) : super(VolumesInitial()) {
+class VolumesBloc({
+  required Stream<CachedValue<List<ServerDiskVolume>>?> volumes,
+  required Stream<void> providerChanges,
+  required this._loadProviderVolumes,
+  required this._loadPrice,
+  required this._resize,
+  required this._showMessage,
+}) extends Bloc<VolumesEvent, VolumesState> {
+  this : super(VolumesInitial()) {
     on<_VolumesObserved>(_observe, transformer: sequential());
     on<_LoadProviderVolumes>(_loadProvider, transformer: restartable());
     on<VolumeResize>(_resizeVolume, transformer: droppable());

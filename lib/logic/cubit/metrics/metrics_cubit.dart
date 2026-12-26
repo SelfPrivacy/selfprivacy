@@ -9,9 +9,9 @@ import 'package:selfprivacy/logic/models/metrics.dart';
 
 part 'metrics_state.dart';
 
-class MetricsCubit extends Cubit<MetricsState> {
-  MetricsCubit({required Stream<bool?> access, required this._loadMetrics})
-    : super(const MetricsLoading(Period.day)) {
+class MetricsCubit({required Stream<bool?> access, required this._loadMetrics})
+    extends Cubit<MetricsState> {
+  this : super(const MetricsLoading(Period.day)) {
     _connectionChanges = access.listen((observation) {
       _access = observation;
       _accessRevision++;

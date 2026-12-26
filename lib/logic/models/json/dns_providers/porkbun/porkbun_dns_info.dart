@@ -6,16 +6,14 @@ part 'porkbun_dns_info.g.dart';
 part 'porkbun_dns_adapter.dart';
 
 @JsonSerializable()
-class PorkbunDomain {
-  PorkbunDomain({
-    required this.domain,
-    required this.createDate,
-    required this.expireDate,
-    required this.status,
-    required this.tld,
-    this.apiAccess,
-  });
-
+class PorkbunDomain({
+  required this.domain,
+  required this.createDate,
+  required this.expireDate,
+  required this.status,
+  required this.tld,
+  this.apiAccess,
+}) {
   final String domain;
 
   /// Format: "2026-04-08 12:36:31"
@@ -38,17 +36,15 @@ class PorkbunDomain {
 }
 
 @JsonSerializable()
-class PorkbunDnsRecord {
-  PorkbunDnsRecord({
-    required this.content,
-    required this.name,
-    required this.ttl,
-    required this.type,
-    this.id,
-    this.notes,
-    this.prio,
-  });
-
+class PorkbunDnsRecord({
+  required this.content,
+  required this.name,
+  required this.ttl,
+  required this.type,
+  this.id,
+  this.notes,
+  this.prio,
+}) {
   factory PorkbunDnsRecord.fromDnsRecord(
     DnsRecord dnsRecord,
     String domainName,

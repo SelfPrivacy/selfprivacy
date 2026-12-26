@@ -2,17 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/utils/extensions/duration.dart';
 import 'package:timezone/timezone.dart';
 
-class TimezoneSelectionTile extends StatelessWidget {
-  const TimezoneSelectionTile({
-    required this.location,
-    required this.now,
-    this.title,
-    this.value,
-    this.zoneName,
-    this.enabled = true,
-    super.key,
-  });
-
+class const TimezoneSelectionTile({
+  required this.location,
+  required this.now,
+  this.title,
+  this.value,
+  this.zoneName,
+  this.enabled = true,
+  super.key,
+}) extends StatelessWidget {
   final Location location;
   final DateTime now;
   final String? title;

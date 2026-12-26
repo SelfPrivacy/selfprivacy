@@ -1,19 +1,12 @@
 import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart';
 
-sealed class CredentialCheckState {
-  const CredentialCheckState();
-}
+sealed class const CredentialCheckState();
 
-final class CredentialCheckIdle extends CredentialCheckState {
-  const CredentialCheckIdle();
-}
+final class const CredentialCheckIdle() extends CredentialCheckState;
 
-final class CredentialCheckRunning extends CredentialCheckState {
-  const CredentialCheckRunning();
-}
+final class const CredentialCheckRunning() extends CredentialCheckState;
 
-final class CredentialCheckFailed extends CredentialCheckState {
-  const CredentialCheckFailed(this.failure);
-
+final class const CredentialCheckFailed(this.failure)
+    extends CredentialCheckState {
   final CredentialValidationFailure failure;
 }

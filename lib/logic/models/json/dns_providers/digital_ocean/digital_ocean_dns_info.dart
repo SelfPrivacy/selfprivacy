@@ -7,9 +7,7 @@ part 'digital_ocean_dns_adapter.dart';
 
 /// https://docs.digitalocean.com/reference/api/api-reference/#tag/Domains
 @JsonSerializable()
-class DigitalOceanDomain {
-  DigitalOceanDomain({required this.name, this.ttl});
-
+class DigitalOceanDomain({required this.name, this.ttl}) {
   factory DigitalOceanDomain.fromServerDomain(ServerDomain serverDomain) =>
       _fromServerDomain(serverDomain);
 
@@ -31,18 +29,16 @@ class DigitalOceanDomain {
 
 /// https://docs.digitalocean.com/reference/api/api-reference/#tag/Domain-Records
 @JsonSerializable()
-class DigitalOceanDnsRecord {
-  DigitalOceanDnsRecord({
-    required this.id,
-    required this.name,
-    required this.type,
-    required this.ttl,
-    required this.data,
-    this.priority,
-    this.flags,
-    this.tag,
-  });
-
+class DigitalOceanDnsRecord({
+  required this.id,
+  required this.name,
+  required this.type,
+  required this.ttl,
+  required this.data,
+  this.priority,
+  this.flags,
+  this.tag,
+}) {
   factory DigitalOceanDnsRecord.fromDnsRecord(
     DnsRecord dnsRecord,
     String rootDomain,

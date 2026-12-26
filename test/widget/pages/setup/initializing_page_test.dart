@@ -13,10 +13,11 @@ import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 import '../../../helpers/widget_harness.dart';
 
-class _MockServerInstallationCubit extends Mock
+class _MockServerInstallationCubit()
+    extends Mock
     implements ServerInstallationCubit;
 
-class _MockSupportSystemCubit extends Mock implements SupportSystemCubit;
+class _MockSupportSystemCubit() extends Mock implements SupportSystemCubit;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

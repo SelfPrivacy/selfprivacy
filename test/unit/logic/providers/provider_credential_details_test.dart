@@ -13,9 +13,7 @@ import 'package:selfprivacy/logic/providers/server_providers/digital_ocean.dart'
 
 typedef _Reply = ({int status, Object body});
 
-class _ProviderAdapter implements HttpClientAdapter {
-  _ProviderAdapter(this.reply);
-
+class _ProviderAdapter(this.reply) implements HttpClientAdapter {
   final _Reply Function(RequestOptions) reply;
 
   @override

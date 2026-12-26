@@ -2,15 +2,13 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/cards/not_ready_card.dart';
 
-class EmptyPagePlaceholder extends StatelessWidget {
-  const EmptyPagePlaceholder({
-    required this.title,
-    required this.iconData,
-    this.description,
-    this.showReadyCard = false,
-    super.key,
-  });
-
+class const EmptyPagePlaceholder({
+  required this.title,
+  required this.iconData,
+  this.description,
+  this.showReadyCard = false,
+  super.key,
+}) extends StatelessWidget {
   final bool showReadyCard;
   final IconData iconData;
   final String title;
@@ -42,13 +40,11 @@ class EmptyPagePlaceholder extends StatelessWidget {
         );
 }
 
-class _ContentWidget extends StatelessWidget {
-  const _ContentWidget({
-    required this.iconData,
-    required this.title,
-    required this.description,
-  });
-
+class const _ContentWidget({
+  required this.iconData,
+  required this.title,
+  required this.description,
+}) extends StatelessWidget {
   final IconData iconData;
   final String title;
   final String? description;

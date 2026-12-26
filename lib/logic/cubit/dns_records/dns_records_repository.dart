@@ -6,14 +6,12 @@ import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/operations/operation_execution.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
-class DnsRecordsRepository {
-  DnsRecordsRepository({
-    required this._api,
-    required this._domain,
-    required this._provider,
-    required this._canContinue,
-  });
-
+class DnsRecordsRepository({
+  required this._api,
+  required this._domain,
+  required this._provider,
+  required this._canContinue,
+}) {
   final ServerApi _api;
   final ServerDomain _domain;
   final DnsProvider? _provider;

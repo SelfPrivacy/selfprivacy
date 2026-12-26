@@ -6,9 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/link_list_tile.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
-class FailedToInitSecureStorageScreen extends StatelessWidget {
-  const FailedToInitSecureStorageScreen({required this.e, super.key});
-
+class const FailedToInitSecureStorageScreen({required this.e, super.key})
+    extends StatelessWidget {
   final PlatformException e;
 
   @override

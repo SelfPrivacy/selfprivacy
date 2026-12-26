@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class BrandColors {
+class BrandColors() {
   static const Color blue = Color(0xFF093CEF);
 
   static const List<Color> uninitializedGradientColors = [

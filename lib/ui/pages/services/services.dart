@@ -22,14 +22,12 @@ import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
-class ServicesPage extends StatefulWidget {
-  const ServicesPage({super.key});
-
+class const ServicesPage({super.key}) extends StatefulWidget {
   @override
   State<ServicesPage> createState() => _ServicesPageState();
 }
 
-class _ServicesPageState extends State<ServicesPage> {
+class _ServicesPageState() extends State<ServicesPage> {
   bool _showSystemServices = false;
   final ScrollController _scrollController = ScrollController();
 

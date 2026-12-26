@@ -5,15 +5,13 @@ import 'package:selfprivacy/logic/bloc/server_jobs/server_jobs_bloc.dart';
 import 'package:selfprivacy/logic/bloc/volumes/volumes_bloc.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class CreateBackupCheckboxItem extends StatelessWidget {
-  const CreateBackupCheckboxItem({
-    required this.service,
-    required this.busy,
-    required this.selected,
-    required this.onChanged,
-    super.key,
-  });
-
+class const CreateBackupCheckboxItem({
+  required this.service,
+  required this.busy,
+  required this.selected,
+  required this.onChanged,
+  super.key,
+}) extends StatelessWidget {
   final Service service;
   final bool busy;
   final bool selected;

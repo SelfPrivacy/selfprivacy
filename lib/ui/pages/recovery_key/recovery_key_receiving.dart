@@ -3,9 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/organisms/displays/key_display.dart';
 
-class NewRecoveryKeyPage extends StatelessWidget {
-  const NewRecoveryKeyPage({required this.recoveryKey, super.key});
-
+class const NewRecoveryKeyPage({required this.recoveryKey, super.key})
+    extends StatelessWidget {
   final String recoveryKey;
 
   @override

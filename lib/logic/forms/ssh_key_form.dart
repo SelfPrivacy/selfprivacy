@@ -1,9 +1,7 @@
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/forms/validators/ssh_validator.dart';
 
-class SshKeyForm {
-  SshKeyForm({required this.onSubmit, this.existingKeys = const []});
-
+class SshKeyForm({required this.onSubmit, this.existingKeys = const []}) {
   static const errInvalidSshKey = 'invalidSshKey';
   static const errDuplicateSshKey = 'duplicateSshKey';
 

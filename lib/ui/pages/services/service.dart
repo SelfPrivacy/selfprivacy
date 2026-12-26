@@ -19,16 +19,15 @@ import 'package:selfprivacy/utils/launch_url.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 
 @RoutePage()
-class ServicePage extends StatefulWidget {
-  const ServicePage({required this.serviceId, super.key});
-
+class const ServicePage({required this.serviceId, super.key})
+    extends StatefulWidget {
   final String serviceId;
 
   @override
   State<ServicePage> createState() => _ServicePageState();
 }
 
-class _ServicePageState extends State<ServicePage> {
+class _ServicePageState() extends State<ServicePage> {
   @override
   Widget build(BuildContext context) {
     final Service? service = context.watch<ServicesBloc>().state.getServiceById(

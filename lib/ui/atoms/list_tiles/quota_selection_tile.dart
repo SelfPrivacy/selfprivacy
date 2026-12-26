@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-class QuotaSelectionTile extends StatelessWidget {
-  const QuotaSelectionTile({
-    required this.title,
-    required this.subtitle,
-    required this.value,
-    required this.min,
-    required this.max,
-    required this.callback,
-    super.key,
-  });
-
+class const QuotaSelectionTile({
+  required this.title,
+  required this.subtitle,
+  required this.value,
+  required this.min,
+  required this.max,
+  required this.callback,
+  super.key,
+}) extends StatelessWidget {
   final String title;
   final String subtitle;
   final int value;

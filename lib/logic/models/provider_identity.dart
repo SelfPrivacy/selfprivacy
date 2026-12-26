@@ -1,3 +1,3 @@
-abstract interface class ProviderIdentity {
+abstract interface class ProviderIdentity() {
   String get displayName;
 }

@@ -6,8 +6,8 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 
-class UsersRepository {
-  UsersRepository({required this.commands, required this.reader}) {
+class UsersRepository({required this.commands, required this.reader}) {
+  this {
     if (!commands.owns(store)) {
       throw ArgumentError('User store belongs to another connection.');
     }

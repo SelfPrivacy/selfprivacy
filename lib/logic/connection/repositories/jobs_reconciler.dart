@@ -7,12 +7,11 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 
 /// Applies jobs inputs to one store. It does not open a subscription or fetch.
 /// Call confirmed-effect methods only from the command's confirmed reducer.
-class JobsReconciler {
-  JobsReconciler({
-    required this.store,
-    required ServerCommandCoordinator commands,
-  }) : _commands = commands,
-       _readRevision = store.readRevision {
+class JobsReconciler({
+  required this.store,
+  required ServerCommandCoordinator commands,
+}) {
+  this : _commands = commands, _readRevision = store.readRevision {
     if (!commands.owns(store)) {
       throw ArgumentError('The coordinator must own the jobs store.');
     }

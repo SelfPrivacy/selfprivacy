@@ -1,8 +1,7 @@
 part of 'root_scaffold_with_subroute_selector.dart';
 
-abstract class SubrouteSelector extends StatelessWidget {
-  const SubrouteSelector({required this.subroutes, super.key});
-
+abstract class const SubrouteSelector({required this.subroutes, super.key})
+    extends StatelessWidget {
   final List<RouteDestination> subroutes;
 
   int getActiveIndex(BuildContext context) {

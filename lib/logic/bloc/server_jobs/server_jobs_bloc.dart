@@ -17,14 +17,14 @@ export 'package:provider/provider.dart';
 part 'server_jobs_event.dart';
 part 'server_jobs_state.dart';
 
-class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
-  ServerJobsBloc({
-    required Stream<JobsSnapshot?> jobs,
-    required this._removeJob,
-    required this._removeFinished,
-    required this._migrate,
-    required this._showMessage,
-  }) : super(ServerJobsInitialState()) {
+class ServerJobsBloc({
+  required Stream<JobsSnapshot?> jobs,
+  required this._removeJob,
+  required this._removeFinished,
+  required this._migrate,
+  required this._showMessage,
+}) extends Bloc<ServerJobsEvent, ServerJobsState> {
+  this : super(ServerJobsInitialState()) {
     on<_JobsObserved>(_observe, transformer: sequential());
     on<RemoveServerJob>(_act, transformer: sequential());
     on<RemoveAllFinishedJobs>(_act, transformer: droppable());

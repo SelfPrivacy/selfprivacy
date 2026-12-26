@@ -12,16 +12,15 @@ import 'package:selfprivacy/ui/layouts/responsive_layout_with_infobox.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
 import 'package:selfprivacy/utils/ui_helpers.dart';
 
-class ServerTypePicker extends StatefulWidget {
-  const ServerTypePicker({required this.serverInstallationCubit, super.key});
-
+class const ServerTypePicker({required this.serverInstallationCubit, super.key})
+    extends StatefulWidget {
   final ServerInstallationCubit serverInstallationCubit;
 
   @override
   State<ServerTypePicker> createState() => _ServerTypePickerState();
 }
 
-class _ServerTypePickerState extends State<ServerTypePicker> {
+class _ServerTypePickerState() extends State<ServerTypePicker> {
   ServerProviderLocation? serverProviderLocation;
   ServerType? serverType;
 
@@ -57,13 +56,11 @@ class _ServerTypePickerState extends State<ServerTypePicker> {
   }
 }
 
-class SelectLocationPage extends StatelessWidget {
-  const SelectLocationPage({
-    required this.serverInstallationCubit,
-    required this.callback,
-    super.key,
-  });
-
+class const SelectLocationPage({
+  required this.serverInstallationCubit,
+  required this.callback,
+  super.key,
+}) extends StatelessWidget {
   final Function(ServerProviderLocation) callback;
   final ServerInstallationCubit serverInstallationCubit;
 
@@ -152,14 +149,12 @@ class SelectLocationPage extends StatelessWidget {
   );
 }
 
-class SelectTypePage extends StatelessWidget {
-  const SelectTypePage({
-    required this.backToLocationPickingCallback,
-    required this.location,
-    required this.serverInstallationCubit,
-    super.key,
-  });
-
+class const SelectTypePage({
+  required this.backToLocationPickingCallback,
+  required this.location,
+  required this.serverInstallationCubit,
+  super.key,
+}) extends StatelessWidget {
   final ServerProviderLocation location;
   final ServerInstallationCubit serverInstallationCubit;
   final VoidCallback backToLocationPickingCallback;

@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 
-class ServiceStatusCard extends StatelessWidget {
-  const ServiceStatusCard({required this.status, super.key});
+class const ServiceStatusCard({required this.status, super.key})
+    extends StatelessWidget {
   final ServiceStatus status;
 
   @override

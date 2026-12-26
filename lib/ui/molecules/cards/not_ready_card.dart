@@ -4,9 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
-class NotReadyCard extends StatelessWidget {
-  const NotReadyCard({super.key});
-
+class const NotReadyCard({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FilledCard(
     tertiary: true,

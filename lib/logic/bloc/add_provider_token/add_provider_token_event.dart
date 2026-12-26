@@ -4,52 +4,41 @@ import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 
-sealed class AddProviderTokenEvent {
-  const AddProviderTokenEvent();
-}
+sealed class const AddProviderTokenEvent();
 
-final class HostingProviderSelected extends AddProviderTokenEvent {
-  const HostingProviderSelected(this.provider);
-
+final class const HostingProviderSelected(this.provider)
+    extends AddProviderTokenEvent {
   final ServerProviderType provider;
 }
 
-final class DnsProviderSelected extends AddProviderTokenEvent {
-  const DnsProviderSelected(this.provider);
-
+final class const DnsProviderSelected(this.provider)
+    extends AddProviderTokenEvent {
   final DnsProviderType provider;
 }
 
-final class BackupsProviderSelected extends AddProviderTokenEvent {
-  const BackupsProviderSelected(this.provider);
-
+final class const BackupsProviderSelected(this.provider)
+    extends AddProviderTokenEvent {
   final BackupsProviderType provider;
 }
 
-final class ProviderTokenEdited extends AddProviderTokenEvent {
-  const ProviderTokenEdited();
-}
+final class const ProviderTokenEdited() extends AddProviderTokenEvent;
 
-final class HostingTokenSubmitted extends AddProviderTokenEvent {
-  const HostingTokenSubmitted(this.token);
-
+final class const HostingTokenSubmitted(this.token)
+    extends AddProviderTokenEvent {
   final String token;
 }
 
-final class HostingServerConfirmed extends AddProviderTokenEvent {
-  const HostingServerConfirmed(this.providerId);
-
+final class const HostingServerConfirmed(this.providerId)
+    extends AddProviderTokenEvent {
   final String providerId;
 }
 
-final class DnsTokenSubmitted extends AddProviderTokenEvent {
-  const DnsTokenSubmitted(this.credential);
-
+final class const DnsTokenSubmitted(this.credential)
+    extends AddProviderTokenEvent {
   final DnsProviderCredential credential;
 }
 
-final class BackupsTokenSubmitted extends AddProviderTokenEvent {
-  const BackupsTokenSubmitted(this.credentials);
-
+final class const BackupsTokenSubmitted(this.credentials)
+    extends AddProviderTokenEvent {
   final BackblazeCredentials credentials;
 }

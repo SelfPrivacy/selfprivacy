@@ -1,4 +1,8 @@
-enum ServerMutationOutcome { confirmed, rejected, indeterminate }
+enum ServerMutationOutcome() {
+  confirmed,
+  rejected,
+  indeterminate,
+}
 
 String? nonEmptySecret(String? value) =>
     value == null || value.trim().isEmpty ? null : value;
@@ -9,7 +13,12 @@ extension SecretMutationResult on ServerMutationResult<String> {
       : null;
 }
 
-enum ServerMutationPayloadStatus { available, notExpected, missing, unreadable }
+enum ServerMutationPayloadStatus() {
+  available,
+  notExpected,
+  missing,
+  unreadable,
+}
 
 class ServerMutationPayload<T> {
   const ServerMutationPayload.available(this.value)
@@ -34,7 +43,7 @@ class ServerMutationPayload<T> {
   String toString() => 'ServerMutationPayload(${status.name})';
 }
 
-enum ServerMutationDiagnostic {
+enum ServerMutationDiagnostic() {
   transport,
   graphql,
   unauthenticated,
@@ -44,14 +53,14 @@ enum ServerMutationDiagnostic {
   missingPayload,
 }
 
-class ServerMutationResult<T> {
-  ServerMutationResult({
-    required this.outcome,
-    required this.payload,
-    this.code,
-    this.message,
-    Iterable<ServerMutationDiagnostic> diagnostics = const [],
-  }) : diagnostics = List.unmodifiable(diagnostics);
+class ServerMutationResult<T>({
+  required this.outcome,
+  required this.payload,
+  this.code,
+  this.message,
+  Iterable<ServerMutationDiagnostic> diagnostics = const [],
+}) {
+  this : diagnostics = List.unmodifiable(diagnostics);
 
   final ServerMutationOutcome outcome;
   final ServerMutationPayload<T> payload;

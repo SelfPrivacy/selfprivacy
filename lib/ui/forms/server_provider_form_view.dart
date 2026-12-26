@@ -8,16 +8,14 @@ import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/credential_check_error.dart';
 import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
-class ServerProviderFormView extends StatelessWidget {
-  const ServerProviderFormView({
-    required this.serverProviderForm,
-    required this.fieldLabel,
-    required this.submitLabel,
-    this.checkState,
-    this.onChanged,
-    super.key,
-  });
-
+class const ServerProviderFormView({
+  required this.serverProviderForm,
+  required this.fieldLabel,
+  required this.submitLabel,
+  this.checkState,
+  this.onChanged,
+  super.key,
+}) extends StatelessWidget {
   final ServerProviderForm serverProviderForm;
   final String fieldLabel;
   final String submitLabel;

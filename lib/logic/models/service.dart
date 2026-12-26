@@ -7,30 +7,28 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/services.graphql.
 import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
 
-class Service extends Equatable {
-  const Service({
-    required this.id,
-    required this.displayName,
-    required this.description,
-    required this.isEnabled,
-    required this.isInstalled,
-    required this.isRequired,
-    required this.isSystemService,
-    required this.isMovable,
-    required this.canBeBackedUp,
-    required this.backupDescription,
-    required this.status,
-    required this.storageUsage,
-    required this.svgIcon,
-    required this.license,
-    required this.supportLevel,
-    required this.dnsRecords,
-    required this.configuration,
-    this.url,
-    this.homepage,
-    this.sourcePage,
-  });
-
+class const Service({
+  required this.id,
+  required this.displayName,
+  required this.description,
+  required this.isEnabled,
+  required this.isInstalled,
+  required this.isRequired,
+  required this.isSystemService,
+  required this.isMovable,
+  required this.canBeBackedUp,
+  required this.backupDescription,
+  required this.status,
+  required this.storageUsage,
+  required this.svgIcon,
+  required this.license,
+  required this.supportLevel,
+  required this.dnsRecords,
+  required this.configuration,
+  this.url,
+  this.homepage,
+  this.sourcePage,
+}) extends Equatable {
   Service.fromGraphQL(Query$AllServices$services$allServices service)
     : this(
         id: service.id,
@@ -160,15 +158,13 @@ class Service extends Equatable {
   ];
 }
 
-class LicenseType extends Equatable {
-  const LicenseType({
-    required this.free,
-    required this.redistributable,
-    required this.fullName,
-    required this.shortName,
-    this.url,
-  });
-
+class const LicenseType({
+  required this.free,
+  required this.redistributable,
+  required this.fullName,
+  required this.shortName,
+  this.url,
+}) extends Equatable {
   LicenseType.fromGraphQL(
     Query$AllServices$services$allServices$license license,
   ) : this(
@@ -189,9 +185,8 @@ class LicenseType extends Equatable {
   List<Object> get props => [free, redistributable, fullName, shortName];
 }
 
-class ServiceStorageUsage extends Equatable {
-  const ServiceStorageUsage({required this.used, required this.volume});
-
+class const ServiceStorageUsage({required this.used, required this.volume})
+    extends Equatable {
   final DiskSize used;
   final String? volume;
 
@@ -254,14 +249,12 @@ enum SupportLevel {
   }
 }
 
-sealed class ServiceConfigItem extends Equatable {
-  const ServiceConfigItem({
-    required this.id,
-    required this.description,
-    required this.widget,
-    required this.type,
-  });
-
+sealed class const ServiceConfigItem({
+  required this.id,
+  required this.description,
+  required this.widget,
+  required this.type,
+}) extends Equatable {
   factory ServiceConfigItem.fromGraphQL(
     Query$AllServices$services$allServices$configuration configItem,
   ) => configItem.when<ServiceConfigItem>(
@@ -304,17 +297,15 @@ sealed class ServiceConfigItem extends Equatable {
   final String type;
 }
 
-class StringServiceConfigItem extends ServiceConfigItem {
-  const StringServiceConfigItem({
-    required super.id,
-    required super.description,
-    required super.widget,
-    required super.type,
-    required this.value,
-    required this.defaultValue,
-    this.regex,
-  });
-
+class const StringServiceConfigItem({
+  required super.id,
+  required super.description,
+  required super.widget,
+  required super.type,
+  required this.value,
+  required this.defaultValue,
+  this.regex,
+}) extends ServiceConfigItem {
   final String value;
   final String defaultValue;
   final String? regex;
@@ -331,16 +322,14 @@ class StringServiceConfigItem extends ServiceConfigItem {
   ];
 }
 
-class BoolServiceConfigItem extends ServiceConfigItem {
-  const BoolServiceConfigItem({
-    required super.id,
-    required super.description,
-    required super.widget,
-    required super.type,
-    required this.value,
-    required this.defaultValue,
-  });
-
+class const BoolServiceConfigItem({
+  required super.id,
+  required super.description,
+  required super.widget,
+  required super.type,
+  required this.value,
+  required this.defaultValue,
+}) extends ServiceConfigItem {
   final bool value;
   final bool defaultValue;
 
@@ -355,17 +344,15 @@ class BoolServiceConfigItem extends ServiceConfigItem {
   ];
 }
 
-class EnumServiceConfigItem extends ServiceConfigItem {
-  const EnumServiceConfigItem({
-    required super.id,
-    required super.description,
-    required super.widget,
-    required super.type,
-    required this.value,
-    required this.defaultValue,
-    required this.options,
-  });
-
+class const EnumServiceConfigItem({
+  required super.id,
+  required super.description,
+  required super.widget,
+  required super.type,
+  required this.value,
+  required this.defaultValue,
+  required this.options,
+}) extends ServiceConfigItem {
   final String value;
   final String defaultValue;
   final List<String> options;
@@ -382,30 +369,28 @@ class EnumServiceConfigItem extends ServiceConfigItem {
   ];
 }
 
-class FallbackServiceConfigItem extends ServiceConfigItem {
-  const FallbackServiceConfigItem({
-    required super.id,
-    required super.description,
-    required super.type,
-  }) : super(widget: 'fallback');
+class const FallbackServiceConfigItem({
+  required super.id,
+  required super.description,
+  required super.type,
+}) extends ServiceConfigItem {
+  this : super(widget: 'fallback');
 
   @override
   List<Object?> get props => [id, description, widget, type];
 }
 
 // TODO(inex): Not used yet by the API
-class IntServiceConfigItem extends ServiceConfigItem {
-  const IntServiceConfigItem({
-    required super.id,
-    required super.description,
-    required super.widget,
-    required super.type,
-    required this.value,
-    required this.defaultValue,
-    required this.min,
-    required this.max,
-  });
-
+class const IntServiceConfigItem({
+  required super.id,
+  required super.description,
+  required super.widget,
+  required super.type,
+  required this.value,
+  required this.defaultValue,
+  required this.min,
+  required this.max,
+}) extends ServiceConfigItem {
   final int value;
   final int defaultValue;
   final int min;

@@ -3,16 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/bloc/tokens/tokens_bloc.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/list_tile_on_surface_variant.dart';
 
-class ProviderTokenListItem extends StatelessWidget {
-  const ProviderTokenListItem({
-    required this.providerName,
-    required this.maskedTokenId,
-    required this.status,
-    this.associatedServers = const [],
-    this.onTap,
-    super.key,
-  });
-
+class const ProviderTokenListItem({
+  required this.providerName,
+  required this.maskedTokenId,
+  required this.status,
+  this.associatedServers = const [],
+  this.onTap,
+  super.key,
+}) extends StatelessWidget {
   final String providerName;
   final String maskedTokenId;
   final TokenStatus status;

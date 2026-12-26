@@ -1,8 +1,6 @@
 part of 'app_settings.dart';
 
-class _ResetAppTile extends StatelessWidget {
-  const _ResetAppTile({super.key});
-
+class const _ResetAppTile({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     title: Text(context.tr('application_settings.reset_config_title')),
@@ -14,9 +12,7 @@ class _ResetAppTile extends StatelessWidget {
   );
 }
 
-class _ResetAppDialog extends StatelessWidget {
-  const _ResetAppDialog();
-
+class const _ResetAppDialog() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => AlertDialog(
     title: Text(context.tr('modals.are_you_sure')),

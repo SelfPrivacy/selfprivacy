@@ -1,15 +1,17 @@
-enum DnsRecordsCategory { services, email, other }
+enum DnsRecordsCategory() {
+  services,
+  email,
+  other,
+}
 
-class DesiredDnsRecord {
-  const DesiredDnsRecord({
-    required this.name,
-    required this.content,
-    this.type = 'A',
-    this.description = '',
-    this.isSatisfied = false,
-    this.displayName,
-  });
-
+class const DesiredDnsRecord({
+  required this.name,
+  required this.content,
+  this.type = 'A',
+  this.description = '',
+  this.isSatisfied = false,
+  this.displayName,
+}) {
   final String name;
   final String type;
   final String content;

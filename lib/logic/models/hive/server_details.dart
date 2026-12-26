@@ -5,21 +5,19 @@ import 'package:selfprivacy/logic/models/provider_identity.dart';
 part 'server_details.g.dart';
 
 @HiveType(typeId: 2)
-class ServerHostingDetails {
-  ServerHostingDetails({
-    required this.ip4,
-    required this.providerId,
-    required this.createTime,
-    required this.volume,
-    required this.apiToken,
-    required this.provider,
-    this.legacyProviderId,
-    this.serverLocation,
-    this.serverType,
-    this.startTime,
-    this.apiTokenRotatedAt,
-  });
-
+class ServerHostingDetails({
+  required this.ip4,
+  required this.providerId,
+  required this.createTime,
+  required this.volume,
+  required this.apiToken,
+  required this.provider,
+  this.legacyProviderId,
+  this.serverLocation,
+  this.serverType,
+  this.startTime,
+  this.apiTokenRotatedAt,
+}) {
   @HiveField(0)
   final String ip4;
 
@@ -85,19 +83,17 @@ class ServerHostingDetails {
 }
 
 @HiveType(typeId: 5)
-class ServerProviderVolume {
-  ServerProviderVolume({
-    required this.id,
-    required this.name,
-    required this.sizeByte,
-    required this.serverId,
-    required this.linuxDevice,
-    this.legacyId,
-    this.legacyServerId,
-    this.legacyUuid,
-    this.location,
-  });
-
+class ServerProviderVolume({
+  required this.id,
+  required this.name,
+  required this.sizeByte,
+  required this.serverId,
+  required this.linuxDevice,
+  this.legacyId,
+  this.legacyServerId,
+  this.legacyUuid,
+  this.location,
+}) {
   @HiveField(1)
   int? legacyId;
   @HiveField(2)

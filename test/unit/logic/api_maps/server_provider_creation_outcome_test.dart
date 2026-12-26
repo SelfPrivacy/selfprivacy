@@ -11,9 +11,15 @@ import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 
-enum _Provider { hetzner, digitalOcean }
+enum _Provider() {
+  hetzner,
+  digitalOcean,
+}
 
-enum _Resource { server, volume }
+enum _Resource() {
+  server,
+  volume,
+}
 
 Map<String, dynamic> _creationResponse(_Provider provider, _Resource resource) {
   final folder = provider == _Provider.hetzner ? 'hetzner' : 'digital_ocean';

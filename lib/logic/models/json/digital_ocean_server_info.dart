@@ -3,15 +3,13 @@ import 'package:json_annotation/json_annotation.dart';
 part 'digital_ocean_server_info.g.dart';
 
 @JsonSerializable()
-class DigitalOceanVolume {
-  DigitalOceanVolume(
-    this.id,
-    this.name,
-    this.sizeGigabytes,
-    this.dropletIds,
-    this.region,
-  );
-
+class DigitalOceanVolume(
+  this.id,
+  this.name,
+  this.sizeGigabytes,
+  this.dropletIds,
+  this.region,
+) {
   final String? id;
   final String? name;
 
@@ -28,9 +26,7 @@ class DigitalOceanVolume {
 }
 
 @JsonSerializable()
-class DigitalOceanLocation {
-  DigitalOceanLocation(this.slug, this.name);
-
+class DigitalOceanLocation(this.slug, this.name) {
   final String slug;
   final String name;
 
@@ -64,17 +60,15 @@ class DigitalOceanLocation {
 }
 
 @JsonSerializable()
-class DigitalOceanServerType {
-  DigitalOceanServerType(
-    this.regions,
-    this.memory,
-    this.description,
-    this.disk,
-    this.priceMonthly,
-    this.slug,
-    this.vcpus,
-  );
-
+class DigitalOceanServerType(
+  this.regions,
+  this.memory,
+  this.description,
+  this.disk,
+  this.priceMonthly,
+  this.slug,
+  this.vcpus,
+) {
   final List<String>? regions;
   final double memory;
   final String slug;

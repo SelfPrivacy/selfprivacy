@@ -1,8 +1,6 @@
 typedef PageFetcher<T> = Future<PaginatedPage<T>> Function(int page);
 
-class PaginatedPage<T> {
-  const PaginatedPage({required this.items, required this.nextPage});
-
+class const PaginatedPage<T>({required this.items, required this.nextPage}) {
   final List<T> items;
   final int? nextPage;
 }

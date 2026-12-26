@@ -1,8 +1,9 @@
 part of 'server_metadata_bloc.dart';
 
-sealed class ServerMetadataState extends Equatable {
-  ServerMetadataState({List<ServerMetadataEntity> metadata = const []})
-    : metadata = List.unmodifiable(metadata);
+sealed class ServerMetadataState({
+  List<ServerMetadataEntity> metadata = const [],
+}) extends Equatable {
+  this : metadata = List.unmodifiable(metadata);
 
   final List<ServerMetadataEntity> metadata;
 
@@ -10,18 +11,11 @@ sealed class ServerMetadataState extends Equatable {
   List<Object?> get props => [metadata];
 }
 
-final class ServerMetadataLoading extends ServerMetadataState {
-  ServerMetadataLoading({super.metadata});
-}
+final class ServerMetadataLoading({super.metadata}) extends ServerMetadataState;
 
-final class ServerMetadataLoaded extends ServerMetadataState {
-  ServerMetadataLoaded({required super.metadata});
-}
+final class ServerMetadataLoaded({required super.metadata})
+    extends ServerMetadataState;
 
-final class ServerMetadataFailed extends ServerMetadataState {
-  ServerMetadataFailed({super.metadata});
-}
+final class ServerMetadataFailed({super.metadata}) extends ServerMetadataState;
 
-final class ServerMetadataDetached extends ServerMetadataState {
-  ServerMetadataDetached();
-}
+final class ServerMetadataDetached() extends ServerMetadataState;

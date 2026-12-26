@@ -1,19 +1,24 @@
-enum Freshness { fresh, stale }
+enum Freshness() {
+  fresh,
+  stale,
+}
 
-enum DomainSupport { unknown, supported, unsupported }
+enum DomainSupport() {
+  unknown,
+  supported,
+  unsupported,
+}
 
 /// A domain snapshot. Cached data must not be mutated by consumers.
-class CachedValue<T extends Object> {
-  const CachedValue({
-    this.data,
-    this.updatedAt,
-    this.freshness = .stale,
-    this.isRefreshing = false,
-    this.support = .unknown,
-    this.lastError,
-    this.needsReconciliation = false,
-  });
-
+class const CachedValue<T extends Object>({
+  this.data,
+  this.updatedAt,
+  this.freshness = .stale,
+  this.isRefreshing = false,
+  this.support = .unknown,
+  this.lastError,
+  this.needsReconciliation = false,
+}) {
   /// Null until a fetch or a complete subscription update supplies data.
   final T? data;
   final DateTime? updatedAt;

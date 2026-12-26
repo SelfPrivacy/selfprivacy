@@ -9,20 +9,21 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/operations/operation.dart';
 import 'package:selfprivacy/logic/operations/operation_execution.dart';
 
-enum CommandApplication { applied, notApplied, failed, detached }
+enum CommandApplication() {
+  applied,
+  notApplied,
+  failed,
+  detached,
+}
 
-class CommandCompletion<T> {
-  const CommandCompletion(this.application, {this.result});
-
+class const CommandCompletion<T>(this.application, {this.result}) {
   final CommandApplication application;
 
   /// Null when never sent or detached before the remote result was available.
   final ServerMutationResult<T>? result;
 }
 
-class _Command {
-  _Command(this.domains, this.start, this.detach);
-
+class _Command(this.domains, this.start, this.detach) {
   final Set<DomainStore<Object>> domains;
   final void Function() start;
   final void Function() detach;
@@ -31,13 +32,13 @@ class _Command {
 
 /// Orders conflicting commands for a fixed server and transport generation.
 /// Dispose this coordinator before disposing or replacing its stores.
-class ServerCommandCoordinator {
-  ServerCommandCoordinator({
-    required this._isAttached,
-    required this._api,
-    required Iterable<DomainStore<Object>> stores,
-    this._apiVersion,
-  }) : _stores = Set.unmodifiable(stores);
+class ServerCommandCoordinator({
+  required this._isAttached,
+  required this._api,
+  required Iterable<DomainStore<Object>> stores,
+  this._apiVersion,
+}) {
+  this : _stores = Set.unmodifiable(stores);
 
   final bool Function() _isAttached;
   final ServerApi Function() _api;

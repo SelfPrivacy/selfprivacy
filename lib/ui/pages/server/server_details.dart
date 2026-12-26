@@ -19,14 +19,13 @@ import 'package:selfprivacy/ui/router/router.dart';
 var navigatorKey = GlobalKey<NavigatorState>();
 
 @RoutePage()
-class ServerDetailsPage extends StatefulWidget {
-  const ServerDetailsPage({super.key});
-
+class const ServerDetailsPage({super.key}) extends StatefulWidget {
   @override
   State<ServerDetailsPage> createState() => _ServerDetailsPageState();
 }
 
-class _ServerDetailsPageState extends State<ServerDetailsPage>
+class _ServerDetailsPageState()
+    extends State<ServerDetailsPage>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
 

@@ -16,11 +16,13 @@ import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-enum _FailureStage { server, uniqueness, reverseDns }
+enum _FailureStage() {
+  server,
+  uniqueness,
+  reverseDns,
+}
 
-class _HetznerInstallationClientFactory {
-  _HetznerInstallationClientFactory(this.failureStage);
-
+class _HetznerInstallationClientFactory(this.failureStage) {
   final _FailureStage failureStage;
   final List<RequestOptions> requests = [];
   int serverDeleteStatus = 204;
@@ -171,7 +173,7 @@ class _HetznerInstallationClientFactory {
   );
 }
 
-class _HetznerMetadataClientFactory {
+class _HetznerMetadataClientFactory() {
   final List<RequestOptions> requests = [];
 
   Dio call(BaseOptions options) => Dio(options)

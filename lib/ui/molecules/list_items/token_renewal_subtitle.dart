@@ -6,13 +6,11 @@ import 'package:selfprivacy/logic/get_it/resources_model.dart';
 import 'package:selfprivacy/logic/models/token_renewal_schedule.dart';
 import 'package:selfprivacy/utils/extensions/duration.dart';
 
-class TokenRenewalSubtitle extends StatefulWidget {
-  const TokenRenewalSubtitle({
-    required this.resourcesModel,
-    this.now = DateTime.now,
-    super.key,
-  });
-
+class const TokenRenewalSubtitle({
+  required this.resourcesModel,
+  this.now = DateTime.now,
+  super.key,
+}) extends StatefulWidget {
   final ResourcesModel resourcesModel;
 
   final DateTime Function() now;
@@ -21,7 +19,7 @@ class TokenRenewalSubtitle extends StatefulWidget {
   State<TokenRenewalSubtitle> createState() => _TokenRenewalSubtitleState();
 }
 
-class _TokenRenewalSubtitleState extends State<TokenRenewalSubtitle> {
+class _TokenRenewalSubtitleState() extends State<TokenRenewalSubtitle> {
   Timer? _timer;
   StreamSubscription<ResourcesModelEvent>? _resourcesSubscription;
 

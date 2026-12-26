@@ -6,16 +6,17 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/pagination.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/cloudflare/cloudflare_dns_info.dart';
 
-class CloudflareApi extends RestApiMap {
-  CloudflareApi({
-    this.token = '',
-    this.isWithToken = true,
-    this.customToken,
-    super.clientFactory,
-  }) : assert(
-         !isWithToken || token.isNotEmpty,
-         'Cloudflare API requires a token to be set when isWithToken is true.',
-       );
+class CloudflareApi({
+  this.token = '',
+  this.isWithToken = true,
+  this.customToken,
+  super.clientFactory,
+}) extends RestApiMap {
+  this
+    : assert(
+        !isWithToken || token.isNotEmpty,
+        'Cloudflare API requires a token to be set when isWithToken is true.',
+      );
 
   @override
   final bool isWithToken;

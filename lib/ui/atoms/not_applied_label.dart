@@ -1,9 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-class NotAppliedLabel extends StatelessWidget {
-  const NotAppliedLabel({super.key});
-
+class const NotAppliedLabel({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 4),

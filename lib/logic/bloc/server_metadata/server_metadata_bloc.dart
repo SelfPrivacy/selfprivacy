@@ -8,16 +8,14 @@ import 'package:selfprivacy/logic/models/server_metadata.dart';
 part 'server_metadata_event.dart';
 part 'server_metadata_state.dart';
 
-class ServerMetadataBloc
-    extends Bloc<ServerMetadataEvent, ServerMetadataState> {
-  ServerMetadataBloc({
-    required Future<List<ServerMetadataEntity>> Function() loadMetadata,
-    required bool Function() isAttached,
-    required Stream<void> connectionChanges,
-    required void Function() onFailure,
-  }) : super(
-         isAttached() ? ServerMetadataLoading() : ServerMetadataDetached(),
-       ) {
+class ServerMetadataBloc({
+  required Future<List<ServerMetadataEntity>> Function() loadMetadata,
+  required bool Function() isAttached,
+  required Stream<void> connectionChanges,
+  required void Function() onFailure,
+}) extends Bloc<ServerMetadataEvent, ServerMetadataState> {
+  this
+    : super(isAttached() ? ServerMetadataLoading() : ServerMetadataDetached()) {
     on<ServerMetadataRequested>((event, emit) async {
       if (!isAttached()) {
         return;

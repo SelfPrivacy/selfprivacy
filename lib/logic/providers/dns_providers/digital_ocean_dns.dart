@@ -8,8 +8,8 @@ import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
-class ApiAdapter {
-  ApiAdapter({bool isWithToken = true, String? token, this.clientFactory})
+class ApiAdapter({bool isWithToken = true, String? token, this.clientFactory}) {
+  this
     : _api = DigitalOceanDnsApi(
         isWithToken: isWithToken,
         token: token ?? '',

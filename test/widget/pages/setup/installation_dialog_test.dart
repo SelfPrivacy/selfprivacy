@@ -18,11 +18,11 @@ import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 import '../../../helpers/widget_harness.dart';
 
-class _Repository extends Mock implements ServerInstallationRepository;
+class _Repository() extends Mock implements ServerInstallationRepository;
 
-class _ServerProvider extends Mock implements ServerProvider;
+class _ServerProvider() extends Mock implements ServerProvider;
 
-class _DnsProvider extends Mock implements DnsProvider;
+class _DnsProvider() extends Mock implements DnsProvider;
 
 void main() {
   setUpAll(() async {

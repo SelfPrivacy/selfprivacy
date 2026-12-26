@@ -3,14 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 
 // base widget for onboarding view
-class OnboardingView extends StatelessWidget {
-  const OnboardingView({
-    required this.onProceed,
-    required this.children,
-    this.buttonTitle = 'basis.next',
-    super.key,
-  });
-
+class const OnboardingView({
+  required this.onProceed,
+  required this.children,
+  this.buttonTitle = 'basis.next',
+  super.key,
+}) extends StatelessWidget {
   /// Proceed button title
   final String buttonTitle;
 

@@ -5,17 +5,12 @@ import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 
-sealed class AddProviderTokenState {
-  const AddProviderTokenState();
-}
+sealed class const AddProviderTokenState();
 
-final class AddProviderTokenPicking extends AddProviderTokenState {
-  const AddProviderTokenPicking();
-}
+final class const AddProviderTokenPicking() extends AddProviderTokenState;
 
-sealed class AddProviderTokenFormState extends AddProviderTokenState {
-  const AddProviderTokenFormState(this.submission);
-
+sealed class const AddProviderTokenFormState(this.submission)
+    extends AddProviderTokenState {
   final AddProviderTokenSubmission submission;
 
   CredentialCheckState get checkState => switch (submission) {
@@ -29,12 +24,10 @@ sealed class AddProviderTokenFormState extends AddProviderTokenState {
   );
 }
 
-final class HostingTokenFormState extends AddProviderTokenFormState {
-  const HostingTokenFormState(
-    this.provider, [
-    super.submission = const AddProviderTokenEditing(),
-  ]);
-
+final class const HostingTokenFormState(
+  this.provider, [
+  super.submission = const AddProviderTokenEditing(),
+]) extends AddProviderTokenFormState {
   final ServerProviderType provider;
 
   @override
@@ -42,12 +35,10 @@ final class HostingTokenFormState extends AddProviderTokenFormState {
       HostingTokenFormState(provider, submission);
 }
 
-final class DnsTokenFormState extends AddProviderTokenFormState {
-  const DnsTokenFormState(
-    this.provider, [
-    super.submission = const AddProviderTokenEditing(),
-  ]);
-
+final class const DnsTokenFormState(
+  this.provider, [
+  super.submission = const AddProviderTokenEditing(),
+]) extends AddProviderTokenFormState {
   final DnsProviderType provider;
 
   @override
@@ -55,64 +46,50 @@ final class DnsTokenFormState extends AddProviderTokenFormState {
       DnsTokenFormState(provider, submission);
 }
 
-final class BackupsTokenFormState extends AddProviderTokenFormState {
-  const BackupsTokenFormState([
-    super.submission = const AddProviderTokenEditing(),
-  ]);
-
+final class const BackupsTokenFormState([
+  super.submission = const AddProviderTokenEditing(),
+]) extends AddProviderTokenFormState {
   @override
   BackupsTokenFormState withSubmission(AddProviderTokenSubmission submission) =>
       BackupsTokenFormState(submission);
 }
 
-sealed class AddProviderTokenSubmission {
-  const AddProviderTokenSubmission();
-}
+sealed class const AddProviderTokenSubmission();
 
-final class AddProviderTokenEditing extends AddProviderTokenSubmission {
-  const AddProviderTokenEditing();
-}
+final class const AddProviderTokenEditing() extends AddProviderTokenSubmission;
 
-final class AddProviderTokenSaving extends AddProviderTokenSubmission {
-  const AddProviderTokenSaving();
-}
+final class const AddProviderTokenSaving() extends AddProviderTokenSubmission;
 
-final class AddProviderTokenRejected extends AddProviderTokenSubmission {
-  const AddProviderTokenRejected(this.failure);
-
+final class const AddProviderTokenRejected(this.failure)
+    extends AddProviderTokenSubmission {
   final CredentialValidationFailure failure;
 }
 
-final class AddProviderTokenDuplicate extends AddProviderTokenSubmission {
-  AddProviderTokenDuplicate(List<ProviderCredentialRef> references)
-    : references = List.unmodifiable(references);
+final class AddProviderTokenDuplicate(List<ProviderCredentialRef> references)
+    extends AddProviderTokenSubmission {
+  this : references = List.unmodifiable(references);
 
   final List<ProviderCredentialRef> references;
 }
 
-final class AddProviderTokenSaveFailed extends AddProviderTokenSubmission {
-  const AddProviderTokenSaveFailed();
-}
+final class const AddProviderTokenSaveFailed()
+    extends AddProviderTokenSubmission;
 
-final class AddProviderTokenSaved extends AddProviderTokenSubmission {
-  const AddProviderTokenSaved();
-}
+final class const AddProviderTokenSaved() extends AddProviderTokenSubmission;
 
-sealed class HostingServerSelectionState extends AddProviderTokenSubmission {
-  HostingServerSelectionState(List<ServerBasicInfoWithValidators> servers)
-    : servers = List.unmodifiable(servers);
+sealed class HostingServerSelectionState(
+  List<ServerBasicInfoWithValidators> servers,
+) extends AddProviderTokenSubmission {
+  this : servers = List.unmodifiable(servers);
 
   final List<ServerBasicInfoWithValidators> servers;
 }
 
-final class HostingServerChoosing extends HostingServerSelectionState {
-  HostingServerChoosing(super.servers);
-}
+final class HostingServerChoosing(super.servers)
+    extends HostingServerSelectionState;
 
-final class HostingServerLinking extends HostingServerSelectionState {
-  HostingServerLinking(super.servers);
-}
+final class HostingServerLinking(super.servers)
+    extends HostingServerSelectionState;
 
-final class HostingServerLinkFailed extends HostingServerSelectionState {
-  HostingServerLinkFailed(super.servers);
-}
+final class HostingServerLinkFailed(super.servers)
+    extends HostingServerSelectionState;

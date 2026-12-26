@@ -2,11 +2,13 @@ import 'package:bip39_mnemonic/bip39_mnemonic.dart';
 import 'package:flutter/foundation.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 
-enum RecoveryDeviceTokenType { recoveryKey, newDeviceKey, oldToken }
+enum RecoveryDeviceTokenType() {
+  recoveryKey,
+  newDeviceKey,
+  oldToken,
+}
 
-class RecoveryDeviceForm {
-  RecoveryDeviceForm({required this.tokenType, required this.onSubmit});
-
+class RecoveryDeviceForm({required this.tokenType, required this.onSubmit}) {
   static const tokenControlName = 'token';
   static const errInvalidMnemonic = 'invalidMnemonic';
 

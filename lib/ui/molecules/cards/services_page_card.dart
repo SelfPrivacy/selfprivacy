@@ -12,9 +12,8 @@ import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/launch_url.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class ServicesPageCard extends StatelessWidget {
-  const ServicesPageCard({required this.service, super.key});
-
+class const ServicesPageCard({required this.service, super.key})
+    extends StatelessWidget {
   final Service service;
   @override
   Widget build(BuildContext context) {
@@ -139,9 +138,7 @@ class ServicesPageCard extends StatelessWidget {
   }
 }
 
-class _ServiceLink extends StatelessWidget {
-  const _ServiceLink({required this.url});
-
+class const _ServiceLink({required this.url}) extends StatelessWidget {
   final String url;
   @override
   Widget build(BuildContext context) => GestureDetector(

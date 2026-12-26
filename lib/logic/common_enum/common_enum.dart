@@ -1,6 +1,11 @@
-enum LoadingStatus { uninitialized, refreshing, success, error }
+enum LoadingStatus() {
+  uninitialized,
+  refreshing,
+  success,
+  error,
+}
 
-enum Period {
+enum Period() {
   hour,
   day,
   month;

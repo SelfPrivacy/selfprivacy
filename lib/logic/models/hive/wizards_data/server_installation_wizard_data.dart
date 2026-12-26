@@ -9,29 +9,27 @@ import 'package:selfprivacy/logic/models/hive/user.dart';
 part 'server_installation_wizard_data.g.dart';
 
 @HiveType(typeId: 60)
-class ServerInstallationWizardData {
-  const ServerInstallationWizardData({
-    required this.hasFinalChecked,
-    required this.isServerStarted,
-    required this.isCertificateVerified,
-    required this.isServerRebooted,
-    required this.isLoading,
-    required this.isRecoveringServer,
-    required this.rootUser,
-    required this.serverProviderType,
-    required this.serverProviderKey,
-    required this.dnsProviderType,
-    required this.dnsProviderToken,
-    required this.dnsProviderTokenId,
-    required this.dnsProviderUrl,
-    required this.dnsProviderTenant,
-    required this.dnsProviderSecondaryToken,
-    required this.serverTypeIdentifier,
-    required this.serverLocation,
-    required this.serverDetails,
-    required this.serverDomain,
-  });
-
+class const ServerInstallationWizardData({
+  required this.hasFinalChecked,
+  required this.isServerStarted,
+  required this.isCertificateVerified,
+  required this.isServerRebooted,
+  required this.isLoading,
+  required this.isRecoveringServer,
+  required this.rootUser,
+  required this.serverProviderType,
+  required this.serverProviderKey,
+  required this.dnsProviderType,
+  required this.dnsProviderToken,
+  required this.dnsProviderTokenId,
+  required this.dnsProviderUrl,
+  required this.dnsProviderTenant,
+  required this.dnsProviderSecondaryToken,
+  required this.serverTypeIdentifier,
+  required this.serverLocation,
+  required this.serverDetails,
+  required this.serverDomain,
+}) {
   ServerInstallationWizardData.empty()
     : this(
         hasFinalChecked: false,

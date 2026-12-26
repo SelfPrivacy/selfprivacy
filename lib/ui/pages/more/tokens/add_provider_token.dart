@@ -23,9 +23,9 @@ import 'package:selfprivacy/ui/molecules/cards/provider_selection_card.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
-class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
-  const AddProviderTokenPage({required this.kind, super.key});
-
+class const AddProviderTokenPage({required this.kind, super.key})
+    extends StatelessWidget
+    implements AutoRouteWrapper {
   final ProviderCredentialKind kind;
 
   @override
@@ -158,16 +158,15 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
   }
 }
 
-class _ProviderTokenForm extends StatefulWidget {
-  const _ProviderTokenForm({required this.formState});
-
+class const _ProviderTokenForm({required this.formState})
+    extends StatefulWidget {
   final AddProviderTokenFormState formState;
 
   @override
   State<_ProviderTokenForm> createState() => _ProviderTokenFormState();
 }
 
-class _ProviderTokenFormState extends State<_ProviderTokenForm> {
+class _ProviderTokenFormState() extends State<_ProviderTokenForm> {
   late final (VoidCallback, Widget Function()) _form = _createForm();
 
   void _onChanged() {

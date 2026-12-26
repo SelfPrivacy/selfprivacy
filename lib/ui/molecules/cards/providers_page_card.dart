@@ -4,16 +4,14 @@ import 'package:selfprivacy/logic/models/state_types.dart';
 import 'package:selfprivacy/ui/atoms/masks/icon_status_mask.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class ProvidersPageCard extends StatelessWidget {
-  const ProvidersPageCard({
-    required this.state,
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-    this.onTap,
-    super.key,
-  });
-
+class const ProvidersPageCard({
+  required this.state,
+  required this.icon,
+  required this.title,
+  required this.subtitle,
+  this.onTap,
+  super.key,
+}) extends StatelessWidget {
   final Function()? onTap;
   final StateType state;
   final IconData icon;

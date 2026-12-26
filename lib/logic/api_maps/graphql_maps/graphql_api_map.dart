@@ -1,9 +1,7 @@
 import 'package:graphql_flutter/graphql_flutter.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 
-abstract class GraphQLApiMap {
-  GraphQLApiMap(this.transport);
-
+abstract class GraphQLApiMap(this.transport) {
   final GraphQLTransport transport;
 
   Future<GraphQLClient> getClient() async => transport.client();

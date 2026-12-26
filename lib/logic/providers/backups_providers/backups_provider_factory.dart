@@ -4,12 +4,11 @@ import 'package:selfprivacy/logic/providers/backups_providers/backblaze.dart';
 import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 
-class UnknownProviderException implements Exception {
-  UnknownProviderException(this.message);
+class UnknownProviderException(this.message) implements Exception {
   final String message;
 }
 
-class BackupsProviderFactory {
+class BackupsProviderFactory() {
   static BackupsProvider createBackupsProviderInterface(
     BackupsProviderSettings settings, {
     RestApiClientFactory? clientFactory,

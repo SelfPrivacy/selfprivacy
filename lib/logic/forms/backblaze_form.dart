@@ -2,9 +2,7 @@ import 'package:reactive_forms/reactive_forms.dart';
 
 typedef BackblazeCredentials = ({String keyId, String applicationKey});
 
-class BackblazeForm {
-  BackblazeForm({required this.onSubmit});
-
+class BackblazeForm({required this.onSubmit}) {
   static const keyIdControlName = 'keyId';
   static const applicationKeyControlName = 'applicationKey';
 

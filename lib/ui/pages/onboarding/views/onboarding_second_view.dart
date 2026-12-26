@@ -3,9 +3,8 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/pages/onboarding/views/onboarding_view.dart';
 
-class OnboardingSecondView extends StatelessWidget {
-  const OnboardingSecondView({required this.onProceed, super.key});
-
+class const OnboardingSecondView({required this.onProceed, super.key})
+    extends StatelessWidget {
   final VoidCallback onProceed;
 
   @override

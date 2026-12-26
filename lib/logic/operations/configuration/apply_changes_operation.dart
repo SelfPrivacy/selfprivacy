@@ -16,9 +16,18 @@ import 'package:selfprivacy/logic/operations/operation_execution.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
-enum DnsUpdateOutcome { unchanged, updated, unavailable, failed }
+enum DnsUpdateOutcome() {
+  unchanged,
+  updated,
+  unavailable,
+  failed,
+}
 
-enum ConfigurationStage { change, dns, rebuild }
+enum ConfigurationStage() {
+  change,
+  dns,
+  rebuild,
+}
 
 OperationStep configurationStep(
   JobDraft change, {
@@ -60,15 +69,13 @@ OperationStep configurationStep(
   messageKey: messageKey,
 );
 
-class ConfigurationProgress {
-  const ConfigurationProgress({
-    required this.stage,
-    required this.status,
-    this.changeId,
-    this.jobId,
-    this.messageKey,
-  });
-
+class const ConfigurationProgress({
+  required this.stage,
+  required this.status,
+  this.changeId,
+  this.jobId,
+  this.messageKey,
+}) {
   factory ConfigurationProgress.fromResult(
     ConfigurationStage stage,
     ServerMutationResult<Object?> result, {
@@ -95,21 +102,19 @@ class ConfigurationProgress {
   final String? messageKey;
 }
 
-class ApplyChangesOperation {
-  ApplyChangesOperation({
-    required this._users,
-    required this._settings,
-    required this._updateChannels,
-    required this._credentialPolicy,
-    required this._telemetry,
-    required this._services,
-    required this._jobs,
-    required this._volumes,
-    required this._readDns,
-    required this._dnsProvider,
-    required this._domain,
-  });
-
+class ApplyChangesOperation({
+  required this._users,
+  required this._settings,
+  required this._updateChannels,
+  required this._credentialPolicy,
+  required this._telemetry,
+  required this._services,
+  required this._jobs,
+  required this._volumes,
+  required this._readDns,
+  required this._dnsProvider,
+  required this._domain,
+}) {
   final UsersRepository _users;
   final SettingsRepository _settings;
   final UpdateChannelsRepository _updateChannels;

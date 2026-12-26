@@ -1,34 +1,29 @@
 part of 'token_details_bloc.dart';
 
-sealed class TokenDetailsState {
-  const TokenDetailsState();
+sealed class const TokenDetailsState();
+
+final class const TokenDetailsLoading() extends TokenDetailsState;
+
+final class const TokenDetailsMissing() extends TokenDetailsState;
+
+final class const TokenDetailsRemoved() extends TokenDetailsState;
+
+enum TokenRemovalStatus() {
+  idle,
+  removing,
+  blocked,
+  failed,
 }
 
-final class TokenDetailsLoading extends TokenDetailsState {
-  const TokenDetailsLoading();
-}
-
-final class TokenDetailsMissing extends TokenDetailsState {
-  const TokenDetailsMissing();
-}
-
-final class TokenDetailsRemoved extends TokenDetailsState {
-  const TokenDetailsRemoved();
-}
-
-enum TokenRemovalStatus { idle, removing, blocked, failed }
-
-final class TokenDetailsAvailable extends TokenDetailsState {
-  const TokenDetailsAvailable({
-    required this.provider,
-    required this.maskedTokenId,
-    required this.status,
-    required this.usage,
-    this.accounts = const TokenSectionHidden(),
-    this.resources = const TokenSectionLoading(),
-    this.removal = .idle,
-  });
-
+final class const TokenDetailsAvailable({
+  required this.provider,
+  required this.maskedTokenId,
+  required this.status,
+  required this.usage,
+  this.accounts = const TokenSectionHidden(),
+  this.resources = const TokenSectionLoading(),
+  this.removal = .idle,
+}) extends TokenDetailsState {
   final ProviderIdentity provider;
   final String maskedTokenId;
   final TokenStatus status;
@@ -59,28 +54,23 @@ final class TokenDetailsAvailable extends TokenDetailsState {
   );
 }
 
-sealed class TokenSection {
-  const TokenSection();
-}
+sealed class const TokenSection();
 
-final class TokenSectionHidden extends TokenSection {
-  const TokenSectionHidden();
-}
+final class const TokenSectionHidden() extends TokenSection;
 
-final class TokenSectionLoading extends TokenSection {
-  const TokenSectionLoading();
-}
+final class const TokenSectionLoading() extends TokenSection;
 
-final class TokenSectionLoaded extends TokenSection {
-  TokenSectionLoaded(List<String> values) : values = List.unmodifiable(values);
+final class TokenSectionLoaded(List<String> values) extends TokenSection {
+  this : values = List.unmodifiable(values);
 
   final List<String> values;
 }
 
-final class TokenSectionFailed extends TokenSection {
-  const TokenSectionFailed(this.failure);
-
+final class const TokenSectionFailed(this.failure) extends TokenSection {
   final TokenReadFailure failure;
 }
 
-enum TokenReadFailure { accessDenied, unavailable }
+enum TokenReadFailure() {
+  accessDenied,
+  unavailable,
+}

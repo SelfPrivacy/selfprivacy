@@ -4,15 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/config/preferences_repository/datasources/preferences_datasource.dart';
 
-class PreferencesRepository {
-  const PreferencesRepository({
-    required this.dataSource,
-    required this.getSupportedLocales,
-    required this.getDelegateLocale,
-    required this.setDelegateLocale,
-    required this.resetDelegateLocale,
-  });
-
+class const PreferencesRepository({
+  required this.dataSource,
+  required this.getSupportedLocales,
+  required this.getDelegateLocale,
+  required this.setDelegateLocale,
+  required this.resetDelegateLocale,
+}) {
   final PreferencesDataSource dataSource;
 
   /// easy localizations don't expose type of localization provider,

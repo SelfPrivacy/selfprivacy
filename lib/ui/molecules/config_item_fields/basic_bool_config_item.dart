@@ -2,14 +2,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class BasicBoolConfigItem extends StatefulWidget {
-  const BasicBoolConfigItem({
-    required this.configItem,
-    required this.onChanged,
-    this.newValue,
-    super.key,
-  });
-
+class const BasicBoolConfigItem({
+  required this.configItem,
+  required this.onChanged,
+  this.newValue,
+  super.key,
+}) extends StatefulWidget {
   final BoolServiceConfigItem configItem;
   final Function(bool) onChanged;
   final bool? newValue;
@@ -18,7 +16,7 @@ class BasicBoolConfigItem extends StatefulWidget {
   State<BasicBoolConfigItem> createState() => _BasicBoolConfigItemState();
 }
 
-class _BasicBoolConfigItemState extends State<BasicBoolConfigItem> {
+class _BasicBoolConfigItemState() extends State<BasicBoolConfigItem> {
   @override
   Widget build(BuildContext context) => Column(
     children: [

@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/brand_colors.dart';
 import 'package:selfprivacy/logic/models/state_types.dart';
 
-class IconStatusMask extends StatelessWidget {
-  const IconStatusMask({required this.icon, required this.status, super.key});
+class const IconStatusMask({
+  required this.icon,
+  required this.status,
+  super.key,
+}) extends StatelessWidget {
   final Widget icon;
 
   final StateType status;

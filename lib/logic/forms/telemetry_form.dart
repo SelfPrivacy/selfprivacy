@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/models/telemetry_settings.dart';
 
-class TelemetryForm {
-  TelemetryForm(
-    TelemetrySettings settings, {
-    TelemetryUpdate? pending,
-    this._editable = true,
-  }) : _initial = pending ?? TelemetryUpdate.fromSettings(settings) {
+class TelemetryForm(
+  TelemetrySettings settings, {
+  TelemetryUpdate? pending,
+  this._editable = true,
+}) {
+  this : _initial = pending ?? TelemetryUpdate.fromSettings(settings) {
     form = FormGroup(
       {
         'enable': FormControl<bool>(value: _initial.enable),

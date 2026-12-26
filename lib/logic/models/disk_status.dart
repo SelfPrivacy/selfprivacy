@@ -2,16 +2,14 @@ import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/json/server_disk_volume.dart';
 
-class DiskVolume {
-  DiskVolume({
-    this.name = '',
-    this.sizeTotal = const DiskSize(byte: 0),
-    this.sizeUsed = const DiskSize(byte: 0),
-    this.root = false,
-    this.isResizable = false,
-    this.providerVolume,
-  });
-
+class DiskVolume({
+  this.name = '',
+  this.sizeTotal = const DiskSize(byte: 0),
+  this.sizeUsed = const DiskSize(byte: 0),
+  this.root = false,
+  this.isResizable = false,
+  this.providerVolume,
+}) {
   DiskVolume.fromServerAndDiskVolume(
     ServerDiskVolume volume,
     ServerProviderVolume? providerVolume,

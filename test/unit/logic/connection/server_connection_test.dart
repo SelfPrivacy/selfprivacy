@@ -19,7 +19,7 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 import '../../../helpers/fixtures/domain_mutation_fixtures.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 void main() {
   late _Api api;

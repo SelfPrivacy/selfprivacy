@@ -5,7 +5,7 @@ import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 
 import 'fixtures.dart';
 
-enum PreviewAction {
+enum PreviewAction() {
   reveal,
   expand,
   invalidInput,
@@ -21,15 +21,18 @@ enum PreviewAction {
   removeTelemetryHeader,
 }
 
-class PreparedPreview extends StatefulWidget {
-  const PreparedPreview({required this.action, required this.child, super.key});
+class const PreparedPreview({
+  required this.action,
+  required this.child,
+  super.key,
+}) extends StatefulWidget {
   final PreviewAction action;
   final Widget child;
   @override
   State<PreparedPreview> createState() => _PreparedPreviewState();
 }
 
-class _PreparedPreviewState extends State<PreparedPreview> {
+class _PreparedPreviewState() extends State<PreparedPreview> {
   @override
   void initState() {
     super.initState();

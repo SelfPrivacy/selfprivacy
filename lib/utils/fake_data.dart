@@ -5,7 +5,7 @@ import 'package:selfprivacy/logic/models/json/api_token.dart';
 import 'package:selfprivacy/logic/models/server_metadata.dart';
 
 /// Fake data collections to fill skeletons
-class FakeSelfPrivacyData {
+class FakeSelfPrivacyData() {
   static final List<DesiredDnsRecord> desiredDnsRecords = <DesiredDnsRecord>[
     ...List.generate(
       6,

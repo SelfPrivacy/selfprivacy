@@ -2,15 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/charts/generic_chart.dart';
 
-class MemoryChart extends GenericLineChart {
-  const MemoryChart({
-    required super.data,
-    required super.period,
-    required super.start,
-    this.isSwap = false,
-    super.key,
-  });
-
+class const MemoryChart({
+  required super.data,
+  required super.period,
+  required super.start,
+  this.isSwap = false,
+  super.key,
+}) extends GenericLineChart {
   final bool isSwap;
 
   @override

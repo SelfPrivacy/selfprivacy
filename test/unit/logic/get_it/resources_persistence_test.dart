@@ -18,9 +18,9 @@ import '../../../helpers/fixtures/backup_fixtures.dart';
 import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _Box extends Mock implements Box<dynamic>;
+class _Box() extends Mock implements Box<dynamic>;
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 void main() {
   late Box<dynamic> realBox;

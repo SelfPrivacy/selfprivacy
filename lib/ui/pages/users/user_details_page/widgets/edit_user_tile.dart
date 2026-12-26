@@ -4,9 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
-class EditUserTile extends StatelessWidget {
-  const EditUserTile({required this.user, super.key});
-
+class const EditUserTile({required this.user, super.key})
+    extends StatelessWidget {
   final User user;
 
   @override

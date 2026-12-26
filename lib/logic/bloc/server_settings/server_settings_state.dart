@@ -1,13 +1,13 @@
 part of 'server_settings_bloc.dart';
 
-sealed class ServerSettingsState extends Equatable {
-  ServerSettingsState({
-    this.settings = const CachedValue(),
-    this.channels = const CachedValue(),
-    this.policy = const CachedValue(),
-    this.telemetry = const CachedValue(),
-    List<JobDraft> draft = const [],
-  }) : draft = List.unmodifiable(draft);
+sealed class ServerSettingsState({
+  this.settings = const CachedValue(),
+  this.channels = const CachedValue(),
+  this.policy = const CachedValue(),
+  this.telemetry = const CachedValue(),
+  List<JobDraft> draft = const [],
+}) extends Equatable {
+  this : draft = List.unmodifiable(draft);
 
   factory ServerSettingsState.fromConnection(ServerConnection connection) {
     if (!connection.isAttached) {
@@ -111,46 +111,36 @@ sealed class ServerSettingsState extends Equatable {
   List<Object?> get props => [settings, channels, policy, telemetry, draft];
 }
 
-final class ServerSettingsLoading extends ServerSettingsState {
-  ServerSettingsLoading({
-    required super.settings,
-    required super.channels,
-    super.policy,
-    super.telemetry,
-    super.draft,
-  });
-}
+final class ServerSettingsLoading({
+  required super.settings,
+  required super.channels,
+  super.policy,
+  super.telemetry,
+  super.draft,
+}) extends ServerSettingsState;
 
-final class ServerSettingsReady extends ServerSettingsState {
-  ServerSettingsReady({
-    required super.settings,
-    required super.channels,
-    super.policy,
-    super.telemetry,
-    super.draft,
-  });
-}
+final class ServerSettingsReady({
+  required super.settings,
+  required super.channels,
+  super.policy,
+  super.telemetry,
+  super.draft,
+}) extends ServerSettingsState;
 
-final class ServerSettingsApplying extends ServerSettingsState {
-  ServerSettingsApplying({
-    required super.settings,
-    required super.channels,
-    super.policy,
-    super.telemetry,
-    super.draft,
-  });
-}
+final class ServerSettingsApplying({
+  required super.settings,
+  required super.channels,
+  super.policy,
+  super.telemetry,
+  super.draft,
+}) extends ServerSettingsState;
 
-final class ServerSettingsUnavailable extends ServerSettingsState {
-  ServerSettingsUnavailable({
-    required super.settings,
-    required super.channels,
-    super.policy,
-    super.telemetry,
-    super.draft,
-  });
-}
+final class ServerSettingsUnavailable({
+  required super.settings,
+  required super.channels,
+  super.policy,
+  super.telemetry,
+  super.draft,
+}) extends ServerSettingsState;
 
-final class ServerSettingsDetached extends ServerSettingsState {
-  ServerSettingsDetached();
-}
+final class ServerSettingsDetached() extends ServerSettingsState;

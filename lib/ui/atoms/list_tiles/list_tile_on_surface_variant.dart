@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-class ListTileOnSurfaceVariant extends StatelessWidget {
-  const ListTileOnSurfaceVariant({
-    required this.title,
-    this.subtitle,
-    this.leadingIcon,
-    this.trailingIcon,
-    this.onTap,
-    this.disableSubtitleOverflow = false,
-    super.key,
-  });
-
+class const ListTileOnSurfaceVariant({
+  required this.title,
+  this.subtitle,
+  this.leadingIcon,
+  this.trailingIcon,
+  this.onTap,
+  this.disableSubtitleOverflow = false,
+  super.key,
+}) extends StatelessWidget {
   final String title;
   final String? subtitle;
   final IconData? leadingIcon;

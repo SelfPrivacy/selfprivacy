@@ -37,14 +37,12 @@ void _showDomainAccessDeniedDialog(
   );
 }
 
-class DomainPicker extends StatefulWidget {
-  const DomainPicker({super.key});
-
+class const DomainPicker({super.key}) extends StatefulWidget {
   @override
   State<DomainPicker> createState() => _DomainPickerState();
 }
 
-class _DomainPickerState extends State<DomainPicker> {
+class _DomainPickerState() extends State<DomainPicker> {
   String? selectedDomain;
 
   @override

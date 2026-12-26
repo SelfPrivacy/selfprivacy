@@ -7,12 +7,11 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/porkbun.dart';
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 
-class UnknownProviderException implements Exception {
-  UnknownProviderException(this.message);
+class UnknownProviderException(this.message) implements Exception {
   final String message;
 }
 
-class DnsProviderFactory {
+class DnsProviderFactory() {
   static DnsProvider createDnsProviderInterface(
     DnsProviderSettings settings, {
     RestApiClientFactory? clientFactory,

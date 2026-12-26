@@ -16,13 +16,11 @@ import 'package:selfprivacy/ui/molecules/config_item_fields/basic_string_config_
 import 'package:selfprivacy/ui/molecules/config_item_fields/domain_string_config_item.dart';
 
 @RoutePage()
-class ServiceSettingsPage extends StatelessWidget {
-  const ServiceSettingsPage({
-    required this.serviceId,
-    this.isInstalling = false,
-    super.key,
-  });
-
+class const ServiceSettingsPage({
+  required this.serviceId,
+  this.isInstalling = false,
+  super.key,
+}) extends StatelessWidget {
   final bool isInstalling;
   final String serviceId;
 
@@ -42,13 +40,11 @@ class ServiceSettingsPage extends StatelessWidget {
   }
 }
 
-class _ServiceSettingsEditor extends StatefulWidget {
-  const _ServiceSettingsEditor({
-    required this.serviceId,
-    required this.isInstalling,
-    super.key,
-  });
-
+class const _ServiceSettingsEditor({
+  required this.serviceId,
+  required this.isInstalling,
+  super.key,
+}) extends StatefulWidget {
   final String serviceId;
   final bool isInstalling;
 
@@ -56,7 +52,7 @@ class _ServiceSettingsEditor extends StatefulWidget {
   State<_ServiceSettingsEditor> createState() => _ServiceSettingsEditorState();
 }
 
-class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
+class _ServiceSettingsEditorState() extends State<_ServiceSettingsEditor> {
   Map<String, dynamic> settings = {};
   bool isFormValid = true;
   bool isJobAlreadyExists = false;

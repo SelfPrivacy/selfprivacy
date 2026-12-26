@@ -9,9 +9,8 @@ import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/ui_helpers.dart';
 
-class PermissionsCard extends StatelessWidget {
-  const PermissionsCard({required this.user, super.key});
-
+class const PermissionsCard({required this.user, super.key})
+    extends StatelessWidget {
   final User user;
 
   @override
@@ -50,9 +49,8 @@ class PermissionsCard extends StatelessWidget {
   );
 }
 
-class ExplicitPermissionTile extends StatelessWidget {
-  const ExplicitPermissionTile({required this.group, super.key});
-
+class const ExplicitPermissionTile({required this.group, super.key})
+    extends StatelessWidget {
   final String group;
 
   @override

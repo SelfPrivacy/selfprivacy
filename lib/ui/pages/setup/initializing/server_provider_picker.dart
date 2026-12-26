@@ -11,19 +11,17 @@ import 'package:selfprivacy/ui/layouts/responsive_layout_with_infobox.dart';
 import 'package:selfprivacy/ui/molecules/cards/provider_selection_card.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
 
-class ServerProviderPicker extends StatefulWidget {
-  const ServerProviderPicker({
-    required this.serverInstallationCubit,
-    super.key,
-  });
-
+class const ServerProviderPicker({
+  required this.serverInstallationCubit,
+  super.key,
+}) extends StatefulWidget {
   final ServerInstallationCubit serverInstallationCubit;
 
   @override
   State<ServerProviderPicker> createState() => _ServerProviderPickerState();
 }
 
-class _ServerProviderPickerState extends State<ServerProviderPicker> {
+class _ServerProviderPickerState() extends State<ServerProviderPicker> {
   late final ServerProviderForm serverProviderForm;
   ServerProviderType selectedProvider = .unknown;
 
@@ -81,25 +79,21 @@ class _ServerProviderPickerState extends State<ServerProviderPicker> {
   }
 }
 
-class ProviderPageInfo {
-  const ProviderPageInfo({
-    required this.providerType,
-    required this.pathToHow,
-    required this.image,
-  });
-
+class const ProviderPageInfo({
+  required this.providerType,
+  required this.pathToHow,
+  required this.image,
+}) {
   final String pathToHow;
   final Image image;
   final ServerProviderType providerType;
 }
 
-class ProviderInputDataPage extends StatelessWidget {
-  const ProviderInputDataPage({
-    required this.providerInfo,
-    required this.serverProviderForm,
-    super.key,
-  });
-
+class const ProviderInputDataPage({
+  required this.providerInfo,
+  required this.serverProviderForm,
+  super.key,
+}) extends StatelessWidget {
   final ProviderPageInfo providerInfo;
   final ServerProviderForm serverProviderForm;
 
@@ -145,13 +139,11 @@ class ProviderInputDataPage extends StatelessWidget {
   );
 }
 
-class ProviderSelectionPage extends StatelessWidget {
-  const ProviderSelectionPage({
-    required this.callback,
-    required this.serverInstallationCubit,
-    super.key,
-  });
-
+class const ProviderSelectionPage({
+  required this.callback,
+  required this.serverInstallationCubit,
+  super.key,
+}) extends StatelessWidget {
   final Function(ServerProviderType) callback;
   final ServerInstallationCubit serverInstallationCubit;
 

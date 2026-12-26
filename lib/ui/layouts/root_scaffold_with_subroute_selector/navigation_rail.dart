@@ -1,12 +1,10 @@
 part of 'root_scaffold_with_subroute_selector.dart';
 
-class _NavigationRail extends SubrouteSelector {
-  const _NavigationRail({
-    required super.subroutes,
-    this.showFab = true,
-    this.jobsButton,
-  });
-
+class const _NavigationRail({
+  required super.subroutes,
+  this.showFab = true,
+  this.jobsButton,
+}) extends SubrouteSelector {
   final bool showFab;
   final Widget? jobsButton;
 

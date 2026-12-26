@@ -3,14 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
 
-class KeyDisplay extends StatelessWidget {
-  const KeyDisplay({
-    required this.keyToDisplay,
-    required this.canCopy,
-    required this.infoboxText,
-    super.key,
-  });
-
+class const KeyDisplay({
+  required this.keyToDisplay,
+  required this.canCopy,
+  required this.infoboxText,
+  super.key,
+}) extends StatelessWidget {
   final String keyToDisplay;
   final bool canCopy;
   final String infoboxText;

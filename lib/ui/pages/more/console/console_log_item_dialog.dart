@@ -87,9 +87,8 @@ extension on ConsoleLog {
 }
 
 /// dialog with detailed log content
-class ConsoleItemDialog extends StatelessWidget {
-  const ConsoleItemDialog({required this.log, super.key});
-
+class const ConsoleItemDialog({required this.log, super.key})
+    extends StatelessWidget {
   final ConsoleLog log;
 
   @override
@@ -150,9 +149,7 @@ class ConsoleItemDialog extends StatelessWidget {
 }
 
 /// different sections delimiter with `title`
-class _SectionRow extends StatelessWidget {
-  const _SectionRow(this.title);
-
+class const _SectionRow(this.title) extends StatelessWidget {
   final String title;
 
   @override
@@ -176,9 +173,7 @@ class _SectionRow extends StatelessWidget {
 }
 
 /// data row with a {key: value} pair
-class _KeyValueRow extends StatelessWidget {
-  const _KeyValueRow(this.title, this.value);
-
+class const _KeyValueRow(this.title, this.value) extends StatelessWidget {
   /// headers thath should be hidden in screenshots, but still accessible for
   /// user, as opposed to `[[ConsoleLog]]`
   /// `RestApiRequestConsoleLog.blacklistedHeaders` which need to be filtered
@@ -208,9 +203,8 @@ class _KeyValueRow extends StatelessWidget {
         );
 }
 
-class _ObscuredKeyValueRow extends StatefulWidget {
-  const _ObscuredKeyValueRow(this.title, this.value);
-
+class const _ObscuredKeyValueRow(this.title, this.value)
+    extends StatefulWidget {
   final String title;
   final String? value;
 
@@ -218,7 +212,7 @@ class _ObscuredKeyValueRow extends StatefulWidget {
   State<_ObscuredKeyValueRow> createState() => _ObscuredKeyValueRowState();
 }
 
-class _ObscuredKeyValueRowState extends State<_ObscuredKeyValueRow> {
+class _ObscuredKeyValueRowState() extends State<_ObscuredKeyValueRow> {
   static const obscuringCharacter = '•';
   bool _obscureValue = true;
 
@@ -265,9 +259,7 @@ class _ObscuredKeyValueRowState extends State<_ObscuredKeyValueRow> {
 }
 
 /// data row with only text
-class _DataRow extends StatelessWidget {
-  const _DataRow(this.data);
-
+class const _DataRow(this.data) extends StatelessWidget {
   final String? data;
 
   @override

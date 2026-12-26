@@ -1,12 +1,10 @@
 part of 'root_scaffold_with_subroute_selector.dart';
 
-class _BottomTabBar extends SubrouteSelector {
-  const _BottomTabBar({
-    required super.subroutes,
-    required this.hidden,
-    super.key,
-  });
-
+class const _BottomTabBar({
+  required super.subroutes,
+  required this.hidden,
+  super.key,
+}) extends SubrouteSelector {
   final bool hidden;
 
   @override

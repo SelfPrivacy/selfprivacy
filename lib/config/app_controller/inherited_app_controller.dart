@@ -7,13 +7,13 @@ import 'package:selfprivacy/config/preferences_repository/inherited_preferences_
 import 'package:selfprivacy/config/preferences_repository/preferences_repository.dart';
 import 'package:selfprivacy/theming/app_theme_factory.dart';
 
-class _AppControllerInjector extends InheritedNotifier<AppController> {
-  const _AppControllerInjector({required super.child, required super.notifier});
-}
+class const _AppControllerInjector({
+  required super.child,
+  required super.notifier,
+}) extends InheritedNotifier<AppController>;
 
-class InheritedAppController extends StatefulWidget {
-  const InheritedAppController({required this.child, super.key});
-
+class const InheritedAppController({required this.child, super.key})
+    extends StatefulWidget {
   final Widget child;
 
   @override
@@ -24,7 +24,7 @@ class InheritedAppController extends StatefulWidget {
       .notifier!;
 }
 
-class _InheritedAppControllerState extends State<InheritedAppController> {
+class _InheritedAppControllerState() extends State<InheritedAppController> {
   // actual state provider
   late AppController controller;
   // hold local reference to active repo

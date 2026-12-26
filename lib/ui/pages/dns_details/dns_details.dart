@@ -15,14 +15,12 @@ import 'package:selfprivacy/utils/fake_data.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
-class DnsDetailsPage extends StatefulWidget {
-  const DnsDetailsPage({super.key});
-
+class const DnsDetailsPage({super.key}) extends StatefulWidget {
   @override
   State<DnsDetailsPage> createState() => _DnsDetailsPageState();
 }
 
-class _DnsDetailsPageState extends State<DnsDetailsPage> {
+class _DnsDetailsPageState() extends State<DnsDetailsPage> {
   @override
   Widget build(BuildContext context) {
     final AppReadinessState appReadinessState = context

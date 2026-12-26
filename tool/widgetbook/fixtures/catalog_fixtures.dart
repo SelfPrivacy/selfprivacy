@@ -32,8 +32,8 @@ import 'metrics.dart';
 import 'mocks.dart';
 import 'models.dart';
 
-class CatalogFixtures {
-  CatalogFixtures(this.variant, this.record) {
+class CatalogFixtures(this.variant, this.record) {
+  this {
     final servicesState = DemoServicesState();
     final serviceList = variant == 'Empty' ? <Service>[] : [demoService()];
     when(() => servicesState.services).thenReturn(serviceList);

@@ -5,9 +5,7 @@ import 'package:selfprivacy/logic/models/provider_identity.dart';
 part 'server_domain.g.dart';
 
 @HiveType(typeId: 3)
-class ServerDomain {
-  ServerDomain({required this.domainName, required this.provider});
-
+class ServerDomain({required this.domainName, required this.provider}) {
   @HiveField(0)
   final String domainName;
 
@@ -79,14 +77,12 @@ enum DnsProviderType implements ProviderIdentity {
   };
 }
 
-class DnsProviderRequiredCredentials {
-  DnsProviderRequiredCredentials({
-    this.requiresTokenId = false,
-    this.requiresUrl = false,
-    this.requiresTenant = false,
-    this.requiresSecondaryToken = false,
-  });
-
+class DnsProviderRequiredCredentials({
+  this.requiresTokenId = false,
+  this.requiresUrl = false,
+  this.requiresTenant = false,
+  this.requiresSecondaryToken = false,
+}) {
   final bool requiresTokenId;
   final bool requiresUrl;
   final bool requiresTenant;

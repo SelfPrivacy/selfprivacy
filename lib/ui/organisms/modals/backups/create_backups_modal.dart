@@ -5,13 +5,11 @@ import 'package:selfprivacy/logic/bloc/server_jobs/server_jobs_bloc.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 import 'package:selfprivacy/ui/molecules/list_items/create_backup_checkbox_item.dart';
 
-class CreateBackupsModal extends StatefulWidget {
-  const CreateBackupsModal({
-    required this.services,
-    required this.scrollController,
-    super.key,
-  });
-
+class const CreateBackupsModal({
+  required this.services,
+  required this.scrollController,
+  super.key,
+}) extends StatefulWidget {
   final List<Service> services;
 
   final ScrollController scrollController;
@@ -20,7 +18,7 @@ class CreateBackupsModal extends StatefulWidget {
   State<CreateBackupsModal> createState() => _CreateBackupsModalState();
 }
 
-class _CreateBackupsModalState extends State<CreateBackupsModal> {
+class _CreateBackupsModalState() extends State<CreateBackupsModal> {
   /// Store in state the selected services to backup
   List<Service> selectedServices = [];
 

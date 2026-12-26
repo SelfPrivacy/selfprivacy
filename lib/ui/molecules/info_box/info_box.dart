@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-class InfoBox extends StatelessWidget {
-  const InfoBox({required this.text, this.isWarning = false, super.key});
-
+class const InfoBox({required this.text, this.isWarning = false, super.key})
+    extends StatelessWidget {
   final String text;
   final bool isWarning;
 

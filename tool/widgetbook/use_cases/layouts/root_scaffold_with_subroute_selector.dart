@@ -187,15 +187,15 @@ CatalogCase _example(String variant, double width) => CatalogCase(
   ),
 );
 
-class _NavigationBody extends StatefulWidget {
-  const _NavigationBody({required this.route, required this.openSupport});
+class const _NavigationBody({required this.route, required this.openSupport})
+    extends StatefulWidget {
   final String route;
   final bool openSupport;
   @override
   State<_NavigationBody> createState() => _NavigationBodyState();
 }
 
-class _NavigationBodyState extends State<_NavigationBody> {
+class _NavigationBodyState() extends State<_NavigationBody> {
   @override
   void initState() {
     super.initState();

@@ -1,19 +1,17 @@
 part of 'server_installation_cubit.dart';
 
-abstract class ServerInstallationState extends Equatable {
-  const ServerInstallationState({
-    required this.providerApiToken,
-    required this.serverTypeIdentificator,
-    required this.dnsApiCredential,
-    required this.serverDomain,
-    required this.serverDetails,
-    required this.isServerStarted,
-    required this.isCertificateVerified,
-    required this.isServerRebooted,
-    required this.installationDialoguePopUp,
-    required this.serverLocation,
-  });
-
+abstract class const ServerInstallationState({
+  required this.providerApiToken,
+  required this.serverTypeIdentificator,
+  required this.dnsApiCredential,
+  required this.serverDomain,
+  required this.serverDetails,
+  required this.isServerStarted,
+  required this.isCertificateVerified,
+  required this.isServerRebooted,
+  required this.installationDialoguePopUp,
+  required this.serverLocation,
+}) extends Equatable {
   @override
   List<Object?> get props => [
     providerApiToken,
@@ -75,28 +73,29 @@ abstract class ServerInstallationState extends Equatable {
   }
 }
 
-class TimerState extends ServerInstallationNotFinished {
-  TimerState({
-    required this.dataState,
-    required super.isLoading,
-    this.timerStart,
-    this.duration,
-  }) : super(
-         providerApiToken: dataState.providerApiToken,
-         serverTypeIdentificator: dataState.serverTypeIdentificator,
-         serverLocation: dataState.serverLocation,
-         dnsApiCredential: dataState.dnsApiCredential,
-         serverDomain: dataState.serverDomain,
-         serverDetails: dataState.serverDetails,
-         isServerStarted: dataState.isServerStarted,
-         isCertificateVerified: dataState.isCertificateVerified,
-         isServerRebooted: dataState.isServerRebooted,
-         dnsMatches: dataState.dnsMatches,
-         installationDialoguePopUp: dataState.installationDialoguePopUp,
-         customSshKey: dataState.customSshKey,
-         isWaitingForCertificate: dataState.isWaitingForCertificate,
-         certificateAttempts: dataState.certificateAttempts,
-       );
+class TimerState({
+  required this.dataState,
+  required super.isLoading,
+  this.timerStart,
+  this.duration,
+}) extends ServerInstallationNotFinished {
+  this
+    : super(
+        providerApiToken: dataState.providerApiToken,
+        serverTypeIdentificator: dataState.serverTypeIdentificator,
+        serverLocation: dataState.serverLocation,
+        dnsApiCredential: dataState.dnsApiCredential,
+        serverDomain: dataState.serverDomain,
+        serverDetails: dataState.serverDetails,
+        isServerStarted: dataState.isServerStarted,
+        isCertificateVerified: dataState.isCertificateVerified,
+        isServerRebooted: dataState.isServerRebooted,
+        dnsMatches: dataState.dnsMatches,
+        installationDialoguePopUp: dataState.installationDialoguePopUp,
+        customSshKey: dataState.customSshKey,
+        isWaitingForCertificate: dataState.isWaitingForCertificate,
+        certificateAttempts: dataState.certificateAttempts,
+      );
 
   final ServerInstallationNotFinished dataState;
   final DateTime? timerStart;
@@ -106,7 +105,7 @@ class TimerState extends ServerInstallationNotFinished {
   List<Object?> get props => [dataState, timerStart, duration];
 }
 
-enum ServerSetupProgress {
+enum ServerSetupProgress() {
   nothingYet,
   serverProviderFilled,
   serverTypeFilled,
@@ -118,25 +117,23 @@ enum ServerSetupProgress {
   serverRebooted,
 }
 
-class ServerInstallationNotFinished extends ServerInstallationState {
-  const ServerInstallationNotFinished({
-    required super.isServerStarted,
-    required super.isCertificateVerified,
-    required super.isServerRebooted,
-    required this.isLoading,
-    required this.dnsMatches,
-    required this.customSshKey,
-    this.isWaitingForCertificate = false,
-    this.certificateAttempts = 0,
-    super.providerApiToken,
-    super.serverLocation,
-    super.serverTypeIdentificator,
-    super.dnsApiCredential,
-    super.serverDomain,
-    super.serverDetails,
-    super.installationDialoguePopUp,
-  });
-
+class const ServerInstallationNotFinished({
+  required super.isServerStarted,
+  required super.isCertificateVerified,
+  required super.isServerRebooted,
+  required this.isLoading,
+  required this.dnsMatches,
+  required this.customSshKey,
+  this.isWaitingForCertificate = false,
+  this.certificateAttempts = 0,
+  super.providerApiToken,
+  super.serverLocation,
+  super.serverTypeIdentificator,
+  super.dnsApiCredential,
+  super.serverDomain,
+  super.serverDetails,
+  super.installationDialoguePopUp,
+}) extends ServerInstallationState {
   ServerInstallationNotFinished.fromWizardData(
     ServerInstallationWizardData data,
   ) : this(
@@ -241,8 +238,8 @@ class ServerInstallationNotFinished extends ServerInstallationState {
   );
 }
 
-class ServerInstallationEmpty extends ServerInstallationNotFinished {
-  const ServerInstallationEmpty()
+class const ServerInstallationEmpty() extends ServerInstallationNotFinished {
+  this
     : super(
         providerApiToken: null,
         serverLocation: null,
@@ -260,20 +257,21 @@ class ServerInstallationEmpty extends ServerInstallationNotFinished {
       );
 }
 
-class ServerInstallationFinished extends ServerInstallationState {
-  const ServerInstallationFinished({
-    required super.dnsApiCredential,
-    required ServerDomain super.serverDomain,
-    required ServerHostingDetails super.serverDetails,
-    super.providerApiToken,
-    super.serverTypeIdentificator,
-    super.serverLocation,
-  }) : super(
-         isServerStarted: true,
-         isCertificateVerified: true,
-         isServerRebooted: true,
-         installationDialoguePopUp: null,
-       );
+class const ServerInstallationFinished({
+  required super.dnsApiCredential,
+  required ServerDomain super.serverDomain,
+  required ServerHostingDetails super.serverDetails,
+  super.providerApiToken,
+  super.serverTypeIdentificator,
+  super.serverLocation,
+}) extends ServerInstallationState {
+  this
+    : super(
+        isServerStarted: true,
+        isCertificateVerified: true,
+        isServerRebooted: true,
+        installationDialoguePopUp: null,
+      );
 
   @override
   List<Object?> get props => [
@@ -289,7 +287,7 @@ class ServerInstallationFinished extends ServerInstallationState {
   ];
 }
 
-enum RecoveryStep {
+enum RecoveryStep() {
   selecting,
   recoveryKey,
   newDeviceKey,
@@ -299,26 +297,35 @@ enum RecoveryStep {
   dnsProviderToken,
 }
 
-enum ServerRecoveryCapabilities { none, legacy, loginTokens }
+enum ServerRecoveryCapabilities() {
+  none,
+  legacy,
+  loginTokens,
+}
 
-enum ServerRecoveryMethods { newDeviceKey, recoveryKey, oldToken }
+enum ServerRecoveryMethods() {
+  newDeviceKey,
+  recoveryKey,
+  oldToken,
+}
 
-class ServerInstallationRecovery extends ServerInstallationState {
-  const ServerInstallationRecovery({
-    required this.currentStep,
-    required this.recoveryCapabilities,
-    super.providerApiToken,
-    super.serverTypeIdentificator,
-    super.serverLocation,
-    super.dnsApiCredential,
-    super.serverDomain,
-    super.serverDetails,
-  }) : super(
-         isServerStarted: true,
-         isCertificateVerified: true,
-         isServerRebooted: true,
-         installationDialoguePopUp: null,
-       );
+class const ServerInstallationRecovery({
+  required this.currentStep,
+  required this.recoveryCapabilities,
+  super.providerApiToken,
+  super.serverTypeIdentificator,
+  super.serverLocation,
+  super.dnsApiCredential,
+  super.serverDomain,
+  super.serverDetails,
+}) extends ServerInstallationState {
+  this
+    : super(
+        isServerStarted: true,
+        isCertificateVerified: true,
+        isServerRebooted: true,
+        installationDialoguePopUp: null,
+      );
   final RecoveryStep currentStep;
   final ServerRecoveryCapabilities recoveryCapabilities;
 

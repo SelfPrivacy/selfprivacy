@@ -21,14 +21,12 @@ import 'package:skeletonizer/skeletonizer.dart';
 GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 @RoutePage()
-class ProvidersPage extends StatefulWidget {
-  const ProvidersPage({super.key});
-
+class const ProvidersPage({super.key}) extends StatefulWidget {
   @override
   State<ProvidersPage> createState() => _ProvidersPageState();
 }
 
-class _ProvidersPageState extends State<ProvidersPage> {
+class _ProvidersPageState() extends State<ProvidersPage> {
   @override
   Widget build(BuildContext context) {
     final bool isReady =

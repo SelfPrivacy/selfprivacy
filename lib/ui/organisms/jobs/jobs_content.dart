@@ -14,15 +14,15 @@ import 'package:selfprivacy/ui/helpers/modals.dart';
 import 'package:selfprivacy/ui/molecules/cards/server_job_card.dart';
 import 'package:selfprivacy/ui/organisms/jobs/operation_card.dart';
 
-class JobsContent extends StatefulWidget {
-  const JobsContent({required this.controller, super.key});
+class const JobsContent({required this.controller, super.key})
+    extends StatefulWidget {
   final ScrollController controller;
 
   @override
   State<JobsContent> createState() => _JobsContentState();
 }
 
-class _JobsContentState extends State<JobsContent> {
+class _JobsContentState() extends State<JobsContent> {
   final _focusedCard = GlobalKey();
   int? _focusId;
   DialogRoute<void>? _rebootConfirmation;
@@ -221,14 +221,12 @@ class _JobsContentState extends State<JobsContent> {
   }
 }
 
-class _DismissibleHistoryCard extends StatefulWidget {
-  const _DismissibleHistoryCard({
-    required this.enabled,
-    required this.remove,
-    required this.child,
-    required super.key,
-  });
-
+class const _DismissibleHistoryCard({
+  required this.enabled,
+  required this.remove,
+  required this.child,
+  required super.key,
+}) extends StatefulWidget {
   final bool enabled;
   final Future<bool> Function() remove;
   final Widget child;
@@ -238,7 +236,8 @@ class _DismissibleHistoryCard extends StatefulWidget {
       _DismissibleHistoryCardState();
 }
 
-class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
+class _DismissibleHistoryCardState()
+    extends State<_DismissibleHistoryCard>
     with AutomaticKeepAliveClientMixin {
   bool _dismissed = false;
   DismissUpdateDetails? _swipe;

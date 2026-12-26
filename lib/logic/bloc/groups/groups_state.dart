@@ -1,8 +1,7 @@
 part of 'groups_bloc.dart';
 
-sealed class GroupsState extends Equatable {
-  GroupsState({required List<String> groups})
-    : groups = List.unmodifiable(groups);
+sealed class GroupsState({required List<String> groups}) extends Equatable {
+  this : groups = List.unmodifiable(groups);
 
   final List<String> groups;
 
@@ -38,22 +37,18 @@ sealed class GroupsState extends Equatable {
   }).toList();
 }
 
-class GroupsInitial extends GroupsState {
-  GroupsInitial() : super(groups: const []);
+class GroupsInitial() extends GroupsState {
+  this : super(groups: const []);
 }
 
-class GroupsRefreshing extends GroupsState {
-  GroupsRefreshing({required super.groups});
+class GroupsRefreshing({required super.groups}) extends GroupsState;
+
+class GroupsLoaded({required super.groups}) extends GroupsState;
+
+class GroupsUnsupported() extends GroupsState {
+  this : super(groups: const []);
 }
 
-class GroupsLoaded extends GroupsState {
-  GroupsLoaded({required super.groups});
-}
-
-class GroupsUnsupported extends GroupsState {
-  GroupsUnsupported() : super(groups: const []);
-}
-
-class GroupsError extends GroupsState {
-  GroupsError() : super(groups: const []);
+class GroupsError() extends GroupsState {
+  this : super(groups: const []);
 }

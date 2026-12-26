@@ -3,13 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/common_enum/common_enum.dart';
 import 'package:selfprivacy/ui/atoms/buttons/segmented_buttons.dart';
 
-class PeriodSelector extends StatelessWidget {
-  const PeriodSelector({
-    required this.period,
-    required this.onChange,
-    super.key,
-  });
-
+class const PeriodSelector({
+  required this.period,
+  required this.onChange,
+  super.key,
+}) extends StatelessWidget {
   final Period period;
   final Function(Period) onChange;
 

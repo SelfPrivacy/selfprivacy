@@ -14,10 +14,11 @@ import 'package:selfprivacy/ui/router/router.dart';
 
 import '../../../helpers/widget_harness.dart';
 
-class MockServerInstallationCubit extends Mock
+class MockServerInstallationCubit()
+    extends Mock
     implements ServerInstallationCubit;
 
-class MockSupportSystemCubit extends Mock implements SupportSystemCubit;
+class MockSupportSystemCubit() extends Mock implements SupportSystemCubit;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

@@ -9,9 +9,8 @@ import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/molecules/list_items/snapshot_item.dart';
 
 @RoutePage()
-class BackupsListPage extends StatelessWidget {
-  const BackupsListPage({required this.service, super.key});
-
+class const BackupsListPage({required this.service, super.key})
+    extends StatelessWidget {
   final Service? service;
 
   @override

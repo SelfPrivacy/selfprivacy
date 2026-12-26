@@ -16,14 +16,12 @@ part 'reset_app_button.dart';
 part 'theme_picker.dart';
 
 @RoutePage()
-class AppSettingsPage extends StatefulWidget {
-  const AppSettingsPage({super.key});
-
+class const AppSettingsPage({super.key}) extends StatefulWidget {
   @override
   State<AppSettingsPage> createState() => _AppSettingsPageState();
 }
 
-class _AppSettingsPageState extends State<AppSettingsPage> {
+class _AppSettingsPageState() extends State<AppSettingsPage> {
   @override
   Widget build(BuildContext context) => BrandHeroScreen(
     hasBackButton: true,

@@ -5,18 +5,16 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/disk_volumes.grap
 part 'server_disk_volume.g.dart';
 
 @JsonSerializable()
-class ServerDiskVolume extends Equatable {
-  const ServerDiskVolume({
-    required this.freeSpace,
-    required this.model,
-    required this.name,
-    required this.root,
-    required this.serial,
-    required this.totalSpace,
-    required this.type,
-    required this.usedSpace,
-  });
-
+class const ServerDiskVolume({
+  required this.freeSpace,
+  required this.model,
+  required this.name,
+  required this.root,
+  required this.serial,
+  required this.totalSpace,
+  required this.type,
+  required this.usedSpace,
+}) extends Equatable {
   factory ServerDiskVolume.fromJson(Map<String, dynamic> json) =>
       _$ServerDiskVolumeFromJson(json);
 

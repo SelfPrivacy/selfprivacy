@@ -16,46 +16,28 @@ import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/providers/resolve_provider_credentials.dart';
 
-sealed class ResourcesModelEvent {
-  const ResourcesModelEvent();
-}
+sealed class const ResourcesModelEvent();
 
-class ResourcesModelLoaded extends ResourcesModelEvent {
-  const ResourcesModelLoaded();
-}
+class const ResourcesModelLoaded() extends ResourcesModelEvent;
 
-class ChangedServerProviderCredentials extends ResourcesModelEvent {
-  const ChangedServerProviderCredentials();
-}
+class const ChangedServerProviderCredentials() extends ResourcesModelEvent;
 
-class ChangedDnsProviderCredentials extends ResourcesModelEvent {
-  const ChangedDnsProviderCredentials();
-}
+class const ChangedDnsProviderCredentials() extends ResourcesModelEvent;
 
-class ChangedBackupsCredentials extends ResourcesModelEvent {
-  const ChangedBackupsCredentials();
-}
+class const ChangedBackupsCredentials() extends ResourcesModelEvent;
 
-class ChangedProviderCredentialUsage extends ResourcesModelEvent {
-  const ChangedProviderCredentialUsage();
-}
+class const ChangedProviderCredentialUsage() extends ResourcesModelEvent;
 
-class ChangedServers extends ResourcesModelEvent {
-  const ChangedServers();
-}
+class const ChangedServers() extends ResourcesModelEvent;
 
-final class ServerCredentialAttached extends ChangedServers
-    implements ChangedServerProviderCredentials {
-  const ServerCredentialAttached();
-}
+final class const ServerCredentialAttached()
+    extends ChangedServers
+    implements ChangedServerProviderCredentials;
 
-class ClearedModel extends ResourcesModelEvent {
-  const ClearedModel();
-}
+class const ClearedModel() extends ResourcesModelEvent;
 
-class ResourcesModel {
-  ResourcesModel({Box<dynamic>? box, this._wizardData})
-    : _box = box ?? Hive.box(BNames.resourcesBox);
+class ResourcesModel({Box<dynamic>? box, this._wizardData}) {
+  this : _box = box ?? Hive.box(BNames.resourcesBox);
 
   final Box<dynamic> _box;
   final WizardDataModel? _wizardData;
@@ -684,7 +666,7 @@ class ResourcesModel {
   }
 }
 
-class WizardDataModel {
+class WizardDataModel() {
   final Box<dynamic> _box = Hive.box(BNames.wizardDataBox);
 
   ServerInstallationWizardData? get serverInstallation => _serverInstallation;

@@ -5,8 +5,8 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 import 'package:selfprivacy/logic/models/json/recovery_token_status.dart';
 
-class RecoveryKeyRepository {
-  RecoveryKeyRepository({required this.commands, required this.reader}) {
+class RecoveryKeyRepository({required this.commands, required this.reader}) {
+  this {
     if (!commands.owns(reader.store)) {
       throw ArgumentError('Recovery key store belongs to another connection.');
     }

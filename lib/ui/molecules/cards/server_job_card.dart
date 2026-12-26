@@ -4,9 +4,8 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/ui/atoms/icons/job_icon.dart';
 import 'package:selfprivacy/ui/atoms/progress_indicators/brand_linear_indicator.dart';
 
-class ServerJobCard extends StatelessWidget {
-  const ServerJobCard({required this.serverJob, this.onRemove, super.key});
-
+class const ServerJobCard({required this.serverJob, this.onRemove, super.key})
+    extends StatelessWidget {
   final ServerJob serverJob;
   final VoidCallback? onRemove;
 

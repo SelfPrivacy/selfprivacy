@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class BrandButton {
+class BrandButton() {
   static ConstrainedBox filled({
     required VoidCallback? onPressed,
     Key? key,

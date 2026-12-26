@@ -13,13 +13,11 @@ import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
 
 @RoutePage()
-class ExtendingVolumePage extends StatefulWidget {
-  const ExtendingVolumePage({
-    required this.diskVolumeToResize,
-    required this.diskStatus,
-    super.key,
-  });
-
+class const ExtendingVolumePage({
+  required this.diskVolumeToResize,
+  required this.diskStatus,
+  super.key,
+}) extends StatefulWidget {
   final DiskVolume diskVolumeToResize;
   final DiskStatus diskStatus;
 
@@ -27,7 +25,7 @@ class ExtendingVolumePage extends StatefulWidget {
   State<ExtendingVolumePage> createState() => _ExtendingVolumePageState();
 }
 
-class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
+class _ExtendingVolumePageState() extends State<ExtendingVolumePage> {
   @override
   void initState() {
     minSize = widget.diskVolumeToResize.sizeTotal + DiskSize.fromGibibyte(3);

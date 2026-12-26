@@ -1,20 +1,20 @@
-class Price {
-  Price({required this.value, required this.currency});
-
+class Price({required this.value, required this.currency}) {
   final double value;
   final Currency currency;
 }
 
-enum CurrencyType { eur, usd, unknown }
+enum CurrencyType() {
+  eur,
+  usd,
+  unknown,
+}
 
-class Currency {
-  Currency({
-    required this.type,
-    required this.shortcode,
-    this.fontcode,
-    this.symbol,
-  });
-
+class Currency({
+  required this.type,
+  required this.shortcode,
+  this.fontcode,
+  this.symbol,
+}) {
   factory Currency.fromType(CurrencyType type) {
     switch (type) {
       case CurrencyType.eur:
@@ -47,8 +47,10 @@ class Currency {
   final String? symbol;
 }
 
-class AdditionalPricing {
-  AdditionalPricing({required this.perVolumeGb, required this.perPublicIpv4});
+class AdditionalPricing({
+  required this.perVolumeGb,
+  required this.perPublicIpv4,
+}) {
   final Price perVolumeGb;
   final Price perPublicIpv4;
 }

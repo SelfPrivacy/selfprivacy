@@ -17,15 +17,13 @@ typedef BackupsSnapshot = ({
   CachedValue<BackupConfiguration> configuration,
 });
 
-class BackupsRepository {
-  BackupsRepository({
-    required this.commands,
-    required this.reader,
-    required this.configuration,
-    required this.jobs,
-    required this.servicesStore,
-  });
-
+class BackupsRepository({
+  required this.commands,
+  required this.reader,
+  required this.configuration,
+  required this.jobs,
+  required this.servicesStore,
+}) {
   final ServerCommandCoordinator commands;
   BackblazeBucket? pendingBucket;
   final DomainReader<List<Backup>> reader;

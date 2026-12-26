@@ -16,7 +16,7 @@ import 'package:selfprivacy/logic/models/json/recovery_token_status.dart';
 import '../../../../helpers/operation_fixture.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

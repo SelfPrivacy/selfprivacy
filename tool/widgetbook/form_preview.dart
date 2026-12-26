@@ -6,7 +6,7 @@ import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart
 
 import 'catalog_case.dart';
 
-class FormPreviewScope {
+class FormPreviewScope() {
   final List<VoidCallback> _disposers = [];
   bool _isDisposed = false;
 
@@ -64,8 +64,11 @@ void prepareForm(FormGroup form, String variant, Map<String, Object?> values) {
   }
 }
 
-class FormPreview<T> extends StatefulWidget {
-  const FormPreview({required this.create, required this._builder, super.key});
+class const FormPreview<T>({
+  required this.create,
+  required this._builder,
+  super.key,
+}) extends StatefulWidget {
   final T Function(FormPreviewScope scope) create;
   // Only the matching _FormPreviewState<T> calls this with its own form.
   // ignore: unsafe_variance
@@ -75,7 +78,7 @@ class FormPreview<T> extends StatefulWidget {
   State<FormPreview<T>> createState() => _FormPreviewState<T>();
 }
 
-class _FormPreviewState<T> extends State<FormPreview<T>> {
+class _FormPreviewState<T>() extends State<FormPreview<T>> {
   final scope = FormPreviewScope();
   late final T form = widget.create(scope);
 

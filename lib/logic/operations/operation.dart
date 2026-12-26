@@ -1,7 +1,7 @@
 import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutation_result.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 
-enum OperationKind {
+enum OperationKind() {
   manageUsers,
   manageDevices,
   manageServices,
@@ -53,7 +53,7 @@ enum OperationKind {
   };
 }
 
-enum OperationStatus {
+enum OperationStatus() {
   queued,
   running,
   accepted,
@@ -70,7 +70,7 @@ enum OperationStatus {
       : 'operations.status.$name';
 }
 
-enum OperationReason {
+enum OperationReason() {
   rotationFailed,
   connectionReplaced,
   cancelled,
@@ -84,24 +84,24 @@ enum OperationReason {
   };
 }
 
-class OperationEvent {
-  const OperationEvent(this.at, this.status, {this.reason});
+class const OperationEvent(this.at, this.status, {this.reason}) {
   final DateTime at;
   final OperationStatus status;
   final OperationReason? reason;
 }
 
-class OperationSnapshot {
-  OperationSnapshot({
-    required this.id,
-    required this.serverId,
-    required this.kind,
-    required Iterable<OperationEvent> events,
-    Iterable<String> jobIds = const [],
-    Iterable<OperationStep> steps = const [],
-  }) : events = List.unmodifiable(events),
-       steps = List.unmodifiable(steps),
-       jobIds = Set.unmodifiable(jobIds);
+class OperationSnapshot({
+  required this.id,
+  required this.serverId,
+  required this.kind,
+  required Iterable<OperationEvent> events,
+  Iterable<String> jobIds = const [],
+  Iterable<OperationStep> steps = const [],
+}) {
+  this
+    : events = List.unmodifiable(events),
+      steps = List.unmodifiable(steps),
+      jobIds = Set.unmodifiable(jobIds);
 
   final int id;
   final String serverId;
@@ -113,16 +113,14 @@ class OperationSnapshot {
   bool get canCancel => status == OperationStatus.queued;
 }
 
-class OperationStep {
-  const OperationStep({
-    required this.id,
-    required this.titleKey,
-    required this.status,
-    this.target,
-    this.jobId,
-    this.messageKey,
-  });
-
+class const OperationStep({
+  required this.id,
+  required this.titleKey,
+  required this.status,
+  this.target,
+  this.jobId,
+  this.messageKey,
+}) {
   factory OperationStep.fromMutation({
     required String id,
     required String titleKey,
@@ -185,19 +183,15 @@ class OperationStep {
   );
 }
 
-class OperationReport {
-  OperationReport(this.status, {Iterable<String> jobIds = const []})
-    : jobIds = Set.unmodifiable(jobIds);
+class OperationReport(this.status, {Iterable<String> jobIds = const []}) {
+  this : jobIds = Set.unmodifiable(jobIds);
   final OperationStatus status;
   final Set<String> jobIds;
 }
 
-class OperationResult<T> {
-  const OperationResult(this.status, {this.value});
+class const OperationResult<T>(this.status, {this.value}) {
   final OperationStatus status;
   final T? value;
 }
 
-class OperationNotSent implements Exception {
-  const OperationNotSent();
-}
+class const OperationNotSent() implements Exception;

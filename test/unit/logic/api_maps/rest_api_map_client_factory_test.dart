@@ -7,9 +7,8 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/hetzner/hetzner_api.dart';
 import 'package:selfprivacy/logic/models/console_log.dart';
 
-class _ResponseAdapter implements HttpClientAdapter {
-  _ResponseAdapter({this.body = '{"servers":[]}'});
-
+class _ResponseAdapter({this.body = '{"servers":[]}'})
+    implements HttpClientAdapter {
   final String body;
   bool wasClosed = false;
 
@@ -32,9 +31,7 @@ class _ResponseAdapter implements HttpClientAdapter {
   }
 }
 
-class _TestRestApiMap extends RestApiMap {
-  _TestRestApiMap({required super.clientFactory});
-
+class _TestRestApiMap({required super.clientFactory}) extends RestApiMap {
   @override
   final bool isWithToken = false;
 

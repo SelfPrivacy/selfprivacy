@@ -3,14 +3,12 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class BasicStringConfigItem extends StatefulWidget {
-  const BasicStringConfigItem({
-    required this.configItem,
-    required this.onChanged,
-    this.newValue,
-    super.key,
-  });
-
+class const BasicStringConfigItem({
+  required this.configItem,
+  required this.onChanged,
+  this.newValue,
+  super.key,
+}) extends StatefulWidget {
   final StringServiceConfigItem configItem;
   final Function(String, bool) onChanged;
   final String? newValue;
@@ -19,7 +17,7 @@ class BasicStringConfigItem extends StatefulWidget {
   State<BasicStringConfigItem> createState() => _BasicStringConfigItemState();
 }
 
-class _BasicStringConfigItemState extends State<BasicStringConfigItem> {
+class _BasicStringConfigItemState() extends State<BasicStringConfigItem> {
   final TextEditingController _controller = TextEditingController();
   bool _isValid = true;
 

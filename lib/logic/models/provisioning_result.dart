@@ -1,6 +1,6 @@
 import 'package:selfprivacy/logic/models/hive/server_details.dart';
 
-enum ProvisioningStage {
+enum ProvisioningStage() {
   discoverServers,
   createVolume,
   createServer,
@@ -9,7 +9,7 @@ enum ProvisioningStage {
   setReverseDns,
 }
 
-enum ProvisioningFailureKind {
+enum ProvisioningFailureKind() {
   unavailable,
   rejected,
   unreadable,
@@ -18,41 +18,44 @@ enum ProvisioningFailureKind {
   actionFailed,
 }
 
-enum ProvisionedResourceKind { server, volume }
+enum ProvisionedResourceKind() {
+  server,
+  volume,
+}
 
-final class ProvisionedResource {
-  ProvisionedResource({
-    required this.provider,
-    required this.kind,
-    required String? id,
-  }) : id = id == null || id.trim().isEmpty ? null : id;
+final class ProvisionedResource({
+  required this.provider,
+  required this.kind,
+  required String? id,
+}) {
+  this : id = id == null || id.trim().isEmpty ? null : id;
 
   final ServerProviderType provider;
   final ProvisionedResourceKind kind;
   final String? id;
 }
 
-sealed class ProvisioningResult {
-  ProvisioningResult({required List<ProvisionedResource> resources})
-    : resources = List.unmodifiable(resources);
+sealed class ProvisioningResult({
+  required List<ProvisionedResource> resources,
+}) {
+  this : resources = List.unmodifiable(resources);
 
   final List<ProvisionedResource> resources;
 }
 
-final class ProvisioningCompleted extends ProvisioningResult {
-  ProvisioningCompleted({required this.details, required super.resources});
-
+final class ProvisioningCompleted({
+  required this.details,
+  required super.resources,
+}) extends ProvisioningResult {
   final ServerHostingDetails details;
 }
 
-final class ProvisioningFailed extends ProvisioningResult {
-  ProvisioningFailed({
-    required this.stage,
-    required this.kind,
-    required super.resources,
-    this.code,
-  });
-
+final class ProvisioningFailed({
+  required this.stage,
+  required this.kind,
+  required super.resources,
+  this.code,
+}) extends ProvisioningResult {
   final ProvisioningStage stage;
   final ProvisioningFailureKind kind;
   final int? code;

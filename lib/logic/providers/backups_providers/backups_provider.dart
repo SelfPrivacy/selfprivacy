@@ -6,17 +6,15 @@ import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
-class BackupsApplicationKey {
-  BackupsApplicationKey({
-    required this.applicationKeyId,
-    required this.applicationKey,
-  });
-
+class BackupsApplicationKey({
+  required this.applicationKeyId,
+  required this.applicationKey,
+}) {
   final String applicationKeyId;
   final String applicationKey;
 }
 
-abstract class BackupsProvider {
+abstract class BackupsProvider() {
   /// Returns an assigned enum value, respectively to which
   /// provider implements [BackupsProvider] interface.
   BackupsProviderType get type;

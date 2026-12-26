@@ -1,15 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-class RemoveProviderTokenDialog extends StatelessWidget {
-  const RemoveProviderTokenDialog({
-    required this.providerName,
-    required this.maskedTokenId,
-    required this.onCancel,
-    required this.onConfirm,
-    super.key,
-  });
-
+class const RemoveProviderTokenDialog({
+  required this.providerName,
+  required this.maskedTokenId,
+  required this.onCancel,
+  required this.onConfirm,
+  super.key,
+}) extends StatelessWidget {
   final String providerName;
   final String maskedTokenId;
   final VoidCallback onCancel;

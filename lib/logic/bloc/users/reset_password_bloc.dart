@@ -10,11 +10,11 @@ import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/operations/secret_recipient.dart';
 import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
-class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
-  ResetPasswordBloc({
-    required Stream<CachedValue<Version>?> versions,
-    required this._generate,
-  }) : super(const ResetPasswordState()) {
+class ResetPasswordBloc({
+  required Stream<CachedValue<Version>?> versions,
+  required this._generate,
+}) extends Bloc<ResetPasswordEvent, ResetPasswordState> {
+  this : super(const ResetPasswordState()) {
     on<RequestNewPassword>(_request, transformer: droppable());
     on<CancelNewPasswordRequest>((_, emit) {
       _recipient.dispose();
@@ -108,33 +108,23 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
   }
 }
 
-class _BindingLost extends ResetPasswordEvent {
-  const _BindingLost();
-}
+class const _BindingLost() extends ResetPasswordEvent;
 
-sealed class ResetPasswordEvent extends Equatable {
-  const ResetPasswordEvent();
-
+sealed class const ResetPasswordEvent() extends Equatable {
   @override
   List<Object?> get props => [];
 }
 
-class RequestNewPassword extends ResetPasswordEvent {
-  const RequestNewPassword();
-}
+class const RequestNewPassword() extends ResetPasswordEvent;
 
-class CancelNewPasswordRequest extends ResetPasswordEvent {
-  const CancelNewPasswordRequest();
-}
+class const CancelNewPasswordRequest() extends ResetPasswordEvent;
 
-class ResetPasswordState extends Equatable {
-  const ResetPasswordState({
-    this.passwordResetLink,
-    this.passwordResetMessage = '',
-    this.errorMessage = '',
-    this.isLoading = false,
-  });
-
+class const ResetPasswordState({
+  this.passwordResetLink,
+  this.passwordResetMessage = '',
+  this.errorMessage = '',
+  this.isLoading = false,
+}) extends Equatable {
   final Uri? passwordResetLink;
   bool get isLinkValid => passwordResetLink != null;
   final bool isLoading;
@@ -150,6 +140,7 @@ class ResetPasswordState extends Equatable {
   ];
 }
 
-class ResetPasswordUnsupported extends ResetPasswordState {
-  const ResetPasswordUnsupported({super.errorMessage}) : super();
+class const ResetPasswordUnsupported({super.errorMessage})
+    extends ResetPasswordState {
+  this : super();
 }

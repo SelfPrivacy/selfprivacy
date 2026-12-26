@@ -8,18 +8,16 @@ part 'dns_provider_credential.g.dart';
 
 // TODO(inex): Make a constant type.
 @HiveType(typeId: 8)
-class DnsProviderCredential implements StoredProviderCredential {
-  DnsProviderCredential({
-    required this.uuid,
-    required this.token,
-    required this.provider,
-    required this.associatedDomainNames,
-    this.tokenId,
-    this.url,
-    this.tenant,
-    this.secondaryToken,
-  });
-
+class DnsProviderCredential({
+  required this.uuid,
+  required this.token,
+  required this.provider,
+  required this.associatedDomainNames,
+  this.tokenId,
+  this.url,
+  this.tenant,
+  this.secondaryToken,
+}) implements StoredProviderCredential {
   factory DnsProviderCredential.create({
     required String token,
     required DnsProviderType provider,

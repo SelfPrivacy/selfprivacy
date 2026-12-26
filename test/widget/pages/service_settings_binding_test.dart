@@ -23,13 +23,13 @@ import '../../helpers/fixtures/service_fixtures.dart';
 import '../../helpers/operation_fixture.dart';
 import '../../helpers/widget_harness.dart';
 
-class _Jobs extends Mock implements JobsCubit;
+class _Jobs() extends Mock implements JobsCubit;
 
-class _Operations extends Mock implements OperationsCubit;
+class _Operations() extends Mock implements OperationsCubit;
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
-class _Resources extends Mock implements ResourcesModel;
+class _Resources() extends Mock implements ResourcesModel;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

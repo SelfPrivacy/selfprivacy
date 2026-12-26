@@ -9,14 +9,12 @@ import 'package:selfprivacy/logic/models/backup.dart';
 import 'package:selfprivacy/ui/helpers/modals.dart';
 import 'package:selfprivacy/ui/organisms/modals/backups/snapshot_modal.dart';
 
-class SnapshotItem extends StatelessWidget {
-  const SnapshotItem({
-    required this.backup,
-    required this.preventActions,
-    this.overrideColor,
-    super.key,
-  });
-
+class const SnapshotItem({
+  required this.backup,
+  required this.preventActions,
+  this.overrideColor,
+  super.key,
+}) extends StatelessWidget {
   final Backup backup;
 
   final bool preventActions;

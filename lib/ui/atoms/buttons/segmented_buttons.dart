@@ -5,18 +5,18 @@ import 'package:material_ui/material_ui.dart';
 /// The [SegmentedButtons] was written for SelfPrivacy before [SegmentedButton] was introduced.
 /// While it doesn't have that much options to pass, it has cute little animation.
 /// It is based on [ToggleButtons].
-class SegmentedButtons extends StatelessWidget {
+class const SegmentedButtons({
+  required this.isSelected,
+  required this.onPressed,
+  required this.titles,
+  super.key,
+}) extends StatelessWidget {
   /// Creates a segmented buttons widget. This is a SelfPrivacy implementation.
   ///
   /// Provide the button titles in [titles] as a [List<String>].
   /// Current selection is provided in [isSelected] as a [List<bool>].
   /// This widget will call [onPressed] with the index of the button that was pressed.
-  const SegmentedButtons({
-    required this.isSelected,
-    required this.onPressed,
-    required this.titles,
-    super.key,
-  });
+  this;
 
   /// The current selection state of the buttons.
   ///
@@ -58,13 +58,11 @@ class SegmentedButtons extends StatelessWidget {
   );
 }
 
-class _ButtonSegment extends StatelessWidget {
-  const _ButtonSegment({
-    required this.isSelected,
-    required this.title,
-    super.key,
-  });
-
+class const _ButtonSegment({
+  required this.isSelected,
+  required this.title,
+  super.key,
+}) extends StatelessWidget {
   final bool isSelected;
   final String title;
 

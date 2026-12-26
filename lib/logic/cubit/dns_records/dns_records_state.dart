@@ -1,12 +1,17 @@
 part of 'dns_records_cubit.dart';
 
-enum DnsRecordsStatus { uninitialized, refreshing, good, error }
+enum DnsRecordsStatus() {
+  uninitialized,
+  refreshing,
+  good,
+  error,
+}
 
-class DnsRecordsState extends Equatable {
-  DnsRecordsState({
-    this.dnsState = .uninitialized,
-    List<DesiredDnsRecord> dnsRecords = const [],
-  }) : dnsRecords = List.unmodifiable(dnsRecords);
+class DnsRecordsState({
+  this.dnsState = .uninitialized,
+  List<DesiredDnsRecord> dnsRecords = const [],
+}) extends Equatable {
+  this : dnsRecords = List.unmodifiable(dnsRecords);
 
   final DnsRecordsStatus dnsState;
   final List<DesiredDnsRecord> dnsRecords;

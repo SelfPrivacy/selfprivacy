@@ -17,15 +17,13 @@ import 'package:selfprivacy/utils/show_jobs_modal.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
-class SelectUpdateChannelPage extends StatefulWidget {
-  const SelectUpdateChannelPage({super.key});
-
+class const SelectUpdateChannelPage({super.key}) extends StatefulWidget {
   @override
   State<SelectUpdateChannelPage> createState() =>
       _SelectUpdateChannelPageState();
 }
 
-class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
+class _SelectUpdateChannelPageState() extends State<SelectUpdateChannelPage> {
   String? _selectedId;
   String? _previousPendingId;
   bool _edited = false;

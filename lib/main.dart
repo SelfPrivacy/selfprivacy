@@ -55,9 +55,7 @@ void main() async {
   );
 }
 
-class AppBuilder extends StatelessWidget {
-  const AppBuilder({super.key});
-
+class const AppBuilder({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appController = InheritedAppController.of(context);
@@ -72,9 +70,7 @@ class AppBuilder extends StatelessWidget {
 
 /// Widget to be shown
 /// until essential app initialization is completed
-class SplashScreen extends StatelessWidget {
-  const SplashScreen({super.key});
-
+class const SplashScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const ColoredBox(
     color: Colors.white,
@@ -86,14 +82,12 @@ class SplashScreen extends StatelessWidget {
   );
 }
 
-class SelfprivacyApp extends StatefulWidget {
-  const SelfprivacyApp({super.key});
-
+class const SelfprivacyApp({super.key}) extends StatefulWidget {
   @override
   State<SelfprivacyApp> createState() => _SelfprivacyAppState();
 }
 
-class _SelfprivacyAppState extends State<SelfprivacyApp> {
+class _SelfprivacyAppState() extends State<SelfprivacyApp> {
   final appKey = UniqueKey();
   final _appRouter = RootRouter(getIt.get<NavigationService>().navigatorKey);
 

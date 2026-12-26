@@ -16,9 +16,7 @@ import 'package:selfprivacy/ui/pages/setup/recovering/recovery_method_select.dar
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_server_provider_connected.dart';
 
 @RoutePage()
-class RecoveryRoutingPage extends StatelessWidget {
-  const RecoveryRoutingPage({super.key});
-
+class const RecoveryRoutingPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final serverInstallation = context.watch<ServerInstallationCubit>().state;
@@ -65,14 +63,12 @@ class RecoveryRoutingPage extends StatelessWidget {
   }
 }
 
-class SelectDomainToRecover extends StatefulWidget {
-  const SelectDomainToRecover({super.key});
-
+class const SelectDomainToRecover({super.key}) extends StatefulWidget {
   @override
   State<SelectDomainToRecover> createState() => _SelectDomainToRecoverState();
 }
 
-class _SelectDomainToRecoverState extends State<SelectDomainToRecover> {
+class _SelectDomainToRecoverState() extends State<SelectDomainToRecover> {
   late final RecoveryDomainForm _form;
 
   @override

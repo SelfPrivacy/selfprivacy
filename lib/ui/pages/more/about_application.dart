@@ -14,9 +14,7 @@ import 'package:selfprivacy/utils/breakpoints.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 
 @RoutePage()
-class AboutApplicationPage extends StatelessWidget {
-  const AboutApplicationPage({super.key});
-
+class const AboutApplicationPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hub = getIt<ServerConnectionHub>();

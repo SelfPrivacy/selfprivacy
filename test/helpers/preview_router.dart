@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
 import 'package:mocktail/mocktail.dart';
 
-class PreviewRouter extends Mock implements StackRouter {
+class PreviewRouter() extends Mock implements StackRouter {
   @override
   final pagelessRoutesObserver = PagelessRoutesObserver();
 

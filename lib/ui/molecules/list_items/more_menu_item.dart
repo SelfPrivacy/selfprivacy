@@ -2,17 +2,15 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 
-class MoreMenuItem extends StatelessWidget {
-  const MoreMenuItem({
-    required this.iconData,
-    required this.title,
-    required this.goTo,
-    this.subtitle,
-    this.longGoTo,
-    this.accent = false,
-    super.key,
-  });
-
+class const MoreMenuItem({
+  required this.iconData,
+  required this.title,
+  required this.goTo,
+  this.subtitle,
+  this.longGoTo,
+  this.accent = false,
+  super.key,
+}) extends StatelessWidget {
   final IconData iconData;
   final String title;
   final PageRouteInfo Function() goTo;

@@ -30,9 +30,8 @@ extension on ConsoleLog {
   };
 }
 
-class ConsoleLogItemWidget extends StatelessWidget {
-  const ConsoleLogItemWidget({required this.log, super.key});
-
+class const ConsoleLogItemWidget({required this.log, super.key})
+    extends StatelessWidget {
   final ConsoleLog log;
 
   @override

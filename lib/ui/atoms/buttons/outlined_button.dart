@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-class BrandOutlinedButton extends StatelessWidget {
-  const BrandOutlinedButton({
-    super.key,
-    this.onPressed,
-    this.title,
-    this.child,
-  });
-
+class const BrandOutlinedButton({
+  super.key,
+  this.onPressed,
+  this.title,
+  this.child,
+}) extends StatelessWidget {
   final VoidCallback? onPressed;
   final String? title;
   final Widget? child;

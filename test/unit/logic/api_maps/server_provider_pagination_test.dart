@@ -5,16 +5,17 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/pagination.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/digital_ocean/digital_ocean_api.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/hetzner/hetzner_api.dart';
 
-enum _Provider { hetzner, digitalOcean }
+enum _Provider() {
+  hetzner,
+  digitalOcean,
+}
 
-class _PaginationClientFactory {
-  _PaginationClientFactory(
-    this.provider, {
-    this.emptyDroplets = false,
-    this.failSecondDropletPage = false,
-    this.invalidDropletNextPage = false,
-  });
-
+class _PaginationClientFactory(
+  this.provider, {
+  this.emptyDroplets = false,
+  this.failSecondDropletPage = false,
+  this.invalidDropletNextPage = false,
+}) {
   final _Provider provider;
   final bool emptyDroplets;
   final bool failSecondDropletPage;

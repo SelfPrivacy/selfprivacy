@@ -14,16 +14,14 @@ import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _DigitalOceanClientFactory {
-  _DigitalOceanClientFactory({
-    this.volume,
-    this.dropletsResponse,
-    this.sizesResponse,
-    this.volumesResponse,
-    this.actionStatus = 'completed',
-    this.provisioning = false,
-  });
-
+class _DigitalOceanClientFactory({
+  this.volume,
+  this.dropletsResponse,
+  this.sizesResponse,
+  this.volumesResponse,
+  this.actionStatus = 'completed',
+  this.provisioning = false,
+}) {
   final Map<String, dynamic>? volume;
   final Map<String, dynamic>? dropletsResponse;
   final Map<String, dynamic>? sizesResponse;

@@ -11,7 +11,17 @@ import 'package:selfprivacy/ui/atoms/icons/provider_logo.dart';
 import 'package:selfprivacy/utils/launch_url.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-class ProviderSelectionCard extends StatelessWidget {
+class const ProviderSelectionCard._({
+  required this.provider,
+  required this.title,
+  required this.onSelect,
+  required this.onWebsite,
+  this.regionKey,
+  this.priceKey,
+  this.paymentKey,
+  this.noticeKey,
+  super.key,
+}) extends StatelessWidget {
   factory ProviderSelectionCard.hosting({
     required ServerProviderType provider,
     required VoidCallback onSelect,
@@ -82,18 +92,6 @@ class ProviderSelectionCard extends StatelessWidget {
     onSelect: onSelect,
     onWebsite: onWebsite ?? () => launchURL('https://www.backblaze.com/'),
   );
-
-  const ProviderSelectionCard._({
-    required this.provider,
-    required this.title,
-    required this.onSelect,
-    required this.onWebsite,
-    this.regionKey,
-    this.priceKey,
-    this.paymentKey,
-    this.noticeKey,
-    super.key,
-  });
 
   static const hostingProviders = [
     ServerProviderType.hetzner,

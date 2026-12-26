@@ -2,13 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class SupportLevelChip extends StatelessWidget {
-  const SupportLevelChip({
-    required this.supportLevel,
-    this.dense = false,
-    super.key,
-  });
-
+class const SupportLevelChip({
+  required this.supportLevel,
+  this.dense = false,
+  super.key,
+}) extends StatelessWidget {
   final SupportLevel supportLevel;
   final bool dense;
 
@@ -156,9 +154,8 @@ class SupportLevelChip extends StatelessWidget {
   }
 }
 
-class SystemServiceChip extends StatelessWidget {
-  const SystemServiceChip({this.dense = false, super.key});
-
+class const SystemServiceChip({this.dense = false, super.key})
+    extends StatelessWidget {
   final bool dense;
 
   @override
@@ -191,13 +188,11 @@ class SystemServiceChip extends StatelessWidget {
   }
 }
 
-class _SupportLevelDialog extends StatelessWidget {
-  const _SupportLevelDialog({
-    required this.icon,
-    required this.title,
-    required this.description,
-  });
-
+class const _SupportLevelDialog({
+  required this.icon,
+  required this.title,
+  required this.description,
+}) extends StatelessWidget {
   final IconData icon;
   final String title;
   final String description;

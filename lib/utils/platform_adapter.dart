@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// SelfPrivacy wrapper for Platform information provider.
-class PlatformAdapter {
+class PlatformAdapter() {
   /// Persistent storage directory for data files.
   static String? get storagePath {
     String? path;

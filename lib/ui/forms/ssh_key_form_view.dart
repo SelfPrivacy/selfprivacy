@@ -6,9 +6,8 @@ import 'package:selfprivacy/logic/forms/ssh_key_form.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
-class SshKeyFormView extends StatelessWidget {
-  const SshKeyFormView({required this.sshKeyForm, super.key});
-
+class const SshKeyFormView({required this.sshKeyForm, super.key})
+    extends StatelessWidget {
   final SshKeyForm sshKeyForm;
 
   @override

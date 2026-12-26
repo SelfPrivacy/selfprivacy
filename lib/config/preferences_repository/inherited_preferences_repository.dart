@@ -3,12 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/preferences_repository/datasources/preferences_datasource.dart';
 import 'package:selfprivacy/config/preferences_repository/preferences_repository.dart';
 
-class _PreferencesRepositoryInjector extends InheritedWidget {
-  const _PreferencesRepositoryInjector({
-    required this.settingsRepository,
-    required super.child,
-  });
-
+class const _PreferencesRepositoryInjector({
+  required this.settingsRepository,
+  required super.child,
+}) extends InheritedWidget {
   final PreferencesRepository settingsRepository;
 
   @override
@@ -17,13 +15,11 @@ class _PreferencesRepositoryInjector extends InheritedWidget {
 }
 
 /// Creates and injects app preferences repository inside widget tree.
-class InheritedPreferencesRepository extends StatefulWidget {
-  const InheritedPreferencesRepository({
-    required this.child,
-    required this.dataSource,
-    super.key,
-  });
-
+class const InheritedPreferencesRepository({
+  required this.child,
+  required this.dataSource,
+  super.key,
+}) extends StatefulWidget {
   final PreferencesDataSource dataSource;
   final Widget child;
 
@@ -36,7 +32,7 @@ class InheritedPreferencesRepository extends StatefulWidget {
       ?.settingsRepository;
 }
 
-class _InheritedPreferencesRepositoryState
+class _InheritedPreferencesRepositoryState()
     extends State<InheritedPreferencesRepository> {
   late PreferencesRepository repo;
 

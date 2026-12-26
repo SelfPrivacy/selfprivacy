@@ -14,14 +14,12 @@ import 'package:selfprivacy/ui/pages/recovery_key/recovery_key_receiving.dart';
 import 'package:selfprivacy/utils/route_transitions/basic.dart';
 
 @RoutePage()
-class RecoveryKeyPage extends StatefulWidget {
-  const RecoveryKeyPage({super.key});
-
+class const RecoveryKeyPage({super.key}) extends StatefulWidget {
   @override
   State<RecoveryKeyPage> createState() => _RecoveryKeyPageState();
 }
 
-class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
+class _RecoveryKeyPageState() extends State<RecoveryKeyPage> {
   @override
   Widget build(BuildContext context) {
     final RecoveryKeyState keyStatus = context.watch<RecoveryKeyBloc>().state;
@@ -59,14 +57,12 @@ class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
   }
 }
 
-class RecoveryKeyContent extends StatefulWidget {
-  const RecoveryKeyContent({super.key});
-
+class const RecoveryKeyContent({super.key}) extends StatefulWidget {
   @override
   State<RecoveryKeyContent> createState() => _RecoveryKeyContentState();
 }
 
-class _RecoveryKeyContentState extends State<RecoveryKeyContent> {
+class _RecoveryKeyContentState() extends State<RecoveryKeyContent> {
   bool _isConfigurationVisible = false;
 
   @override
@@ -109,9 +105,8 @@ class _RecoveryKeyContentState extends State<RecoveryKeyContent> {
   }
 }
 
-class RecoveryKeyStatusCard extends StatelessWidget {
-  const RecoveryKeyStatusCard({required this.isValid, super.key});
-
+class const RecoveryKeyStatusCard({required this.isValid, super.key})
+    extends StatelessWidget {
   final bool isValid;
 
   @override
@@ -146,9 +141,8 @@ class RecoveryKeyStatusCard extends StatelessWidget {
   );
 }
 
-class RecoveryKeyInformation extends StatelessWidget {
-  const RecoveryKeyInformation({required this.state, super.key});
-
+class const RecoveryKeyInformation({required this.state, super.key})
+    extends StatelessWidget {
   final RecoveryKeyState state;
 
   @override
@@ -195,14 +189,12 @@ class RecoveryKeyInformation extends StatelessWidget {
   );
 }
 
-class RecoveryKeyConfiguration extends StatefulWidget {
-  const RecoveryKeyConfiguration({super.key});
-
+class const RecoveryKeyConfiguration({super.key}) extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => _RecoveryKeyConfigurationState();
 }
 
-class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
+class _RecoveryKeyConfigurationState() extends State<RecoveryKeyConfiguration> {
   final _recipient = SecretRecipient();
 
   @override

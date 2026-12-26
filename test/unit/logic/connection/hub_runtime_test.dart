@@ -23,13 +23,13 @@ import '../../../helpers/fixtures/backup_fixtures.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
-class _Resources extends Mock implements ResourcesModel;
+class _Resources() extends Mock implements ResourcesModel;
 
-class _Lifecycle extends Mock implements AppLifecycle;
+class _Lifecycle() extends Mock implements AppLifecycle;
 
-class _Network extends Mock implements NetworkConnectivitySource;
+class _Network() extends Mock implements NetworkConnectivitySource;
 
 void main() {
   setUpAll(() => registerFallbackValue(aServer()));

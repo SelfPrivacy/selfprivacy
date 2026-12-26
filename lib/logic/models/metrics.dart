@@ -2,39 +2,33 @@ import 'package:flutter/services.dart' show Color;
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/monitoring.graphql.dart';
 import 'package:selfprivacy/logic/models/disk_status.dart';
 
-class TimeSeriesData {
-  TimeSeriesData(this.secondsSinceEpoch, this.value);
-
+class TimeSeriesData(this.secondsSinceEpoch, this.value) {
   final int secondsSinceEpoch;
   DateTime get time =>
       DateTime.fromMillisecondsSinceEpoch(secondsSinceEpoch * 1000);
   final double value;
 }
 
-class DiskGraphData {
-  DiskGraphData({
-    required this.volume,
-    required this.color,
-    required this.diskData,
-    required this.originalId,
-  });
-
+class DiskGraphData({
+  required this.volume,
+  required this.color,
+  required this.diskData,
+  required this.originalId,
+}) {
   final DiskVolume volume;
   final Color color;
   final List<TimeSeriesData> diskData;
   final String originalId;
 }
 
-class ServerMetrics {
-  ServerMetrics({
-    required this.stepsInSecond,
-    required this.cpu,
-    required this.bandwidthIn,
-    required this.bandwidthOut,
-    required this.start,
-    required this.end,
-  });
-
+class ServerMetrics({
+  required this.stepsInSecond,
+  required this.cpu,
+  required this.bandwidthIn,
+  required this.bandwidthOut,
+  required this.start,
+  required this.end,
+}) {
   ServerMetrics.fromGraphQL({
     required Query$GetOverallCpuAndNetworkMetrics$monitoring data,
     required int stepsInSecond,
@@ -89,17 +83,15 @@ class ServerMetrics {
   final DateTime end;
 }
 
-class MemoryMetrics {
-  MemoryMetrics({
-    required this.stepsInSecond,
-    required this.overallMetrics,
-    required this.swapMetrics,
-    required this.averageMetricsByService,
-    required this.maxMetricsByService,
-    required this.start,
-    required this.end,
-  });
-
+class MemoryMetrics({
+  required this.stepsInSecond,
+  required this.overallMetrics,
+  required this.swapMetrics,
+  required this.averageMetricsByService,
+  required this.maxMetricsByService,
+  required this.start,
+  required this.end,
+}) {
   MemoryMetrics.fromGraphQL({
     required Query$GetMemoryMetrics$monitoring data,
     required int stepsInSecond,
@@ -161,14 +153,12 @@ class MemoryMetrics {
   final DateTime end;
 }
 
-class DiskMetrics {
-  DiskMetrics({
-    required this.stepsInSecond,
-    required this.diskMetrics,
-    required this.start,
-    required this.end,
-  });
-
+class DiskMetrics({
+  required this.stepsInSecond,
+  required this.diskMetrics,
+  required this.start,
+  required this.end,
+}) {
   DiskMetrics.fromGraphQL({
     required Query$GetDiskMetrics$monitoring data,
     required int stepsInSecond,

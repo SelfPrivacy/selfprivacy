@@ -11,14 +11,12 @@ import 'package:selfprivacy/ui/molecules/list_items/device_item.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
-class DevicesPage extends StatefulWidget {
-  const DevicesPage({super.key});
-
+class const DevicesPage({super.key}) extends StatefulWidget {
   @override
   State<DevicesPage> createState() => _DevicesPageState();
 }
 
-class _DevicesPageState extends State<DevicesPage> {
+class _DevicesPageState() extends State<DevicesPage> {
   @override
   Widget build(BuildContext context) {
     final DevicesState devicesStatus = context.watch<DevicesBloc>().state;
@@ -75,9 +73,8 @@ class _DevicesPageState extends State<DevicesPage> {
   }
 }
 
-class _DevicesInfo extends StatelessWidget {
-  const _DevicesInfo({required this.devicesStatus});
-
+class const _DevicesInfo({required this.devicesStatus})
+    extends StatelessWidget {
   final DevicesState devicesStatus;
 
   @override

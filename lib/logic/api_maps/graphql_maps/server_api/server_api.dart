@@ -49,9 +49,14 @@ part 'volume_api.dart';
 part 'logs_api.dart';
 part 'monitoring_api.dart';
 
-enum ServerProbeResult { unreachable, untrustedCertificate, reachable }
+enum ServerProbeResult() {
+  unreachable,
+  untrustedCertificate,
+  reachable,
+}
 
-class ServerApi extends GraphQLApiMap
+class ServerApi({required GraphQLTransport transport})
+    extends GraphQLApiMap
     with
         VolumeApi,
         JobsApi,
@@ -61,7 +66,7 @@ class ServerApi extends GraphQLApiMap
         BackupsApi,
         LogsApi,
         MonitoringApi {
-  ServerApi({required GraphQLTransport transport}) : super(transport);
+  this : super(transport);
 
   bool get isWithToken => transport.isAuthenticated;
   String get apiToken => transport.token;

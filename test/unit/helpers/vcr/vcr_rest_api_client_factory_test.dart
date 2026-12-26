@@ -13,9 +13,7 @@ const _censorPolicy = CensorPolicy(
   jsonBodyKeys: <String>['authorizationToken'],
 );
 
-class _ResponseAdapter implements HttpClientAdapter {
-  _ResponseAdapter(this.body);
-
+class _ResponseAdapter(this.body) implements HttpClientAdapter {
   final String body;
   int fetchCount = 0;
   bool wasClosed = false;

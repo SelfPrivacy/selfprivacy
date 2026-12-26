@@ -4,11 +4,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:gql/language.dart' as gql;
 import 'package:graphql/client.dart' as gql_client;
 
-enum ConsoleLogSeverity { normal, warning }
+enum ConsoleLogSeverity() {
+  normal,
+  warning,
+}
 
 /// Base entity for console logs.
-sealed class ConsoleLog {
-  ConsoleLog({String? customTitle, this.severity = .normal})
+sealed class ConsoleLog({String? customTitle, this.severity = .normal}) {
+  this
     : title =
           customTitle ??
           (severity == ConsoleLogSeverity.warning ? 'Error' : 'Log'),
@@ -37,7 +40,7 @@ sealed class ConsoleLog {
   String get fullUTCString => time.toUtc().toIso8601String();
 }
 
-abstract class LogWithRawResponse {
+abstract class LogWithRawResponse() {
   String get rawResponse;
 }
 
@@ -53,15 +56,13 @@ class ManualConsoleLog extends ConsoleLog {
   String content;
 }
 
-class RestApiRequestConsoleLog extends ConsoleLog {
-  RestApiRequestConsoleLog({
-    this.method,
-    this.uri,
-    this.headers,
-    this.data,
-    super.severity,
-  });
-
+class RestApiRequestConsoleLog({
+  this.method,
+  this.uri,
+  this.headers,
+  this.data,
+  super.severity,
+}) extends ConsoleLog {
   /// headers thath should not be included into clipboard buffer, as opposed to
   /// `[[ConsoleLogItemDialog]]` `_KeyValueRow.hideList` which filters values,
   /// that should be accessible from UI, but hidden in screenshots
@@ -90,15 +91,13 @@ class RestApiRequestConsoleLog extends ConsoleLog {
       '"data": $data';
 }
 
-class RestApiResponseConsoleLog extends ConsoleLog {
-  RestApiResponseConsoleLog({
-    this.method,
-    this.uri,
-    this.statusCode,
-    this.data,
-    super.severity,
-  });
-
+class RestApiResponseConsoleLog({
+  this.method,
+  this.uri,
+  this.statusCode,
+  this.data,
+  super.severity,
+}) extends ConsoleLog {
   final String? method;
   final Uri? uri;
   final int? statusCode;
@@ -124,15 +123,13 @@ class RestApiResponseConsoleLog extends ConsoleLog {
 //   }
 // }
 
-class GraphQlRequestConsoleLog extends ConsoleLog {
-  GraphQlRequestConsoleLog({
-    required this.operationType,
-    required this.operation,
-    required this.variables,
-    // this.context,
-    super.severity,
-  });
-
+class GraphQlRequestConsoleLog({
+  required this.operationType,
+  required this.operation,
+  required this.variables,
+  // this.context,
+  super.severity,
+}) extends ConsoleLog {
   // final gql_client.Context? context;
   final String operationType;
   final gql_client.Operation? operation;
@@ -151,16 +148,13 @@ class GraphQlRequestConsoleLog extends ConsoleLog {
       '"document": ${jsonEncode(operationDocument)}';
 }
 
-class GraphQlResponseConsoleLog extends ConsoleLog
-    implements LogWithRawResponse {
-  GraphQlResponseConsoleLog({
-    required this.rawResponse,
-    // this.context,
-    this.data,
-    this.errors,
-    super.severity,
-  });
-
+class GraphQlResponseConsoleLog({
+  required this.rawResponse,
+  // this.context,
+  this.data,
+  this.errors,
+  super.severity,
+}) extends ConsoleLog implements LogWithRawResponse {
   @override
   final String rawResponse;
   // final gql_client.Context? context;

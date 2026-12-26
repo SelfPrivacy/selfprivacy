@@ -24,17 +24,18 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider_fac
 part 'tokens_event.dart';
 part 'tokens_state.dart';
 
-class TokensBloc extends Bloc<TokensEvent, TokensState> {
-  TokensBloc({
-    ServerProvider Function(ServerProviderSettings)? createServerProvider,
-    DnsProvider Function(DnsProviderSettings)? createDnsProvider,
-  }) : _resources = getIt<ResourcesModel>(),
-       _createServerProvider =
-           createServerProvider ??
-           ServerProviderFactory.createServerProviderInterface,
-       _createDnsProvider =
-           createDnsProvider ?? DnsProviderFactory.createDnsProviderInterface,
-       super(const TokensInitial()) {
+class TokensBloc({
+  ServerProvider Function(ServerProviderSettings)? createServerProvider,
+  DnsProvider Function(DnsProviderSettings)? createDnsProvider,
+}) extends Bloc<TokensEvent, TokensState> {
+  this
+    : _resources = getIt<ResourcesModel>(),
+      _createServerProvider =
+          createServerProvider ??
+          ServerProviderFactory.createServerProviderInterface,
+      _createDnsProvider =
+          createDnsProvider ?? DnsProviderFactory.createDnsProviderInterface,
+      super(const TokensInitial()) {
     on<RevalidateTokens>(_validateTokens, transformer: restartable());
 
     _resourcesModelSubscription = _resources.statusStream.listen((event) {

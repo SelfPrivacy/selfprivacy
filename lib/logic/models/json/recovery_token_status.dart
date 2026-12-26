@@ -5,15 +5,13 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_api.graphq
 part 'recovery_token_status.g.dart';
 
 @JsonSerializable()
-class RecoveryKeyStatus extends Equatable {
-  const RecoveryKeyStatus({
-    required this.exists,
-    required this.valid,
-    this.date,
-    this.expiration,
-    this.usesLeft,
-  });
-
+class const RecoveryKeyStatus({
+  required this.exists,
+  required this.valid,
+  this.date,
+  this.expiration,
+  this.usesLeft,
+}) extends Equatable {
   factory RecoveryKeyStatus.fromJson(Map<String, dynamic> json) =>
       _$RecoveryKeyStatusFromJson(json);
 

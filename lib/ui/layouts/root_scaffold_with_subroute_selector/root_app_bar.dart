@@ -1,8 +1,8 @@
 part of 'root_scaffold_with_subroute_selector.dart';
 
-class _RootAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const _RootAppBar({required this.title, this.router});
-
+class const _RootAppBar({required this.title, this.router})
+    extends StatelessWidget
+    implements PreferredSizeWidget {
   final String title;
   final StackRouter? router;
 

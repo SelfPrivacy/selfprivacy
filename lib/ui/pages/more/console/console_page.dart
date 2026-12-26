@@ -7,14 +7,12 @@ import 'package:selfprivacy/ui/pages/more/console/console_log_item_widget.dart';
 
 /// listing with 500 latest app operations.
 @RoutePage()
-class ConsolePage extends StatefulWidget {
-  const ConsolePage({super.key});
-
+class const ConsolePage({super.key}) extends StatefulWidget {
   @override
   State<ConsolePage> createState() => _ConsolePageState();
 }
 
-class _ConsolePageState extends State<ConsolePage> {
+class _ConsolePageState() extends State<ConsolePage> {
   ConsoleModel get console => getIt<ConsoleModel>();
 
   @override
@@ -69,9 +67,7 @@ class _ConsolePageState extends State<ConsolePage> {
   }
 }
 
-class _ConsoleViewEmpty extends StatelessWidget {
-  const _ConsoleViewEmpty();
-
+class const _ConsoleViewEmpty() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Align(
     alignment: Alignment.topCenter,
@@ -79,9 +75,7 @@ class _ConsoleViewEmpty extends StatelessWidget {
   );
 }
 
-class _ConsoleViewLoaded extends StatelessWidget {
-  const _ConsoleViewLoaded({required this.logs});
-
+class const _ConsoleViewLoaded({required this.logs}) extends StatelessWidget {
   final List<ConsoleLog> logs;
 
   @override

@@ -1,8 +1,6 @@
 part of 'support_system_cubit.dart';
 
-class SupportSystemState extends Equatable {
-  const SupportSystemState(this.currentArticle);
-
+class const SupportSystemState(this.currentArticle) extends Equatable {
   final String currentArticle;
 
   @override

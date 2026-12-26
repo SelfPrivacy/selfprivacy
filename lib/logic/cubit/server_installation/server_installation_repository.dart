@@ -31,13 +31,11 @@ import 'package:selfprivacy/utils/network_utils.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
-class IpNotFoundException implements Exception {
-  IpNotFoundException(this.message);
+class IpNotFoundException(this.message) implements Exception {
   final String message;
 }
 
-class ServerAuthorizationException implements Exception {
-  ServerAuthorizationException(this.message);
+class ServerAuthorizationException(this.message) implements Exception {
   final String message;
 }
 
@@ -58,13 +56,14 @@ ServerApi _createServerApi({
 
 typedef DeviceNameProvider = Future<String> Function();
 
-class ServerInstallationRepository {
-  ServerInstallationRepository({
-    ServerApiFactory? serverApi,
-    DeviceNameProvider? deviceName,
-    this._dnsProvider,
-  }) : _serverApi = serverApi ?? _createServerApi,
-       _deviceName = deviceName ?? (() => PlatformAdapter.deviceName);
+class ServerInstallationRepository({
+  ServerApiFactory? serverApi,
+  DeviceNameProvider? deviceName,
+  this._dnsProvider,
+}) {
+  this
+    : _serverApi = serverApi ?? _createServerApi,
+      _deviceName = deviceName ?? (() => PlatformAdapter.deviceName);
 
   final ServerApiFactory _serverApi;
   final DeviceNameProvider _deviceName;

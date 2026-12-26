@@ -19,9 +19,7 @@ import 'package:selfprivacy/ui/molecules/charts/memory_chart.dart';
 import 'package:selfprivacy/ui/molecules/charts/network_charts.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 
-class ServerCharts extends StatelessWidget {
-  const ServerCharts({super.key});
-
+class const ServerCharts({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MetricsCubit cubit = context.watch<MetricsCubit>();
@@ -169,8 +167,8 @@ class ServerCharts extends StatelessWidget {
   }
 }
 
-class ServerCpuChart extends StatelessWidget {
-  const ServerCpuChart({required this.state, super.key});
+class const ServerCpuChart({required this.state, super.key})
+    extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
@@ -189,12 +187,11 @@ class ServerCpuChart extends StatelessWidget {
   }
 }
 
-class ServerDiskChart extends StatelessWidget {
-  const ServerDiskChart({
-    required this.state,
-    required this.diskData,
-    super.key,
-  });
+class const ServerDiskChart({
+  required this.state,
+  required this.diskData,
+  super.key,
+}) extends StatelessWidget {
   final List<DiskGraphData> diskData;
   final MetricsLoaded? state;
 
@@ -215,8 +212,8 @@ class ServerDiskChart extends StatelessWidget {
   }
 }
 
-class ServerMemoryChart extends StatelessWidget {
-  const ServerMemoryChart({required this.state, super.key});
+class const ServerMemoryChart({required this.state, super.key})
+    extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
@@ -236,8 +233,8 @@ class ServerMemoryChart extends StatelessWidget {
   }
 }
 
-class ServerSwapChart extends StatelessWidget {
-  const ServerSwapChart({required this.state, super.key});
+class const ServerSwapChart({required this.state, super.key})
+    extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
@@ -258,8 +255,8 @@ class ServerSwapChart extends StatelessWidget {
   }
 }
 
-class ServerBandwidthChart extends StatelessWidget {
-  const ServerBandwidthChart({required this.state, super.key});
+class const ServerBandwidthChart({required this.state, super.key})
+    extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override

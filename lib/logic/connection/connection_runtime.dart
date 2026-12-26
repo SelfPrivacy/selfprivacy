@@ -10,14 +10,14 @@ import 'package:selfprivacy/logic/connection/sync/sync_scheduler.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
-class ConnectionRuntime {
-  ConnectionRuntime({
-    required this.connection,
-    required this.lifecycle,
-    required NetworkConnectivitySource connectivity,
-    required this.operations,
-    required this.onChanged,
-  }) {
+class ConnectionRuntime({
+  required this.connection,
+  required this.lifecycle,
+  required NetworkConnectivitySource connectivity,
+  required this.operations,
+  required this.onChanged,
+}) {
+  this {
     reachability = Reachability(
       connectivity: connectivity,
       probe: () async => await connection.api.getApiVersion() != null,

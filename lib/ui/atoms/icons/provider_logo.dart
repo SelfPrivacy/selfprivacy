@@ -5,9 +5,8 @@ import 'package:selfprivacy/logic/models/hive/server_details.dart';
 import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/provider_identity.dart';
 
-class ProviderLogo extends StatelessWidget {
-  const ProviderLogo({required this.provider, this.size = 40, super.key});
-
+class const ProviderLogo({required this.provider, this.size = 40, super.key})
+    extends StatelessWidget {
   final ProviderIdentity provider;
   final double size;
 

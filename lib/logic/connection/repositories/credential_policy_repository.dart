@@ -7,12 +7,12 @@ import 'package:selfprivacy/logic/models/credential_policy.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/operations/change_draft.dart';
 
-class CredentialPolicyRepository {
-  CredentialPolicyRepository({
-    required this.commands,
-    required this.reader,
-    required this._draft,
-  }) {
+class CredentialPolicyRepository({
+  required this.commands,
+  required this.reader,
+  required this._draft,
+}) {
+  this {
     if (!commands.owns(reader.store)) {
       throw ArgumentError(
         'Credential policy store belongs to another connection.',

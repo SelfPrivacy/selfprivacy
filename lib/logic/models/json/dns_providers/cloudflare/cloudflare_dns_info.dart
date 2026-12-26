@@ -8,9 +8,7 @@ part 'cloudflare_dns_adapter.dart';
 
 /// https://developers.cloudflare.com/api/operations/zones-get
 @JsonSerializable()
-class CloudflareZone {
-  CloudflareZone({required this.id, required this.name, this.account});
-
+class CloudflareZone({required this.id, required this.name, this.account}) {
   /// Zone identifier
   ///
   /// `<= 32 characters`
@@ -34,9 +32,7 @@ class CloudflareZone {
 }
 
 @JsonSerializable()
-class CloudflareZoneAccount {
-  const CloudflareZoneAccount({this.id, this.name});
-
+class const CloudflareZoneAccount({this.id, this.name}) {
   factory CloudflareZoneAccount.fromJson(Map<String, dynamic> json) =>
       _$CloudflareZoneAccountFromJson(json);
 
@@ -48,18 +44,16 @@ class CloudflareZoneAccount {
 
 /// https://developers.cloudflare.com/api/operations/dns-records-for-a-zone-list-dns-records
 @JsonSerializable()
-class CloudflareDnsRecord {
-  CloudflareDnsRecord({
-    required this.type,
-    required this.name,
-    this.content,
-    this.data,
-    this.ttl = 3600,
-    this.priority = 10,
-    this.id,
-    this.comment = 'Created by SelfPrivacy app',
-  });
-
+class CloudflareDnsRecord({
+  required this.type,
+  required this.name,
+  this.content,
+  this.data,
+  this.ttl = 3600,
+  this.priority = 10,
+  this.id,
+  this.comment = 'Created by SelfPrivacy app',
+}) {
   factory CloudflareDnsRecord.fromDnsRecord(
     DnsRecord dnsRecord,
     String rootDomain,

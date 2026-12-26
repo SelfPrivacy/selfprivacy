@@ -5,13 +5,11 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_api.graphq
 part 'api_token.g.dart';
 
 @JsonSerializable()
-class ApiToken extends Equatable {
-  const ApiToken({
-    required this.name,
-    required this.date,
-    required this.isCaller,
-  });
-
+class const ApiToken({
+  required this.name,
+  required this.date,
+  required this.isCaller,
+}) extends Equatable {
   factory ApiToken.fromJson(Map<String, dynamic> json) =>
       _$ApiTokenFromJson(json);
 

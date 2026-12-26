@@ -1,6 +1,6 @@
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/schema.graphql.dart';
 
-enum CredentialPolicy {
+enum CredentialPolicy() {
   any,
   mfa,
   passkey,

@@ -8,15 +8,13 @@ import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/credential_check_error.dart';
 import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
-class BackblazeFormView extends StatelessWidget {
-  const BackblazeFormView({
-    required this.backblazeForm,
-    this.submitLabel,
-    this.checkState = const CredentialCheckIdle(),
-    this.onChanged,
-    super.key,
-  });
-
+class const BackblazeFormView({
+  required this.backblazeForm,
+  this.submitLabel,
+  this.checkState = const CredentialCheckIdle(),
+  this.onChanged,
+  super.key,
+}) extends StatelessWidget {
   final BackblazeForm backblazeForm;
   final String? submitLabel;
 

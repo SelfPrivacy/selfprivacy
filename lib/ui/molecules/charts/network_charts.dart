@@ -6,14 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/ui/molecules/charts/generic_chart.dart';
 
-class NetworkChart extends GenericLineChart {
-  const NetworkChart({
-    required super.data,
-    required super.period,
-    required super.start,
-    super.key,
-  });
-
+class const NetworkChart({
+  required super.data,
+  required super.period,
+  required super.start,
+  super.key,
+}) extends GenericLineChart {
   @override
   bool get showRightTitle => true;
 

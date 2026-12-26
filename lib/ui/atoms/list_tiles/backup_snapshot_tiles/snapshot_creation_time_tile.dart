@@ -1,9 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-class SnapshotCreationTimeTile extends StatelessWidget {
-  const SnapshotCreationTimeTile({required this.time, super.key});
-
+class const SnapshotCreationTimeTile({required this.time, super.key})
+    extends StatelessWidget {
   final DateTime time;
 
   @override

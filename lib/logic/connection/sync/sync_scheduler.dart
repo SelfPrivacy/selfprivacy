@@ -6,9 +6,7 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/cache/server_state_cache.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 
-class InterestHandle {
-  InterestHandle._(this._release);
-
+class InterestHandle._(this._release) {
   void Function()? _release;
 
   void dispose() {
@@ -18,14 +16,12 @@ class InterestHandle {
   }
 }
 
-class _Interest {
-  _Interest(this.interval, {required this.pending});
+class _Interest(this.interval, {required this.pending}) {
   final Duration interval;
   bool pending;
 }
 
-class _ScheduledDomain {
-  _ScheduledDomain(this.store, this.order);
+class _ScheduledDomain(this.store, this.order) {
   final DomainStore<Object> store;
   final int order;
   final interests = <_Interest>{};
@@ -77,8 +73,7 @@ class _ScheduledDomain {
   }
 }
 
-class _RefreshRequest {
-  _RefreshRequest(this.revision);
+class _RefreshRequest(this.revision) {
   final int revision;
   final completion = Completer<RefreshResult>();
   bool dispatched = false;
@@ -92,20 +87,21 @@ typedef _Candidate = ({
 
 typedef SyncPoolActivity = ({String domain, DateTime startedAt});
 
-class SyncScheduler {
-  SyncScheduler({
-    required ServerStateCache cache,
-    required ServerCommandCoordinator commands,
-    DateTime Function()? now,
-    CacheTimerFactory? createTimer,
-  }) : _cache = cache,
-       _commands = commands,
-       _now = now ?? DateTime.now,
-       _createTimer = createTimer ?? Timer.new,
-       _domains = {
-         for (final (index, store) in cache.stores.indexed)
-           store.name: _ScheduledDomain(store, index),
-       } {
+class SyncScheduler({
+  required ServerStateCache cache,
+  required ServerCommandCoordinator commands,
+  DateTime Function()? now,
+  CacheTimerFactory? createTimer,
+}) {
+  this
+    : _cache = cache,
+      _commands = commands,
+      _now = now ?? DateTime.now,
+      _createTimer = createTimer ?? Timer.new,
+      _domains = {
+        for (final (index, store) in cache.stores.indexed)
+          store.name: _ScheduledDomain(store, index),
+      } {
     if (!cache.stores.every(commands.owns)) {
       throw ArgumentError('The coordinator must own every scheduled store.');
     }

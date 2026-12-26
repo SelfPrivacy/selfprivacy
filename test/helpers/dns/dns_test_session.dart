@@ -21,15 +21,13 @@ import 'dns_cassette_anonymizer.dart';
 import 'dns_live_guard.dart';
 import 'dns_record_scope.dart';
 
-class DnsTestConfig {
-  DnsTestConfig._(
-    this.providerType,
-    this.mode,
-    this.zoneName,
-    this.token,
-    this.tokenId,
-  );
-
+class DnsTestConfig._(
+  this.providerType,
+  this.mode,
+  this.zoneName,
+  this.token,
+  this.tokenId,
+) {
   factory DnsTestConfig.fromEnvironment(
     DnsProviderType type,
     Map<String, String> environment,
@@ -97,8 +95,7 @@ class DnsTestConfig {
   };
 }
 
-class DnsZoneLock {
-  DnsZoneLock._(this.path, this._file);
+class DnsZoneLock._(this.path, this._file) {
   static final Set<String> _held = {};
   final String path;
   final RandomAccessFile _file;
@@ -130,25 +127,23 @@ class DnsZoneLock {
   }
 }
 
-class DnsTestSession {
-  DnsTestSession._({
-    required this.provider,
-    required this.domain,
-    required this.scope,
-  });
+class DnsTestSession._({
+  required this.provider,
+  required this.domain,
+  required this.scope,
+}) {
   final DnsProvider provider;
   final ServerDomain domain;
   final DnsRecordScope scope;
 }
 
-class DnsSessionFailure implements Exception {
-  DnsSessionFailure({
-    required this.phase,
-    this.requestFailure,
-    this.scenarioError,
-    this.cleanupError,
-    this.anonymizationError,
-  });
+class DnsSessionFailure({
+  required this.phase,
+  this.requestFailure,
+  this.scenarioError,
+  this.cleanupError,
+  this.anonymizationError,
+}) implements Exception {
   final String phase;
   final String? requestFailure;
   final Object? scenarioError;

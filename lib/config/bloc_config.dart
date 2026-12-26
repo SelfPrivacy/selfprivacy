@@ -30,9 +30,8 @@ import 'package:selfprivacy/logic/providers/resolve_provider.dart';
 import 'package:selfprivacy/logic/providers/server_metadata.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
-class BlocAndProviderConfig extends StatelessWidget {
-  const BlocAndProviderConfig({super.key, this.child});
-
+class const BlocAndProviderConfig({super.key, this.child})
+    extends StatelessWidget {
   final Widget? child;
 
   @override
@@ -54,15 +53,15 @@ class BlocAndProviderConfig extends StatelessWidget {
   );
 }
 
-class ServerBlocConfig extends StatefulWidget {
-  const ServerBlocConfig({required this.connection, this.child, super.key});
+class const ServerBlocConfig({required this.connection, this.child, super.key})
+    extends StatefulWidget {
   final ServerConnection connection;
   final Widget? child;
   @override
   State<ServerBlocConfig> createState() => _ServerBlocConfigState();
 }
 
-class _ServerBlocConfigState extends State<ServerBlocConfig> {
+class _ServerBlocConfigState() extends State<ServerBlocConfig> {
   late final UsersBloc usersBloc;
   late final GroupsBloc groupsBloc;
   late final ServicesBloc servicesBloc;

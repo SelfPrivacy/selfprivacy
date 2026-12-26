@@ -7,7 +7,7 @@ import 'package:selfprivacy/ui/organisms/modals/backups/change_period_modal.dart
 
 import '../../../../helpers/widget_harness.dart';
 
-class _MockBackupsBloc extends Mock implements BackupsBloc;
+class _MockBackupsBloc() extends Mock implements BackupsBloc;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

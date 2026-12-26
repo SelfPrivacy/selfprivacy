@@ -14,13 +14,11 @@ import 'package:selfprivacy/ui/atoms/list_tiles/backup_snapshot_tiles/snapshot_s
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
 
-class SnapshotModal extends StatefulWidget {
-  const SnapshotModal({
-    required this.snapshot,
-    required this.scrollController,
-    super.key,
-  });
-
+class const SnapshotModal({
+  required this.snapshot,
+  required this.scrollController,
+  super.key,
+}) extends StatefulWidget {
   final Backup snapshot;
 
   final ScrollController scrollController;
@@ -29,7 +27,7 @@ class SnapshotModal extends StatefulWidget {
   State<SnapshotModal> createState() => _SnapshotModalState();
 }
 
-class _SnapshotModalState extends State<SnapshotModal> {
+class _SnapshotModalState() extends State<SnapshotModal> {
   BackupRestoreStrategy selectedStrategy = .downloadVerifyOverwrite;
 
   @override

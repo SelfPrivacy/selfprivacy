@@ -14,14 +14,14 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 part 'services_event.dart';
 part 'services_state.dart';
 
-class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
-  ServicesBloc({
-    required Stream<CachedValue<List<Service>>?> services,
-    required this._refresh,
-    required this._restart,
-    required this._move,
-    required this._showMessage,
-  }) : super(ServicesInitial()) {
+class ServicesBloc({
+  required Stream<CachedValue<List<Service>>?> services,
+  required this._refresh,
+  required this._restart,
+  required this._move,
+  required this._showMessage,
+}) extends Bloc<ServicesEvent, ServicesState> {
+  this : super(ServicesInitial()) {
     on<_ServicesObserved>(_observe, transformer: sequential());
     on<ServicesReload>(_act, transformer: droppable());
     on<ServiceRestart>(_act, transformer: sequential());

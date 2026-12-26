@@ -20,9 +20,7 @@ import 'package:selfprivacy/ui/router/router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
-class MemoryUsageByServicePage extends StatelessWidget {
-  const MemoryUsageByServicePage({super.key});
-
+class const MemoryUsageByServicePage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (context) => createMetricsCubit(
@@ -33,9 +31,7 @@ class MemoryUsageByServicePage extends StatelessWidget {
   );
 }
 
-class _MemoryUsageByServiceContents extends StatelessWidget {
-  const _MemoryUsageByServiceContents();
-
+class const _MemoryUsageByServiceContents() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final MetricsCubit cubit = context.watch<MetricsCubit>();

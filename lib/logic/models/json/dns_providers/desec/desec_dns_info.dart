@@ -7,9 +7,7 @@ part 'desec_dns_info.g.dart';
 
 /// https://desec.readthedocs.io/en/latest/dns/domains.html#domain-management
 @JsonSerializable()
-class DesecDomain {
-  DesecDomain({required this.name, this.minimumTtl});
-
+class DesecDomain({required this.name, this.minimumTtl}) {
   factory DesecDomain.fromServerDomain(ServerDomain serverDomain) =>
       _fromServerDomain(serverDomain);
 
@@ -31,14 +29,12 @@ class DesecDomain {
 
 /// https://desec.readthedocs.io/en/latest/dns/rrsets.html#retrieving-and-creating-dns-records
 @JsonSerializable()
-class DesecDnsRecord {
-  DesecDnsRecord({
-    required this.subname,
-    required this.type,
-    required this.ttl,
-    required this.records,
-  });
-
+class DesecDnsRecord({
+  required this.subname,
+  required this.type,
+  required this.ttl,
+  required this.records,
+}) {
   factory DesecDnsRecord.fromDnsRecord(
     DnsRecord dnsRecord,
     String domainName,

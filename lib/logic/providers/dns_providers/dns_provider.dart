@@ -6,7 +6,7 @@ import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 
 export 'package:selfprivacy/logic/api_maps/generic_result.dart';
 
-abstract class DnsProvider {
+abstract class DnsProvider() {
   /// Returns an assigned enum value, respectively to which
   /// provider implements [DnsProvider] interface.
   DnsProviderType get type;

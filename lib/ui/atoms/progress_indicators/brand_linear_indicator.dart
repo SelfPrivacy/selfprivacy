@@ -1,15 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-class BrandLinearIndicator extends StatelessWidget {
-  const BrandLinearIndicator({
-    required this.value,
-    required this.color,
-    required this.backgroundColor,
-    required this.height,
-    super.key,
-  });
-
+class const BrandLinearIndicator({
+  required this.value,
+  required this.color,
+  required this.backgroundColor,
+  required this.height,
+  super.key,
+}) extends StatelessWidget {
   final double value;
   final Color color;
   final Color backgroundColor;

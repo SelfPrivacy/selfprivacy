@@ -1,8 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 
-class DiskSize {
-  const DiskSize({this.byte = 0});
-
+class const DiskSize({this.byte = 0}) {
   DiskSize.fromKibibyte(double kibibyte)
     : this(byte: (kibibyte * 1024).round());
   DiskSize.fromMebibyte(double mebibyte)

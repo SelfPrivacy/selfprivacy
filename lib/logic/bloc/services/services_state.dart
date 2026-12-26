@@ -1,7 +1,8 @@
 part of 'services_bloc.dart';
 
-sealed class ServicesState extends Equatable {
-  ServicesState({List<ServiceLock> lockedServices = const []})
+sealed class ServicesState({List<ServiceLock> lockedServices = const []})
+    extends Equatable {
+  this
     : _lockedServices = lockedServices.where((lock) => lock.isLocked).toList();
   final List<ServiceLock> _lockedServices;
 
@@ -49,9 +50,9 @@ sealed class ServicesState extends Equatable {
   });
 }
 
-class ServiceLock extends Equatable {
-  ServiceLock({required this.serviceId, required this.lockDuration})
-    : lockTime = DateTime.now();
+class ServiceLock({required this.serviceId, required this.lockDuration})
+    extends Equatable {
+  this : lockTime = DateTime.now();
 
   final String serviceId;
   final Duration lockDuration;
@@ -63,7 +64,7 @@ class ServiceLock extends Equatable {
   List<Object?> get props => [serviceId, lockDuration, lockTime];
 }
 
-class ServicesInitial extends ServicesState {
+class ServicesInitial() extends ServicesState {
   @override
   List<Object> get props => [];
 
@@ -77,17 +78,17 @@ class ServicesInitial extends ServicesState {
   }) => ServicesInitial();
 }
 
-class ServicesLoading extends ServicesInitial;
+class ServicesLoading() extends ServicesInitial;
 
-class ServicesUnsupported extends ServicesInitial;
+class ServicesUnsupported() extends ServicesInitial;
 
-class ServicesError extends ServicesInitial;
+class ServicesError() extends ServicesInitial;
 
-class ServicesLoaded extends ServicesState {
-  ServicesLoaded({
-    required List<Service> services,
-    required super.lockedServices,
-  }) : services = List.unmodifiable(services);
+class ServicesLoaded({
+  required List<Service> services,
+  required super.lockedServices,
+}) extends ServicesState {
+  this : services = List.unmodifiable(services);
 
   @override
   final List<Service> services;

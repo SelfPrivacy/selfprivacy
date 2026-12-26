@@ -1,15 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/cards/outlined_card.dart';
 
-class RadioSelectionCard extends StatelessWidget {
-  const RadioSelectionCard({
-    required this.isSelected,
-    required this.title,
-    required this.subtitle,
-    required this.onTap,
-    super.key,
-  });
-
+class const RadioSelectionCard({
+  required this.isSelected,
+  required this.title,
+  required this.subtitle,
+  required this.onTap,
+  super.key,
+}) extends StatelessWidget {
   final bool isSelected;
   final String title;
   final String subtitle;

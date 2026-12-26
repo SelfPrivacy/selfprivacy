@@ -1,7 +1,6 @@
 part of 'backups_bloc.dart';
 
-sealed class BackupsState extends Equatable {
-  const BackupsState({this.backblazeBucket});
+sealed class const BackupsState({this.backblazeBucket}) extends Equatable {
   final BackblazeBucket? backblazeBucket;
 
   @Deprecated('Infer the initializations status from state')
@@ -28,8 +27,7 @@ sealed class BackupsState extends Equatable {
   BackupsState copyWith({required BackblazeBucket backblazeBucket});
 }
 
-class BackupsInitial extends BackupsState {
-  const BackupsInitial({super.backblazeBucket});
+class const BackupsInitial({super.backblazeBucket}) extends BackupsState {
   @override
   List<Object?> get props => [];
 
@@ -38,8 +36,7 @@ class BackupsInitial extends BackupsState {
       BackupsInitial(backblazeBucket: backblazeBucket ?? this.backblazeBucket);
 }
 
-class BackupsLoading extends BackupsState {
-  const BackupsLoading({super.backblazeBucket});
+class const BackupsLoading({super.backblazeBucket}) extends BackupsState {
   @override
   List<Object?> get props => [];
 
@@ -52,12 +49,10 @@ class BackupsLoading extends BackupsState {
       BackupsLoading(backblazeBucket: backblazeBucket ?? this.backblazeBucket);
 }
 
-class BackupsUnavailable extends BackupsState {
-  const BackupsUnavailable({
-    required this.isUnsupported,
-    super.backblazeBucket,
-  });
-
+class const BackupsUnavailable({
+  required this.isUnsupported,
+  super.backblazeBucket,
+}) extends BackupsState {
   final bool isUnsupported;
 
   @override
@@ -71,8 +66,7 @@ class BackupsUnavailable extends BackupsState {
       );
 }
 
-class BackupsUninitialized extends BackupsState {
-  const BackupsUninitialized({super.backblazeBucket});
+class const BackupsUninitialized({super.backblazeBucket}) extends BackupsState {
   @override
   List<Object?> get props => [backblazeBucket];
 
@@ -86,8 +80,7 @@ class BackupsUninitialized extends BackupsState {
       );
 }
 
-class BackupsInitializing extends BackupsState {
-  const BackupsInitializing({super.backblazeBucket});
+class const BackupsInitializing({super.backblazeBucket}) extends BackupsState {
   @override
   List<Object?> get props => [];
 
@@ -98,14 +91,15 @@ class BackupsInitializing extends BackupsState {
       );
 }
 
-class BackupsInitialized extends BackupsState {
-  BackupsInitialized({
-    List<Backup> backups = const [],
-    this._backupConfig,
-    super.backblazeBucket,
-  }) : _backupList = List.unmodifiable(
-         List<Backup>.of(backups)..sort((a, b) => b.time.compareTo(a.time)),
-       );
+class BackupsInitialized({
+  List<Backup> backups = const [],
+  this._backupConfig,
+  super.backblazeBucket,
+}) extends BackupsState {
+  this
+    : _backupList = List.unmodifiable(
+        List<Backup>.of(backups)..sort((a, b) => b.time.compareTo(a.time)),
+      );
 
   final List<Backup> _backupList;
   final BackupConfiguration? _backupConfig;
@@ -161,8 +155,9 @@ class BackupsInitialized extends BackupsState {
       );
 }
 
-class BackupsBusy extends BackupsInitialized {
-  BackupsBusy.fromState(BackupsInitialized state)
+class BackupsBusy.fromState(BackupsInitialized state)
+    extends BackupsInitialized {
+  this
     : super(
         backups: state.backups,
         backupConfig: state._backupConfig,

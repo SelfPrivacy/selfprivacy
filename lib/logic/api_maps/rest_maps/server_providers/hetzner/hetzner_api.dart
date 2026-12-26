@@ -13,8 +13,12 @@ import 'package:selfprivacy/logic/models/hive/dns_provider_credential.dart';
 import 'package:selfprivacy/logic/models/json/hetzner_server_info.dart';
 import 'package:selfprivacy/utils/password_generator.dart';
 
-class HetznerApi extends RestApiMap {
-  HetznerApi({this.token = '', this.isWithToken = true, super.clientFactory})
+class HetznerApi({
+  this.token = '',
+  this.isWithToken = true,
+  super.clientFactory,
+}) extends RestApiMap {
+  this
     : assert(
         !isWithToken || token.isNotEmpty,
         'Token must not be empty if isWithToken is true',

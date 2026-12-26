@@ -1,12 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-class ProgressBar extends StatefulWidget {
-  const ProgressBar({
-    required this.steps,
-    required this.activeIndex,
-    super.key,
-  });
-
+class const ProgressBar({
+  required this.steps,
+  required this.activeIndex,
+  super.key,
+}) extends StatefulWidget {
   final int activeIndex;
   final int steps;
 
@@ -14,7 +12,7 @@ class ProgressBar extends StatefulWidget {
   State<ProgressBar> createState() => _ProgressBarState();
 }
 
-class _ProgressBarState extends State<ProgressBar> {
+class _ProgressBarState() extends State<ProgressBar> {
   @override
   Widget build(BuildContext context) {
     final double progress = 1 / widget.steps * (widget.activeIndex + 0.3);

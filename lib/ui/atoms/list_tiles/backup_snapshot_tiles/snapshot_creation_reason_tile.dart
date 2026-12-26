@@ -1,9 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-class SnapshotCreationReasonTile extends StatelessWidget {
-  const SnapshotCreationReasonTile({required this.reason, super.key});
-
+class const SnapshotCreationReasonTile({required this.reason, super.key})
+    extends StatelessWidget {
   final String reason;
 
   @override

@@ -37,13 +37,14 @@ export 'package:provider/provider.dart';
 
 part 'server_installation_state.dart';
 
-class ServerInstallationCubit extends Cubit<ServerInstallationState> {
-  ServerInstallationCubit({
-    ServerInstallationRepository? repository,
-    this._serverProvider,
-    this._dnsProvider,
-  }) : repository = repository ?? ServerInstallationRepository(),
-       super(const ServerInstallationEmpty());
+class ServerInstallationCubit({
+  ServerInstallationRepository? repository,
+  this._serverProvider,
+  this._dnsProvider,
+}) extends Cubit<ServerInstallationState> {
+  this
+    : repository = repository ?? ServerInstallationRepository(),
+      super(const ServerInstallationEmpty());
 
   final ServerInstallationRepository repository;
   final ServerProvider? _serverProvider;

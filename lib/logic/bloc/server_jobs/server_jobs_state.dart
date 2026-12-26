@@ -1,14 +1,15 @@
 part of 'server_jobs_bloc.dart';
 
-sealed class ServerJobsState extends Equatable {
-  ServerJobsState({
-    List<ServerJob> serverJobList = const [],
-    this.isComplete = false,
-    this.hasError = false,
-  }) : serverJobList = List.unmodifiable(
-         <ServerJob>[...serverJobList]
-           ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
-       );
+sealed class ServerJobsState({
+  List<ServerJob> serverJobList = const [],
+  this.isComplete = false,
+  this.hasError = false,
+}) extends Equatable {
+  this
+    : serverJobList = List.unmodifiable(
+        <ServerJob>[...serverJobList]
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+      );
 
   final List<ServerJob> serverJobList;
   final bool isComplete;
@@ -50,24 +51,20 @@ sealed class ServerJobsState extends Equatable {
   List<Object?> get props => [serverJobList, isComplete, hasError];
 }
 
-class ServerJobsInitialState extends ServerJobsState {
-  ServerJobsInitialState();
+class ServerJobsInitialState() extends ServerJobsState;
+
+class ServerJobsListEmptyState() extends ServerJobsState {
+  this : super(isComplete: true);
 }
 
-class ServerJobsListEmptyState extends ServerJobsState {
-  ServerJobsListEmptyState() : super(isComplete: true);
-}
+class ServerJobsListWithJobsState({
+  required super.serverJobList,
+  super.isComplete = true,
+  super.hasError,
+}) extends ServerJobsState;
 
-class ServerJobsListWithJobsState extends ServerJobsState {
-  ServerJobsListWithJobsState({
-    required super.serverJobList,
-    super.isComplete = true,
-    super.hasError,
-  });
-}
+class ServerJobsUnsupportedState() extends ServerJobsState;
 
-class ServerJobsUnsupportedState extends ServerJobsState;
-
-class ServerJobsErrorState extends ServerJobsState {
-  ServerJobsErrorState() : super(hasError: true);
+class ServerJobsErrorState() extends ServerJobsState {
+  this : super(hasError: true);
 }

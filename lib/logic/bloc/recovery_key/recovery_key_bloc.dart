@@ -13,12 +13,12 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 part 'recovery_key_event.dart';
 part 'recovery_key_state.dart';
 
-class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
-  RecoveryKeyBloc({
-    required Stream<CachedValue<RecoveryKeyStatus>?> status,
-    required this._refresh,
-    required this._generate,
-  }) : super(const RecoveryKeyInitial()) {
+class RecoveryKeyBloc({
+  required Stream<CachedValue<RecoveryKeyStatus>?> status,
+  required this._refresh,
+  required this._generate,
+}) extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
+  this : super(const RecoveryKeyInitial()) {
     on<_RecoveryKeyObserved>(_observe, transformer: sequential());
     on<RecoveryKeyStatusRefresh>((event, _) async {
       if (_isActive) {
@@ -101,7 +101,6 @@ class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
   }
 }
 
-class GenerationError extends Error {
-  GenerationError(this.message);
+class GenerationError(this.message) extends Error {
   final String message;
 }

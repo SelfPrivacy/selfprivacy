@@ -9,14 +9,12 @@ import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/dns_provider_form_view.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
-class RecoveryConfirmDns extends StatefulWidget {
-  const RecoveryConfirmDns({super.key});
-
+class const RecoveryConfirmDns({super.key}) extends StatefulWidget {
   @override
   State<RecoveryConfirmDns> createState() => _RecoveryConfirmDnsState();
 }
 
-class _RecoveryConfirmDnsState extends State<RecoveryConfirmDns> {
+class _RecoveryConfirmDnsState() extends State<RecoveryConfirmDns> {
   late final ServerInstallationCubit appConfig;
   late final DnsProviderType providerType;
   late final DnsProviderForm dnsProviderForm;

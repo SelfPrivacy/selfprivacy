@@ -281,9 +281,8 @@ Future<String> _recordInteraction({
   return await File('${directory.path}/$cassetteName.json').readAsString();
 }
 
-class _ResponseAdapter implements HttpClientAdapter {
-  _ResponseAdapter(this.responseBody, this.responseHeaders);
-
+class _ResponseAdapter(this.responseBody, this.responseHeaders)
+    implements HttpClientAdapter {
   final String responseBody;
   final Map<String, String> responseHeaders;
 

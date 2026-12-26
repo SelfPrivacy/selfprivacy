@@ -1,21 +1,15 @@
 part of 'users_bloc.dart';
 
-sealed class UsersEvent extends Equatable {
-  const UsersEvent();
-}
+sealed class const UsersEvent() extends Equatable;
 
-class _UsersObserved extends UsersEvent {
-  const _UsersObserved(this.observation);
-
+class const _UsersObserved(this.observation) extends UsersEvent {
   final CachedValue<List<User>>? observation;
 
   @override
   List<Object?> get props => [observation];
 }
 
-class UsersListRefresh extends UsersEvent {
-  const UsersListRefresh();
-
+class const UsersListRefresh() extends UsersEvent {
   @override
   List<Object> get props => [];
 }

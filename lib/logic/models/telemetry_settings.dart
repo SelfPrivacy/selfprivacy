@@ -1,15 +1,15 @@
 import 'package:equatable/equatable.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_settings.graphql.dart';
 
-class TelemetrySettings extends Equatable {
-  TelemetrySettings({
-    required this.enable,
-    required this.endpoint,
-    required this.uploadSystemLogs,
-    required this.uploadSystemMetrics,
-    required Iterable<String> headerNames,
-    required this.memoryTracingEnabled,
-  }) : headerNames = List.unmodifiable(headerNames);
+class TelemetrySettings({
+  required this.enable,
+  required this.endpoint,
+  required this.uploadSystemLogs,
+  required this.uploadSystemMetrics,
+  required Iterable<String> headerNames,
+  required this.memoryTracingEnabled,
+}) extends Equatable {
+  this : headerNames = List.unmodifiable(headerNames);
 
   TelemetrySettings.fromGraphQL(Fragment$telemetryFields value)
     : this(
@@ -41,14 +41,14 @@ class TelemetrySettings extends Equatable {
   ];
 }
 
-class TelemetryUpdate extends Equatable {
-  TelemetryUpdate({
-    required this.enable,
-    required this.endpoint,
-    required this.uploadSystemLogs,
-    required this.uploadSystemMetrics,
-    required Map<String, String?> headers,
-  }) : headers = Map.unmodifiable(headers);
+class TelemetryUpdate({
+  required this.enable,
+  required this.endpoint,
+  required this.uploadSystemLogs,
+  required this.uploadSystemMetrics,
+  required Map<String, String?> headers,
+}) extends Equatable {
+  this : headers = Map.unmodifiable(headers);
 
   TelemetryUpdate.fromSettings(TelemetrySettings settings)
     : this(

@@ -12,9 +12,7 @@ import 'package:selfprivacy/ui/molecules/list_items/provider_token_list_item.dar
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
-class TokensPage extends StatelessWidget {
-  const TokensPage({super.key});
-
+class const TokensPage({super.key}) extends StatelessWidget {
   Widget _addToken(BuildContext context, ProviderCredentialKind kind) =>
       ListTileOnSurfaceVariant(
         title: context.tr('tokens.add_token'),

@@ -1,44 +1,37 @@
 part of 'server_settings_bloc.dart';
 
-sealed class ServerSettingsEvent {
-  const ServerSettingsEvent();
-}
+sealed class const ServerSettingsEvent();
 
-class _SettingsObserved extends ServerSettingsEvent {
-  const _SettingsObserved();
-}
+class const _SettingsObserved() extends ServerSettingsEvent;
 
-class SshSettingChanged extends ServerSettingsEvent {
-  const SshSettingChanged({required this.enabled});
+class const SshSettingChanged({required this.enabled})
+    extends ServerSettingsEvent {
   final bool enabled;
 }
 
-class AutoUpgradeChanged extends ServerSettingsEvent {
-  const AutoUpgradeChanged({required this.enabled});
+class const AutoUpgradeChanged({required this.enabled})
+    extends ServerSettingsEvent {
   final bool enabled;
 }
 
-class RebootAfterUpgradeChanged extends ServerSettingsEvent {
-  const RebootAfterUpgradeChanged({required this.enabled});
+class const RebootAfterUpgradeChanged({required this.enabled})
+    extends ServerSettingsEvent {
   final bool enabled;
 }
 
-class TimezoneSelected extends ServerSettingsEvent {
-  const TimezoneSelected(this.timezone);
+class const TimezoneSelected(this.timezone) extends ServerSettingsEvent {
   final String timezone;
 }
 
-class UpdateChannelSelected extends ServerSettingsEvent {
-  const UpdateChannelSelected(this.channel);
+class const UpdateChannelSelected(this.channel) extends ServerSettingsEvent {
   final UpdateChannel channel;
 }
 
-class CredentialPolicySelected extends ServerSettingsEvent {
-  const CredentialPolicySelected(this.policy);
+class const CredentialPolicySelected(this.policy) extends ServerSettingsEvent {
   final CredentialPolicy policy;
 }
 
-class TelemetrySettingsSelected extends ServerSettingsEvent {
-  const TelemetrySettingsSelected(this.settings);
+class const TelemetrySettingsSelected(this.settings)
+    extends ServerSettingsEvent {
   final TelemetryUpdate settings;
 }

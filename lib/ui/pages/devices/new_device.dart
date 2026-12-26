@@ -8,14 +8,12 @@ import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/organisms/displays/key_display.dart';
 
 @RoutePage()
-class NewDevicePage extends StatefulWidget {
-  const NewDevicePage({super.key});
-
+class const NewDevicePage({super.key}) extends StatefulWidget {
   @override
   State<NewDevicePage> createState() => _NewDevicePageState();
 }
 
-class _NewDevicePageState extends State<NewDevicePage> {
+class _NewDevicePageState() extends State<NewDevicePage> {
   final _recipient = SecretRecipient();
   late final Future<String?> _key = context.read<DevicesBloc>().getNewDeviceKey(
     recipient: _recipient,

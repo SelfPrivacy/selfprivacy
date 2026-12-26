@@ -19,7 +19,7 @@ import '../../../../fakes/hive/in_memory_hive.dart';
 import '../../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../../helpers/fixtures/server_fixtures.dart';
 
-class _MockServerProvider extends Mock implements ServerProvider;
+class _MockServerProvider() extends Mock implements ServerProvider;
 
 ServerBasicInfo _providerServer(String providerId) => ServerBasicInfo(
   providerId: providerId,

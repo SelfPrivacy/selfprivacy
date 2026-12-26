@@ -1,44 +1,35 @@
 part of 'backups_bloc.dart';
 
-sealed class BackupsEvent extends Equatable {
-  const BackupsEvent();
-}
+sealed class const BackupsEvent() extends Equatable;
 
-class _BackupsObserved extends BackupsEvent {
-  const _BackupsObserved(this.observation);
+class const _BackupsObserved(this.observation) extends BackupsEvent {
   final BackupsSnapshot? observation;
   @override
   List<Object?> get props => [observation];
 }
 
-class InitializeBackupsRepository extends BackupsEvent {
-  const InitializeBackupsRepository([this.credential]);
-
+class const InitializeBackupsRepository([this.credential])
+    extends BackupsEvent {
   final BackupsCredential? credential;
 
   @override
   List<Object?> get props => [];
 }
 
-class ForceSnapshotListUpdate extends BackupsEvent {
-  const ForceSnapshotListUpdate();
-
+class const ForceSnapshotListUpdate() extends BackupsEvent {
   @override
   List<Object?> get props => [];
 }
 
-class CreateBackups extends BackupsEvent {
-  const CreateBackups(this.services);
-
+class const CreateBackups(this.services) extends BackupsEvent {
   final List<Service> services;
 
   @override
   List<Object?> get props => [services];
 }
 
-class RestoreBackup extends BackupsEvent {
-  const RestoreBackup(this.backupId, this.restoreStrategy);
-
+class const RestoreBackup(this.backupId, this.restoreStrategy)
+    extends BackupsEvent {
   final String backupId;
   final BackupRestoreStrategy restoreStrategy;
 
@@ -46,36 +37,28 @@ class RestoreBackup extends BackupsEvent {
   List<Object?> get props => [backupId, restoreStrategy];
 }
 
-class SetAutobackupPeriod extends BackupsEvent {
-  const SetAutobackupPeriod(this.period);
-
+class const SetAutobackupPeriod(this.period) extends BackupsEvent {
   final Duration? period;
 
   @override
   List<Object?> get props => [period];
 }
 
-class SetAutobackupQuotas extends BackupsEvent {
-  const SetAutobackupQuotas(this.quotas);
-
+class const SetAutobackupQuotas(this.quotas) extends BackupsEvent {
   final AutobackupQuotas quotas;
 
   @override
   List<Object?> get props => [quotas];
 }
 
-class ForgetSnapshot extends BackupsEvent {
-  const ForgetSnapshot(this.backupId);
-
+class const ForgetSnapshot(this.backupId) extends BackupsEvent {
   final String backupId;
 
   @override
   List<Object?> get props => [backupId];
 }
 
-class RemoveBackupsRepository extends BackupsEvent {
-  const RemoveBackupsRepository();
-
+class const RemoveBackupsRepository() extends BackupsEvent {
   @override
   List<Object?> get props => [];
 }

@@ -3,17 +3,16 @@ import 'package:json_annotation/json_annotation.dart';
 part 'hetzner_server_info.g.dart';
 
 @JsonSerializable()
-class HetznerServerInfo {
-  HetznerServerInfo(
-    this.id,
-    this.name,
-    this.status,
-    this.created,
-    this.serverType,
-    this.location,
-    this.publicNet,
-    this.volumes,
-  );
+class HetznerServerInfo(
+  this.id,
+  this.name,
+  this.status,
+  this.created,
+  this.serverType,
+  this.location,
+  this.publicNet,
+  this.volumes,
+) {
   final int id;
   final String name;
   @JsonKey(unknownEnumValue: ServerStatus.unknown)
@@ -35,8 +34,7 @@ class HetznerServerInfo {
 }
 
 @JsonSerializable()
-class HetznerPublicNetInfo {
-  HetznerPublicNetInfo(this.ipv4);
+class HetznerPublicNetInfo(this.ipv4) {
   final HetznerIp4? ipv4;
 
   static HetznerPublicNetInfo fromJson(Map<String, dynamic> json) =>
@@ -44,13 +42,12 @@ class HetznerPublicNetInfo {
 }
 
 @JsonSerializable()
-class HetznerIp4 {
-  HetznerIp4({
-    required this.ip,
-    required this.blocked,
-    required this.reverseDns,
-    this.id,
-  });
+class HetznerIp4({
+  required this.ip,
+  required this.blocked,
+  required this.reverseDns,
+  this.id,
+}) {
   final bool blocked;
   @JsonKey(name: 'dns_ptr')
   final String reverseDns;
@@ -61,7 +58,7 @@ class HetznerIp4 {
       _$HetznerIp4FromJson(json);
 }
 
-enum ServerStatus {
+enum ServerStatus() {
   running,
   initializing,
   starting,
@@ -74,17 +71,16 @@ enum ServerStatus {
 }
 
 @JsonSerializable()
-class HetznerServerTypeInfo {
-  HetznerServerTypeInfo(
-    this.cores,
-    this.memory,
-    this.disk,
-    this.prices,
-    this.name,
-    this.description,
-    this.architecture,
-    this.locations,
-  );
+class HetznerServerTypeInfo(
+  this.cores,
+  this.memory,
+  this.disk,
+  this.prices,
+  this.name,
+  this.description,
+  this.architecture,
+  this.locations,
+) {
   final int cores;
   final num memory;
   final int disk;
@@ -103,9 +99,7 @@ class HetznerServerTypeInfo {
 }
 
 @JsonSerializable()
-class HetznerServerTypeLocation {
-  HetznerServerTypeLocation(this.name, this.deprecation, this.available);
-
+class HetznerServerTypeLocation(this.name, this.deprecation, this.available) {
   final String name;
 
   final Map<String, dynamic>? deprecation;
@@ -117,9 +111,7 @@ class HetznerServerTypeLocation {
 }
 
 @JsonSerializable()
-class HetznerPriceInfo {
-  HetznerPriceInfo(this.hourly, this.monthly, this.location);
-
+class HetznerPriceInfo(this.hourly, this.monthly, this.location) {
   @JsonKey(name: 'price_hourly', fromJson: HetznerPriceInfo.getPrice)
   final double hourly;
 
@@ -136,15 +128,13 @@ class HetznerPriceInfo {
 }
 
 @JsonSerializable()
-class HetznerLocation {
-  HetznerLocation(
-    this.country,
-    this.city,
-    this.description,
-    this.zone,
-    this.name,
-  );
-
+class HetznerLocation(
+  this.country,
+  this.city,
+  this.description,
+  this.zone,
+  this.name,
+) {
   HetznerLocation.empty() : this('', '', '', '', '');
 
   final String name;
@@ -199,16 +189,14 @@ class HetznerLocation {
 /// Please see Hetzner Docs for more details about Volumes.
 /// https://docs.hetzner.cloud/#volumes
 @JsonSerializable(createToJson: false)
-class HetznerVolume {
-  HetznerVolume(
-    this.id,
-    this.size,
-    this.serverId,
-    this.name,
-    this.linuxDevice,
-    this.location,
-  );
-
+class HetznerVolume(
+  this.id,
+  this.size,
+  this.serverId,
+  this.name,
+  this.linuxDevice,
+  this.location,
+) {
   /// ID of the Resource
   final int id;
 
@@ -257,9 +245,7 @@ class HetznerVolume {
 
 /// Prices for Hetzner resources in Euro (monthly).
 /// https://docs.hetzner.cloud/#pricing
-class HetznerPricing {
-  HetznerPricing(this.region, this.perVolumeGb, this.perPublicIpv4);
-
+class HetznerPricing(this.region, this.perVolumeGb, this.perPublicIpv4) {
   /// Region name to which current price listing applies
   final String region;
 

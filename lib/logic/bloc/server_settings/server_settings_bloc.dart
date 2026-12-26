@@ -15,13 +15,13 @@ import 'package:selfprivacy/logic/models/update_channels.dart';
 part 'server_settings_event.dart';
 part 'server_settings_state.dart';
 
-class ServerSettingsBloc
-    extends Bloc<ServerSettingsEvent, ServerSettingsState> {
-  ServerSettingsBloc({
-    required ServerConnection connection,
-    required this._showMessage,
-  }) : _connection = connection,
-       super(ServerSettingsState.fromConnection(connection)) {
+class ServerSettingsBloc({
+  required ServerConnection connection,
+  required this._showMessage,
+}) extends Bloc<ServerSettingsEvent, ServerSettingsState> {
+  this
+    : _connection = connection,
+      super(ServerSettingsState.fromConnection(connection)) {
     on<ServerSettingsEvent>(_handle, transformer: sequential());
     _subscriptions.addAll([
       connection.changes

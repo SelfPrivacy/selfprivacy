@@ -8,14 +8,12 @@ import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
-class RecoveryConfirmServer extends StatefulWidget {
-  const RecoveryConfirmServer({super.key});
-
+class const RecoveryConfirmServer({super.key}) extends StatefulWidget {
   @override
   State<RecoveryConfirmServer> createState() => _RecoveryConfirmServerState();
 }
 
-class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
+class _RecoveryConfirmServerState() extends State<RecoveryConfirmServer> {
   late final _servers = context
       .read<ServerInstallationCubit>()
       .getAvailableServers();
@@ -33,14 +31,12 @@ class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
       );
 }
 
-class HostingServerSelection extends StatefulWidget {
-  const HostingServerSelection({
-    required this.servers,
-    required this.onConfirm,
-    this.linking = false,
-    super.key,
-  });
-
+class const HostingServerSelection({
+  required this.servers,
+  required this.onConfirm,
+  this.linking = false,
+  super.key,
+}) extends StatefulWidget {
   final List<ServerBasicInfoWithValidators>? servers;
   final ValueChanged<ServerBasicInfoWithValidators> onConfirm;
   final bool linking;
@@ -49,7 +45,7 @@ class HostingServerSelection extends StatefulWidget {
   State<HostingServerSelection> createState() => _HostingServerSelectionState();
 }
 
-class _HostingServerSelectionState extends State<HostingServerSelection> {
+class _HostingServerSelectionState() extends State<HostingServerSelection> {
   bool _isExtended = false;
 
   bool _isServerFound(List<ServerBasicInfoWithValidators> servers) =>
@@ -271,14 +267,12 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
   );
 }
 
-class IsValidStringDisplay extends StatelessWidget {
-  const IsValidStringDisplay({
-    required this.isValid,
-    required this.textIfValid,
-    required this.textIfInvalid,
-    super.key,
-  });
-
+class const IsValidStringDisplay({
+  required this.isValid,
+  required this.textIfValid,
+  required this.textIfInvalid,
+  super.key,
+}) extends StatelessWidget {
   final bool isValid;
   final String textIfValid;
   final String textIfInvalid;

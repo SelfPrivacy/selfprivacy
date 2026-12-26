@@ -19,10 +19,9 @@ import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/pages/setup/recovering/recovery_confirm_server.dart';
 
 @RoutePage()
-class AddServerProviderTokenPage extends StatelessWidget
+class const AddServerProviderTokenPage({required this.server, super.key})
+    extends StatelessWidget
     implements AutoRouteWrapper {
-  const AddServerProviderTokenPage({required this.server, super.key});
-
   final Server server;
 
   @override
@@ -37,9 +36,8 @@ class AddServerProviderTokenPage extends StatelessWidget
       _AddServerProviderTokenView(serverDomain: server.domain.domainName);
 }
 
-class _AddServerProviderTokenView extends StatefulWidget {
-  const _AddServerProviderTokenView({required this.serverDomain});
-
+class const _AddServerProviderTokenView({required this.serverDomain})
+    extends StatefulWidget {
   final String serverDomain;
 
   @override
@@ -47,7 +45,7 @@ class _AddServerProviderTokenView extends StatefulWidget {
       _AddServerProviderTokenViewState();
 }
 
-class _AddServerProviderTokenViewState
+class _AddServerProviderTokenViewState()
     extends State<_AddServerProviderTokenView> {
   late final ServerProviderForm _form = ServerProviderForm(
     onSubmit: (token) async {
@@ -122,14 +120,12 @@ class _AddServerProviderTokenViewState
       );
 }
 
-class _TokenProviderInput extends StatelessWidget {
-  const _TokenProviderInput({
-    required this.serverProviderForm,
-    required this.provider,
-    required this.serverDomain,
-    required this.checkState,
-  });
-
+class const _TokenProviderInput({
+  required this.serverProviderForm,
+  required this.provider,
+  required this.serverDomain,
+  required this.checkState,
+}) extends StatelessWidget {
   final ServerProviderForm serverProviderForm;
   final CredentialCheckState checkState;
   final ServerProviderType provider;

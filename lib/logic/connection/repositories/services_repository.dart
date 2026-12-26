@@ -7,14 +7,12 @@ import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dar
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class ServicesRepository {
-  ServicesRepository({
-    required this.commands,
-    required this.reader,
-    required this.jobs,
-    required this.volumesStore,
-  });
-
+class ServicesRepository({
+  required this.commands,
+  required this.reader,
+  required this.jobs,
+  required this.volumesStore,
+}) {
   final ServerCommandCoordinator commands;
   final DomainReader<List<Service>> reader;
   DomainStore<List<Service>> get store => reader.store;

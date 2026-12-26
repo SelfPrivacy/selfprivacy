@@ -6,8 +6,8 @@ import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 import 'package:selfprivacy/logic/models/json/api_token.dart';
 
-class DevicesRepository {
-  DevicesRepository({required this.commands, required this.reader}) {
+class DevicesRepository({required this.commands, required this.reader}) {
+  this {
     if (!commands.owns(_store)) {
       throw ArgumentError('Device store belongs to another connection.');
     }

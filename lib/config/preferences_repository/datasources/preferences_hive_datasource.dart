@@ -3,7 +3,7 @@ import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/config/preferences_repository/datasources/preferences_datasource.dart';
 
 /// app preferences data source hive implementation
-class PreferencesHiveDataSource implements PreferencesDataSource {
+class PreferencesHiveDataSource() implements PreferencesDataSource {
   final Box<dynamic> _appSettingsBox = Hive.box(BNames.appSettingsBox);
 
   @override

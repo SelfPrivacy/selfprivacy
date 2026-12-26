@@ -1,14 +1,12 @@
 part of '../server_settings.dart';
 
 @RoutePage()
-class SelectTimezonePage extends StatefulWidget {
-  const SelectTimezonePage({super.key});
-
+class const SelectTimezonePage({super.key}) extends StatefulWidget {
   @override
   State<SelectTimezonePage> createState() => _SelectTimezonePageState();
 }
 
-class _SelectTimezonePageState extends State<SelectTimezonePage> {
+class _SelectTimezonePageState() extends State<SelectTimezonePage> {
   static const _deviceChoice = 'device';
   String? _selected;
   String _filter = '';

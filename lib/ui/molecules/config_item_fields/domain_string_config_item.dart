@@ -5,14 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/cubit/app_readiness/app_readiness_cubit.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class DomainStringConfigItem extends StatefulWidget {
-  const DomainStringConfigItem({
-    required this.configItem,
-    required this.onChanged,
-    this.newValue,
-    super.key,
-  });
-
+class const DomainStringConfigItem({
+  required this.configItem,
+  required this.onChanged,
+  this.newValue,
+  super.key,
+}) extends StatefulWidget {
   final StringServiceConfigItem configItem;
   final Function(String, bool) onChanged;
   final String? newValue;
@@ -21,7 +19,7 @@ class DomainStringConfigItem extends StatefulWidget {
   State<DomainStringConfigItem> createState() => _DomainStringConfigItemState();
 }
 
-class _DomainStringConfigItemState extends State<DomainStringConfigItem> {
+class _DomainStringConfigItemState() extends State<DomainStringConfigItem> {
   final TextEditingController _controller = TextEditingController();
   bool _isValid = true;
 

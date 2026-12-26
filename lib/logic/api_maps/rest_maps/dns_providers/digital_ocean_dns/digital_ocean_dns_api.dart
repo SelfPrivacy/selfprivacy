@@ -6,16 +6,17 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/pagination.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/digital_ocean/digital_ocean_dns_info.dart';
 
-class DigitalOceanDnsApi extends RestApiMap {
-  DigitalOceanDnsApi({
-    this.token = '',
-    this.isWithToken = true,
-    this.customToken,
-    super.clientFactory,
-  }) : assert(
-         !isWithToken || token.isNotEmpty,
-         'DigitalOcean API requires a token to be set when isWithToken is true.',
-       );
+class DigitalOceanDnsApi({
+  this.token = '',
+  this.isWithToken = true,
+  this.customToken,
+  super.clientFactory,
+}) extends RestApiMap {
+  this
+    : assert(
+        !isWithToken || token.isNotEmpty,
+        'DigitalOcean API requires a token to be set when isWithToken is true.',
+      );
 
   @override
   final bool isWithToken;

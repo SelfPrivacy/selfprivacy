@@ -1,12 +1,8 @@
 part of 'tokens_bloc.dart';
 
-sealed class TokensEvent extends Equatable {
-  const TokensEvent();
-}
+sealed class const TokensEvent() extends Equatable;
 
-class RevalidateTokens extends TokensEvent {
-  const RevalidateTokens();
-
+class const RevalidateTokens() extends TokensEvent {
   @override
   List<Object> get props => [];
 }

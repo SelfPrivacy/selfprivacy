@@ -10,7 +10,7 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 
 import '../../../../helpers/fixtures/domain_mutation_fixtures.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 ServerMutationResult<T> confirmed<T>(T value) => ServerMutationResult(
   outcome: .confirmed,

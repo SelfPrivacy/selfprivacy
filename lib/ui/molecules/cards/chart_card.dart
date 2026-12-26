@@ -3,16 +3,14 @@ import 'package:gap/gap.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 
-class ChartCard extends StatelessWidget {
-  const ChartCard({
-    required this.title,
-    required this.chart,
-    required this.isLoading,
-    this.trailing = const [],
-    this.legendItems = const [],
-    super.key,
-  });
-
+class const ChartCard({
+  required this.title,
+  required this.chart,
+  required this.isLoading,
+  this.trailing = const [],
+  this.legendItems = const [],
+  super.key,
+}) extends StatelessWidget {
   final String title;
   final Widget? chart;
   final bool isLoading;
@@ -75,9 +73,7 @@ class ChartCard extends StatelessWidget {
   );
 }
 
-class _GraphLoadingCardContent extends StatelessWidget {
-  const _GraphLoadingCardContent();
-
+class const _GraphLoadingCardContent() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox(
     height: 200,

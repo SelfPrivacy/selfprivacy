@@ -6,13 +6,11 @@ import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/ui/forms/ssh_key_form_view.dart';
 
-class NewSshKeyModal extends StatefulWidget {
-  const NewSshKeyModal({
-    required this.user,
-    required this.scrollController,
-    super.key,
-  });
-
+class const NewSshKeyModal({
+  required this.user,
+  required this.scrollController,
+  super.key,
+}) extends StatefulWidget {
   final User user;
   final ScrollController scrollController;
 
@@ -20,7 +18,7 @@ class NewSshKeyModal extends StatefulWidget {
   State<NewSshKeyModal> createState() => _NewSshKeyModalState();
 }
 
-class _NewSshKeyModalState extends State<NewSshKeyModal> {
+class _NewSshKeyModalState() extends State<NewSshKeyModal> {
   late final JobsCubit _jobsCubit = context.read<JobsCubit>();
   late final SshKeyForm form = SshKeyForm(
     existingKeys: _existingKeys(),

@@ -15,9 +15,8 @@ import 'package:selfprivacy/ui/pages/users/user_details_page/widgets/edit_user_t
 import 'package:selfprivacy/ui/pages/users/user_details_page/widgets/widgets.dart';
 
 @RoutePage()
-class UserDetailsPage extends StatelessWidget {
-  const UserDetailsPage({required this.login, super.key});
-
+class const UserDetailsPage({required this.login, super.key})
+    extends StatelessWidget {
   final String login;
 
   @override

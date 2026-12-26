@@ -144,7 +144,8 @@ linter:
     prefer_collection_literals: true
     prefer_conditional_assignment: true
     prefer_const_constructors: true
-    prefer_const_constructors_in_immutables: true
+    # Re-enable after https://github.com/dart-lang/sdk/issues/64037 is fixed.
+    prefer_const_constructors_in_immutables: false
     prefer_const_declarations: true
     prefer_const_literals_to_create_immutables: true
     prefer_constructors_over_static_methods: true
@@ -235,6 +236,7 @@ linter:
     use_late_for_private_fields_and_variables: true
     use_named_constants: true
     use_null_aware_elements: true
+    use_primary_constructors: true
     use_raw_strings: true
     use_rethrow_when_possible: true
     use_setters_to_change_properties: true

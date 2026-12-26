@@ -13,7 +13,7 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 
 import '../../../../helpers/fixtures/json_fixture.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 ServerJob job({String uid = 'job-1', int seconds = 0, int progress = 25}) {
   final fixture = loadJsonFixture('graphql/domain_reads.json');

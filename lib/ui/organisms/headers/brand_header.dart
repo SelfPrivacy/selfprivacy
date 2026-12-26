@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-class BrandHeader extends StatelessWidget implements PreferredSizeWidget {
-  const BrandHeader({
-    super.key,
-    this.title = '',
-    this.hasBackButton = false,
-    this.onBackButtonPressed,
-  });
-
+class const BrandHeader({
+  super.key,
+  this.title = '',
+  this.hasBackButton = false,
+  this.onBackButtonPressed,
+}) extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(52);
 

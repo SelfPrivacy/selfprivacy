@@ -10,8 +10,8 @@ import 'package:selfprivacy/logic/models/hive/server.dart';
 
 part 'app_readiness_state.dart';
 
-class AppReadinessCubit extends Cubit<AppReadinessState> {
-  AppReadinessCubit() : super(NoServer()) {
+class AppReadinessCubit() extends Cubit<AppReadinessState> {
+  this : super(NoServer()) {
     _subscription = _hub.changes.listen((_) => _update());
     _update();
   }

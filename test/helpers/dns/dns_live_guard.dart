@@ -8,13 +8,11 @@ import 'package:selfprivacy/utils/dns_txt.dart';
 
 import 'dns_record_scope.dart';
 
-class DnsLiveGuard {
-  DnsLiveGuard({
-    required this.providerType,
-    required this.scope,
-    this.beforeDispatch,
-  });
-
+class DnsLiveGuard({
+  required this.providerType,
+  required this.scope,
+  this.beforeDispatch,
+}) {
   final DnsProviderType providerType;
   final DnsRecordScope scope;
   final Future<void> Function()? beforeDispatch;
@@ -548,8 +546,8 @@ class DnsLiveGuard {
   }
 }
 
-class DnsCleanupFailure extends StateError {
-  DnsCleanupFailure(List<Object> errors)
+class DnsCleanupFailure(List<Object> errors) extends StateError {
+  this
     : errors = List.unmodifiable(errors),
       super(
         'Some DNS test records could not be cleaned. Inspect sp-vcr leftovers.',
@@ -557,15 +555,14 @@ class DnsCleanupFailure extends StateError {
   final List<Object> errors;
 }
 
-class _OwnedRecord {
-  _OwnedRecord({
-    required this.name,
-    required this.type,
-    required this.values,
-    required this.ttl,
-    this.id,
-    this.priority,
-  });
+class _OwnedRecord({
+  required this.name,
+  required this.type,
+  required this.values,
+  required this.ttl,
+  this.id,
+  this.priority,
+}) {
   final String name;
   final String type;
   final List<String> values;

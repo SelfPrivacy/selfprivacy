@@ -6,14 +6,12 @@ import 'package:selfprivacy/logic/forms/user_form.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
-class UserFormView extends StatelessWidget {
-  const UserFormView({
-    required this.userForm,
-    required this.domainName,
-    required this.groupsSelector,
-    super.key,
-  });
-
+class const UserFormView({
+  required this.userForm,
+  required this.domainName,
+  required this.groupsSelector,
+  super.key,
+}) extends StatelessWidget {
   final UserForm userForm;
   final String domainName;
   final Widget groupsSelector;

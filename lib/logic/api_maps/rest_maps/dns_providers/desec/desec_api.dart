@@ -6,16 +6,17 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/http_link_header.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/desec/desec_dns_info.dart';
 
-class DesecApi extends RestApiMap {
-  DesecApi({
-    this.token = '',
-    this.isWithToken = true,
-    this.customToken,
-    super.clientFactory,
-  }) : assert(
-         !isWithToken || token.isNotEmpty,
-         'Desec API requires a token to be set when isWithToken is true.',
-       );
+class DesecApi({
+  this.token = '',
+  this.isWithToken = true,
+  this.customToken,
+  super.clientFactory,
+}) extends RestApiMap {
+  this
+    : assert(
+        !isWithToken || token.isNotEmpty,
+        'Desec API requires a token to be set when isWithToken is true.',
+      );
 
   @override
   final bool isWithToken;

@@ -10,9 +10,8 @@ import 'package:selfprivacy/logic/models/console_log.dart';
 /// Each call must return a client that the API can close independently.
 typedef RestApiClientFactory = Dio Function(BaseOptions options);
 
-abstract class RestApiMap {
-  RestApiMap({RestApiClientFactory? clientFactory})
-    : _clientFactory = clientFactory ?? Dio.new;
+abstract class RestApiMap({RestApiClientFactory? clientFactory}) {
+  this : _clientFactory = clientFactory ?? Dio.new;
 
   final RestApiClientFactory _clientFactory;
 
@@ -42,7 +41,7 @@ abstract class RestApiMap {
   }
 }
 
-class ConsoleInterceptor extends InterceptorsWrapper {
+class ConsoleInterceptor() extends InterceptorsWrapper {
   static const _credentialHeaders = {
     'authorization',
     'proxy-authorization',

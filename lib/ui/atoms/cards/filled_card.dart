@@ -1,16 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-class FilledCard extends StatelessWidget {
-  const FilledCard({
-    required this.child,
-    this.secondary = false,
-    this.tertiary = false,
-    this.error = false,
-    this.clipped = true,
-    this.mergeSemantics = true,
-    super.key,
-  });
-
+class const FilledCard({
+  required this.child,
+  this.secondary = false,
+  this.tertiary = false,
+  this.error = false,
+  this.clipped = true,
+  this.mergeSemantics = true,
+  super.key,
+}) extends StatelessWidget {
   final Widget child;
   final bool tertiary;
   final bool error;

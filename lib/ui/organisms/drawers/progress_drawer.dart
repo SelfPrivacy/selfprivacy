@@ -1,18 +1,18 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
-class ProgressDrawer extends StatelessWidget {
+class const ProgressDrawer({
+  required this.steps,
+  required this.currentStep,
+  required this.constraints,
+  required this.trailing,
+  required this.title,
+  super.key,
+}) extends StatelessWidget {
   /// A [Drawer] that displays a list of steps and the current step.
   /// Used in setup wizards. The [trailing] widget is displayed at the bottom.
   /// The [steps] are translated using [EasyLocalization].
-  const ProgressDrawer({
-    required this.steps,
-    required this.currentStep,
-    required this.constraints,
-    required this.trailing,
-    required this.title,
-    super.key,
-  });
+  this;
 
   final List<String> steps;
   final int currentStep;
@@ -65,13 +65,11 @@ class ProgressDrawer extends StatelessWidget {
   );
 }
 
-class _StepIndicator extends StatelessWidget {
-  const _StepIndicator({
-    required this.title,
-    required this.isCompleted,
-    required this.isCurrent,
-  });
-
+class const _StepIndicator({
+  required this.title,
+  required this.isCompleted,
+  required this.isCurrent,
+}) extends StatelessWidget {
   final String title;
   final bool isCompleted;
   final bool isCurrent;
@@ -90,23 +88,17 @@ class _StepIndicator extends StatelessWidget {
   );
 }
 
-class _StepCompletedIcon extends StatelessWidget {
-  const _StepCompletedIcon();
-
+class const _StepCompletedIcon() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Icon(Icons.check_circle);
 }
 
-class _StepPendingIcon extends StatelessWidget {
-  const _StepPendingIcon();
-
+class const _StepPendingIcon() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Icon(Icons.circle_outlined);
 }
 
-class _StepCurrentIcon extends StatelessWidget {
-  const _StepCurrentIcon();
-
+class const _StepCurrentIcon() extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Icon(Icons.build_circle_outlined);
 }

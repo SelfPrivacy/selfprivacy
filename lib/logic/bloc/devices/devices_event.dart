@@ -1,27 +1,20 @@
 part of 'devices_bloc.dart';
 
-sealed class DevicesEvent extends Equatable {
-  const DevicesEvent();
-}
+sealed class const DevicesEvent() extends Equatable;
 
-class RotateDeviceToken extends DevicesEvent {
-  const RotateDeviceToken();
-
+class const RotateDeviceToken() extends DevicesEvent {
   @override
   List<Object> get props => [];
 }
 
-class _DevicesObserved extends DevicesEvent {
-  const _DevicesObserved(this.observation);
-
+class const _DevicesObserved(this.observation) extends DevicesEvent {
   final CachedValue<List<ApiToken>>? observation;
 
   @override
   List<Object?> get props => [observation];
 }
 
-class DeleteDevice extends DevicesEvent {
-  const DeleteDevice(this.device);
+class const DeleteDevice(this.device) extends DevicesEvent {
   final ApiToken device;
 
   @override

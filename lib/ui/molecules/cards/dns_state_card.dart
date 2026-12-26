@@ -3,13 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/cubit/dns_records/dns_records_cubit.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 
-class DnsStateCard extends StatelessWidget {
-  const DnsStateCard({
-    required this.dnsState,
-    required this.fixCallback,
-    super.key,
-  });
-
+class const DnsStateCard({
+  required this.dnsState,
+  required this.fixCallback,
+  super.key,
+}) extends StatelessWidget {
   final DnsRecordsStatus dnsState;
   final GestureTapCallback fixCallback;
 

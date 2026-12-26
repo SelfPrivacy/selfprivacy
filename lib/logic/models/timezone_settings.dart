@@ -1,8 +1,6 @@
 import 'package:timezone/timezone.dart';
 
-class TimeZoneSettings {
-  TimeZoneSettings({this.timezone});
-
+class TimeZoneSettings({this.timezone}) {
   factory TimeZoneSettings.fromString(String string) {
     final Location location = timeZoneDatabase.locations[string]!;
     return TimeZoneSettings(timezone: location);

@@ -2,13 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 
-class ServerOutdatedCard extends StatelessWidget {
-  const ServerOutdatedCard({
-    required this.requiredVersion,
-    required this.currentVersion,
-    super.key,
-  });
-
+class const ServerOutdatedCard({
+  required this.requiredVersion,
+  required this.currentVersion,
+  super.key,
+}) extends StatelessWidget {
   final String requiredVersion;
   final String currentVersion;
 

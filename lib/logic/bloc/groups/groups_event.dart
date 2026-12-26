@@ -1,21 +1,15 @@
 part of 'groups_bloc.dart';
 
-sealed class GroupsEvent extends Equatable {
-  const GroupsEvent();
-}
+sealed class const GroupsEvent() extends Equatable;
 
-class _GroupsObserved extends GroupsEvent {
-  const _GroupsObserved(this.observation);
-
+class const _GroupsObserved(this.observation) extends GroupsEvent {
   final CachedValue<List<String>>? observation;
 
   @override
   List<Object?> get props => [observation];
 }
 
-class GroupsListRefresh extends GroupsEvent {
-  const GroupsListRefresh();
-
+class const GroupsListRefresh() extends GroupsEvent {
   @override
   List<Object> get props => [];
 }

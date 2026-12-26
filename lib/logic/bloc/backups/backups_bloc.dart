@@ -26,15 +26,15 @@ typedef AdmitBackupOperation = Future<OperationResult<void>> Function(
   BackupsCredential? credential,
 );
 
-class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
-  BackupsBloc({
-    required Stream<BackupsSnapshot?> backups,
-    required this._admitOperation,
-    required this._currentBucket,
-    required this._removeBucket,
-    required this._initialize,
-    required this._showMessage,
-  }) : super(const BackupsInitial()) {
+class BackupsBloc({
+  required Stream<BackupsSnapshot?> backups,
+  required this._admitOperation,
+  required this._currentBucket,
+  required this._removeBucket,
+  required this._initialize,
+  required this._showMessage,
+}) extends Bloc<BackupsEvent, BackupsState> {
+  this : super(const BackupsInitial()) {
     on<_BackupsObserved>(_observe);
     _register<InitializeBackupsRepository>(
       OperationKind.initializeBackups,

@@ -1,8 +1,6 @@
 part of 'app_settings.dart';
 
-class _ThemePicker extends StatelessWidget {
-  const _ThemePicker({super.key});
-
+class const _ThemePicker({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final appController = InheritedAppController.of(context);

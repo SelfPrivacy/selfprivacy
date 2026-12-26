@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-class SecureStorage {
+class SecureStorage() {
   static const FlutterSecureStorage secureStorage = FlutterSecureStorage(
     // Keep a recoverable copy during Android migrations from pre-v10 stores.
     aOptions: AndroidOptions(resetOnError: false, migrateWithBackup: true),

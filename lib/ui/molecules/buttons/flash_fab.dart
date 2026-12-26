@@ -7,14 +7,12 @@ import 'package:selfprivacy/generated/brand_icons/brand_icons.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
-class BrandFab extends StatefulWidget {
-  const BrandFab({
-    this.extended = false,
-    this.elevation,
-    this.onPressed,
-    super.key,
-  });
-
+class const BrandFab({
+  this.extended = false,
+  this.elevation,
+  this.onPressed,
+  super.key,
+}) extends StatefulWidget {
   final bool extended;
   final double? elevation;
   final VoidCallback? onPressed;
@@ -23,7 +21,8 @@ class BrandFab extends StatefulWidget {
   State<BrandFab> createState() => _BrandFabState();
 }
 
-class _BrandFabState extends State<BrandFab>
+class _BrandFabState()
+    extends State<BrandFab>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<Color?> _colorTween;

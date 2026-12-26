@@ -1,11 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-class LayoutScrollPreview extends StatefulWidget {
-  const LayoutScrollPreview({
-    required this.collapsed,
-    required this.child,
-    super.key,
-  });
+class const LayoutScrollPreview({
+  required this.collapsed,
+  required this.child,
+  super.key,
+}) extends StatefulWidget {
   final bool collapsed;
   final Widget child;
 
@@ -13,7 +12,7 @@ class LayoutScrollPreview extends StatefulWidget {
   State<LayoutScrollPreview> createState() => _LayoutScrollPreviewState();
 }
 
-class _LayoutScrollPreviewState extends State<LayoutScrollPreview> {
+class _LayoutScrollPreviewState() extends State<LayoutScrollPreview> {
   @override
   void initState() {
     super.initState();

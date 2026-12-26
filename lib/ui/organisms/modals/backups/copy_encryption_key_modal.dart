@@ -9,16 +9,15 @@ import 'package:selfprivacy/ui/molecules/cards/animated_hidden_content_card.dart
 import 'package:selfprivacy/ui/molecules/info_box/info_box.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 
-class CopyEncryptionKeyModal extends StatefulWidget {
-  const CopyEncryptionKeyModal({required this.scrollController, super.key});
-
+class const CopyEncryptionKeyModal({required this.scrollController, super.key})
+    extends StatefulWidget {
   final ScrollController scrollController;
 
   @override
   State<CopyEncryptionKeyModal> createState() => _CopyEncryptionKeyModalState();
 }
 
-class _CopyEncryptionKeyModalState extends State<CopyEncryptionKeyModal> {
+class _CopyEncryptionKeyModalState() extends State<CopyEncryptionKeyModal> {
   bool isKeyVisible = false;
   bool copiedToClipboard = false;
   Timer? copyToClipboardTimer;

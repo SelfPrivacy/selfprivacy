@@ -1,5 +1,5 @@
 /// abstraction for manipulation of stored app preferences
-abstract class PreferencesDataSource {
+abstract class PreferencesDataSource() {
   /// should onboarding be shown
   Future<bool> getOnboardingFlag();
 

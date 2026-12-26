@@ -16,18 +16,16 @@ part 'navigation_rail.dart';
 part 'root_app_bar.dart';
 part 'subroute_selector.dart';
 
-class RootScaffoldWithSubrouteSelector extends StatelessWidget {
-  const RootScaffoldWithSubrouteSelector({
-    required this.child,
-    required this.destinations,
-    this.showNavigation = true,
-    this.showBottomBar = true,
-    this.showFab = true,
-    this.jobsButton,
-    this.activeRouter,
-    super.key,
-  });
-
+class const RootScaffoldWithSubrouteSelector({
+  required this.child,
+  required this.destinations,
+  this.showNavigation = true,
+  this.showBottomBar = true,
+  this.showFab = true,
+  this.jobsButton,
+  this.activeRouter,
+  super.key,
+}) extends StatelessWidget {
   final Widget child;
   final bool showNavigation;
   final bool showBottomBar;

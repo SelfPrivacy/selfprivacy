@@ -15,7 +15,7 @@ import 'package:selfprivacy/logic/models/json/api_token.dart';
 
 import '../../../../helpers/fixtures/json_fixture.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 void main() {
   late _Api api;

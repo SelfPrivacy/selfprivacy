@@ -1,12 +1,11 @@
-class ServerBasicInfo {
-  ServerBasicInfo({
-    required this.providerId,
-    required this.name,
-    required this.reverseDns,
-    required this.ip,
-    required this.created,
-    required this.location,
-  });
+class ServerBasicInfo({
+  required this.providerId,
+  required this.name,
+  required this.reverseDns,
+  required this.ip,
+  required this.created,
+  required this.location,
+}) {
   final String providerId;
   final String name;
   final String reverseDns;
@@ -15,18 +14,16 @@ class ServerBasicInfo {
   final String location;
 }
 
-class ServerBasicInfoWithValidators extends ServerBasicInfo {
-  ServerBasicInfoWithValidators({
-    required super.providerId,
-    required super.name,
-    required super.reverseDns,
-    required super.ip,
-    required super.created,
-    required super.location,
-    required this.isIpValid,
-    required this.isReverseDnsValid,
-  });
-
+class ServerBasicInfoWithValidators({
+  required super.providerId,
+  required super.name,
+  required super.reverseDns,
+  required super.ip,
+  required super.created,
+  required super.location,
+  required this.isIpValid,
+  required this.isReverseDnsValid,
+}) extends ServerBasicInfo {
   ServerBasicInfoWithValidators.fromServerBasicInfo({
     required ServerBasicInfo serverBasicInfo,
     required String? expectedIp,

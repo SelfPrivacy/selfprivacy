@@ -3,9 +3,8 @@ import 'package:material_color_utilities/material_color_utilities.dart';
 import 'package:material_ui/material_ui.dart';
 
 // max_width coefficient is 1
-class StrayDeerPainter extends CustomPainter {
-  const StrayDeerPainter({required this.colorScheme});
-
+class const StrayDeerPainter({required this.colorScheme})
+    extends CustomPainter {
   final ColorScheme colorScheme;
 
   @override

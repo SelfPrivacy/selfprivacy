@@ -1,13 +1,10 @@
 part of 'metrics_cubit.dart';
 
-abstract class MetricsState extends Equatable {
-  const MetricsState();
-
+abstract class const MetricsState() extends Equatable {
   abstract final Period period;
 }
 
-class MetricsLoading extends MetricsState {
-  const MetricsLoading(this.period);
+class const MetricsLoading(this.period) extends MetricsState {
   @override
   final Period period;
 
@@ -15,17 +12,18 @@ class MetricsLoading extends MetricsState {
   List<Object?> get props => [period];
 }
 
-enum MetricsDataSource { server, legacy }
+enum MetricsDataSource() {
+  server,
+  legacy,
+}
 
-class MetricsLoaded extends MetricsState {
-  const MetricsLoaded({
-    required this.period,
-    required this.metrics,
-    required this.source,
-    this.memoryMetrics,
-    this.diskMetrics,
-  });
-
+class const MetricsLoaded({
+  required this.period,
+  required this.metrics,
+  required this.source,
+  this.memoryMetrics,
+  this.diskMetrics,
+}) extends MetricsState {
   @override
   final Period period;
 
@@ -44,8 +42,7 @@ class MetricsLoaded extends MetricsState {
   ];
 }
 
-class MetricsUnsupported extends MetricsState {
-  const MetricsUnsupported(this.period);
+class const MetricsUnsupported(this.period) extends MetricsState {
   @override
   final Period period;
 

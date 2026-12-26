@@ -8,17 +8,18 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/pagination.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/rest_api_map.dart';
 import 'package:selfprivacy/logic/models/json/dns_providers/porkbun/porkbun_dns_info.dart';
 
-class PorkbunApi extends RestApiMap {
-  PorkbunApi({
-    this.token = '',
-    this.tokenId = '',
-    this.isWithToken = true,
-    RestApiClientFactory? clientFactory,
-  }) : assert(
-         !isWithToken || (token.isNotEmpty && tokenId.isNotEmpty),
-         'Porkbun API requires both token and tokenId to be set when isWithToken is true.',
-       ),
-       super(clientFactory: rateLimitedClientFactory(clientFactory ?? Dio.new));
+class PorkbunApi({
+  this.token = '',
+  this.tokenId = '',
+  this.isWithToken = true,
+  RestApiClientFactory? clientFactory,
+}) extends RestApiMap {
+  this
+    : assert(
+        !isWithToken || (token.isNotEmpty && tokenId.isNotEmpty),
+        'Porkbun API requires both token and tokenId to be set when isWithToken is true.',
+      ),
+      super(clientFactory: rateLimitedClientFactory(clientFactory ?? Dio.new));
 
   static const _requestInterval = Duration(seconds: 2);
   static final _requestStarts = Pool(1);

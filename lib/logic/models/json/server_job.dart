@@ -5,22 +5,20 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_api.graphq
 part 'server_job.g.dart';
 
 @JsonSerializable()
-class ServerJob extends Equatable {
-  const ServerJob({
-    required this.name,
-    required this.description,
-    required this.status,
-    required this.uid,
-    required this.typeId,
-    required this.updatedAt,
-    required this.createdAt,
-    this.error,
-    this.progress,
-    this.result,
-    this.statusText,
-    this.finishedAt,
-  });
-
+class const ServerJob({
+  required this.name,
+  required this.description,
+  required this.status,
+  required this.uid,
+  required this.typeId,
+  required this.updatedAt,
+  required this.createdAt,
+  this.error,
+  this.progress,
+  this.result,
+  this.statusText,
+  this.finishedAt,
+}) extends Equatable {
   factory ServerJob.fromJson(Map<String, dynamic> json) =>
       _$ServerJobFromJson(json);
 

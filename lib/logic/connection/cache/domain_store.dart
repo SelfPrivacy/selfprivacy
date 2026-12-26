@@ -4,7 +4,7 @@ import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 
 typedef CacheTimerFactory = Timer Function(Duration delay, void Function() run);
 
-enum RefreshResult {
+enum RefreshResult() {
   applied,
   failed,
   superseded,
@@ -18,19 +18,20 @@ enum RefreshResult {
 ///
 /// The clock and timer factory must use the same time source. Consumers must
 /// treat fetched and pushed data as immutable after supplying it to the store.
-class DomainStore<T extends Object> {
-  DomainStore({
-    required this.name,
-    required this._fetch,
-    required this.refreshInterval,
-    Duration? staleAfter,
-    DomainSupport support = .unknown,
-    DateTime Function()? now,
-    CacheTimerFactory? createTimer,
-  }) : staleAfter = staleAfter ?? refreshInterval * 2,
-       _now = now ?? DateTime.now,
-       _createTimer = createTimer ?? Timer.new,
-       _value = CachedValue<T>(support: support) {
+class DomainStore<T extends Object>({
+  required this.name,
+  required this._fetch,
+  required this.refreshInterval,
+  Duration? staleAfter,
+  DomainSupport support = .unknown,
+  DateTime Function()? now,
+  CacheTimerFactory? createTimer,
+}) {
+  this
+    : staleAfter = staleAfter ?? refreshInterval * 2,
+      _now = now ?? DateTime.now,
+      _createTimer = createTimer ?? Timer.new,
+      _value = CachedValue<T>(support: support) {
     if (refreshInterval <= Duration.zero) {
       throw ArgumentError.value(refreshInterval, 'refreshInterval');
     }

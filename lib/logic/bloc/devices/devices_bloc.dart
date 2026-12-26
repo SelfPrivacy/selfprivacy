@@ -16,17 +16,17 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 part 'devices_event.dart';
 part 'devices_state.dart';
 
-class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
-  DevicesBloc({
-    required Stream<CachedValue<List<ApiToken>>?> devices,
-    required this._refresh,
-    required this._revoke,
-    required this._generateKey,
-    required this._showMessage,
-    required this.rotationChanges,
-    required this.cancelRotation,
-    required this._rotateToken,
-  }) : super(DevicesInitial()) {
+class DevicesBloc({
+  required Stream<CachedValue<List<ApiToken>>?> devices,
+  required this._refresh,
+  required this._revoke,
+  required this._generateKey,
+  required this._showMessage,
+  required this.rotationChanges,
+  required this.cancelRotation,
+  required this._rotateToken,
+}) extends Bloc<DevicesEvent, DevicesState> {
+  this : super(DevicesInitial()) {
     on<_DevicesObserved>(_observe, transformer: sequential());
     on<DeleteDevice>(_delete, transformer: droppable());
     on<RotateDeviceToken>(_rotate, transformer: droppable());

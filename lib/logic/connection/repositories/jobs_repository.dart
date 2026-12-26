@@ -11,9 +11,9 @@ import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dar
 import 'package:selfprivacy/logic/models/json/server_disk_volume.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 
-class JobsSnapshot extends Equatable {
-  JobsSnapshot({required this.value, required Iterable<ServerJob> jobs})
-    : jobs = List.unmodifiable(jobs);
+class JobsSnapshot({required this.value, required Iterable<ServerJob> jobs})
+    extends Equatable {
+  this : jobs = List.unmodifiable(jobs);
 
   final CachedValue<List<ServerJob>> value;
   final List<ServerJob> jobs;
@@ -23,16 +23,17 @@ class JobsSnapshot extends Equatable {
   List<Object> get props => [value, jobs];
 }
 
-class JobsRepository {
-  JobsRepository({
-    required this.commands,
-    required this.reader,
-    required this.backupsStore,
-    required this.servicesStore,
-    required this.volumesStore,
-    required Iterable<DomainStore<Object>> stores,
-  }) : _stores = List.unmodifiable(stores),
-       _reconciler = JobsReconciler(store: reader.store, commands: commands) {
+class JobsRepository({
+  required this.commands,
+  required this.reader,
+  required this.backupsStore,
+  required this.servicesStore,
+  required this.volumesStore,
+  required Iterable<DomainStore<Object>> stores,
+}) {
+  this
+    : _stores = List.unmodifiable(stores),
+      _reconciler = JobsReconciler(store: reader.store, commands: commands) {
     _subscriptions
       ..add(store.stream.listen((_) => _trackCompletions()))
       ..add(_reconciler.changes.listen((_) => _trackCompletions()));

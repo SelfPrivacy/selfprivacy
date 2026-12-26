@@ -2,16 +2,14 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/logs.graphql.dart';
 
-class ServerLogEntry extends Equatable {
-  const ServerLogEntry({
-    required this.message,
-    required this.cursor,
-    required this.priority,
-    required this.systemdSlice,
-    required this.systemdUnit,
-    required this.timestamp,
-  });
-
+class const ServerLogEntry({
+  required this.message,
+  required this.cursor,
+  required this.priority,
+  required this.systemdSlice,
+  required this.systemdUnit,
+  required this.timestamp,
+}) extends Equatable {
   ServerLogEntry.fromGraphQL(Fragment$LogEntry log)
     : this(
         message: log.message,
@@ -47,9 +45,10 @@ class ServerLogEntry extends Equatable {
   ];
 }
 
-class ServerLogsPageMeta extends Equatable {
-  const ServerLogsPageMeta({required this.downCursor, required this.upCursor});
-
+class const ServerLogsPageMeta({
+  required this.downCursor,
+  required this.upCursor,
+}) extends Equatable {
   ServerLogsPageMeta.fromGraphQL(Query$Logs$logs$paginated$pageMeta meta)
     : this(downCursor: meta.downCursor, upCursor: meta.upCursor);
 

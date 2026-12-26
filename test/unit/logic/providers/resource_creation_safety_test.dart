@@ -14,16 +14,14 @@ import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _CreationClient {
-  _CreationClient(
-    this.provider,
-    this.failure, {
-    this.status = 201,
-    this.missingId = false,
-    this.unreadable = false,
-    this.nameConflict = false,
-  });
-
+class _CreationClient(
+  this.provider,
+  this.failure, {
+  this.status = 201,
+  this.missingId = false,
+  this.unreadable = false,
+  this.nameConflict = false,
+}) {
   final ServerProviderType provider;
   final ProvisioningStage failure;
   final int? status;

@@ -8,12 +8,12 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/desired_dns_r
 
 part 'dns_records_state.dart';
 
-class DnsRecordsCubit extends Cubit<DnsRecordsState> {
-  DnsRecordsCubit({
-    required Stream<bool?> access,
-    required this._read,
-    required this._repair,
-  }) : super(DnsRecordsState()) {
+class DnsRecordsCubit({
+  required Stream<bool?> access,
+  required this._read,
+  required this._repair,
+}) extends Cubit<DnsRecordsState> {
+  this : super(DnsRecordsState()) {
     _subscription = access.listen((observation) {
       _access = observation;
       _accessRevision++;

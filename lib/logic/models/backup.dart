@@ -4,15 +4,13 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/backups.graphql.d
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/schema.graphql.dart';
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 
-class Backup {
-  Backup({
-    required this.time,
-    required this.id,
-    required this.serviceId,
-    required this.fallbackServiceName,
-    required this.reason,
-  });
-
+class Backup({
+  required this.time,
+  required this.id,
+  required this.serviceId,
+  required this.fallbackServiceName,
+  required this.reason,
+}) {
   Backup.fromGraphQL(Query$AllBackupSnapshots$backup$allSnapshots snapshot)
     : this(
         id: snapshot.id,
@@ -40,17 +38,15 @@ extension BackupReasonExtension on Enum$BackupReason {
   };
 }
 
-class BackupConfiguration extends Equatable {
-  const BackupConfiguration({
-    required this.autobackupPeriod,
-    required this.encryptionKey,
-    required this.isInitialized,
-    required this.locationId,
-    required this.locationName,
-    required this.provider,
-    required this.autobackupQuotas,
-  });
-
+class const BackupConfiguration({
+  required this.autobackupPeriod,
+  required this.encryptionKey,
+  required this.isInitialized,
+  required this.locationId,
+  required this.locationName,
+  required this.provider,
+  required this.autobackupQuotas,
+}) extends Equatable {
   BackupConfiguration.fromGraphQL(
     Fragment$backupConfigurationFields configuration,
   ) : this(
@@ -106,14 +102,13 @@ class BackupConfiguration extends Equatable {
   );
 }
 
-class AutobackupQuotas extends Equatable {
-  const AutobackupQuotas({
-    required this.last,
-    required this.daily,
-    required this.weekly,
-    required this.monthly,
-    required this.yearly,
-  });
+class const AutobackupQuotas({
+  required this.last,
+  required this.daily,
+  required this.weekly,
+  required this.monthly,
+  required this.yearly,
+}) extends Equatable {
   AutobackupQuotas.fromGraphQL(
     Fragment$backupConfigurationFields$autobackupQuotas autobackupQuotas,
   ) : this(

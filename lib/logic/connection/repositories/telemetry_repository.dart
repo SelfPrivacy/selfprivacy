@@ -7,12 +7,12 @@ import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/telemetry_settings.dart';
 import 'package:selfprivacy/logic/operations/change_draft.dart';
 
-class TelemetryRepository {
-  TelemetryRepository({
-    required this.commands,
-    required this.reader,
-    required this._draft,
-  }) {
+class TelemetryRepository({
+  required this.commands,
+  required this.reader,
+  required this._draft,
+}) {
+  this {
     if (!commands.owns(reader.store)) {
       throw ArgumentError('Telemetry store belongs to another connection.');
     }

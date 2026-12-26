@@ -21,13 +21,13 @@ import 'package:selfprivacy/logic/models/update_channels.dart';
 ///
 /// Construction does not fetch data. Refresh [apiVersion] before other stores
 /// to establish which domains the server supports.
-class ServerStateCache {
-  ServerStateCache({
-    required ServerApi Function() api,
-    DateTime Function()? now,
-    CacheTimerFactory? createTimer,
-    Map<String, Duration> staleAfterOverrides = const {},
-  }) {
+class ServerStateCache({
+  required ServerApi Function() api,
+  DateTime Function()? now,
+  CacheTimerFactory? createTimer,
+  Map<String, Duration> staleAfterOverrides = const {},
+}) {
+  this {
     DomainStore<T> domain<T extends Object>({
       required String name,
       required Future<T> Function() fetch,

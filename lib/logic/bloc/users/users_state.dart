@@ -1,7 +1,7 @@
 part of 'users_bloc.dart';
 
-sealed class UsersState extends Equatable {
-  UsersState({required List<User> users}) : users = List.unmodifiable(users);
+sealed class UsersState({required List<User> users}) extends Equatable {
+  this : users = List.unmodifiable(users);
 
   final List<User> users;
 
@@ -50,29 +50,25 @@ sealed class UsersState extends Equatable {
   bool get isEmpty => users.isEmpty;
 }
 
-class UsersInitial extends UsersState {
-  UsersInitial() : super(users: const []);
+class UsersInitial() extends UsersState {
+  this : super(users: const []);
 
   @override
   List<Object> get props => [users];
 }
 
-class UsersRefreshing extends UsersState {
-  UsersRefreshing({required super.users});
-
+class UsersRefreshing({required super.users}) extends UsersState {
   @override
   List<Object?> get props => [users];
 }
 
-class UsersLoaded extends UsersState {
-  UsersLoaded({required super.users});
-
+class UsersLoaded({required super.users}) extends UsersState {
   @override
   List<Object?> get props => [users];
 }
 
-class UsersError extends UsersState {
-  UsersError() : super(users: const []);
+class UsersError() extends UsersState {
+  this : super(users: const []);
 
   @override
   List<Object?> get props => [users];

@@ -9,17 +9,15 @@ part 'server_provider_credential.g.dart';
 
 // TODO(inex): Make a constant type.
 @HiveType(typeId: 7)
-class ServerProviderCredential implements StoredProviderCredential {
-  ServerProviderCredential({
-    required this.uuid,
-    required this.tokenId,
-    required this.credentials,
-    required this.provider,
-    required this.associatedServerUuids,
-    this.legacyToken,
-    this.legacyAssociatedServerIds = const [],
-  });
-
+class ServerProviderCredential({
+  required this.uuid,
+  required this.tokenId,
+  required this.credentials,
+  required this.provider,
+  required this.associatedServerUuids,
+  this.legacyToken,
+  this.legacyAssociatedServerIds = const [],
+}) implements StoredProviderCredential {
   factory ServerProviderCredential.create({
     required String? tokenId,
     required ProviderCredentials credentials,

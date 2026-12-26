@@ -1,8 +1,10 @@
-enum TokenRenewalState { noToken, dueNow, scheduled }
+enum TokenRenewalState() {
+  noToken,
+  dueNow,
+  scheduled,
+}
 
-class TokenRenewalSchedule {
-  const TokenRenewalSchedule._({required this.state, this.renewalAt});
-
+class const TokenRenewalSchedule._({required this.state, this.renewalAt}) {
   factory TokenRenewalSchedule.fromToken({
     required String? token,
     required DateTime? rotatedAt,

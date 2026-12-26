@@ -5,13 +5,14 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
-class OperationsState extends Equatable {
-  OperationsState({
-    required Iterable<OperationSnapshot> operations,
-    Set<int> removing = const {},
-    this.focusId,
-  }) : operations = List.unmodifiable(operations),
-       removing = Set.unmodifiable(removing);
+class OperationsState({
+  required Iterable<OperationSnapshot> operations,
+  Set<int> removing = const {},
+  this.focusId,
+}) extends Equatable {
+  this
+    : operations = List.unmodifiable(operations),
+      removing = Set.unmodifiable(removing);
 
   final List<OperationSnapshot> operations;
   final Set<int> removing;
@@ -33,13 +34,14 @@ class OperationsState extends Equatable {
   List<Object?> get props => [operations, removing, focusId];
 }
 
-class OperationsCubit extends Cubit<OperationsState> {
-  OperationsCubit({
-    required OperationQueue queue,
-    required this._remove,
-    required this._showMessage,
-  }) : _queue = queue,
-       super(OperationsState(operations: queue.history.where(_visible))) {
+class OperationsCubit({
+  required OperationQueue queue,
+  required this._remove,
+  required this._showMessage,
+}) extends Cubit<OperationsState> {
+  this
+    : _queue = queue,
+      super(OperationsState(operations: queue.history.where(_visible))) {
     _opened.addAll(queue.history.map((operation) => operation.id));
     _subscription = queue.changes.listen((history) {
       var focusId = state.focusId;

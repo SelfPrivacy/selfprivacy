@@ -5,13 +5,11 @@ import 'package:selfprivacy/logic/cubit/support_system/support_system_cubit.dart
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 
-class BrokenDomainOutlinedCard extends StatelessWidget {
-  const BrokenDomainOutlinedCard({
-    required this.domain,
-    required this.dnsProvider,
-    super.key,
-  });
-
+class const BrokenDomainOutlinedCard({
+  required this.domain,
+  required this.dnsProvider,
+  super.key,
+}) extends StatelessWidget {
   final String domain;
   final DnsProvider dnsProvider;
 

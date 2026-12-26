@@ -26,14 +26,14 @@ double numberKnob(BuildContext context, double initial) =>
         max: 1,
       );
 
-class CatalogActions extends ValueNotifier<List<String>> {
-  CatalogActions() : super([]);
+class CatalogActions() extends ValueNotifier<List<String>> {
+  this : super([]);
   void record(String action) => value = [...value, action];
 }
 
 final catalogActions = CatalogActions();
 
-class CatalogRouter extends PreviewRouter {
+class CatalogRouter() extends PreviewRouter {
   @override
   Future<T?> push<T extends Object?>(
     PageRouteInfo route, {
@@ -50,7 +50,7 @@ class CatalogRouter extends PreviewRouter {
   }
 }
 
-enum PreviewHost {
+enum PreviewHost() {
   content,
   viewport,
   screen,
@@ -70,17 +70,16 @@ typedef CaseBuilder = Widget Function(
   void Function(VoidCallback) update,
 );
 
-class CatalogCase extends StatefulWidget {
-  const CatalogCase({
-    required this.id,
-    required this.variant,
-    required this.builder,
-    this.prepare,
-    this.host = .content,
-    this.width = 560,
-    this.height = 400,
-    super.key,
-  });
+class const CatalogCase({
+  required this.id,
+  required this.variant,
+  required this.builder,
+  this.prepare,
+  this.host = .content,
+  this.width = 560,
+  this.height = 400,
+  super.key,
+}) extends StatefulWidget {
   final PreviewAction? prepare;
   final String id;
   final String variant;
@@ -92,7 +91,7 @@ class CatalogCase extends StatefulWidget {
   State<CatalogCase> createState() => _CatalogCaseState();
 }
 
-class _CatalogCaseState extends State<CatalogCase> {
+class _CatalogCaseState() extends State<CatalogCase> {
   late CatalogFixtures fixtures;
   final controller = ScrollController();
   final navigation = NavigationService();
@@ -264,14 +263,14 @@ class _CatalogCaseState extends State<CatalogCase> {
   }
 }
 
-class _OpenPreview extends StatefulWidget {
-  const _OpenPreview({required this.open, super.key});
+class const _OpenPreview({required this.open, super.key})
+    extends StatefulWidget {
   final VoidCallback open;
   @override
   State<_OpenPreview> createState() => _OpenPreviewState();
 }
 
-class _OpenPreviewState extends State<_OpenPreview> {
+class _OpenPreviewState() extends State<_OpenPreview> {
   @override
   void initState() {
     super.initState();

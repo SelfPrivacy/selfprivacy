@@ -6,9 +6,10 @@ import 'package:selfprivacy/logic/forms/recovery_device_form.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
-class RecoveryDeviceFormView extends StatelessWidget {
-  const RecoveryDeviceFormView({required this.recoveryDeviceForm, super.key});
-
+class const RecoveryDeviceFormView({
+  required this.recoveryDeviceForm,
+  super.key,
+}) extends StatelessWidget {
   final RecoveryDeviceForm recoveryDeviceForm;
 
   @override

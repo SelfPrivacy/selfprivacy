@@ -1,8 +1,6 @@
 part of 'app_settings.dart';
 
-class _LanguagePicker extends StatelessWidget {
-  const _LanguagePicker({super.key});
-
+class const _LanguagePicker({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListTile(
     title: Text(context.tr('application_settings.language')),
@@ -30,8 +28,7 @@ class _LanguagePicker extends StatelessWidget {
   );
 }
 
-class _LanguagePickerDialog extends StatelessWidget {
-  const _LanguagePickerDialog();
+class const _LanguagePickerDialog() extends StatelessWidget {
   static const routeSettings = RouteSettings(name: 'LanguagePickerDialog');
 
   @override

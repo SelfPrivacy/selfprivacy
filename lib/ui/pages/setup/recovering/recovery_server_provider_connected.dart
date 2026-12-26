@@ -10,15 +10,14 @@ import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/server_provider_form_view.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
-class RecoveryServerProviderConnected extends StatefulWidget {
-  const RecoveryServerProviderConnected({super.key});
-
+class const RecoveryServerProviderConnected({super.key})
+    extends StatefulWidget {
   @override
   State<RecoveryServerProviderConnected> createState() =>
       _RecoveryServerProviderConnectedState();
 }
 
-class _RecoveryServerProviderConnectedState
+class _RecoveryServerProviderConnectedState()
     extends State<RecoveryServerProviderConnected> {
   late final ServerProviderForm serverProviderForm;
 

@@ -3,9 +3,7 @@ import 'dart:async';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
-class ChangeDraft {
-  ChangeDraft({required this._isAttached});
-
+class ChangeDraft({required this._isAttached}) {
   final bool Function() _isAttached;
   final _changes = StreamController<List<JobDraft>>.broadcast(sync: true);
   List<JobDraft> _value = const [];

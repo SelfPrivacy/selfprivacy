@@ -16,7 +16,7 @@ import 'package:selfprivacy/logic/models/system_settings.dart';
 import '../../../../helpers/fixtures/domain_mutation_fixtures.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
 void main() {
   setUpAll(() {

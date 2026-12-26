@@ -25,9 +25,7 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 import 'package:selfprivacy/utils/ui_helpers.dart';
 
 @RoutePage()
-class NewUserPage extends StatelessWidget {
-  const NewUserPage({this.user, super.key});
-
+class const NewUserPage({this.user, super.key}) extends StatelessWidget {
   final User? user;
 
   @override
@@ -50,15 +48,14 @@ class NewUserPage extends StatelessWidget {
   }
 }
 
-class _UserEditor extends StatefulWidget {
-  const _UserEditor({required this.user});
+class const _UserEditor({required this.user}) extends StatefulWidget {
   final User? user;
 
   @override
   State<_UserEditor> createState() => _UserEditorState();
 }
 
-class _UserEditorState extends State<_UserEditor> {
+class _UserEditorState() extends State<_UserEditor> {
   late final UserForm _userForm;
   late final UsersBloc _users;
 
@@ -141,16 +138,15 @@ class _UserEditorState extends State<_UserEditor> {
   }
 }
 
-class GroupsSelector extends StatefulWidget {
-  const GroupsSelector({required this.groupsControl, super.key});
-
+class const GroupsSelector({required this.groupsControl, super.key})
+    extends StatefulWidget {
   final FormControl<List<String>> groupsControl;
 
   @override
   State<GroupsSelector> createState() => _GroupsSelectorState();
 }
 
-class _GroupsSelectorState extends State<GroupsSelector> {
+class _GroupsSelectorState() extends State<GroupsSelector> {
   String primaryGroup = 'sp.full_users';
   List<String> explicitGroups = [];
 

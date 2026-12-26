@@ -17,10 +17,9 @@ import 'package:selfprivacy/ui/molecules/list_items/provider_token_list_item.dar
 import 'package:selfprivacy/ui/organisms/modals/tokens/remove_provider_token_dialog.dart';
 
 @RoutePage()
-class ProviderTokenDetailsPage extends StatelessWidget
+class const ProviderTokenDetailsPage({required this.reference, super.key})
+    extends StatelessWidget
     implements AutoRouteWrapper {
-  const ProviderTokenDetailsPage({required this.reference, super.key});
-
   final ProviderCredentialRef reference;
 
   @override

@@ -142,7 +142,11 @@ String _dnsType(Object? value) => _string(
   })(value),
 );
 
-enum _Resource { check, zones, records }
+enum _Resource() {
+  check,
+  zones,
+  records,
+}
 
 typedef _Route = ({_Resource resource, List<String> path});
 typedef _ProviderRules = ({
@@ -154,9 +158,8 @@ typedef _ProviderRules = ({
   String domainNameKey,
 });
 
-class _DnsAnonymizer {
-  _DnsAnonymizer(String provider, String zone)
-    : zone = zone.toLowerCase().replaceFirst(RegExp(r'\.$'), '') {
+class _DnsAnonymizer(String provider, String zone) {
+  this : zone = zone.toLowerCase().replaceFirst(RegExp(r'\.$'), '') {
     final labels = this.zone.split('.');
     if (this.zone.length > 253 ||
         labels.length < 2 ||

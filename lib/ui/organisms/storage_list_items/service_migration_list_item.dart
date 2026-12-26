@@ -3,15 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/disk_status.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
-class ServiceMigrationListItem extends StatelessWidget {
-  const ServiceMigrationListItem({
-    required this.service,
-    required this.diskStatus,
-    required this.selectedVolume,
-    required this.onChange,
-    super.key,
-  });
-
+class const ServiceMigrationListItem({
+  required this.service,
+  required this.diskStatus,
+  required this.selectedVolume,
+  required this.onChange,
+  super.key,
+}) extends StatelessWidget {
   final Service service;
   final DiskStatus diskStatus;
   final String selectedVolume;
@@ -54,9 +52,8 @@ class ServiceMigrationListItem extends StatelessWidget {
   }
 }
 
-class ServiceConsumptionTitle extends StatelessWidget {
-  const ServiceConsumptionTitle({required this.service, super.key});
-
+class const ServiceConsumptionTitle({required this.service, super.key})
+    extends StatelessWidget {
   final Service service;
 
   @override

@@ -22,9 +22,9 @@ import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _Api extends Mock implements ServerApi;
+class _Api() extends Mock implements ServerApi;
 
-class _Tls extends Mock implements TlsContext;
+class _Tls() extends Mock implements TlsContext;
 
 void main() {
   late ResourcesModel resources;

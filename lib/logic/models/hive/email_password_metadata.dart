@@ -5,15 +5,13 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/users.graphql.dar
 part 'email_password_metadata.g.dart';
 
 @HiveType(typeId: 10)
-class EmailPasswordMetadata extends Equatable {
-  const EmailPasswordMetadata({
-    required this.uuid,
-    required this.displayName,
-    this.createdAt,
-    this.expiresAt,
-    this.lastUsed,
-  });
-
+class const EmailPasswordMetadata({
+  required this.uuid,
+  required this.displayName,
+  this.createdAt,
+  this.expiresAt,
+  this.lastUsed,
+}) extends Equatable {
   EmailPasswordMetadata.fromGraphQL(
     Fragment$userFields$emailPasswordMetadata metadata,
   ) : this(

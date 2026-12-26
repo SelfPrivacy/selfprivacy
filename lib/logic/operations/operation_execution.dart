@@ -4,9 +4,7 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_mutati
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/operations/operation.dart';
 
-class OperationExecution {
-  OperationExecution({this.onStepsChanged});
-
+class OperationExecution({this.onStepsChanged}) {
   final void Function(List<OperationStep>)? onStepsChanged;
   final _steps = <String, OperationStep>{};
 

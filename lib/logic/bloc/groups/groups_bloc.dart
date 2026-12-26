@@ -9,11 +9,11 @@ import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 part 'groups_event.dart';
 part 'groups_state.dart';
 
-class GroupsBloc extends Bloc<GroupsEvent, GroupsState> {
-  GroupsBloc({
-    required Stream<CachedValue<List<String>>?> groups,
-    required this._refresh,
-  }) : super(GroupsInitial()) {
+class GroupsBloc({
+  required Stream<CachedValue<List<String>>?> groups,
+  required this._refresh,
+}) extends Bloc<GroupsEvent, GroupsState> {
+  this : super(GroupsInitial()) {
     on<_GroupsObserved>(_observe, transformer: sequential());
     on<GroupsListRefresh>(_reload, transformer: droppable());
     _subscription = groups.listen((observation) {

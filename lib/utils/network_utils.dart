@@ -3,7 +3,11 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
 
-enum DnsRecordStatus { ok, waiting, nonexistent }
+enum DnsRecordStatus() {
+  ok,
+  waiting,
+  nonexistent,
+}
 
 /// Check if DNS records were recognized.
 ///

@@ -1,7 +1,7 @@
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
-class SecretRecipient {
+class SecretRecipient() {
   final _cancellations = <bool Function()>{};
   bool _disposed = false;
 

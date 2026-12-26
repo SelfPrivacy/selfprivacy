@@ -18,7 +18,7 @@ export 'package:selfprivacy/logic/api_maps/resource_creation_result.dart';
 const serverProviderConnectionErrorMessageKey =
     'initializing.could_not_connect';
 
-abstract class ServerProvider {
+abstract class ServerProvider() {
   /// Returns an assigned enum value, respectively to which
   /// provider implements [ServerProvider] interface.
   ServerProviderType get type;

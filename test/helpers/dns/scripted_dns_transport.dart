@@ -3,17 +3,13 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
-class DnsReply {
-  const DnsReply(this.body, {this.status = 200, this.headers = const {}});
-
+class const DnsReply(this.body, {this.status = 200, this.headers = const {}}) {
   final Object? body;
   final int status;
   final Map<String, List<String>> headers;
 }
 
-class ScriptedDnsTransport {
-  ScriptedDnsTransport(this.reply);
-
+class ScriptedDnsTransport(this.reply) {
   final Future<DnsReply> Function(RequestOptions request) reply;
   final List<RequestOptions> requests = [];
 
@@ -21,8 +17,7 @@ class ScriptedDnsTransport {
       Dio(options)..httpClientAdapter = _ScriptedAdapter(this);
 }
 
-class _ScriptedAdapter implements HttpClientAdapter {
-  _ScriptedAdapter(this.transport);
+class _ScriptedAdapter(this.transport) implements HttpClientAdapter {
   final ScriptedDnsTransport transport;
 
   @override

@@ -23,13 +23,13 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider_fac
 part 'token_details_event.dart';
 part 'token_details_state.dart';
 
-class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
-  TokenDetailsBloc({
-    required this._reference,
-    required this._resources,
-    required this._tokens,
-    this._loadDetails,
-  }) : super(const TokenDetailsLoading()) {
+class TokenDetailsBloc({
+  required this._reference,
+  required this._resources,
+  required this._tokens,
+  this._loadDetails,
+}) extends Bloc<TokenDetailsEvent, TokenDetailsState> {
+  this : super(const TokenDetailsLoading()) {
     on<TokenDetailsRequested>(_load, transformer: restartable());
     on<TokenRemovalConfirmed>(_remove, transformer: droppable());
     on<_TokenDetailsChanged>(_refreshLocal);

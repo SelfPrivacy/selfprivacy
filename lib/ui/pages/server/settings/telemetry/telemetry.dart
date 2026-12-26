@@ -20,13 +20,12 @@ import 'package:selfprivacy/utils/show_jobs_modal.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 @RoutePage()
-class TelemetryPage extends StatefulWidget {
-  const TelemetryPage({super.key});
+class const TelemetryPage({super.key}) extends StatefulWidget {
   @override
   State<TelemetryPage> createState() => _TelemetryPageState();
 }
 
-class _TelemetryPageState extends State<TelemetryPage> {
+class _TelemetryPageState() extends State<TelemetryPage> {
   TelemetryForm? _form;
   TelemetrySettings? _loaded;
   TelemetryUpdate? _pending;

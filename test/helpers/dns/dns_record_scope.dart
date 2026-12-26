@@ -1,9 +1,8 @@
 import 'package:selfprivacy/logic/models/json/dns_records.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
 
-class DnsRecordScope {
-  DnsRecordScope({required String zoneName})
-    : zoneName = zoneName.toLowerCase().replaceFirst(RegExp(r'\.$'), '') {
+class DnsRecordScope({required String zoneName}) {
+  this : zoneName = zoneName.toLowerCase().replaceFirst(RegExp(r'\.$'), '') {
     final labels = this.zoneName.split('.');
     if (this.zoneName.length > 253 ||
         labels.length < 2 ||

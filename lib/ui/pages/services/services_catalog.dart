@@ -13,9 +13,7 @@ import 'package:selfprivacy/ui/molecules/placeholders/empty_page_placeholder.dar
 import 'package:selfprivacy/ui/router/router.dart';
 
 @RoutePage()
-class ServicesCatalogPage extends StatelessWidget {
-  const ServicesCatalogPage({super.key});
-
+class const ServicesCatalogPage({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ServicesBloc>().state;
@@ -68,9 +66,8 @@ class ServicesCatalogPage extends StatelessWidget {
   }
 }
 
-class _ServicesCatalogPageCard extends StatelessWidget {
-  const _ServicesCatalogPageCard({required this.service});
-
+class const _ServicesCatalogPageCard({required this.service})
+    extends StatelessWidget {
   final Service service;
 
   @override

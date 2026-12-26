@@ -2,9 +2,7 @@ import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-abstract class AppThemeFactory {
-  AppThemeFactory._();
-
+abstract class AppThemeFactory._() {
   static Future<ThemeData> create({
     required bool isDark,
     required Color fallbackColor,

@@ -1,21 +1,15 @@
 part of 'recovery_key_bloc.dart';
 
-sealed class RecoveryKeyEvent extends Equatable {
-  const RecoveryKeyEvent();
-}
+sealed class const RecoveryKeyEvent() extends Equatable;
 
-class _RecoveryKeyObserved extends RecoveryKeyEvent {
-  const _RecoveryKeyObserved(this.observation);
-
+class const _RecoveryKeyObserved(this.observation) extends RecoveryKeyEvent {
   final CachedValue<RecoveryKeyStatus>? observation;
 
   @override
   List<Object?> get props => [observation];
 }
 
-class RecoveryKeyStatusRefresh extends RecoveryKeyEvent {
-  const RecoveryKeyStatusRefresh();
-
+class const RecoveryKeyStatusRefresh() extends RecoveryKeyEvent {
   @override
   List<Object?> get props => [];
 }

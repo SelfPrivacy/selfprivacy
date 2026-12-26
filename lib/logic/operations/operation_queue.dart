@@ -5,24 +5,21 @@ import 'package:selfprivacy/logic/operations/operation_execution.dart';
 
 export 'package:selfprivacy/logic/operations/operation.dart';
 
-class OperationHandle<T> {
-  OperationHandle._(this.id, this.result, this.completion, this.cancel);
+class OperationHandle<T>._(this.id, this.result, this.completion, this.cancel) {
   final int id;
   final Future<OperationResult<T>> result;
   final Future<OperationStatus> completion;
   final bool Function() cancel;
 }
 
-class _PendingOperation {
-  _PendingOperation(this.start, this.settle);
+class _PendingOperation(this.start, this.settle) {
   final void Function() start;
   final void Function(OperationStatus) settle;
   bool running = false;
 }
 
-class OperationQueue {
-  OperationQueue({required this.serverId, DateTime Function()? now})
-    : _now = now ?? DateTime.now;
+class OperationQueue({required this.serverId, DateTime Function()? now}) {
+  this : _now = now ?? DateTime.now;
 
   static const completedHistoryLimit = 100;
   final String serverId;

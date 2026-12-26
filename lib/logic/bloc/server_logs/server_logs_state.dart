@@ -1,29 +1,28 @@
 part of 'server_logs_bloc.dart';
 
-sealed class ServerLogsState extends Equatable {
-  const ServerLogsState();
-}
+sealed class const ServerLogsState() extends Equatable;
 
-final class ServerLogsInitial extends ServerLogsState {
+final class ServerLogsInitial() extends ServerLogsState {
   @override
   List<Object> get props => [];
 }
 
-final class ServerLogsLoading extends ServerLogsState {
+final class ServerLogsLoading() extends ServerLogsState {
   @override
   List<Object> get props => [];
 }
 
-final class ServerLogsLoaded extends ServerLogsState {
-  ServerLogsLoaded({
-    required List<ServerLogEntry> oldEntries,
-    required List<ServerLogEntry> newEntries,
-    required this.meta,
-    required this.loadingMore,
-    this.slice,
-    this.unit,
-  }) : oldEntries = List.unmodifiable(oldEntries),
-       newEntries = List.unmodifiable(newEntries);
+final class ServerLogsLoaded({
+  required List<ServerLogEntry> oldEntries,
+  required List<ServerLogEntry> newEntries,
+  required this.meta,
+  required this.loadingMore,
+  this.slice,
+  this.unit,
+}) extends ServerLogsState {
+  this
+    : oldEntries = List.unmodifiable(oldEntries),
+      newEntries = List.unmodifiable(newEntries);
 
   final List<ServerLogEntry> oldEntries;
   final List<ServerLogEntry> newEntries;
@@ -72,9 +71,7 @@ final class ServerLogsLoaded extends ServerLogsState {
   ];
 }
 
-final class ServerLogsError extends ServerLogsState {
-  const ServerLogsError(this.error);
-
+final class const ServerLogsError(this.error) extends ServerLogsState {
   final Object error;
 
   @override

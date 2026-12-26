@@ -1,17 +1,9 @@
 part of 'token_details_bloc.dart';
 
-sealed class TokenDetailsEvent {
-  const TokenDetailsEvent();
-}
+sealed class const TokenDetailsEvent();
 
-final class TokenDetailsRequested extends TokenDetailsEvent {
-  const TokenDetailsRequested();
-}
+final class const TokenDetailsRequested() extends TokenDetailsEvent;
 
-final class TokenRemovalConfirmed extends TokenDetailsEvent {
-  const TokenRemovalConfirmed();
-}
+final class const TokenRemovalConfirmed() extends TokenDetailsEvent;
 
-final class _TokenDetailsChanged extends TokenDetailsEvent {
-  const _TokenDetailsChanged();
-}
+final class const _TokenDetailsChanged() extends TokenDetailsEvent;

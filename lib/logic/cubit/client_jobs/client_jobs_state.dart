@@ -1,6 +1,6 @@
 part of 'client_jobs_cubit.dart';
 
-sealed class JobsState extends Equatable {
+sealed class JobsState() extends Equatable {
   List<JobDraft> get draft => const [];
   @override
   List<Object?> get props => [];
@@ -9,11 +9,10 @@ sealed class JobsState extends Equatable {
 JobsState _draftState(List<JobDraft> changes) =>
     changes.isEmpty ? JobsStateEmpty() : JobsStateWithJobs(changes);
 
-class JobsStateEmpty extends JobsState;
+class JobsStateEmpty() extends JobsState;
 
-class JobsStateWithJobs extends JobsState {
-  JobsStateWithJobs(List<JobDraft> changes)
-    : clientJobList = List.unmodifiable(changes);
+class JobsStateWithJobs(List<JobDraft> changes) extends JobsState {
+  this : clientJobList = List.unmodifiable(changes);
   final List<JobDraft> clientJobList;
   @override
   List<JobDraft> get draft => clientJobList;

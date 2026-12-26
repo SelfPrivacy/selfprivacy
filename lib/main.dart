@@ -37,6 +37,7 @@ void main() async {
     await getItSetup();
   } on PlatformException catch (e) {
     runApp(FailedToInitSecureStorageScreen(e: e));
+    return;
   }
 
   tz.initializeTimeZones();

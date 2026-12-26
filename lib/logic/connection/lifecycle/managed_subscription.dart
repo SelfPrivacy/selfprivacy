@@ -1,11 +1,11 @@
 import 'dart:async';
 
 Stream<T> managedSubscription<T>({
-  required final Stream<void> changes,
-  required final Object? Function() identity,
-  required final bool Function() available,
-  required final bool Function() detached,
-  required final Stream<T> Function() open,
+  required Stream<void> changes,
+  required Object? Function() identity,
+  required bool Function() available,
+  required bool Function() detached,
+  required Stream<T> Function() open,
 }) {
   late final StreamController<T> controller;
   StreamSubscription<void>? observation;
@@ -50,14 +50,14 @@ Stream<T> managedSubscription<T>({
     }
     owner = next;
     source = open().listen(
-      (final event) {
+      (event) {
         if (!disposed &&
             identical(owner, next) &&
             identical(identity(), next)) {
           controller.add(event);
         }
       },
-      onError: (final Object _) => lost(),
+      onError: (Object _) => lost(),
       onDone: lost,
     );
   };

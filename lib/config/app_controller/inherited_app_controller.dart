@@ -19,7 +19,7 @@ class InheritedAppController extends StatefulWidget {
   @override
   State<InheritedAppController> createState() => _InheritedAppControllerState();
 
-  static AppController of(final BuildContext context) => context
+  static AppController of(BuildContext context) => context
       .dependOnInheritedWidgetOfExactType<_AppControllerInjector>()!
       .notifier!;
 }
@@ -58,7 +58,7 @@ class _InheritedAppControllerState extends State<InheritedAppController> {
       darkThemeData: darkThemeData,
     );
 
-    WidgetsBinding.instance.addPostFrameCallback((final _) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         setState(() {});
       }
@@ -72,6 +72,6 @@ class _InheritedAppControllerState extends State<InheritedAppController> {
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       _AppControllerInjector(notifier: controller, child: widget.child);
 }

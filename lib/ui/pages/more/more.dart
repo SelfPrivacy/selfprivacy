@@ -15,7 +15,7 @@ class MorePage extends StatelessWidget {
   const MorePage({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bool isReady =
         context.watch<AppReadinessCubit>().state is ServerConfigured;
 

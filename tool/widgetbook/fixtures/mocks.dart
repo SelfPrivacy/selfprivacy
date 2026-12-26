@@ -18,7 +18,7 @@ import 'package:selfprivacy/logic/get_it/resources_model.dart';
 class ActionMock extends Mock {
   void Function(String)? record;
   @override
-  dynamic noSuchMethod(final Invocation invocation) {
+  dynamic noSuchMethod(Invocation invocation) {
     final name = invocation.memberName.toString();
     if (record != null &&
         invocation.isMethod &&
@@ -32,9 +32,9 @@ class ActionMock extends Mock {
           'remove',
           'cancel',
           'changePeriod',
-        ].any((final method) => name == 'Symbol("$method")')) {
+        ].any((method) => name == 'Symbol("$method")')) {
       record!(
-        '$name ${invocation.positionalArguments.map((final a) => a.runtimeType).join(', ')}',
+        '$name ${invocation.positionalArguments.map((a) => a.runtimeType).join(', ')}',
       );
       if (name == 'Symbol("remove")') {
         return Future<bool>.value(true);
@@ -44,7 +44,7 @@ class ActionMock extends Mock {
         'rebootServer',
         'upgradeServer',
         'changePeriod',
-      ].any((final method) => name == 'Symbol("$method")')) {
+      ].any((method) => name == 'Symbol("$method")')) {
         return Future<void>.value();
       }
       return null;

@@ -35,7 +35,7 @@ void main() {
         final api = _DelayedApi(
           transport: transportWithLink(
             Link.function(
-              (_, [final forward]) => Stream.value(
+              (_, [forward]) => Stream.value(
                 Response(
                   response: const {},
                   data: loadJsonFixture('graphql/logs.json'),
@@ -72,7 +72,7 @@ void main() {
       var pages = 0;
       final api = _DelayedApi(
         transport: transportWithLink(
-          Link.function((_, [final forward]) {
+          Link.function((_, [forward]) {
             if (!hub.active!.canRead) {
               return Stream.error(const GraphQLDispatchDeferred());
             }
@@ -90,7 +90,7 @@ void main() {
       final bloc = createServerLogsBloc(hub.active!);
       addTearDown(bloc.close);
       final initial = bloc.stream.firstWhere(
-        (final state) => state is ServerLogsLoaded || state is ServerLogsError,
+        (state) => state is ServerLogsLoaded || state is ServerLogsError,
       );
       bloc.add(const ServerLogsFetch());
       final loaded = await initial;

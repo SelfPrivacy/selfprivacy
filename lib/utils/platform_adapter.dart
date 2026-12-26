@@ -27,32 +27,30 @@ class PlatformAdapter {
     final DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     if (kIsWeb) {
       return deviceInfo.webBrowserInfo.then(
-        (final WebBrowserInfo value) =>
-            '${value.browserName} ${value.platform}',
+        (WebBrowserInfo value) => '${value.browserName} ${value.platform}',
       );
     } else {
       if (Platform.isAndroid) {
         return deviceInfo.androidInfo.then(
-          (final AndroidDeviceInfo value) =>
+          (AndroidDeviceInfo value) =>
               '${value.model} ${value.version.release}',
         );
       } else if (Platform.isIOS) {
         return deviceInfo.iosInfo.then(
-          (final IosDeviceInfo value) =>
+          (IosDeviceInfo value) =>
               '${value.utsname.machine} ${value.systemName} ${value.systemVersion}',
         );
       } else if (Platform.isLinux) {
         return deviceInfo.linuxInfo.then(
-          (final LinuxDeviceInfo value) => value.prettyName,
+          (LinuxDeviceInfo value) => value.prettyName,
         );
       } else if (Platform.isMacOS) {
         return deviceInfo.macOsInfo.then(
-          (final MacOsDeviceInfo value) =>
-              '${value.hostName} ${value.computerName}',
+          (MacOsDeviceInfo value) => '${value.hostName} ${value.computerName}',
         );
       } else if (Platform.isWindows) {
         return deviceInfo.windowsInfo.then(
-          (final WindowsDeviceInfo value) => value.computerName,
+          (WindowsDeviceInfo value) => value.computerName,
         );
       }
     }
@@ -60,7 +58,7 @@ class PlatformAdapter {
     return 'Unidentified';
   }
 
-  static Future<void> setClipboard(final String clipboardData) async {
+  static Future<void> setClipboard(String clipboardData) async {
     await Clipboard.setData(ClipboardData(text: clipboardData));
   }
 }

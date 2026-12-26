@@ -24,8 +24,8 @@ class MemoryUsageByServicePage extends StatelessWidget {
   const MemoryUsageByServicePage({super.key});
 
   @override
-  Widget build(final BuildContext context) => BlocProvider(
-    create: (final context) => createMetricsCubit(
+  Widget build(BuildContext context) => BlocProvider(
+    create: (context) => createMetricsCubit(
       context.read<ServerConnection>(),
       resources: getIt<ResourcesModel>(),
     ),
@@ -37,7 +37,7 @@ class _MemoryUsageByServiceContents extends StatelessWidget {
   const _MemoryUsageByServiceContents();
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final MetricsCubit cubit = context.watch<MetricsCubit>();
     final Period period = cubit.state.period;
     final MetricsState state = cubit.state;
@@ -78,7 +78,7 @@ class _MemoryUsageByServiceContents extends StatelessWidget {
             // We assume that every service has a slice, and there are also
             // user and system slices
             servicesCount + 2,
-            (final index) => const Skeletonizer(
+            (index) => const Skeletonizer(
               enabled: true,
               enableSwitchAnimation: true,
               child: ServiceMemoryConsumptionTile.fake(),
@@ -142,7 +142,7 @@ class ServiceMemoryConsumptionTile extends StatelessWidget {
   final String slice;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     String? serviceName;
     Widget? icon;
     Function()? onTap;

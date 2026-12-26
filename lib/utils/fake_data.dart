@@ -9,7 +9,7 @@ class FakeSelfPrivacyData {
   static final List<DesiredDnsRecord> desiredDnsRecords = <DesiredDnsRecord>[
     ...List.generate(
       6,
-      (final index) => const DesiredDnsRecord(
+      (index) => const DesiredDnsRecord(
         type: 'A',
         name: 'example.com',
         description: 'Service name',
@@ -18,7 +18,7 @@ class FakeSelfPrivacyData {
     ),
     ...List.generate(
       4,
-      (final index) => const DesiredDnsRecord(
+      (index) => const DesiredDnsRecord(
         type: 'TXT',
         name: 'example.com',
         description: 'Service name',

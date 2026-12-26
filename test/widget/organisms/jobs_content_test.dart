@@ -31,7 +31,7 @@ void main() {
         (JobStatusEnum.finished, 100, 1.0),
       ]) {
     testWidgets('rebuild progress for ${status.name} with value $progress', (
-      final tester,
+      tester,
     ) async {
       final timestamp = DateTime.utc(2026);
       await tester.pumpWidget(
@@ -73,7 +73,7 @@ void main() {
   }
 
   testWidgets('section headings share padding independently of card actions', (
-    final tester,
+    tester,
   ) async {
     final fixtures = CatalogFixtures('Postponed', (_) {});
     addTearDown(fixtures.dispose);
@@ -128,7 +128,7 @@ void main() {
   });
 
   testWidgets('a dismissed server job returns if removal fails', (
-    final tester,
+    tester,
   ) async {
     final fixtures = CatalogFixtures('Empty', (_) {});
     addTearDown(fixtures.dispose);
@@ -139,9 +139,8 @@ void main() {
     );
     fixtures.serverJobs.record = null;
     final removal = Completer<bool>();
-    when(
-      () => fixtures.serverJobs.remove('finished'),
-    ).thenAnswer((_) => removal.future);
+    when(() => fixtures.serverJobs.remove('finished'))
+        .thenAnswer((_) => removal.future);
     final controller = ScrollController();
     addTearDown(controller.dispose);
     await pumpForTest(
@@ -157,7 +156,7 @@ void main() {
   });
 
   testWidgets('a completed operation can be removed by swiping its card', (
-    final tester,
+    tester,
   ) async {
     final fixtures = CatalogFixtures('Empty', (_) {});
     addTearDown(fixtures.dispose);
@@ -167,7 +166,7 @@ void main() {
     await operation.result;
     final operations = OperationsCubit(
       queue: queue,
-      remove: (final id) async => queue.removeCompleted(id),
+      remove: (id) async => queue.removeCompleted(id),
       showMessage: (_) {},
     );
     addTearDown(operations.close);
@@ -189,7 +188,7 @@ void main() {
   });
 
   testWidgets('swiping an operation reveals a full-width background', (
-    final tester,
+    tester,
   ) async {
     final fixtures = CatalogFixtures('Finished', (_) {});
     addTearDown(fixtures.dispose);
@@ -208,7 +207,7 @@ void main() {
     await gesture.moveBy(const Offset(-100, 0));
     await tester.pump();
     final background = find.byWidgetPredicate(
-      (final widget) =>
+      (widget) =>
           widget is ColoredBox &&
           widget.color.withValues(alpha: 1) == colors.errorContainer,
     );
@@ -234,7 +233,7 @@ void main() {
   });
 
   testWidgets('related jobs appear only inside their operation', (
-    final tester,
+    tester,
   ) async {
     final fixtures = CatalogFixtures('Empty', (_) {});
     addTearDown(fixtures.dispose);
@@ -286,14 +285,14 @@ void main() {
 
   testWidgets(
     'opening progress twice uses one sheet and retains its providers',
-    (final tester) async {
+    (tester) async {
       final fixtures = CatalogFixtures('Empty', (_) {});
       addTearDown(fixtures.dispose);
       await pumpForTest(
         tester,
         fixtures.wrap(
           Builder(
-            builder: (final context) => TextButton(
+            builder: (context) => TextButton(
               onPressed: () {
                 unawaited(showModalJobsSheet(context: context));
                 unawaited(showModalJobsSheet(context: context));

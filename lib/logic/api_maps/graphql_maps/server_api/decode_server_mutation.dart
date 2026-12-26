@@ -7,9 +7,9 @@ ServerMutationResult<T> decodeServerMutation<
   M extends Fragment$basicMutationReturnFields,
   T
 >(
-  final QueryResult<D> response, {
-  required final M Function(D) select,
-  final T? Function(M)? decodePayload,
+  QueryResult<D> response, {
+  required M Function(D) select,
+  T? Function(M)? decodePayload,
 }) {
   final exception = response.exception;
   final errors = exception?.graphqlErrors ?? const <GraphQLError>[];
@@ -18,7 +18,7 @@ ServerMutationResult<T> decodeServerMutation<
     if (errors.isNotEmpty) ServerMutationDiagnostic.graphql,
   ];
 
-  ServerMutationResult<T> failed(final ServerMutationDiagnostic issue) {
+  ServerMutationResult<T> failed(ServerMutationDiagnostic issue) {
     final rejection = response.data == null && exception?.linkException == null
         ? _requestRejection(errors)
         : null;
@@ -66,16 +66,16 @@ ServerMutationResult<T> decodeServerMutation<
   }
 }
 
-ServerMutationDiagnostic? _requestRejection(final List<GraphQLError> errors) {
+ServerMutationDiagnostic? _requestRejection(List<GraphQLError> errors) {
   if (errors.isEmpty ||
-      errors.any((final error) => error.path?.isNotEmpty ?? false)) {
+      errors.any((error) => error.path?.isNotEmpty ?? false)) {
     return null;
   }
   if (errors.every(_isAuthenticationRejection)) {
     return ServerMutationDiagnostic.unauthenticated;
   }
   if (errors.every(
-    (final error) => const {
+    (error) => const {
       'GRAPHQL_VALIDATION_FAILED',
       'GRAPHQL_PARSE_FAILED',
     }.contains(error.extensions?['code']),
@@ -85,7 +85,7 @@ ServerMutationDiagnostic? _requestRejection(final List<GraphQLError> errors) {
   return null;
 }
 
-bool _isAuthenticationRejection(final GraphQLError error) {
+bool _isAuthenticationRejection(GraphQLError error) {
   final code = error.extensions?['code'];
   return code == 'UNAUTHENTICATED' ||
       (code == null &&

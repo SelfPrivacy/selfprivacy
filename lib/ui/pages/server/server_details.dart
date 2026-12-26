@@ -46,7 +46,7 @@ class _ServerDetailsPageState extends State<ServerDetailsPage>
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bool isReady =
         context.watch<AppReadinessCubit>().state is ServerConfigured;
 
@@ -93,7 +93,7 @@ class _ServerDetailsPageState extends State<ServerDetailsPage>
         SectionHeadline(title: context.tr('server.resource_usage')),
         const SizedBox(height: 8),
         BlocProvider(
-          create: (final context) => createMetricsCubit(
+          create: (context) => createMetricsCubit(
             context.read<ServerConnection>(),
             resources: getIt<ResourcesModel>(),
           ),

@@ -4,7 +4,7 @@ abstract class PreferencesDataSource {
   Future<bool> getOnboardingFlag();
 
   /// should onboarding be shown
-  Future<void> setOnboardingFlag({required final bool shouldOnboard});
+  Future<void> setOnboardingFlag({required bool shouldOnboard});
 
   // TODO(Aliaksei): should probably deprecate the following, instead add the
   // getThemeMode and setThemeMode methods, which store one value instead of
@@ -14,13 +14,13 @@ abstract class PreferencesDataSource {
   Future<bool?> getSystemThemeModeFlag();
 
   /// should system theme mode be enabled
-  Future<void> setSystemThemeModeFlag({required final bool useSystem});
+  Future<void> setSystemThemeModeFlag({required bool useSystem});
 
   /// should dark theme be enabled
   Future<bool?> getDarkThemeModeFlag();
 
   /// should dark theme be enabled
-  Future<void> setDarkThemeModeFlag({required final bool useDark});
+  Future<void> setDarkThemeModeFlag({required bool useDark});
 
   /// locale, as set by user
   ///
@@ -29,5 +29,5 @@ abstract class PreferencesDataSource {
   Future<String?> getLocale();
 
   /// locale, as set by user
-  Future<void> setLocale(final String? newLocale);
+  Future<void> setLocale(String? newLocale);
 }

@@ -17,14 +17,11 @@ void main() {
   setUp(() {
     backupsBloc = _MockBackupsBloc();
     when(() => backupsBloc.state).thenReturn(const BackupsInitial());
-    when(
-      () => backupsBloc.stream,
-    ).thenAnswer((_) => const Stream<BackupsState>.empty());
+    when(() => backupsBloc.stream)
+        .thenAnswer((_) => const Stream<BackupsState>.empty());
   });
 
-  testWidgets('enables every automatic-backup period option', (
-    final tester,
-  ) async {
+  testWidgets('enables every automatic-backup period option', (tester) async {
     final ScrollController scrollController = ScrollController();
     addTearDown(scrollController.dispose);
 

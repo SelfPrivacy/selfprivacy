@@ -12,16 +12,16 @@ extension DurationFormatter on Duration {
     final Iterable<String> segments = [
       this.inHours.remainder(24).abs(),
       this.inMinutes.remainder(60).abs(),
-    ].map((final int seg) => seg.toString().padLeft(2, '0'));
+    ].map((int seg) => seg.toString().padLeft(2, '0'));
 
     return '$designator${segments.first}:${segments.last}';
   }
 
   String toPrettyString(
-    final Locale locale, {
-    final DurationTersity tersity = DurationTersity.second,
-    final DurationTersity upperTersity = DurationTersity.week,
-    final int maxUnits = 0,
+    Locale locale, {
+    DurationTersity tersity = DurationTersity.second,
+    DurationTersity upperTersity = DurationTersity.week,
+    int maxUnits = 0,
   }) => prettyDuration(
     this,
     locale: getDurationLocale(locale),
@@ -31,6 +31,6 @@ extension DurationFormatter on Duration {
   );
 }
 
-DurationLocale getDurationLocale(final Locale locale) =>
+DurationLocale getDurationLocale(Locale locale) =>
     DurationLocale.fromLanguageCode(locale.languageCode) ??
     const EnglishDurationLocale();

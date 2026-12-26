@@ -21,13 +21,13 @@ class _TlsContext extends Mock implements TlsContext {}
 void main() {
   setUpAll(() => registerFallbackValue(TlsPolicy.strict));
   final operations = <String, Future<Object?> Function(ServerApi)>{
-    'GetTelemetrySettings': (final api) => api.getTelemetrySettings(),
-    'SetTelemetrySettings': (final api) =>
+    'GetTelemetrySettings': (api) => api.getTelemetrySettings(),
+    'SetTelemetrySettings': (api) =>
         api.setTelemetrySettings(aTelemetryUpdate()),
-    'BackupConfiguration': (final api) => api.getBackupsConfiguration(),
-    'AllServices': (final api) => api.getAllServices(),
-    'SetAutobackupPeriod': (final api) => api.setAutobackupPeriod(period: 60),
-    'setAutobackupQuotas': (final api) => api.setAutobackupQuotas(
+    'BackupConfiguration': (api) => api.getBackupsConfiguration(),
+    'AllServices': (api) => api.getAllServices(),
+    'SetAutobackupPeriod': (api) => api.setAutobackupPeriod(period: 60),
+    'setAutobackupQuotas': (api) => api.setAutobackupQuotas(
       const AutobackupQuotas(
         last: 3,
         daily: 7,
@@ -36,8 +36,8 @@ void main() {
         yearly: 1,
       ),
     ),
-    'RemoveRepository': (final api) => api.removeRepository(),
-    'InitializeRepository': (final api) => api.initializeRepository(
+    'RemoveRepository': (api) => api.removeRepository(),
+    'InitializeRepository': (api) => api.initializeRepository(
       InitializeRepositoryInput(
         provider: BackupsProviderType.backblaze,
         locationId: 'bucket',
@@ -46,7 +46,7 @@ void main() {
         password: 'input-secret',
       ),
     ),
-    'SetServiceConfiguration': (final api) =>
+    'SetServiceConfiguration': (api) =>
         api.setServiceConfiguration('outline', {'password': 'input-secret'}),
   };
 
@@ -70,7 +70,7 @@ void main() {
             policy: any(named: 'policy'),
           ),
         ).thenReturn(
-          MockClient((final request) async {
+          MockClient((request) async {
             if (failure == 'transport') {
               throw http.ClientException('response-secret input-secret');
             }

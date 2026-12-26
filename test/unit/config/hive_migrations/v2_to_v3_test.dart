@@ -57,7 +57,7 @@ void main() {
     expect(
       serverCredential.credentials,
       isA<BearerTokenCredential>().having(
-        (final credential) => credential.token,
+        (credential) => credential.token,
         'token',
         v2ServerToken,
       ),
@@ -87,16 +87,19 @@ void main() {
       ((reopenedResourcesBox.get(BNames.servers) as List<dynamic>).single
               as Server)
           .uuid,
-      ((reopenedResourcesBox.get(BNames.serverProviderTokens) as List<dynamic>)
-                  .single
+      ((reopenedResourcesBox.get(
+                BNames.serverProviderTokens,
+              ) as List<dynamic>).single
               as ServerProviderCredential)
           .uuid,
-      ((reopenedResourcesBox.get(BNames.dnsProviderTokens) as List<dynamic>)
-                  .single
+      ((reopenedResourcesBox.get(
+                BNames.dnsProviderTokens,
+              ) as List<dynamic>).single
               as DnsProviderCredential)
           .uuid,
-      ((reopenedResourcesBox.get(BNames.backupsProviderTokens) as List<dynamic>)
-                  .single
+      ((reopenedResourcesBox.get(
+                BNames.backupsProviderTokens,
+              ) as List<dynamic>).single
               as BackupsCredential)
           .uuid,
     ];

@@ -30,7 +30,7 @@ import 'package:selfprivacy/utils/extensions/duration.dart';
 class BackupDetailsPage extends StatelessWidget {
   const BackupDetailsPage({super.key});
 
-  Future<void> _setUpBackupStorage(final BuildContext context) async {
+  Future<void> _setUpBackupStorage(BuildContext context) async {
     final server = context.read<AppReadinessCubit>().state;
     final backups = context.read<BackupsBloc>();
     final state = backups.state;
@@ -58,7 +58,7 @@ class BackupDetailsPage extends StatelessWidget {
         : await showDialog<BackupsCredential>(
             context: context,
             useRootNavigator: false,
-            builder: (final context) => SimpleDialog(
+            builder: (context) => SimpleDialog(
               title: Text(context.tr('backup.select_credential')),
               children: [
                 for (final entry in credentials)
@@ -88,7 +88,7 @@ class BackupDetailsPage extends StatelessWidget {
         currentState is! BackupsUninitialized ||
         currentState.backblazeBucket != null ||
         !context.read<TokensBloc>().state.backupsCredentials.any(
-          (final entry) => identical(entry.data, credential),
+          (entry) => identical(entry.data, credential),
         )) {
       return;
     }
@@ -97,7 +97,7 @@ class BackupDetailsPage extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bool isReady =
         context.watch<AppReadinessCubit>().state is ServerConfigured;
     final BackupsState backupsState = context.watch<BackupsBloc>().state;
@@ -111,14 +111,14 @@ class BackupDetailsPage extends StatelessWidget {
         .watch<ServicesBloc>()
         .state
         .servicesThatCanBeBackedUp
-        .where((final service) => service.isEnabled)
+        .where((service) => service.isEnabled)
         .toList();
     final Duration? autobackupPeriod = backupsState.autobackupPeriod;
     final List<ServerJob> backupJobs = context
         .watch<ServerJobsBloc>()
         .state
         .backupJobList
-        .where((final job) => job.status != JobStatusEnum.finished)
+        .where((job) => job.status != JobStatusEnum.finished)
         .toList();
 
     final TokensState tokensState = context.watch<TokensBloc>().state;
@@ -192,18 +192,17 @@ class BackupDetailsPage extends StatelessWidget {
                     useRootNavigator: false,
                     context: context,
                     isScrollControlled: true,
-                    builder: (final BuildContext context) =>
-                        DraggableScrollableSheet(
-                          expand: false,
-                          maxChildSize: 0.9,
-                          minChildSize: 0.4,
-                          initialChildSize: 0.6,
-                          builder: (final context, final scrollController) =>
-                              CreateBackupsModal(
-                                services: services,
-                                scrollController: scrollController,
-                              ),
-                        ),
+                    builder: (BuildContext context) => DraggableScrollableSheet(
+                      expand: false,
+                      maxChildSize: 0.9,
+                      minChildSize: 0.4,
+                      initialChildSize: 0.6,
+                      builder: (context, scrollController) =>
+                          CreateBackupsModal(
+                            services: services,
+                            scrollController: scrollController,
+                          ),
+                    ),
                   );
                 },
           leading: Icon(Icons.add_circle_outline_rounded, color: overrideColor),
@@ -220,17 +219,16 @@ class BackupDetailsPage extends StatelessWidget {
                     useRootNavigator: false,
                     context: context,
                     isScrollControlled: true,
-                    builder: (final BuildContext context) =>
-                        DraggableScrollableSheet(
-                          expand: false,
-                          maxChildSize: 0.9,
-                          minChildSize: 0.4,
-                          initialChildSize: 0.6,
-                          builder: (final context, final scrollController) =>
-                              ChangeAutobackupsPeriodModal(
-                                scrollController: scrollController,
-                              ),
-                        ),
+                    builder: (BuildContext context) => DraggableScrollableSheet(
+                      expand: false,
+                      maxChildSize: 0.9,
+                      minChildSize: 0.4,
+                      initialChildSize: 0.6,
+                      builder: (context, scrollController) =>
+                          ChangeAutobackupsPeriodModal(
+                            scrollController: scrollController,
+                          ),
+                    ),
                   );
                 },
           leading: Icon(Icons.manage_history_outlined, color: overrideColor),
@@ -258,17 +256,16 @@ class BackupDetailsPage extends StatelessWidget {
                     useRootNavigator: false,
                     context: context,
                     isScrollControlled: true,
-                    builder: (final BuildContext context) =>
-                        DraggableScrollableSheet(
-                          expand: false,
-                          maxChildSize: 0.9,
-                          minChildSize: 0.4,
-                          initialChildSize: 0.6,
-                          builder: (final context, final scrollController) =>
-                              ChangeRotationQuotasModal(
-                                scrollController: scrollController,
-                              ),
-                        ),
+                    builder: (BuildContext context) => DraggableScrollableSheet(
+                      expand: false,
+                      maxChildSize: 0.9,
+                      minChildSize: 0.4,
+                      initialChildSize: 0.6,
+                      builder: (context, scrollController) =>
+                          ChangeRotationQuotasModal(
+                            scrollController: scrollController,
+                          ),
+                    ),
                   );
                 },
           leading: Icon(Icons.auto_delete_outlined, color: overrideColor),
@@ -285,17 +282,16 @@ class BackupDetailsPage extends StatelessWidget {
                     useRootNavigator: false,
                     context: context,
                     isScrollControlled: true,
-                    builder: (final BuildContext context) =>
-                        DraggableScrollableSheet(
-                          expand: false,
-                          maxChildSize: 0.9,
-                          minChildSize: 0.5,
-                          initialChildSize: 0.7,
-                          builder: (final context, final scrollController) =>
-                              CopyEncryptionKeyModal(
-                                scrollController: scrollController,
-                              ),
-                        ),
+                    builder: (BuildContext context) => DraggableScrollableSheet(
+                      expand: false,
+                      maxChildSize: 0.9,
+                      minChildSize: 0.5,
+                      initialChildSize: 0.7,
+                      builder: (context, scrollController) =>
+                          CopyEncryptionKeyModal(
+                            scrollController: scrollController,
+                          ),
+                    ),
                   );
                 },
           leading: Icon(Icons.key_outlined, color: overrideColor),
@@ -344,7 +340,7 @@ class BackupDetailsPage extends StatelessWidget {
                   children: backups
                       .take(15)
                       .map(
-                        (final Backup backup) => SnapshotItem(
+                        (Backup backup) => SnapshotItem(
                           backup: backup,
                           preventActions: preventActions,
                           overrideColor: overrideColor,

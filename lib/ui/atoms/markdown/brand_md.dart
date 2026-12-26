@@ -28,7 +28,7 @@ class _BrandMarkdownState extends State<BrandMarkdown> {
   }
 
   @override
-  void didUpdateWidget(final BrandMarkdown oldWidget) {
+  void didUpdateWidget(BrandMarkdown oldWidget) {
     super.didUpdateWidget(oldWidget);
     _loadIfChanged();
   }
@@ -43,7 +43,7 @@ class _BrandMarkdownState extends State<BrandMarkdown> {
     unawaited(_loadMdFile(path));
   }
 
-  Future<void> _loadMdFile(final String path) async {
+  Future<void> _loadMdFile(String path) async {
     String content;
     try {
       content = await rootBundle.loadString(path);
@@ -58,26 +58,25 @@ class _BrandMarkdownState extends State<BrandMarkdown> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final MarkdownStyleSheet markdown = MarkdownStyleSheet();
     return MarkdownBody(
       shrinkWrap: true,
       styleSheet: markdown,
       selectable: true,
-      onTapLink:
-          (final String text, final String? href, final String title) async {
-            if (href == null) {
-              return;
-            }
+      onTapLink: (String text, String? href, String title) async {
+        if (href == null) {
+          return;
+        }
 
-            final Uri? uri = Uri.tryParse(href);
+        final Uri? uri = Uri.tryParse(href);
 
-            if (uri == null) {
-              return;
-            }
+        if (uri == null) {
+          return;
+        }
 
-            await launchUrl(uri, mode: _launchModeForCurrentPlatform());
-          },
+        await launchUrl(uri, mode: _launchModeForCurrentPlatform());
+      },
       data: _mdContent,
     );
   }

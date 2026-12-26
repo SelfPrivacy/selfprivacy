@@ -4,7 +4,7 @@ import 'package:selfprivacy/logic/forms/backblaze_form.dart';
 
 const _credentials = (keyId: ' key-id ', applicationKey: ' application-key ');
 
-void _fill(final BackblazeForm form) {
+void _fill(BackblazeForm form) {
   form.form.control(BackblazeForm.keyIdControlName).value = _credentials.keyId;
   form.form.control(BackblazeForm.applicationKeyControlName).value =
       _credentials.applicationKey;
@@ -13,7 +13,7 @@ void _fill(final BackblazeForm form) {
 void main() {
   group('BackblazeForm', () {
     test('requires both credential fields', () {
-      final form = BackblazeForm(onSubmit: (final _) async {});
+      final form = BackblazeForm(onSubmit: (_) async {});
       addTearDown(form.dispose);
 
       expect(
@@ -32,7 +32,7 @@ void main() {
 
     test('invalid submit touches fields without calling onSubmit', () async {
       var submitCalls = 0;
-      final form = BackblazeForm(onSubmit: (final _) async => submitCalls++);
+      final form = BackblazeForm(onSubmit: (_) async => submitCalls++);
       addTearDown(form.dispose);
 
       await form.submit();
@@ -48,7 +48,7 @@ void main() {
     test('submits the exact values typed by the user', () async {
       BackblazeCredentials? submitted;
       final form = BackblazeForm(
-        onSubmit: (final credentials) async => submitted = credentials,
+        onSubmit: (credentials) async => submitted = credentials,
       );
       addTearDown(form.dispose);
       _fill(form);

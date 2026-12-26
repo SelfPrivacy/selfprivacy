@@ -11,9 +11,8 @@ import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dar
 class _Api extends Mock implements ServerApi {}
 
 ServerMutationResult<int> result({
-  final ServerMutationOutcome outcome = ServerMutationOutcome.confirmed,
-  final ServerMutationPayload<int> payload =
-      const ServerMutationPayload.available(2),
+  ServerMutationOutcome outcome = ServerMutationOutcome.confirmed,
+  ServerMutationPayload<int> payload = const ServerMutationPayload.available(2),
 }) => ServerMutationResult(outcome: outcome, payload: payload);
 
 void main() {
@@ -24,11 +23,11 @@ void main() {
   late DomainStore<int> settings;
   late ServerCommandCoordinator coordinator;
 
-  void testCoordinator(final String name, final WidgetTesterCallback body) {
-    testWidgets(name, (final tester) async {
+  void testCoordinator(String name, WidgetTesterCallback body) {
+    testWidgets(name, (tester) async {
       attached = true;
       api = _Api();
-      DomainStore<int> store(final String name) => DomainStore(
+      DomainStore<int> store(String name) => DomainStore(
         name: name,
         fetch: () async => 1,
         support: DomainSupport.supported,
@@ -57,19 +56,19 @@ void main() {
 
   testCoordinator(
     'publishes confirmed effects before completing with the bound API',
-    (final tester) async {
+    (tester) async {
       final confirmed = result();
       final previous = users.value.updatedAt;
       await tester.pump(const Duration(seconds: 1));
       final handle = coordinator.submit<int>(
         domains: [users],
-        send: (final boundApi) async {
+        send: (boundApi) async {
           expect(boundApi, same(api));
           expect(coordinator.isReserved(users), isTrue);
           expect(users.value.data, 1);
           return confirmed;
         },
-        applyConfirmed: (final response) {
+        applyConfirmed: (response) {
           users.patch((_) => response.payload.value!);
           return [users];
         },
@@ -87,15 +86,15 @@ void main() {
 
   testCoordinator(
     'conflicting sets are FIFO while disjoint commands run concurrently',
-    (final tester) async {
+    (tester) async {
       final responses = List.generate(
         4,
         (_) => Completer<ServerMutationResult<int>>(),
       );
       final sent = <int>[];
       Future<CommandCompletion<int>> submit(
-        final int id,
-        final List<DomainStore<Object>> domains,
+        int id,
+        List<DomainStore<Object>> domains,
       ) => coordinator.submit(
         domains: domains,
         send: (_) {
@@ -129,7 +128,7 @@ void main() {
     ServerMutationOutcome.indeterminate,
   ]) {
     testCoordinator('$outcome does not apply a payload or retry the command', (
-      final tester,
+      tester,
     ) async {
       var calls = 0;
       final response = result(outcome: outcome);
@@ -159,7 +158,7 @@ void main() {
   ]) {
     testCoordinator(
       'confirmed ${payload.status} reconciles without a reducer',
-      (final tester) async {
+      (tester) async {
         final completion = await coordinator.submit<int>(
           domains: [users],
           send: (_) async => result(payload: payload),
@@ -172,12 +171,12 @@ void main() {
   }
 
   testCoordinator('only uncovered domains are invalidated after confirmation', (
-    final tester,
+    tester,
   ) async {
     await coordinator.submit<int>(
       domains: [users, jobs],
       send: (_) async => result(),
-      applyConfirmed: (final response) {
+      applyConfirmed: (response) {
         users.push(response.payload.value!);
         return [users];
       },
@@ -187,13 +186,13 @@ void main() {
   });
 
   testCoordinator('old read cannot overwrite a confirmed command effect', (
-    final tester,
+    tester,
   ) async {
     final read = users.refresh(force: true);
     final command = coordinator.submit<int>(
       domains: [users],
       send: (_) async => result(),
-      applyConfirmed: (final response) {
+      applyConfirmed: (response) {
         users.patch((_) => response.payload.value!);
         return [users];
       },
@@ -206,12 +205,12 @@ void main() {
 
   testCoordinator(
     'complete command payload satisfies a fenced read obligation',
-    (final tester) async {
+    (tester) async {
       final read = users.refresh(force: true);
       await coordinator.submit<int>(
         domains: [users],
         send: (_) async => result(),
-        applyConfirmed: (final response) {
+        applyConfirmed: (response) {
           users.push(response.payload.value!);
           return [users];
         },
@@ -223,7 +222,7 @@ void main() {
   );
 
   testCoordinator('detachment prevents queued sends and late effects', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<ServerMutationResult<int>>();
     final handle = coordinator.submit<int>(
@@ -248,7 +247,7 @@ void main() {
 
   testCoordinator(
     'disposal resolves waiters and ignores late remote completion',
-    (final tester) async {
+    (tester) async {
       final response = Completer<ServerMutationResult<int>>();
       final running = coordinator.submit<int>(
         domains: [users],
@@ -279,7 +278,7 @@ void main() {
 
   testCoordinator(
     'local reducer failure preserves confirmation and releases reservations',
-    (final tester) async {
+    (tester) async {
       final confirmed = result();
       final handle = coordinator.submit<int>(
         domains: [users],
@@ -298,7 +297,7 @@ void main() {
   for (final synchronous in [false, true]) {
     testCoordinator(
       'unexpected ${synchronous ? 'synchronous' : 'async'} send failures become indeterminate without leaking text',
-      (final tester) async {
+      (tester) async {
         final handle = coordinator.submit<int>(
           domains: [users],
           send: (_) {
@@ -321,9 +320,7 @@ void main() {
     );
   }
 
-  testCoordinator('rejects unknown or empty affected sets', (
-    final tester,
-  ) async {
+  testCoordinator('rejects unknown or empty affected sets', (tester) async {
     final foreign = DomainStore<int>(
       name: 'users',
       fetch: () async => 1,
@@ -344,7 +341,7 @@ void main() {
   });
 
   testCoordinator('reentrant disjoint submissions do not wait for active I/O', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<ServerMutationResult<int>>();
     late Future<CommandCompletion<int>> nested;
@@ -372,7 +369,7 @@ void main() {
 
   testCoordinator(
     'a disposed store detaches pending commands before dispatch',
-    (final tester) async {
+    (tester) async {
       users.dispose();
       final handle = coordinator.submit<int>(
         domains: [users],
@@ -384,7 +381,7 @@ void main() {
 
   testCoordinator(
     'undeclared coverage fails locally and retains the remote outcome',
-    (final tester) async {
+    (tester) async {
       final confirmed = result();
       final completion = await coordinator.submit<int>(
         domains: [users],
@@ -400,7 +397,7 @@ void main() {
 
   testCoordinator(
     'replaced generation accepts its own commands without old effects',
-    (final tester) async {
+    (tester) async {
       final response = Completer<ServerMutationResult<int>>();
       final old = coordinator.submit<int>(
         domains: [users],
@@ -424,7 +421,7 @@ void main() {
           domains: [replacementStore],
           send: (_) async =>
               result(payload: const ServerMutationPayload.available(20)),
-          applyConfirmed: (final response) {
+          applyConfirmed: (response) {
             replacementStore.push(response.payload.value!);
             return [replacementStore];
           },

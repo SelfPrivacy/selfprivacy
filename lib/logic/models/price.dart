@@ -15,7 +15,7 @@ class Currency {
     this.symbol,
   });
 
-  factory Currency.fromType(final CurrencyType type) {
+  factory Currency.fromType(CurrencyType type) {
     switch (type) {
       case CurrencyType.eur:
         return Currency(

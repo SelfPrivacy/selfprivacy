@@ -20,10 +20,10 @@ class BasicEnumConfigItem extends StatefulWidget {
 
 class _BasicEnumConfigItemState extends State<BasicEnumConfigItem> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final List<DropdownMenuItem<String>> options = widget.configItem.options
         .map<DropdownMenuItem<String>>(
-          (final String option) =>
+          (String option) =>
               DropdownMenuItem<String>(value: option, child: Text(option)),
         )
         .toList();
@@ -55,7 +55,7 @@ class _BasicEnumConfigItemState extends State<BasicEnumConfigItem> {
           trailing: DropdownButton<String>(
             value: widget.newValue ?? widget.configItem.value,
             items: options,
-            onChanged: (final String? value) {
+            onChanged: (String? value) {
               widget.onChanged(value!);
             },
           ),

@@ -14,7 +14,7 @@ class OutlinedCard extends StatelessWidget {
   final Color? borderColor;
   final double? borderWidth;
   @override
-  Widget build(final BuildContext context) => Card.outlined(
+  Widget build(BuildContext context) => Card.outlined(
     elevation: 0,
     color: backgroundColor,
     shape: RoundedRectangleBorder(

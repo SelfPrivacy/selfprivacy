@@ -24,8 +24,8 @@ class ResetPasswordPage extends StatelessWidget {
   final User user;
 
   @override
-  Widget build(final BuildContext context) => BlocProvider(
-    create: (final BuildContext context) {
+  Widget build(BuildContext context) => BlocProvider(
+    create: (BuildContext context) {
       final bloc = createResetPasswordBloc(
         context.read<ServerConnection>(),
         user,
@@ -33,8 +33,8 @@ class ResetPasswordPage extends StatelessWidget {
       return bloc;
     },
     child: BlocConsumer<ResetPasswordBloc, ResetPasswordState>(
-      listener: (final BuildContext context, final ResetPasswordState state) {},
-      builder: (final BuildContext context, final ResetPasswordState state) {
+      listener: (BuildContext context, ResetPasswordState state) {},
+      builder: (BuildContext context, ResetPasswordState state) {
         late final Widget content;
         if (state is ResetPasswordUnsupported) {
           content = Center(
@@ -93,7 +93,7 @@ class ResetPasswordPage extends StatelessWidget {
                       context: context,
                       isScrollControlled: true,
                       useRootNavigator: false,
-                      builder: (final BuildContext context) =>
+                      builder: (BuildContext context) =>
                           DraggableScrollableSheet(
                             expand: false,
                             initialChildSize: 0.8,
@@ -101,8 +101,8 @@ class ResetPasswordPage extends StatelessWidget {
                             minChildSize: 0.4,
                             builder:
                                 (
-                                  final BuildContext context,
-                                  final ScrollController scrollController,
+                                  BuildContext context,
+                                  ScrollController scrollController,
                                 ) => QrModal(
                                   title: context.tr(
                                     'users.password_reset_link',

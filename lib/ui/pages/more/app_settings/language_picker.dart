@@ -4,23 +4,22 @@ class _LanguagePicker extends StatelessWidget {
   const _LanguagePicker({super.key});
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     title: Text(context.tr('application_settings.language')),
     subtitle: Text(context.tr('application_settings.click_to_change_locale')),
     trailing: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Text(
         Localization.getLanguageName(context.locale),
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
+        style: Theme.of(context).textTheme.labelSmall
+            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
       ),
     ),
     onTap: () async {
       final appController = InheritedAppController.of(context);
       final Locale? newLocale = await showDialog<Locale?>(
         context: context,
-        builder: (final context) => const _LanguagePickerDialog(),
+        builder: (context) => const _LanguagePickerDialog(),
         routeSettings: _LanguagePickerDialog.routeSettings,
       );
 
@@ -36,7 +35,7 @@ class _LanguagePickerDialog extends StatelessWidget {
   static const routeSettings = RouteSettings(name: 'LanguagePickerDialog');
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final appController = InheritedAppController.of(context);
 
     return SimpleDialog(
@@ -54,7 +53,7 @@ class _LanguagePickerDialog extends StatelessWidget {
                     : FontWeight.w400,
               ),
             ),
-            onChanged: (final newValue) => Navigator.of(context).pop(newValue),
+            onChanged: (newValue) => Navigator.of(context).pop(newValue),
           ),
       ],
     );

@@ -7,10 +7,7 @@ part 'support_system_state.dart';
 class SupportSystemCubit extends Cubit<SupportSystemState> {
   SupportSystemCubit() : super(const SupportSystemState('about'));
 
-  void showArticle({
-    required final String article,
-    final BuildContext? context,
-  }) {
+  void showArticle({required String article, BuildContext? context}) {
     emit(SupportSystemState(article));
     if (context != null) {
       Scaffold.of(context).openEndDrawer();

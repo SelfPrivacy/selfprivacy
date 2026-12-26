@@ -11,26 +11,23 @@ import '../../../catalog_case.dart';
   type: ProviderSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget providerSelectionCardBackblaze(final BuildContext context) =>
-    CatalogCase(
-      key: const ValueKey('ProviderSelectionCard/Backblaze'),
-      id: 'ProviderSelectionCard/Backblaze',
-      variant: 'Backblaze',
-      builder:
-          (final context, final fixtures, final controller, final update) =>
-              ProviderSelectionCard.backblaze(
-                onSelect: () => catalogActions.record('Selected Backblaze'),
-                onWebsite: () =>
-                    catalogActions.record('Opened Backblaze website'),
-              ),
-    );
+Widget providerSelectionCardBackblaze(BuildContext context) => CatalogCase(
+  key: const ValueKey('ProviderSelectionCard/Backblaze'),
+  id: 'ProviderSelectionCard/Backblaze',
+  variant: 'Backblaze',
+  builder: (context, fixtures, controller, update) =>
+      ProviderSelectionCard.backblaze(
+        onSelect: () => catalogActions.record('Selected Backblaze'),
+        onWebsite: () => catalogActions.record('Opened Backblaze website'),
+      ),
+);
 
 @UseCase(
   name: 'Hetzner Cloud',
   type: ProviderSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget providerSelectionCardHetzner(final BuildContext context) =>
+Widget providerSelectionCardHetzner(BuildContext context) =>
     _previewHosting(ServerProviderType.hetzner);
 
 @UseCase(
@@ -38,11 +35,11 @@ Widget providerSelectionCardHetzner(final BuildContext context) =>
   type: ProviderSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget providerSelectionCardDigitalOcean(final BuildContext context) =>
+Widget providerSelectionCardDigitalOcean(BuildContext context) =>
     _previewHosting(ServerProviderType.digitalOcean);
 
 @UseCase(name: 'deSEC', type: ProviderSelectionCard, path: '[Molecules]/cards')
-Widget providerSelectionCardDesec(final BuildContext context) =>
+Widget providerSelectionCardDesec(BuildContext context) =>
     _previewDns(DnsProviderType.desec);
 
 @UseCase(
@@ -50,7 +47,7 @@ Widget providerSelectionCardDesec(final BuildContext context) =>
   type: ProviderSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget providerSelectionCardCloudflare(final BuildContext context) =>
+Widget providerSelectionCardCloudflare(BuildContext context) =>
     _previewDns(DnsProviderType.cloudflare);
 
 @UseCase(
@@ -58,7 +55,7 @@ Widget providerSelectionCardCloudflare(final BuildContext context) =>
   type: ProviderSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget providerSelectionCardDigitalOceanDns(final BuildContext context) =>
+Widget providerSelectionCardDigitalOceanDns(BuildContext context) =>
     _previewDns(DnsProviderType.digitalOcean);
 
 @UseCase(
@@ -66,15 +63,15 @@ Widget providerSelectionCardDigitalOceanDns(final BuildContext context) =>
   type: ProviderSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget providerSelectionCardPorkbun(final BuildContext context) =>
+Widget providerSelectionCardPorkbun(BuildContext context) =>
     _previewDns(DnsProviderType.porkbun);
 
-CatalogCase _previewHosting(final ServerProviderType provider) => CatalogCase(
+CatalogCase _previewHosting(ServerProviderType provider) => CatalogCase(
   key: ValueKey('ProviderSelectionCard/${provider.displayName}'),
   id: 'ProviderSelectionCard/${provider.displayName}',
   variant: provider.displayName,
   height: 640,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       ProviderSelectionCard.hosting(
         provider: provider,
         onSelect: () =>
@@ -84,16 +81,14 @@ CatalogCase _previewHosting(final ServerProviderType provider) => CatalogCase(
       ),
 );
 
-CatalogCase _previewDns(final DnsProviderType provider) => CatalogCase(
+CatalogCase _previewDns(DnsProviderType provider) => CatalogCase(
   key: ValueKey('ProviderSelectionCard/${provider.displayName}'),
   id: 'ProviderSelectionCard/${provider.displayName}',
   variant: provider.displayName,
-  builder: (final context, final fixtures, final controller, final update) =>
-      ProviderSelectionCard.dns(
-        provider: provider,
-        onSelect: () =>
-            catalogActions.record('Selected ${provider.displayName}'),
-        onWebsite: () =>
-            catalogActions.record('Opened ${provider.displayName} website'),
-      ),
+  builder: (context, fixtures, controller, update) => ProviderSelectionCard.dns(
+    provider: provider,
+    onSelect: () => catalogActions.record('Selected ${provider.displayName}'),
+    onWebsite: () =>
+        catalogActions.record('Opened ${provider.displayName} website'),
+  ),
 );

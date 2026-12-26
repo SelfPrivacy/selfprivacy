@@ -49,7 +49,7 @@ class _CredentialPolicyPageState extends State<CredentialPolicyPage> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bloc = context.watch<ServerSettingsBloc>();
     final state = bloc.state;
     final snapshot = state.policy;
@@ -130,7 +130,7 @@ class _CredentialPolicyPageState extends State<CredentialPolicyPage> {
                       child: Column(
                         children: [
                           for (final policy in CredentialPolicy.values.where(
-                            (final value) =>
+                            (value) =>
                                 value != CredentialPolicy.unknown &&
                                 (value != CredentialPolicy.attestedPasskey ||
                                     current ==

@@ -5,8 +5,8 @@ import 'package:selfprivacy/logic/forms/checks/credential_validation_result.dart
 import 'package:selfprivacy/logic/models/hive/backups_credential.dart';
 
 Future<CredentialValidationResult> checkBackblazeCredentials(
-  final BackblazeCredentials credentials, {
-  final RestApiClientFactory? clientFactory,
+  BackblazeCredentials credentials, {
+  RestApiClientFactory? clientFactory,
 }) async {
   final encodedApiKey = encodedBackblazeKey(
     credentials.keyId,

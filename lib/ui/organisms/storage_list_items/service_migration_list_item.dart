@@ -18,13 +18,13 @@ class ServiceMigrationListItem extends StatelessWidget {
   final Function(String, String) onChange;
 
   @override
-  Widget build(final BuildContext context) => Column(
+  Widget build(BuildContext context) => Column(
     children: [
       ServiceConsumptionTitle(service: service),
       const SizedBox(height: 16),
       RadioGroup<String>(
         groupValue: selectedVolume,
-        onChanged: (final String? value) {
+        onChanged: (String? value) {
           if (value == null) {
             return;
           }
@@ -35,7 +35,7 @@ class ServiceMigrationListItem extends StatelessWidget {
     ],
   );
 
-  List<Widget> _radioRows(final BuildContext context) {
+  List<Widget> _radioRows(BuildContext context) {
     final List<Widget> volumeRows = [];
 
     for (final DiskVolume volume in diskStatus.diskVolumes) {
@@ -60,7 +60,7 @@ class ServiceConsumptionTitle extends StatelessWidget {
   final Service service;
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     height: 24,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),

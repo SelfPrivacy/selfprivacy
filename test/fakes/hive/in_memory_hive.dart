@@ -13,7 +13,7 @@ Future<void> setUpInMemoryHive() async {
   }
 }
 
-Future<void> setUpHiveFromFixture(final String fixturePath) async {
+Future<void> setUpHiveFromFixture(String fixturePath) async {
   _hiveTempDir = await Directory.systemTemp.createTemp('sp_hive_test_');
   final fixtureDirectory = Directory(fixturePath);
   await for (final entity in fixtureDirectory.list()) {

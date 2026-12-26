@@ -45,24 +45,19 @@ void main() {
         customSshKey: null,
       ),
     );
-    when(
-      () => serverInstallationCubit.stream,
-    ).thenAnswer((_) => const Stream<ServerInstallationState>.empty());
-    when(
-      () => supportSystemCubit.state,
-    ).thenReturn(const SupportSystemState('about'));
-    when(
-      () => supportSystemCubit.stream,
-    ).thenAnswer((_) => const Stream<SupportSystemState>.empty());
+    when(() => serverInstallationCubit.stream)
+        .thenAnswer((_) => const Stream<ServerInstallationState>.empty());
+    when(() => supportSystemCubit.state)
+        .thenReturn(const SupportSystemState('about'));
+    when(() => supportSystemCubit.stream)
+        .thenAnswer((_) => const Stream<SupportSystemState>.empty());
   });
 
   tearDown(() async {
     await getIt.reset();
   });
 
-  testWidgets('shows server creation after domain selection', (
-    final tester,
-  ) async {
+  testWidgets('shows server creation after domain selection', (tester) async {
     await tester.pumpWidget(
       EasyLocalization(
         supportedLocales: const [Locale('en')],
@@ -78,7 +73,7 @@ void main() {
             BlocProvider<SupportSystemCubit>.value(value: supportSystemCubit),
           ],
           child: Builder(
-            builder: (final context) => MaterialApp(
+            builder: (context) => MaterialApp(
               localizationsDelegates: Localization.delegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,

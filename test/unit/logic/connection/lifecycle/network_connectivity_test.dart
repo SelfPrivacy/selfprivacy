@@ -18,9 +18,8 @@ void main() {
     test('maps ${entry.key} in snapshots and events', () async {
       final plugin = _Connectivity();
       when(plugin.checkConnectivity).thenAnswer((_) async => entry.key);
-      when(
-        () => plugin.onConnectivityChanged,
-      ).thenAnswer((_) => Stream.value(entry.key));
+      when(() => plugin.onConnectivityChanged)
+          .thenAnswer((_) => Stream.value(entry.key));
       final source = OsNetworkConnectivity(connectivity: plugin);
       expect(await source.check(), entry.value);
       expect(await source.changes.single, entry.value);

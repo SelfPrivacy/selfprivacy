@@ -6,7 +6,7 @@ class ColoredCircle extends StatelessWidget {
   final Color color;
 
   @override
-  Widget build(final BuildContext context) => Container(
+  Widget build(BuildContext context) => Container(
     width: 10,
     height: 10,
     decoration: BoxDecoration(

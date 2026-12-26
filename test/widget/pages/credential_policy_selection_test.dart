@@ -22,13 +22,13 @@ void main() {
   });
 
   Future<void> show(
-    final WidgetTester tester, {
-    final CredentialPolicy? current = CredentialPolicy.any,
-    final CredentialPolicy? pending,
-    final bool applying = false,
-    final Freshness freshness = Freshness.fresh,
-    final Object? error,
-    final bool refreshing = false,
+    WidgetTester tester, {
+    CredentialPolicy? current = CredentialPolicy.any,
+    CredentialPolicy? pending,
+    bool applying = false,
+    Freshness freshness = Freshness.fresh,
+    Object? error,
+    bool refreshing = false,
   }) => pumpForTest(
     tester,
     SettingsPageScope(
@@ -46,17 +46,14 @@ void main() {
           if (pending != null) ChangeCredentialPolicyJob(policy: pending),
         ],
       ),
-      onEvent: (final event) =>
+      onEvent: (event) =>
           submitted.add((event as CredentialPolicySelected).policy),
       onRefresh: () => refreshes++,
       child: const CredentialPolicyPage(),
     ),
   );
 
-  Future<void> tapChoiceOrAction(
-    final WidgetTester tester,
-    final String label,
-  ) async {
+  Future<void> tapChoiceOrAction(WidgetTester tester, String label) async {
     final target = find.text(label);
     await Scrollable.ensureVisible(tester.element(target), alignment: 0.5);
     await tester.pumpAndSettle();
@@ -64,7 +61,7 @@ void main() {
   }
 
   testWidgets('creating a job queues the choice without confirmation', (
-    final tester,
+    tester,
   ) async {
     await show(tester);
     expect(
@@ -86,7 +83,7 @@ void main() {
   });
 
   testWidgets('attested passkeys are hidden unless required by the server', (
-    final tester,
+    tester,
   ) async {
     await show(tester);
     expect(find.text('Attested passkey'), findsNothing);
@@ -97,7 +94,7 @@ void main() {
   });
 
   testWidgets('the current attested policy stays visible while editing', (
-    final tester,
+    tester,
   ) async {
     await show(tester, current: CredentialPolicy.attestedPasskey);
     expect(
@@ -136,7 +133,7 @@ void main() {
   });
 
   testWidgets('updating a job queues the current attested policy directly', (
-    final tester,
+    tester,
   ) async {
     await show(
       tester,
@@ -152,7 +149,7 @@ void main() {
   });
 
   testWidgets('removing a queued choice restores the confirmed selection', (
-    final tester,
+    tester,
   ) async {
     await show(tester, pending: CredentialPolicy.mfa);
     expect(find.text('Not applied'), findsOneWidget);
@@ -162,20 +159,18 @@ void main() {
     expect(
       tester
           .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-          .map((final card) => card.isSelected),
+          .map((card) => card.isSelected),
       [true, false, false],
     );
   });
 
-  testWidgets('unknown policy never selects a known default', (
-    final tester,
-  ) async {
+  testWidgets('unknown policy never selects a known default', (tester) async {
     await show(tester, current: CredentialPolicy.unknown);
     expect(find.text('Policy not recognized by this app'), findsOneWidget);
     expect(
       tester
           .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-          .any((final card) => card.isSelected),
+          .any((card) => card.isSelected),
       false,
     );
     expect(
@@ -185,7 +180,7 @@ void main() {
   });
 
   testWidgets('refresh cards are actionable and suppress concurrent retries', (
-    final tester,
+    tester,
   ) async {
     await show(tester, freshness: Freshness.stale);
     await tester.tap(find.text('Showing cached data'));
@@ -205,7 +200,7 @@ void main() {
   });
 
   testWidgets('applying keeps the choices visible but disables selection', (
-    final tester,
+    tester,
   ) async {
     await show(tester, applying: true);
     expect(find.byType(StatusCard), findsOneWidget);
@@ -213,7 +208,7 @@ void main() {
     expect(
       tester
           .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-          .every((final card) => card.onTap == null),
+          .every((card) => card.onTap == null),
       true,
     );
     await tapChoiceOrAction(tester, 'Multi-factor authentication');
@@ -222,7 +217,7 @@ void main() {
   });
 
   testWidgets('an unavailable policy disables queue submission', (
-    final tester,
+    tester,
   ) async {
     await show(tester);
     await tapChoiceOrAction(tester, 'Multi-factor authentication');

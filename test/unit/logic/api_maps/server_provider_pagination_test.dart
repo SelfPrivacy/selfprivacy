@@ -21,46 +21,42 @@ class _PaginationClientFactory {
   final bool invalidDropletNextPage;
   final requests = <RequestOptions>[];
 
-  Dio call(final BaseOptions options) => Dio(options)
+  Dio call(BaseOptions options) => Dio(options)
     ..interceptors.add(
       InterceptorsWrapper(
-        onRequest:
-            (
-              final RequestOptions request,
-              final RequestInterceptorHandler handler,
-            ) {
-              requests.add(request);
-              final page = request.queryParameters['page'] as int;
-              if (failSecondDropletPage &&
-                  request.path == '/droplets' &&
-                  page == 2) {
-                handler.reject(
-                  DioException(
-                    requestOptions: request,
-                    type: DioExceptionType.connectionError,
-                    error: 'second page failed',
-                  ),
-                );
-                return;
-              }
-              handler.resolve(
-                Response<dynamic>(
-                  requestOptions: request,
-                  statusCode: 200,
-                  data: switch (provider) {
-                    _Provider.hetzner => _hetznerResponse(request.path, page),
-                    _Provider.digitalOcean => _digitalOceanResponse(
-                      request.path,
-                      page,
-                    ),
-                  },
+        onRequest: (RequestOptions request, RequestInterceptorHandler handler) {
+          requests.add(request);
+          final page = request.queryParameters['page'] as int;
+          if (failSecondDropletPage &&
+              request.path == '/droplets' &&
+              page == 2) {
+            handler.reject(
+              DioException(
+                requestOptions: request,
+                type: DioExceptionType.connectionError,
+                error: 'second page failed',
+              ),
+            );
+            return;
+          }
+          handler.resolve(
+            Response<dynamic>(
+              requestOptions: request,
+              statusCode: 200,
+              data: switch (provider) {
+                _Provider.hetzner => _hetznerResponse(request.path, page),
+                _Provider.digitalOcean => _digitalOceanResponse(
+                  request.path,
+                  page,
                 ),
-              );
-            },
+              },
+            ),
+          );
+        },
       ),
     );
 
-  Map<String, dynamic> _hetznerResponse(final String path, final int page) => {
+  Map<String, dynamic> _hetznerResponse(String path, int page) => {
     switch (path) {
       '/servers' => 'servers',
       '/volumes' => 'volumes',
@@ -81,10 +77,7 @@ class _PaginationClientFactory {
     },
   };
 
-  Map<String, dynamic> _digitalOceanResponse(
-    final String path,
-    final int page,
-  ) => {
+  Map<String, dynamic> _digitalOceanResponse(String path, int page) => {
     switch (path) {
       '/droplets' => 'droplets',
       '/volumes' => 'volumes',
@@ -113,7 +106,7 @@ class _PaginationClientFactory {
   };
 }
 
-Map<String, dynamic> _hetznerLocation(final int page) => {
+Map<String, dynamic> _hetznerLocation(int page) => {
   'name': 'fsn$page',
   'country': 'DE',
   'city': 'City $page',
@@ -121,7 +114,7 @@ Map<String, dynamic> _hetznerLocation(final int page) => {
   'network_zone': 'eu-central',
 };
 
-Map<String, dynamic> _hetznerServerType(final int page) => {
+Map<String, dynamic> _hetznerServerType(int page) => {
   'name': 'cpx$page',
   'description': 'CPX $page',
   'architecture': 'x86',
@@ -132,7 +125,7 @@ Map<String, dynamic> _hetznerServerType(final int page) => {
   'locations': <Object>[],
 };
 
-Map<String, dynamic> _hetznerServer(final int page) => {
+Map<String, dynamic> _hetznerServer(int page) => {
   'id': page,
   'name': 'server-$page',
   'status': 'running',
@@ -143,7 +136,7 @@ Map<String, dynamic> _hetznerServer(final int page) => {
   'volumes': <int>[],
 };
 
-Map<String, dynamic> _hetznerVolume(final int page) => {
+Map<String, dynamic> _hetznerVolume(int page) => {
   'id': page,
   'size': page * 10,
   'server': null,
@@ -152,12 +145,12 @@ Map<String, dynamic> _hetznerVolume(final int page) => {
   'location': _hetznerLocation(page),
 };
 
-Map<String, dynamic> _digitalOceanLocation(final int page) => {
+Map<String, dynamic> _digitalOceanLocation(int page) => {
   'slug': 'nyc$page',
   'name': 'New York $page',
 };
 
-Map<String, dynamic> _digitalOceanServerType(final int page) => {
+Map<String, dynamic> _digitalOceanServerType(int page) => {
   'regions': ['nyc$page'],
   'memory': page * 1024.0,
   'description': 'Basic $page',
@@ -167,7 +160,7 @@ Map<String, dynamic> _digitalOceanServerType(final int page) => {
   'vcpus': page,
 };
 
-Map<String, dynamic> _digitalOceanVolume(final int page) => {
+Map<String, dynamic> _digitalOceanVolume(int page) => {
   'id': 'volume-$page',
   'name': 'volume-$page',
   'size_gigabytes': page * 10,
@@ -193,10 +186,10 @@ void main() {
     final locations = await api.getAvailableLocations();
     final serverTypes = await api.getAvailableServerTypes();
 
-    expect(servers.data.map((final item) => item.id), [1, 2]);
-    expect(volumes.data.map((final item) => item.id), [1, 2]);
-    expect(locations.data.map((final item) => item.name), ['fsn1', 'fsn2']);
-    expect(serverTypes.data.map((final item) => item.name), ['cpx1', 'cpx2']);
+    expect(servers.data.map((item) => item.id), [1, 2]);
+    expect(volumes.data.map((item) => item.id), [1, 2]);
+    expect(locations.data.map((item) => item.name), ['fsn1', 'fsn2']);
+    expect(serverTypes.data.map((item) => item.name), ['cpx1', 'cpx2']);
     _expectPaginationRequests(clients.requests, perPage: 50);
   });
 
@@ -209,23 +202,20 @@ void main() {
     final locations = await api.getAvailableLocations();
     final serverTypes = await api.getAvailableServerTypes();
 
-    expect(
-      servers.data.map((final item) => (item as Map<String, dynamic>)['id']),
-      [1, 2],
-    );
-    expect(volumes.data.map((final item) => item.id), ['volume-1', 'volume-2']);
-    expect(locations.data.map((final item) => item.slug), ['nyc1', 'nyc2']);
-    expect(serverTypes.data.map((final item) => item.slug), [
-      's-1vcpu',
-      's-2vcpu',
+    expect(servers.data.map((item) => (item as Map<String, dynamic>)['id']), [
+      1,
+      2,
     ]);
+    expect(volumes.data.map((item) => item.id), ['volume-1', 'volume-2']);
+    expect(locations.data.map((item) => item.slug), ['nyc1', 'nyc2']);
+    expect(serverTypes.data.map((item) => item.slug), ['s-1vcpu', 's-2vcpu']);
     _expectPaginationRequests(clients.requests, perPage: 200);
     final volumeRequests = clients.requests.where(
-      (final request) => request.path == '/volumes',
+      (request) => request.path == '/volumes',
     );
     expect(
       volumeRequests.every(
-        (final request) => request.queryParameters['status'] == 'available',
+        (request) => request.queryParameters['status'] == 'available',
       ),
       isTrue,
     );
@@ -275,7 +265,7 @@ void main() {
   test('the shared paginator rejects a non-advancing next page', () async {
     await expectLater(
       getAllPages<int>(
-        (final page) async => PaginatedPage(items: [page], nextPage: page),
+        (page) async => PaginatedPage(items: [page], nextPage: page),
       ),
       throwsA(isA<FormatException>()),
     );
@@ -283,8 +273,8 @@ void main() {
 }
 
 void _expectPaginationRequests(
-  final List<RequestOptions> requests, {
-  required final int perPage,
+  List<RequestOptions> requests, {
+  required int perPage,
 }) {
   expect(requests, hasLength(8));
   for (var index = 0; index < requests.length; index += 2) {
@@ -292,9 +282,7 @@ void _expectPaginationRequests(
     expect(requests[index + 1].queryParameters['page'], 2);
   }
   expect(
-    requests.every(
-      (final request) => request.queryParameters['per_page'] == perPage,
-    ),
+    requests.every((request) => request.queryParameters['per_page'] == perPage),
     isTrue,
   );
 }

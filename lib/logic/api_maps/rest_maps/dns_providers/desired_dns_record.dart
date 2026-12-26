@@ -34,12 +34,12 @@ class DesiredDnsRecord {
       'DesiredDnsRecord(name: $name, type: $type, content: $content, description: $description, displayName: $displayName, isSatisfied: $isSatisfied)';
 
   DesiredDnsRecord copyWith({
-    final String? name,
-    final String? type,
-    final String? content,
-    final String? description,
-    final String? displayName,
-    final bool? isSatisfied,
+    String? name,
+    String? type,
+    String? content,
+    String? description,
+    String? displayName,
+    bool? isSatisfied,
   }) => DesiredDnsRecord(
     name: name ?? this.name,
     type: type ?? this.type,

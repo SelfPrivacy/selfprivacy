@@ -17,7 +17,7 @@ void main() {
   });
 
   for (final state in AppLifecycleState.values) {
-    testWidgets('reads initial $state from the binding', (final tester) async {
+    testWidgets('reads initial $state from the binding', (tester) async {
       tester.binding.handleAppLifecycleStateChanged(state);
       final lifecycle = AppLifecycle();
       expect(
@@ -32,7 +32,7 @@ void main() {
 
   testWidgets(
     'emits visibility changes immediately and ignores focus changes',
-    (final tester) async {
+    (tester) async {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       final lifecycle = AppLifecycle();
       final states = <bool>[];
@@ -55,7 +55,7 @@ void main() {
   );
 
   testWidgets('disposal unregisters observation and closes the stream', (
-    final tester,
+    tester,
   ) async {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     final lifecycle = AppLifecycle();

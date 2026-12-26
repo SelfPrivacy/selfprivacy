@@ -11,7 +11,7 @@ class _NavigationDrawer extends SubrouteSelector {
   final Widget? jobsButton;
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     height: MediaQuery.of(context).size.height,
     width: 296,
     child: NavigationDrawer(

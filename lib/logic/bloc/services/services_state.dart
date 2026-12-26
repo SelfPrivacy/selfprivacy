@@ -1,21 +1,19 @@
 part of 'services_bloc.dart';
 
 sealed class ServicesState extends Equatable {
-  ServicesState({final List<ServiceLock> lockedServices = const []})
-    : _lockedServices = lockedServices
-          .where((final lock) => lock.isLocked)
-          .toList();
+  ServicesState({List<ServiceLock> lockedServices = const []})
+    : _lockedServices = lockedServices.where((lock) => lock.isLocked).toList();
   final List<ServiceLock> _lockedServices;
 
   List<Service> get services;
   List<String> get lockedServices => _lockedServices
-      .where((final lock) => lock.isLocked)
-      .map((final lock) => lock.serviceId)
+      .where((lock) => lock.isLocked)
+      .map((lock) => lock.serviceId)
       .toList();
 
   List<Service> get installedServices => services
       .where(
-        (final service) =>
+        (service) =>
             service.isInstalled &&
             (!service.isSystemService ||
                 (service.isSystemService &&
@@ -24,20 +22,19 @@ sealed class ServicesState extends Equatable {
       .toList();
 
   List<Service> get systemServices =>
-      services.where((final service) => service.isSystemService).toList();
+      services.where((service) => service.isSystemService).toList();
 
   List<Service> get availableServices =>
-      services.where((final service) => !service.isInstalled).toList();
+      services.where((service) => !service.isInstalled).toList();
 
   List<Service> get servicesThatCanBeBackedUp =>
-      services.where((final service) => service.canBeBackedUp).toList();
+      services.where((service) => service.canBeBackedUp).toList();
 
-  bool isServiceLocked(final String serviceId) =>
-      lockedServices.contains(serviceId);
+  bool isServiceLocked(String serviceId) => lockedServices.contains(serviceId);
 
-  Service? getServiceById(final String id) {
+  Service? getServiceById(String id) {
     final service = services.firstWhere(
-      (final service) => service.id == id,
+      (service) => service.id == id,
       orElse: () => Service.empty,
     );
     if (service.id == 'empty') {
@@ -47,8 +44,8 @@ sealed class ServicesState extends Equatable {
   }
 
   ServicesState copyWith({
-    final List<Service>? services,
-    final List<ServiceLock>? lockedServices,
+    List<Service>? services,
+    List<ServiceLock>? lockedServices,
   });
 }
 
@@ -75,8 +72,8 @@ class ServicesInitial extends ServicesState {
 
   @override
   ServicesState copyWith({
-    final List<Service>? services,
-    final List<ServiceLock>? lockedServices,
+    List<Service>? services,
+    List<ServiceLock>? lockedServices,
   }) => ServicesInitial();
 }
 
@@ -88,7 +85,7 @@ class ServicesError extends ServicesInitial {}
 
 class ServicesLoaded extends ServicesState {
   ServicesLoaded({
-    required final List<Service> services,
+    required List<Service> services,
     required super.lockedServices,
   }) : services = List.unmodifiable(services);
 
@@ -100,8 +97,8 @@ class ServicesLoaded extends ServicesState {
 
   @override
   ServicesLoaded copyWith({
-    final List<Service>? services,
-    final List<ServiceLock>? lockedServices,
+    List<Service>? services,
+    List<ServiceLock>? lockedServices,
   }) => ServicesLoaded(
     services: services ?? this.services,
     lockedServices: lockedServices ?? _lockedServices,
@@ -111,7 +108,7 @@ class ServicesLoaded extends ServicesState {
 class ServicesReloading extends ServicesLoaded {
   ServicesReloading({required super.services, required super.lockedServices});
 
-  ServicesReloading.fromState(final ServicesLoaded state)
+  ServicesReloading.fromState(ServicesLoaded state)
     : super(services: state.services, lockedServices: state._lockedServices);
 
   @override

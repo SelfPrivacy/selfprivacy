@@ -34,11 +34,8 @@ void main() {
     );
   }
 
-  void testReachability(
-    final String description,
-    final WidgetTesterCallback body,
-  ) {
-    testWidgets(description, (final tester) async {
+  void testReachability(String description, WidgetTesterCallback body) {
+    testWidgets(description, (tester) async {
       initialize();
       try {
         await body(tester);
@@ -76,7 +73,7 @@ void main() {
 
   testReachability(
     'two failures establish an outage and success resets the threshold',
-    (final tester) async {
+    (tester) async {
       reachability.start();
       await tester.pump();
       reachability.reportNetworkFailure();
@@ -96,7 +93,7 @@ void main() {
 
   testReachability(
     'failed probes back off from completion and reset after success',
-    (final tester) async {
+    (tester) async {
       response = () async => false;
       reachability.start();
       await tester.pump();
@@ -119,7 +116,7 @@ void main() {
   );
 
   testReachability('offline gates requests and reconnect probes immediately', (
-    final tester,
+    tester,
   ) async {
     network.initial = Future.value(NetworkConnectivity.offline);
     reachability.start();
@@ -136,9 +133,7 @@ void main() {
     reachability.dispose();
   });
 
-  testReachability('new OS event supersedes the initial check', (
-    final tester,
-  ) async {
+  testReachability('new OS event supersedes the initial check', (tester) async {
     final initial = Completer<NetworkConnectivity>();
     network.initial = initial.future;
     reachability.start();
@@ -152,7 +147,7 @@ void main() {
   });
 
   testReachability('unknown network and plugin errors allow probing', (
-    final tester,
+    tester,
   ) async {
     network.initial = Future.error(StateError('plugin unavailable'));
     reachability.start();
@@ -168,7 +163,7 @@ void main() {
   });
 
   testReachability('real success overrides offline until a newer OS event', (
-    final tester,
+    tester,
   ) async {
     network.initial = Future.value(NetworkConnectivity.offline);
     reachability.start();
@@ -184,7 +179,7 @@ void main() {
   });
 
   testReachability('unauthorized stops work until protected success', (
-    final tester,
+    tester,
   ) async {
     reachability.start();
     await tester.pump();
@@ -208,7 +203,7 @@ void main() {
   });
 
   testReachability('WebSocket loss probes without declaring failure', (
-    final tester,
+    tester,
   ) async {
     reachability.start();
     await tester.pump();
@@ -230,7 +225,7 @@ void main() {
   });
 
   testReachability('timeout ignores late success and schedules retry', (
-    final tester,
+    tester,
   ) async {
     final pending = Completer<bool>();
     response = () => pending.future;
@@ -251,7 +246,7 @@ void main() {
 
   for (final event in ['success', 'auth', 'offline', 'dispose']) {
     testReachability('$event supersedes an active probe and resolves waiters', (
-      final tester,
+      tester,
     ) async {
       final pending = Completer<bool>();
       response = () => pending.future;
@@ -281,7 +276,7 @@ void main() {
 
   for (final random in [0.0, 1.0]) {
     testReachability('jitter bounds and maximum delay at $random', (
-      final tester,
+      tester,
     ) async {
       reachability.dispose();
       final delays = <Duration>[];
@@ -289,7 +284,7 @@ void main() {
         connectivity: network,
         probe: () async => false,
         random: () => random,
-        createTimer: (final delay, final callback) {
+        createTimer: (delay, callback) {
           delays.add(delay);
           return Timer(delay, callback);
         },
@@ -308,7 +303,7 @@ void main() {
 
   testReachability(
     'instances are isolated and disposal ignores the initial read',
-    (final tester) async {
+    (tester) async {
       final initial = Completer<NetworkConnectivity>();
       network.initial = initial.future;
       reachability
@@ -331,7 +326,7 @@ void main() {
   );
 
   testReachability('starting paused performs no probes until resumed', (
-    final tester,
+    tester,
   ) async {
     reachability.start(paused: true);
     expect(reachability.isPaused, isTrue);
@@ -352,7 +347,7 @@ void main() {
 
   testReachability(
     'pause cancels backoff and resume starts a fresh retry sequence',
-    (final tester) async {
+    (tester) async {
       response = () async => false;
       reachability.start();
       await tester.pump();
@@ -378,7 +373,7 @@ void main() {
 
   for (final succeeds in [true, false]) {
     testReachability('pause supersedes a pending probe ($succeeds)', (
-      final tester,
+      tester,
     ) async {
       final pending = Completer<bool>();
       response = () => pending.future;
@@ -400,7 +395,7 @@ void main() {
   }
 
   testReachability('resume rechecks OS state even when no events arrived', (
-    final tester,
+    tester,
   ) async {
     reachability.start();
     await tester.pump();
@@ -418,7 +413,7 @@ void main() {
   });
 
   testReachability('paused network events cannot probe or erase unauthorized', (
-    final tester,
+    tester,
   ) async {
     reachability.start();
     await tester.pump();
@@ -435,7 +430,7 @@ void main() {
   });
 
   testReachability('pause supersedes initial and resume connectivity reads', (
-    final tester,
+    tester,
   ) async {
     final initial = Completer<NetworkConnectivity>();
     network.initial = initial.future;
@@ -461,7 +456,7 @@ void main() {
 
   testReachability(
     'synchronous probe errors are state and disposal rejects writes',
-    (final tester) async {
+    (tester) async {
       response = () => throw StateError('failed');
       reachability.start();
       await tester.pump();

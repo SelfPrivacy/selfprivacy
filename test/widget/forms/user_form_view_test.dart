@@ -6,14 +6,14 @@ import 'package:selfprivacy/ui/forms/user_form_view.dart';
 
 import '../../helpers/widget_harness.dart';
 
-FilledButton _submitButton(final WidgetTester tester) =>
+FilledButton _submitButton(WidgetTester tester) =>
     tester.widget<FilledButton>(find.byType(FilledButton));
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
 
   group('UserFormView', () {
-    testWidgets('renders login and display name fields', (final tester) async {
+    testWidgets('renders login and display name fields', (tester) async {
       final form = _form();
       addTearDown(form.dispose);
 
@@ -35,9 +35,7 @@ void main() {
       expect(find.text('Required'), findsOneWidget);
     });
 
-    testWidgets('renders the localized maximum-length error', (
-      final tester,
-    ) async {
+    testWidgets('renders the localized maximum-length error', (tester) async {
       final form = _form();
       addTearDown(form.dispose);
 
@@ -64,6 +62,6 @@ void main() {
 
 UserForm _form() => UserForm(
   initialUser: null,
-  isLoginRegistered: (final _) => false,
-  onSubmit: (final _) async {},
+  isLoginRegistered: (_) => false,
+  onSubmit: (_) async {},
 );

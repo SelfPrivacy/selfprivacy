@@ -15,9 +15,9 @@ class RecoverByOldTokenInstruction extends StatelessWidget {
   });
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       BlocListener<ServerInstallationCubit, ServerInstallationState>(
-        listener: (final context, final state) {
+        listener: (context, state) {
           if (state is ServerInstallationRecovery &&
               state.currentStep != RecoveryStep.selecting) {
             Navigator.of(context).pop();
@@ -62,9 +62,10 @@ class _RecoverByOldTokenState extends State<RecoverByOldToken> {
     super.initState();
     _form = RecoveryDeviceForm(
       tokenType: RecoveryDeviceTokenType.oldToken,
-      onSubmit: (final token) => context
-          .read<ServerInstallationCubit>()
-          .tryToRecover(token, ServerRecoveryMethods.oldToken),
+      onSubmit: (token) => context.read<ServerInstallationCubit>().tryToRecover(
+        token,
+        ServerRecoveryMethods.oldToken,
+      ),
     );
   }
 
@@ -75,7 +76,7 @@ class _RecoverByOldTokenState extends State<RecoverByOldToken> {
   }
 
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('recovering.recovery_main_header'),
     heroSubtitle: context.tr('recovering.method_device_input_description'),
     hasBackButton: true,

@@ -27,7 +27,7 @@ class ServiceSettingsPage extends StatelessWidget {
   final String serviceId;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final state = context.watch<ServicesBloc>().state;
     if (state.getServiceById(serviceId) == null) {
       return const BrandHeroScreen(
@@ -62,13 +62,13 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
   bool isJobAlreadyExists = false;
 
   Widget configurationItemToWidget(
-    final BuildContext context,
-    final ServiceConfigItem configItem,
-    final Map<String, dynamic> settings,
+    BuildContext context,
+    ServiceConfigItem configItem,
+    Map<String, dynamic> settings,
   ) {
     switch (configItem) {
       case StringServiceConfigItem():
-        void onChanged(final String value, final bool isFieldValid) {
+        void onChanged(String value, bool isFieldValid) {
           if (isFieldValid) {
             setState(() {
               if (value == configItem.value) {
@@ -97,7 +97,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
           onChanged: onChanged,
         );
       case BoolServiceConfigItem():
-        void onChanged(final bool value) {
+        void onChanged(bool value) {
           setState(() {
             if (value == configItem.value) {
               settings.remove(configItem.id);
@@ -113,7 +113,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
         );
 
       case EnumServiceConfigItem():
-        void onChanged(final String value) {
+        void onChanged(String value) {
           setState(() {
             if (value == configItem.value) {
               settings.remove(configItem.id);
@@ -153,11 +153,10 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
     if (state is JobsStateWithJobs) {
       final ChangeServiceConfiguration? existingJob =
           state.clientJobList.firstWhereOrNull(
-                (final JobDraft job) =>
-                    job is ChangeServiceConfiguration &&
-                    job.serviceId == widget.serviceId,
-              )
-              as ChangeServiceConfiguration?;
+            (JobDraft job) =>
+                job is ChangeServiceConfiguration &&
+                job.serviceId == widget.serviceId,
+          ) as ChangeServiceConfiguration?;
       if (existingJob != null) {
         setState(() {
           settings = Map.of(existingJob.settings);
@@ -168,7 +167,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Service? service = context.watch<ServicesBloc>().state.getServiceById(
       widget.serviceId,
     );
@@ -230,7 +229,7 @@ class _ServiceSettingsEditorState extends State<_ServiceSettingsEditor> {
       heroSubtitle: context.tr('service_page.settings'),
       children: [
         ...service.configuration.map(
-          (final ServiceConfigItem configItem) => Padding(
+          (ServiceConfigItem configItem) => Padding(
             padding: const EdgeInsets.only(bottom: 16),
             child: configurationItemToWidget(context, configItem, settings),
           ),

@@ -17,7 +17,7 @@ class ServicesPageCard extends StatelessWidget {
 
   final Service service;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final AppReadinessState appReadinessState = context
         .watch<AppReadinessCubit>()
         .state;
@@ -25,7 +25,7 @@ class ServicesPageCard extends StatelessWidget {
 
     final domainName = appReadinessState.domain;
 
-    StateType getStatus(final ServiceStatus status) {
+    StateType getStatus(ServiceStatus status) {
       switch (status) {
         case ServiceStatus.active:
           return StateType.stable;
@@ -144,7 +144,7 @@ class _ServiceLink extends StatelessWidget {
 
   final String url;
   @override
-  Widget build(final BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) => GestureDetector(
     onTap: () => launchURL(url),
     child: Text(
       url,

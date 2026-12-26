@@ -7,7 +7,7 @@ class PaginatedPage<T> {
   final int? nextPage;
 }
 
-Future<List<T>> getAllPages<T>(final PageFetcher<T> fetchPage) async {
+Future<List<T>> getAllPages<T>(PageFetcher<T> fetchPage) async {
   final items = <T>[];
   var page = 1;
 

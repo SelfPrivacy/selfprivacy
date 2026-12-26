@@ -5,7 +5,7 @@ enum DnsRecordsStatus { uninitialized, refreshing, good, error }
 class DnsRecordsState extends Equatable {
   DnsRecordsState({
     this.dnsState = DnsRecordsStatus.uninitialized,
-    final List<DesiredDnsRecord> dnsRecords = const [],
+    List<DesiredDnsRecord> dnsRecords = const [],
   }) : dnsRecords = List.unmodifiable(dnsRecords);
 
   final DnsRecordsStatus dnsState;
@@ -15,8 +15,8 @@ class DnsRecordsState extends Equatable {
   List<Object> get props => [dnsState, dnsRecords];
 
   DnsRecordsState copyWith({
-    final DnsRecordsStatus? dnsState,
-    final List<DesiredDnsRecord>? dnsRecords,
+    DnsRecordsStatus? dnsState,
+    List<DesiredDnsRecord>? dnsRecords,
   }) => DnsRecordsState(
     dnsState: dnsState ?? this.dnsState,
     dnsRecords: dnsRecords ?? this.dnsRecords,

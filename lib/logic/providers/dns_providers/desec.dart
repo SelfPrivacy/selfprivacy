@@ -8,17 +8,14 @@ import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
-  ApiAdapter({
-    final bool isWithToken = true,
-    final String? token,
-    this.clientFactory,
-  }) : _api = DesecApi(
-         isWithToken: isWithToken,
-         token: token ?? '',
-         clientFactory: clientFactory,
-       );
+  ApiAdapter({bool isWithToken = true, String? token, this.clientFactory})
+    : _api = DesecApi(
+        isWithToken: isWithToken,
+        token: token ?? '',
+        clientFactory: clientFactory,
+      );
 
-  DesecApi api({final bool getInitialized = true}) => getInitialized
+  DesecApi api({bool getInitialized = true}) => getInitialized
       ? _api
       : DesecApi(isWithToken: false, clientFactory: clientFactory);
 
@@ -27,12 +24,12 @@ class ApiAdapter {
 }
 
 class DesecDnsProvider extends DnsProvider {
-  DesecDnsProvider({final RestApiClientFactory? clientFactory})
+  DesecDnsProvider({RestApiClientFactory? clientFactory})
     : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
   DesecDnsProvider.load({
-    required final bool isAuthorized,
-    final String? token,
-    final RestApiClientFactory? clientFactory,
+    required bool isAuthorized,
+    String? token,
+    RestApiClientFactory? clientFactory,
   }) : _adapter = ApiAdapter(
          isWithToken: isAuthorized,
          token: token,
@@ -52,7 +49,7 @@ class DesecDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<bool>> tryInitApiByToken(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(credential.token);
@@ -62,10 +59,10 @@ class DesecDnsProvider extends DnsProvider {
   ProviderCredentialDetails getCredentialDetails() => ProviderCredentialDetails(
     accounts: _adapter.api().getAccountNames(),
     resources: domainList().then(
-      (final result) => GenericResult(
+      (result) => GenericResult(
         success: result.success,
         code: result.code,
-        data: result.data.map((final domain) => domain.domainName).toList(),
+        data: result.data.map((domain) => domain.domainName).toList(),
       ),
     ),
   );
@@ -84,7 +81,7 @@ class DesecDnsProvider extends DnsProvider {
     }
 
     domains = result.data
-        .map<ServerDomain>((final el) => el.toServerDomain())
+        .map<ServerDomain>((el) => el.toServerDomain())
         .toList();
 
     return GenericResult(success: true, data: domains);
@@ -92,8 +89,8 @@ class DesecDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> createDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   }) {
     final List<DesecDnsRecord> bulkRecords = [];
     for (final DnsRecord record in records) {
@@ -108,8 +105,8 @@ class DesecDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> removeDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   }) {
     final List<DesecDnsRecord> bulkRecords = [];
     for (final DnsRecord record in records) {
@@ -138,9 +135,9 @@ class DesecDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> updateDnsRecords({
-    required final List<DnsRecord> newRecords,
-    required final ServerDomain domain,
-    final List<DnsRecord>? oldRecords,
+    required List<DnsRecord> newRecords,
+    required ServerDomain domain,
+    List<DnsRecord>? oldRecords,
   }) async {
     if (oldRecords != null) {
       final removed = await removeDomainRecords(
@@ -165,7 +162,7 @@ class DesecDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<List<DnsRecord>>> getDnsRecords({
-    required final ServerDomain domain,
+    required ServerDomain domain,
   }) async {
     final List<DnsRecord> records = [];
     final result = await _adapter.api().getDnsRecords(domain.domainName);
@@ -195,8 +192,8 @@ class DesecDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> setDnsRecord(
-    final DnsRecord record,
-    final ServerDomain domain,
+    DnsRecord record,
+    ServerDomain domain,
   ) async {
     final result = await _adapter.api().createMultipleDnsRecords(
       domainName: domain.domainName,

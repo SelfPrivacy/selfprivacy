@@ -12,7 +12,7 @@ import 'package:selfprivacy/logic/models/json/server_disk_volume.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 
 class JobsSnapshot extends Equatable {
-  JobsSnapshot({required this.value, required final Iterable<ServerJob> jobs})
+  JobsSnapshot({required this.value, required Iterable<ServerJob> jobs})
     : jobs = List.unmodifiable(jobs);
 
   final CachedValue<List<ServerJob>> value;
@@ -30,7 +30,7 @@ class JobsRepository {
     required this.backupsStore,
     required this.servicesStore,
     required this.volumesStore,
-    required final Iterable<DomainStore<Object>> stores,
+    required Iterable<DomainStore<Object>> stores,
   }) : _stores = List.unmodifiable(stores),
        _reconciler = JobsReconciler(store: reader.store, commands: commands) {
     _subscriptions
@@ -55,9 +55,7 @@ class JobsRepository {
     value: value,
     jobs: value.data ?? confirmedBeforeLoad.values,
   );
-  Stream<JobsSnapshot> get changes => Stream<JobsSnapshot>.multi((
-    final output,
-  ) {
+  Stream<JobsSnapshot> get changes => Stream<JobsSnapshot>.multi((output) {
     void publish() {
       if (commands.isAttached) {
         output.add(snapshot);
@@ -73,27 +71,27 @@ class JobsRepository {
   }).distinct();
   Map<String, ServerJob> get confirmedBeforeLoad =>
       _reconciler.confirmedBeforeLoad;
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
   void applyConfirmed(
-    final ServerJob job, {
-    final Iterable<DomainStore<Object>> affectedDomains = const [],
+    ServerJob job, {
+    Iterable<DomainStore<Object>> affectedDomains = const [],
   }) {
     _reconciler.upsertConfirmed(job);
     _observed[job.uid] = job;
     _effects[job.uid] = affectedDomains
-        .where((final domain) => domain != store)
+        .where((domain) => domain != store)
         .toSet();
   }
 
-  void receiveSnapshot(final Iterable<ServerJob> jobs) {
+  void receiveSnapshot(Iterable<ServerJob> jobs) {
     _trackCompletions();
     _reconciler.receiveSnapshot(jobs);
     _trackCompletions();
   }
 
-  void receiveVerifiedJob(final ServerJob job) {
+  void receiveVerifiedJob(ServerJob job) {
     _reconciler.upsertConfirmed(job);
     _trackCompletions();
   }
@@ -105,13 +103,13 @@ class JobsRepository {
     final after = [...?store.value.data, ...confirmedBeforeLoad.values];
     final completed = after
         .where(
-          (final job) =>
+          (job) =>
               _finished(job) &&
               _observed[job.uid] != null &&
               !_finished(_observed[job.uid]!),
         )
         .toList();
-    _observed.addEntries(after.map((final job) => MapEntry(job.uid, job)));
+    _observed.addEntries(after.map((job) => MapEntry(job.uid, job)));
     final domains = <DomainStore<Object>>{};
     for (final job in completed) {
       final effects = _effects.remove(job.uid);
@@ -124,7 +122,7 @@ class JobsRepository {
     }
   }
 
-  Iterable<DomainStore<Object>> _externalEffects(final ServerJob job) {
+  Iterable<DomainStore<Object>> _externalEffects(ServerJob job) {
     final type = job.typeId;
     if (type.contains('restore')) {
       return [backupsStore, servicesStore];
@@ -138,30 +136,27 @@ class JobsRepository {
     if (type.contains('collect_garbage')) {
       return [volumesStore];
     }
-    return _stores.where((final domain) => domain != store);
+    return _stores.where((domain) => domain != store);
   }
 
-  bool _finished(final ServerJob job) =>
+  bool _finished(ServerJob job) =>
       job.status == JobStatusEnum.finished || job.status == JobStatusEnum.error;
 
-  Future<ServerMutationResult<void>> removeJob(final String uid) =>
-      commands.mutate(
-        domains: [store],
-        send: (final api) => api.removeApiJob(uid),
-        applyConfirmed: (_) {
-          _reconciler.removeConfirmed(uid);
-          _effects.remove(uid);
-          _observed.remove(uid);
-          return [store];
-        },
-      );
+  Future<ServerMutationResult<void>> removeJob(String uid) => commands.mutate(
+    domains: [store],
+    send: (api) => api.removeApiJob(uid),
+    applyConfirmed: (_) {
+      _reconciler.removeConfirmed(uid);
+      _effects.remove(uid);
+      _observed.remove(uid);
+      return [store];
+    },
+  );
 
   Future<Map<String, ServerMutationResult<void>>> removeAllFinished() async {
     final ids = {
-      ...?store.value.data?.where(_finished).map((final job) => job.uid),
-      ...confirmedBeforeLoad.values
-          .where(_finished)
-          .map((final job) => job.uid),
+      ...?store.value.data?.where(_finished).map((job) => job.uid),
+      ...confirmedBeforeLoad.values.where(_finished).map((job) => job.uid),
     };
     final results = <String, ServerMutationResult<void>>{};
     for (final uid in ids) {
@@ -171,12 +166,12 @@ class JobsRepository {
   }
 
   Future<ServerMutationResult<ServerJob>> _start(
-    final Future<ServerMutationResult<ServerJob>> Function(ServerApi) send,
-    final Iterable<DomainStore<Object>> domains,
+    Future<ServerMutationResult<ServerJob>> Function(ServerApi) send,
+    Iterable<DomainStore<Object>> domains,
   ) => commands.mutate(
     domains: domains,
     send: send,
-    applyConfirmed: (final result) {
+    applyConfirmed: (result) {
       final job = result.payload.value;
       if (job == null) {
         return [];
@@ -187,30 +182,30 @@ class JobsRepository {
   );
 
   Future<ServerMutationResult<ServerJob>> upgrade() =>
-      _start((final api) => api.upgrade(), _systemDomains);
+      _start((api) => api.upgrade(), _systemDomains);
   Future<ServerMutationResult<ServerJob>> apply() =>
-      _start((final api) => api.apply(), _systemDomains);
+      _start((api) => api.apply(), _systemDomains);
   Iterable<DomainStore<Object>> get _systemDomains sync* {
     yield store;
     yield* _stores.where(
-      (final domain) =>
+      (domain) =>
           domain != store && domain.value.support == DomainSupport.supported,
     );
   }
 
   Future<ServerMutationResult<ServerJob>> collectNixGarbage() =>
-      _start((final api) => api.collectNixGarbage(), [store, volumesStore]);
+      _start((api) => api.collectNixGarbage(), [store, volumesStore]);
   Future<ServerMutationResult<ServerJob>> migrateToBinds(
-    final Map<String, String> serviceToDisk,
+    Map<String, String> serviceToDisk,
   ) {
     final submitted = Map<String, String>.unmodifiable(serviceToDisk);
     final fallbackDrive =
         volumesStore.value.data
-            ?.where((final volume) => volume.root)
+            ?.where((volume) => volume.root)
             .firstOrNull
             ?.name ??
         'sda1';
-    return _start((final api) => api.migrateToBinds(submitted, fallbackDrive), [
+    return _start((api) => api.migrateToBinds(submitted, fallbackDrive), [
       store,
       servicesStore,
       volumesStore,

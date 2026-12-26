@@ -15,9 +15,9 @@ part 'recovery_key_state.dart';
 
 class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
   RecoveryKeyBloc({
-    required final Stream<CachedValue<RecoveryKeyStatus>?> status,
-    required final Future<void> Function() refresh,
-    required final Future<ServerMutationResult<String>?> Function(
+    required Stream<CachedValue<RecoveryKeyStatus>?> status,
+    required Future<void> Function() refresh,
+    required Future<ServerMutationResult<String>?> Function(
       SecretRecipient,
       DateTime?,
       int?,
@@ -27,12 +27,12 @@ class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
        _generate = generate,
        super(const RecoveryKeyInitial()) {
     on<_RecoveryKeyObserved>(_observe, transformer: sequential());
-    on<RecoveryKeyStatusRefresh>((final event, _) async {
+    on<RecoveryKeyStatusRefresh>((event, _) async {
       if (_isActive) {
         await _refresh();
       }
     }, transformer: droppable());
-    _subscription = status.listen((final observation) {
+    _subscription = status.listen((observation) {
       _latest = observation;
       add(_RecoveryKeyObserved(observation));
     });
@@ -49,10 +49,7 @@ class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
   CachedValue<RecoveryKeyStatus>? _latest;
   final _recipients = <SecretRecipient>{};
 
-  void _observe(
-    final _RecoveryKeyObserved event,
-    final Emitter<RecoveryKeyState> emit,
-  ) {
+  void _observe(_RecoveryKeyObserved event, Emitter<RecoveryKeyState> emit) {
     final snapshot = event.observation;
     if (snapshot == null) {
       emit(const RecoveryKeyInitial());
@@ -71,9 +68,9 @@ class RecoveryKeyBloc extends Bloc<RecoveryKeyEvent, RecoveryKeyState> {
   bool get _isActive => !isClosed && _latest != null;
 
   Future<String> generateRecoveryKey({
-    final DateTime? expirationDate,
-    final int? numberOfUses,
-    final SecretRecipient? recipient,
+    DateTime? expirationDate,
+    int? numberOfUses,
+    SecretRecipient? recipient,
   }) async {
     if (!_isActive) {
       throw GenerationError('server_mutation.not_sent'.tr());

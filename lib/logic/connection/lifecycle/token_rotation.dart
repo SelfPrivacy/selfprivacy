@@ -20,7 +20,7 @@ class TokenRotationHistory {
   String? unsavedToken;
   (String?, DateTime)? lastAttempt;
 
-  void acceptCredential(final String? token) {
+  void acceptCredential(String? token) {
     if (!suppressedTokens.contains(token)) {
       suppressedTokens.clear();
       unsavedToken = null;

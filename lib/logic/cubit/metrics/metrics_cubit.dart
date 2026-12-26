@@ -11,11 +11,11 @@ part 'metrics_state.dart';
 
 class MetricsCubit extends Cubit<MetricsState> {
   MetricsCubit({
-    required final Stream<bool?> access,
-    required final Future<MetricsStateUpdate> Function(Period) loadMetrics,
+    required Stream<bool?> access,
+    required Future<MetricsStateUpdate> Function(Period) loadMetrics,
   }) : _loadMetrics = loadMetrics,
        super(const MetricsLoading(Period.day)) {
-    _connectionChanges = access.listen((final observation) {
+    _connectionChanges = access.listen((observation) {
       _access = observation;
       _accessRevision++;
       if (!_canRead) {
@@ -47,7 +47,7 @@ class MetricsCubit extends Cubit<MetricsState> {
     timer = null;
   }
 
-  Future<void> changePeriod(final Period period) async {
+  Future<void> changePeriod(Period period) async {
     if (!isClosed && period != _requestedPeriod) {
       closeTimer();
       emit(MetricsLoading(period));
@@ -57,7 +57,7 @@ class MetricsCubit extends Cubit<MetricsState> {
 
   void restart() => unawaited(load(state.period));
 
-  Future<void> load(final Period period) async {
+  Future<void> load(Period period) async {
     _requestedPeriod = period;
     if (!_canRead || _inFlight != null) {
       return;

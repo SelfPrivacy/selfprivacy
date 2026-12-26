@@ -10,49 +10,47 @@ import '../../catalog_case.dart';
 import '../../form_preview.dart';
 
 @UseCase(name: 'Empty', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewEmpty(final BuildContext context) =>
-    _example('Empty');
+Widget dnsProviderFormViewEmpty(BuildContext context) => _example('Empty');
 
 @UseCase(name: 'Required', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewRequired(final BuildContext context) =>
+Widget dnsProviderFormViewRequired(BuildContext context) =>
     _example('Required');
 
 @UseCase(name: 'Ready', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewReady(final BuildContext context) =>
-    _example('Ready');
+Widget dnsProviderFormViewReady(BuildContext context) => _example('Ready');
 
 @UseCase(name: 'Checking', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewChecking(final BuildContext context) =>
+Widget dnsProviderFormViewChecking(BuildContext context) =>
     _example('Checking');
 
 @UseCase(name: 'Rejected', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewRejected(final BuildContext context) =>
+Widget dnsProviderFormViewRejected(BuildContext context) =>
     _example('Rejected');
 
 @UseCase(name: 'Unavailable', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewUnavailable(final BuildContext context) =>
+Widget dnsProviderFormViewUnavailable(BuildContext context) =>
     _example('Unavailable');
 
 @UseCase(name: 'Porkbun empty', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewPorkbunEmpty(final BuildContext context) =>
+Widget dnsProviderFormViewPorkbunEmpty(BuildContext context) =>
     _example('Porkbun empty');
 
 @UseCase(name: 'Porkbun ready', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewPorkbunReady(final BuildContext context) =>
+Widget dnsProviderFormViewPorkbunReady(BuildContext context) =>
     _example('Porkbun ready');
 
 @UseCase(name: 'Porkbun required', type: DnsProviderFormView, path: '[Forms]')
-Widget dnsProviderFormViewPorkbunRequired(final BuildContext context) =>
+Widget dnsProviderFormViewPorkbunRequired(BuildContext context) =>
     _example('Porkbun required');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   key: ValueKey('DnsProviderFormView/$variant'),
   id: 'DnsProviderFormView/$variant',
   variant: variant,
   height: 900,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       FormPreview<DnsProviderForm>(
-        create: (final scope) {
+        create: (scope) {
           final form = DnsProviderForm(
             providerType: variant.startsWith('Porkbun')
                 ? DnsProviderType.porkbun
@@ -74,7 +72,7 @@ CatalogCase _example(final String variant) => CatalogCase(
           }
           return form;
         },
-        builder: (final context, final form) => DnsProviderFormView(
+        builder: (context, form) => DnsProviderFormView(
           dnsProviderForm: form,
           tokenLabel: form.providerType == DnsProviderType.porkbun
               ? 'Secret API key'

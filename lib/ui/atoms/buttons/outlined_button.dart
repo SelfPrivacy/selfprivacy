@@ -13,7 +13,7 @@ class BrandOutlinedButton extends StatelessWidget {
   final Widget? child;
 
   @override
-  Widget build(final BuildContext context) => ConstrainedBox(
+  Widget build(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(minWidth: double.infinity),
     child: OutlinedButton(
       onPressed: onPressed,
@@ -24,9 +24,8 @@ class BrandOutlinedButton extends StatelessWidget {
           child ??
           Text(
             title ?? '',
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-            ),
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: Theme.of(context).colorScheme.primary),
           ),
     ),
   );

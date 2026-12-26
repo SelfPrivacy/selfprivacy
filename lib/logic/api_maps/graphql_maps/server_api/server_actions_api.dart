@@ -12,7 +12,7 @@ mixin ServerActionsApi on GraphQLApiMap {
 
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.rebootSystem,
+      select: (data) => data.system.rebootSystem,
     );
   }
 
@@ -27,7 +27,7 @@ mixin ServerActionsApi on GraphQLApiMap {
 
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.pullRepositoryChanges,
+      select: (data) => data.system.pullRepositoryChanges,
     );
   }
 
@@ -47,13 +47,13 @@ mixin ServerActionsApi on GraphQLApiMap {
             fetchPolicy: FetchPolicy.noCache,
           ),
         ),
-        select: (final data) => data.system.runSystemUpgrade,
+        select: (data) => data.system.runSystemUpgrade,
       );
     }
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.runSystemUpgrade,
-      decodePayload: (final mutation) =>
+      select: (data) => data.system.runSystemUpgrade,
+      decodePayload: (mutation) =>
           mutation.job == null ? null : ServerJob.fromGraphQL(mutation.job!),
     );
   }
@@ -74,13 +74,13 @@ mixin ServerActionsApi on GraphQLApiMap {
             fetchPolicy: FetchPolicy.noCache,
           ),
         ),
-        select: (final data) => data.system.runSystemRebuild,
+        select: (data) => data.system.runSystemRebuild,
       );
     }
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.runSystemRebuild,
-      decodePayload: (final mutation) =>
+      select: (data) => data.system.runSystemRebuild,
+      decodePayload: (mutation) =>
           mutation.job == null ? null : ServerJob.fromGraphQL(mutation.job!),
     );
   }
@@ -96,14 +96,14 @@ mixin ServerActionsApi on GraphQLApiMap {
 
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.nixCollectGarbage,
-      decodePayload: (final mutation) =>
+      select: (data) => data.system.nixCollectGarbage,
+      decodePayload: (mutation) =>
           mutation.job == null ? null : ServerJob.fromGraphQL(mutation.job!),
     );
   }
 }
 
-bool _needsLegacyJobFallback(final QueryResult response) {
+bool _needsLegacyJobFallback(QueryResult response) {
   final exception = response.exception;
   if (response.data != null || exception?.linkException != null) {
     return false;
@@ -111,7 +111,7 @@ bool _needsLegacyJobFallback(final QueryResult response) {
   final errors = exception?.graphqlErrors ?? const <GraphQLError>[];
   return errors.isNotEmpty &&
       errors.every(
-        (final error) =>
+        (error) =>
             (error.path == null || error.path!.isEmpty) &&
             (error.extensions?['code'] == null ||
                 error.extensions?['code'] == 'GRAPHQL_VALIDATION_FAILED') &&

@@ -9,15 +9,16 @@ import '../../helpers/widget_harness.dart';
 const _validKey =
     'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK+y1mUS1rFbuy2V5ndMWBwS4AavxjSt0JQGwUhddu1h user@host';
 
-FilledButton _submitButton(final WidgetTester tester) => tester
-    .widget<FilledButton>(find.widgetWithText(FilledButton, 'Add an SSH key'));
+FilledButton _submitButton(WidgetTester tester) => tester.widget<FilledButton>(
+  find.widgetWithText(FilledButton, 'Add an SSH key'),
+);
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
 
   group('SshKeyFormView', () {
-    testWidgets('renders the key text field', (final tester) async {
-      final form = SshKeyForm(onSubmit: (final _) async {});
+    testWidgets('renders the key text field', (tester) async {
+      final form = SshKeyForm(onSubmit: (_) async {});
       addTearDown(form.form.dispose);
 
       await pumpForTest(tester, SshKeyFormView(sshKeyForm: form));
@@ -26,9 +27,9 @@ void main() {
     });
 
     testWidgets('submit button is disabled when the form is invalid', (
-      final tester,
+      tester,
     ) async {
-      final form = SshKeyForm(onSubmit: (final _) async {});
+      final form = SshKeyForm(onSubmit: (_) async {});
       addTearDown(form.form.dispose);
 
       await pumpForTest(tester, SshKeyFormView(sshKeyForm: form));
@@ -37,9 +38,9 @@ void main() {
     });
 
     testWidgets('renders the "Required" error in English on touch', (
-      final tester,
+      tester,
     ) async {
-      final form = SshKeyForm(onSubmit: (final _) async {});
+      final form = SshKeyForm(onSubmit: (_) async {});
       addTearDown(form.form.dispose);
 
       await pumpForTest(tester, SshKeyFormView(sshKeyForm: form));
@@ -50,10 +51,8 @@ void main() {
       expect(find.text('Required'), findsOneWidget);
     });
 
-    testWidgets('renders the invalid-format error in English', (
-      final tester,
-    ) async {
-      final form = SshKeyForm(onSubmit: (final _) async {});
+    testWidgets('renders the invalid-format error in English', (tester) async {
+      final form = SshKeyForm(onSubmit: (_) async {});
       addTearDown(form.form.dispose);
 
       await pumpForTest(tester, SshKeyFormView(sshKeyForm: form));
@@ -68,9 +67,9 @@ void main() {
       expect(find.text('Must follow the SSH key format'), findsOneWidget);
     });
 
-    testWidgets('renders the duplicate error in English', (final tester) async {
+    testWidgets('renders the duplicate error in English', (tester) async {
       final form = SshKeyForm(
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
         existingKeys: const [_validKey],
       );
       addTearDown(form.form.dispose);
@@ -86,11 +85,9 @@ void main() {
 
     testWidgets(
       'submit button enables on valid input and invokes onSubmit on tap',
-      (final tester) async {
+      (tester) async {
         final submitted = <String>[];
-        final form = SshKeyForm(
-          onSubmit: (final key) async => submitted.add(key),
-        );
+        final form = SshKeyForm(onSubmit: (key) async => submitted.add(key));
         addTearDown(form.form.dispose);
 
         await pumpForTest(tester, SshKeyFormView(sshKeyForm: form));

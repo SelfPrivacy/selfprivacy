@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/list_items/create_backup_checkbox_item.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
+
 import '../../../catalog_case.dart';
 import '../../../fixtures.dart';
 
@@ -9,7 +10,7 @@ import '../../../fixtures.dart';
   type: CreateBackupCheckboxItem,
   path: '[Molecules]/list_items',
 )
-Widget createBackupCheckboxItemSelected(final BuildContext context) {
+Widget createBackupCheckboxItemSelected(BuildContext context) {
   const variant = 'Selected';
   bool selected = true;
   return CatalogCase(
@@ -19,12 +20,12 @@ Widget createBackupCheckboxItemSelected(final BuildContext context) {
     host: PreviewHost.content,
     width: 560,
     height: 200,
-    builder: (final context, final fixtures, final controller, final update) =>
+    builder: (context, fixtures, controller, update) =>
         CreateBackupCheckboxItem(
           service: demoService(),
           busy: variant == 'Busy',
           selected: selected,
-          onChanged: (final next) => update(() => selected = next ?? false),
+          onChanged: (next) => update(() => selected = next ?? false),
         ),
   );
 }
@@ -34,7 +35,7 @@ Widget createBackupCheckboxItemSelected(final BuildContext context) {
   type: CreateBackupCheckboxItem,
   path: '[Molecules]/list_items',
 )
-Widget createBackupCheckboxItemUnselected(final BuildContext context) {
+Widget createBackupCheckboxItemUnselected(BuildContext context) {
   const variant = 'Unselected';
   bool selected = false;
   return CatalogCase(
@@ -44,12 +45,12 @@ Widget createBackupCheckboxItemUnselected(final BuildContext context) {
     host: PreviewHost.content,
     width: 560,
     height: 200,
-    builder: (final context, final fixtures, final controller, final update) =>
+    builder: (context, fixtures, controller, update) =>
         CreateBackupCheckboxItem(
           service: demoService(),
           busy: variant == 'Busy',
           selected: selected,
-          onChanged: (final next) => update(() => selected = next ?? false),
+          onChanged: (next) => update(() => selected = next ?? false),
         ),
   );
 }
@@ -59,7 +60,7 @@ Widget createBackupCheckboxItemUnselected(final BuildContext context) {
   type: CreateBackupCheckboxItem,
   path: '[Molecules]/list_items',
 )
-Widget createBackupCheckboxItemBusy(final BuildContext context) {
+Widget createBackupCheckboxItemBusy(BuildContext context) {
   const variant = 'Busy';
   bool selected = false;
   return CatalogCase(
@@ -69,12 +70,12 @@ Widget createBackupCheckboxItemBusy(final BuildContext context) {
     host: PreviewHost.content,
     width: 560,
     height: 200,
-    builder: (final context, final fixtures, final controller, final update) =>
+    builder: (context, fixtures, controller, update) =>
         CreateBackupCheckboxItem(
           service: demoService(),
           busy: variant == 'Busy',
           selected: selected,
-          onChanged: (final next) => update(() => selected = next ?? false),
+          onChanged: (next) => update(() => selected = next ?? false),
         ),
   );
 }

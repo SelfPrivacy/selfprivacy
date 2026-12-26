@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
+
 import '../../../catalog_case.dart';
 
 @UseCase(name: 'Disabled', type: RadioSelectionCard, path: '[Molecules]/cards')
-Widget radioSelectionCardDisabled(final BuildContext context) => CatalogCase(
+Widget radioSelectionCardDisabled(BuildContext context) => CatalogCase(
   id: 'RadioSelectionCard/Disabled',
   variant: 'Disabled',
   width: 360,
-  builder: (final context, final fixtures, final controller, final update) =>
-      const RadioSelectionCard(
-        isSelected: true,
-        title: 'Stable channel',
-        subtitle: 'Latest tested release of SelfPrivacy system',
-        onTap: null,
-      ),
+  builder: (context, fixtures, controller, update) => const RadioSelectionCard(
+    isSelected: true,
+    title: 'Stable channel',
+    subtitle: 'Latest tested release of SelfPrivacy system',
+    onTap: null,
+  ),
 );
 
 @UseCase(
@@ -22,23 +22,22 @@ Widget radioSelectionCardDisabled(final BuildContext context) => CatalogCase(
   type: RadioSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget radioSelectionCardDisabledUnselected(final BuildContext context) =>
+Widget radioSelectionCardDisabledUnselected(BuildContext context) =>
     CatalogCase(
       id: 'RadioSelectionCard/Disabled unselected',
       variant: 'Disabled unselected',
       width: 360,
-      builder:
-          (final context, final fixtures, final controller, final update) =>
-              const RadioSelectionCard(
-                isSelected: false,
-                title: 'Stable channel',
-                subtitle: 'Latest tested release of SelfPrivacy system',
-                onTap: null,
-              ),
+      builder: (context, fixtures, controller, update) =>
+          const RadioSelectionCard(
+            isSelected: false,
+            title: 'Stable channel',
+            subtitle: 'Latest tested release of SelfPrivacy system',
+            onTap: null,
+          ),
     );
 
 @UseCase(name: 'Selected', type: RadioSelectionCard, path: '[Molecules]/cards')
-Widget radioSelectionCardSelected(final BuildContext context) {
+Widget radioSelectionCardSelected(BuildContext context) {
   bool selected = true;
   return CatalogCase(
     key: const ValueKey('RadioSelectionCard/Selected'),
@@ -47,13 +46,12 @@ Widget radioSelectionCardSelected(final BuildContext context) {
     host: PreviewHost.content,
     width: 360,
     height: 240,
-    builder: (final context, final fixtures, final controller, final update) =>
-        RadioSelectionCard(
-          isSelected: selected,
-          title: textKnob(context, 'Download, verify, and restore'),
-          subtitle: 'Verify the snapshot before replacing existing files.',
-          onTap: () => update(() => selected = !selected),
-        ),
+    builder: (context, fixtures, controller, update) => RadioSelectionCard(
+      isSelected: selected,
+      title: textKnob(context, 'Download, verify, and restore'),
+      subtitle: 'Verify the snapshot before replacing existing files.',
+      onTap: () => update(() => selected = !selected),
+    ),
   );
 }
 
@@ -62,7 +60,7 @@ Widget radioSelectionCardSelected(final BuildContext context) {
   type: RadioSelectionCard,
   path: '[Molecules]/cards',
 )
-Widget radioSelectionCardUnselected(final BuildContext context) {
+Widget radioSelectionCardUnselected(BuildContext context) {
   bool selected = false;
   return CatalogCase(
     key: const ValueKey('RadioSelectionCard/Unselected'),
@@ -71,18 +69,17 @@ Widget radioSelectionCardUnselected(final BuildContext context) {
     host: PreviewHost.content,
     width: 360,
     height: 240,
-    builder: (final context, final fixtures, final controller, final update) =>
-        RadioSelectionCard(
-          isSelected: selected,
-          title: textKnob(context, 'Download, verify, and restore'),
-          subtitle: 'Verify the snapshot before replacing existing files.',
-          onTap: () => update(() => selected = !selected),
-        ),
+    builder: (context, fixtures, controller, update) => RadioSelectionCard(
+      isSelected: selected,
+      title: textKnob(context, 'Download, verify, and restore'),
+      subtitle: 'Verify the snapshot before replacing existing files.',
+      onTap: () => update(() => selected = !selected),
+    ),
   );
 }
 
 @UseCase(name: 'Long text', type: RadioSelectionCard, path: '[Molecules]/cards')
-Widget radioSelectionCardLongText(final BuildContext context) {
+Widget radioSelectionCardLongText(BuildContext context) {
   bool selected = false;
   return CatalogCase(
     key: const ValueKey('RadioSelectionCard/Long text'),
@@ -91,12 +88,11 @@ Widget radioSelectionCardLongText(final BuildContext context) {
     host: PreviewHost.content,
     width: 360,
     height: 240,
-    builder: (final context, final fixtures, final controller, final update) =>
-        RadioSelectionCard(
-          isSelected: selected,
-          title: textKnob(context, 'Download, verify, and restore'),
-          subtitle: 'Verify the snapshot before replacing existing files.',
-          onTap: () => update(() => selected = !selected),
-        ),
+    builder: (context, fixtures, controller, update) => RadioSelectionCard(
+      isSelected: selected,
+      title: textKnob(context, 'Download, verify, and restore'),
+      subtitle: 'Verify the snapshot before replacing existing files.',
+      onTap: () => update(() => selected = !selected),
+    ),
   );
 }

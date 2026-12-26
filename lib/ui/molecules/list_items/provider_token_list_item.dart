@@ -20,7 +20,7 @@ class ProviderTokenListItem extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final (statusKey, icon) = switch (status) {
       TokenStatus.valid => ('tokens.valid', Icons.check_circle_outlined),
       TokenStatus.invalid => ('tokens.invalid', Icons.error_outline_outlined),

@@ -30,7 +30,7 @@ void main() {
 
   test('installer records never use production owners or MX targets', () {
     final records = scope.installationRecords(ipv4: '192.0.2.10');
-    expect(records.map((final r) => (r.name, r.type)), [
+    expect(records.map((r) => (r.name, r.type)), [
       ('sp-vcr', 'A'),
       ('api.sp-vcr', 'A'),
       ('auth.sp-vcr', 'A'),
@@ -40,7 +40,7 @@ void main() {
       ('sp-vcr', 'TXT'),
     ]);
     expect(
-      records.singleWhere((final r) => r.type == 'MX').content,
+      records.singleWhere((r) => r.type == 'MX').content,
       'sp-vcr.example.org',
     );
     expect(records.last.content, 'v=spf1 a mx ip4:192.0.2.10 -all');

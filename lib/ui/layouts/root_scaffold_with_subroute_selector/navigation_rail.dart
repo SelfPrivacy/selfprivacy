@@ -11,11 +11,11 @@ class _NavigationRail extends SubrouteSelector {
   final Widget? jobsButton;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isExtended = Breakpoints.large.isActive(context);
 
     return LayoutBuilder(
-      builder: (final context, final constraints) => SingleChildScrollView(
+      builder: (context, constraints) => SingleChildScrollView(
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: constraints.maxHeight),
           child: IntrinsicHeight(

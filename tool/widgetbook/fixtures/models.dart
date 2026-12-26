@@ -12,14 +12,10 @@ import 'package:selfprivacy/logic/operations/operation.dart';
 
 import 'constants.dart';
 
-UpdateChannels demoUpdateChannels({
-  final bool custom = false,
-  final bool empty = false,
-}) {
+UpdateChannels demoUpdateChannels({bool custom = false, bool empty = false}) {
   const stable = UpdateChannel(
     id: 'stable',
-    updateUrl:
-        'git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?ref=flakes',
+    updateUrl: 'git+https://git.selfprivacy.org/SelfPrivacy/selfprivacy-nixos-config.git?ref=flakes',
     name: 'Stable channel',
     description: 'Latest tested release of SelfPrivacy system',
   );
@@ -37,11 +33,11 @@ UpdateChannels demoUpdateChannels({
 }
 
 Service demoService({
-  final ServiceStatus status = ServiceStatus.active,
-  final String id = 'nextcloud',
-  final bool system = false,
-  final String? name,
-  final bool noIcon = false,
+  ServiceStatus status = ServiceStatus.active,
+  String id = 'nextcloud',
+  bool system = false,
+  String? name,
+  bool noIcon = false,
 }) => Service(
   id: id,
   displayName: name ?? 'Nextcloud',
@@ -65,46 +61,42 @@ Service demoService({
   configuration: const [],
   url: 'https://cloud.example.org',
 );
-DiskVolume demoVolume({final bool full = false, final bool root = true}) =>
-    DiskVolume(
-      name: root ? 'sda1' : 'data',
-      root: root,
-      sizeTotal: const DiskSize(byte: 42949672960),
-      sizeUsed: DiskSize(byte: full ? 40802189312 : 12884901888),
-    );
-DiskStatus demoDisks({final bool full = false, final bool empty = false}) =>
-    DiskStatus()
-      ..diskVolumes = empty
-          ? []
-          : [demoVolume(full: full), demoVolume(root: false)];
-Server demoServer({
-  final DateTime? rotatedAt,
-  final String token = 'catalog-token',
-}) => Server(
-  uuid: 'catalog-server',
-  domain: ServerDomain(
-    domainName: 'example.org',
-    provider: DnsProviderType.cloudflare,
-  ),
-  hostingDetails: ServerHostingDetails(
-    providerId: '1',
-    ip4: '192.0.2.10',
-    apiToken: token,
-    provider: ServerProviderType.hetzner,
-    createTime: referenceTime,
-    apiTokenRotatedAt: rotatedAt,
-    volume: ServerProviderVolume(
-      id: '1',
-      name: 'data',
-      sizeByte: 42949672960,
-      serverId: '1',
-      linuxDevice: '/dev/sdb',
-    ),
-  ),
+DiskVolume demoVolume({bool full = false, bool root = true}) => DiskVolume(
+  name: root ? 'sda1' : 'data',
+  root: root,
+  sizeTotal: const DiskSize(byte: 42949672960),
+  sizeUsed: DiskSize(byte: full ? 40802189312 : 12884901888),
 );
+DiskStatus demoDisks({bool full = false, bool empty = false}) => DiskStatus()
+  ..diskVolumes = empty
+      ? []
+      : [demoVolume(full: full), demoVolume(root: false)];
+Server demoServer({DateTime? rotatedAt, String token = 'catalog-token'}) =>
+    Server(
+      uuid: 'catalog-server',
+      domain: ServerDomain(
+        domainName: 'example.org',
+        provider: DnsProviderType.cloudflare,
+      ),
+      hostingDetails: ServerHostingDetails(
+        providerId: '1',
+        ip4: '192.0.2.10',
+        apiToken: token,
+        provider: ServerProviderType.hetzner,
+        createTime: referenceTime,
+        apiTokenRotatedAt: rotatedAt,
+        volume: ServerProviderVolume(
+          id: '1',
+          name: 'data',
+          sizeByte: 42949672960,
+          serverId: '1',
+          linuxDevice: '/dev/sdb',
+        ),
+      ),
+    );
 Backup demoBackup({
-  final String serviceId = 'nextcloud',
-  final Enum$BackupReason reason = Enum$BackupReason.EXPLICIT,
+  String serviceId = 'nextcloud',
+  Enum$BackupReason reason = Enum$BackupReason.EXPLICIT,
 }) => Backup(
   time: referenceTime,
   id: 'a1b2c3d4',
@@ -112,7 +104,7 @@ Backup demoBackup({
   fallbackServiceName: 'Archived service',
   reason: reason,
 );
-ServerJob demoJob(final JobStatusEnum status) => ServerJob(
+ServerJob demoJob(JobStatusEnum status) => ServerJob(
   name: 'Create backup',
   description: 'Back up Nextcloud files and database',
   status: status,
@@ -126,7 +118,7 @@ ServerJob demoJob(final JobStatusEnum status) => ServerJob(
   statusText: status == JobStatusEnum.running ? 'Uploading files' : null,
 );
 
-OperationSnapshot demoOperation(final String variant) {
+OperationSnapshot demoOperation(String variant) {
   final status = switch (variant) {
     'Finished' || 'Resize' => OperationStatus.succeeded,
     'Failed' || 'Partial failure' => OperationStatus.failed,

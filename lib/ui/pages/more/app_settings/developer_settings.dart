@@ -33,12 +33,12 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
   }
 
   @override
-  Widget build(final BuildContext context) => StreamBuilder(
+  Widget build(BuildContext context) => StreamBuilder(
     stream: _hub.changes,
-    builder: (final context, _) => _content(context),
+    builder: (context, _) => _content(context),
   );
 
-  Widget _content(final BuildContext context) => BrandHeroScreen(
+  Widget _content(BuildContext context) => BrandHeroScreen(
     hasBackButton: true,
     hasFlashButton: false,
     heroTitle: context.tr('developer_settings.title'),
@@ -52,7 +52,7 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
           context.tr('developer_settings.use_staging_acme_description'),
         ),
         value: _settings.stagingAcme,
-        onChanged: (final bool value) async {
+        onChanged: (bool value) async {
           await _settings.setStagingAcme(enabled: value);
           if (mounted) {
             setState(() {});
@@ -65,7 +65,7 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
         value: _apiHost != null && _settings.unverifiedTlsHost == _apiHost,
         onChanged: _apiHost == null
             ? null
-            : (final bool value) => setState(
+            : (bool value) => setState(
                 () => _settings.unverifiedTlsHost = value ? _apiHost : null,
               ),
       ),
@@ -75,7 +75,7 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
           context.tr('developer_settings.allow_ssh_key_at_setup_description'),
         ),
         value: _settings.allowCustomSshKeyDuringSetup,
-        onChanged: (final bool value) =>
+        onChanged: (bool value) =>
             setState(() => _settings.allowCustomSshKeyDuringSetup = value),
       ),
       SectionTitle(title: context.tr('developer_settings.server_connection')),
@@ -83,7 +83,7 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
         title: Text(context.tr('developer_settings.automatic_token_renewal')),
         subtitle: TokenRenewalSubtitle(resourcesModel: getIt<ResourcesModel>()),
         value: _settings.automaticGraphqlTokenRefresh,
-        onChanged: (final bool value) async {
+        onChanged: (bool value) async {
           await _settings.setAutomaticGraphqlTokenRefresh(enabled: value);
           if (mounted) {
             setState(() {});
@@ -114,9 +114,9 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
           context.tr('developer_settings.reset_onboarding_description'),
         ),
         enabled: !InheritedAppController.of(context).shouldShowOnboarding,
-        onTap: () => InheritedAppController.of(
-          context,
-        ).setShouldShowOnboarding(shouldOnboard: true),
+        onTap: () =>
+            InheritedAppController.of(context)
+                .setShouldShowOnboarding(shouldOnboard: true),
       ),
       ListTile(
         title: Text(context.tr('storage.start_migration_button')),
@@ -129,14 +129,14 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
       SectionTitle(title: context.tr('developer_settings.cubit_statuses')),
       StreamBuilder<ReachabilityStatus?>(
         stream: _reachability,
-        builder: (final context, final snapshot) => ListTile(
+        builder: (context, snapshot) => ListTile(
           title: Text(context.tr('developer_settings.connection_reachability')),
           subtitle: Text(snapshot.data?.name ?? '—'),
         ),
       ),
       SectionTitle(title: context.tr('developer_settings.servers')),
       ...getIt<ResourcesModel>().servers.map(
-        (final server) => ListTile(
+        (server) => ListTile(
           title: Text(server.domain.domainName),
           subtitle: Text(context.tr('developer_settings.tap_for_more_info')),
           onTap: () async {
@@ -144,12 +144,12 @@ class _DeveloperSettingsPageState extends State<DeveloperSettingsPage> {
               context: context,
               useRootNavigator: true,
               isScrollControlled: true,
-              builder: (final BuildContext context) => DraggableScrollableSheet(
+              builder: (BuildContext context) => DraggableScrollableSheet(
                 expand: false,
                 maxChildSize: 0.9,
                 minChildSize: 0.4,
                 initialChildSize: 0.6,
-                builder: (final context, final scrollController) => ListView(
+                builder: (context, scrollController) => ListView(
                   controller: scrollController,
                   children: [
                     ListTile(

@@ -11,13 +11,13 @@ part 'groups_state.dart';
 
 class GroupsBloc extends Bloc<GroupsEvent, GroupsState> {
   GroupsBloc({
-    required final Stream<CachedValue<List<String>>?> groups,
-    required final Future<void> Function() refresh,
+    required Stream<CachedValue<List<String>>?> groups,
+    required Future<void> Function() refresh,
   }) : _refresh = refresh,
        super(GroupsInitial()) {
     on<_GroupsObserved>(_observe, transformer: sequential());
     on<GroupsListRefresh>(_reload, transformer: droppable());
-    _subscription = groups.listen((final observation) {
+    _subscription = groups.listen((observation) {
       _latest = observation;
       add(_GroupsObserved(observation));
     });
@@ -27,7 +27,7 @@ class GroupsBloc extends Bloc<GroupsEvent, GroupsState> {
   late final StreamSubscription<CachedValue<List<String>>?> _subscription;
   CachedValue<List<String>>? _latest;
 
-  void _observe(final _GroupsObserved event, final Emitter<GroupsState> emit) {
+  void _observe(_GroupsObserved event, Emitter<GroupsState> emit) {
     final value = _latest == null ? null : event.observation;
     if (value == null) {
       emit(GroupsInitial());
@@ -45,8 +45,8 @@ class GroupsBloc extends Bloc<GroupsEvent, GroupsState> {
   Future<void> refresh() => _refresh();
 
   Future<void> _reload(
-    final GroupsListRefresh event,
-    final Emitter<GroupsState> emit,
+    GroupsListRefresh event,
+    Emitter<GroupsState> emit,
   ) async {
     if (isClosed || _latest == null) {
       return;

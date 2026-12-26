@@ -15,7 +15,7 @@ void main() {
   setUpAll(setUpWidgetTestHarness);
 
   testWidgets('empty server region keeps the illustration and action visible', (
-    final tester,
+    tester,
   ) async {
     tester.view.physicalSize = const Size(1600, 600);
     tester.view.devicePixelRatio = 1;
@@ -28,12 +28,10 @@ void main() {
       countryDisplayKey: 'countries.fsn1',
     );
     final cubit = _MockServerInstallationCubit();
-    when(
-      () => cubit.fetchAvailableTypesByLocation(location),
-    ).thenAnswer((_) async => []);
-    when(
-      () => cubit.fetchAvailableAdditionalPricing(location),
-    ).thenAnswer((_) async => null);
+    when(() => cubit.fetchAvailableTypesByLocation(location))
+        .thenAnswer((_) async => []);
+    when(() => cubit.fetchAvailableAdditionalPricing(location))
+        .thenAnswer((_) async => null);
 
     var returnedToLocations = false;
     await pumpForTest(
@@ -50,8 +48,7 @@ void main() {
     );
 
     final deer = find.byWidgetPredicate(
-      (final widget) =>
-          widget is CustomPaint && widget.painter is StrayDeerPainter,
+      (widget) => widget is CustomPaint && widget.painter is StrayDeerPainter,
     );
     await waitForContent(
       tester,

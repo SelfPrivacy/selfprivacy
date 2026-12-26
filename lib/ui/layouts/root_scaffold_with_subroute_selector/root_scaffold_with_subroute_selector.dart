@@ -37,12 +37,11 @@ class RootScaffoldWithSubrouteSelector extends StatelessWidget {
   final StackRouter? activeRouter;
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     appBar: showNavigation && Breakpoints.mediumAndUp.isActive(context)
         ? _RootAppBar(
-            title: getRouteTitle(
-              (activeRouter ?? context.router).current.name,
-            ).tr(context: context),
+            title: getRouteTitle((activeRouter ?? context.router).current.name)
+                .tr(context: context),
             router: activeRouter,
           )
         : null,

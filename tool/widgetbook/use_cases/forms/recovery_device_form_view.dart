@@ -11,15 +11,14 @@ import '../../fixtures/constants.dart';
 import '../../form_preview.dart';
 
 @UseCase(name: 'Empty', type: RecoveryDeviceFormView, path: '[Forms]')
-Widget recoveryDeviceFormViewEmpty(final BuildContext context) =>
-    _example('Empty');
+Widget recoveryDeviceFormViewEmpty(BuildContext context) => _example('Empty');
 
 @UseCase(name: 'Required', type: RecoveryDeviceFormView, path: '[Forms]')
-Widget recoveryDeviceFormViewRequired(final BuildContext context) =>
+Widget recoveryDeviceFormViewRequired(BuildContext context) =>
     _example('Required');
 
 @UseCase(name: 'Recovery key', type: RecoveryDeviceFormView, path: '[Forms]')
-Widget recoveryDeviceFormViewRecoveryKey(final BuildContext context) =>
+Widget recoveryDeviceFormViewRecoveryKey(BuildContext context) =>
     _example('Recovery key');
 
 @UseCase(
@@ -27,11 +26,11 @@ Widget recoveryDeviceFormViewRecoveryKey(final BuildContext context) =>
   type: RecoveryDeviceFormView,
   path: '[Forms]',
 )
-Widget recoveryDeviceFormViewInvalidRecoveryKey(final BuildContext context) =>
+Widget recoveryDeviceFormViewInvalidRecoveryKey(BuildContext context) =>
     _example('Invalid recovery key');
 
 @UseCase(name: 'New device key', type: RecoveryDeviceFormView, path: '[Forms]')
-Widget recoveryDeviceFormViewNewDeviceKey(final BuildContext context) =>
+Widget recoveryDeviceFormViewNewDeviceKey(BuildContext context) =>
     _example('New device key');
 
 @UseCase(
@@ -39,25 +38,25 @@ Widget recoveryDeviceFormViewNewDeviceKey(final BuildContext context) =>
   type: RecoveryDeviceFormView,
   path: '[Forms]',
 )
-Widget recoveryDeviceFormViewInvalidDeviceKey(final BuildContext context) =>
+Widget recoveryDeviceFormViewInvalidDeviceKey(BuildContext context) =>
     _example('Invalid device key');
 
 @UseCase(name: 'Old token', type: RecoveryDeviceFormView, path: '[Forms]')
-Widget recoveryDeviceFormViewOldToken(final BuildContext context) =>
+Widget recoveryDeviceFormViewOldToken(BuildContext context) =>
     _example('Old token');
 
 @UseCase(name: 'Submitting', type: RecoveryDeviceFormView, path: '[Forms]')
-Widget recoveryDeviceFormViewSubmitting(final BuildContext context) =>
+Widget recoveryDeviceFormViewSubmitting(BuildContext context) =>
     _example('Submitting');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   key: ValueKey('RecoveryDeviceFormView/$variant'),
   id: 'RecoveryDeviceFormView/$variant',
   variant: variant,
   height: 900,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       FormPreview<RecoveryDeviceForm>(
-        create: (final scope) {
+        create: (scope) {
           final type = variant == 'Old token'
               ? RecoveryDeviceTokenType.oldToken
               : ['New device key', 'Invalid device key'].contains(variant)
@@ -75,7 +74,7 @@ CatalogCase _example(final String variant) => CatalogCase(
               : type == RecoveryDeviceTokenType.newDeviceKey
               ? demoMnemonic
               : Mnemonic(
-                  List<int>.generate(24, (final i) => i),
+                  List<int>.generate(24, (i) => i),
                   Language.english,
                 ).sentence;
           prepareForm(form.form, variant, {'token': token});
@@ -84,7 +83,7 @@ CatalogCase _example(final String variant) => CatalogCase(
           }
           return form;
         },
-        builder: (final context, final form) =>
+        builder: (context, form) =>
             RecoveryDeviceFormView(recoveryDeviceForm: form),
       ),
 );

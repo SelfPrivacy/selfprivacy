@@ -16,8 +16,8 @@ final class ServerLogsLoading extends ServerLogsState {
 
 final class ServerLogsLoaded extends ServerLogsState {
   ServerLogsLoaded({
-    required final List<ServerLogEntry> oldEntries,
-    required final List<ServerLogEntry> newEntries,
+    required List<ServerLogEntry> oldEntries,
+    required List<ServerLogEntry> newEntries,
     required this.meta,
     required this.loadingMore,
     this.slice,
@@ -32,33 +32,31 @@ final class ServerLogsLoaded extends ServerLogsState {
   final String? slice;
   final String? unit;
 
-  List<String> get systemdUnits => oldEntries
-      .map((final entry) => entry.systemdUnit ?? 'kernel')
-      .toSet()
-      .toList();
+  List<String> get systemdUnits =>
+      oldEntries.map((entry) => entry.systemdUnit ?? 'kernel').toSet().toList();
 
-  List<ServerLogEntry> oldEntriesForUnit(final String unit) {
+  List<ServerLogEntry> oldEntriesForUnit(String unit) {
     if (unit == 'kernel') {
       final filteredEntries = oldEntries
-          .where((final entry) => entry.systemdUnit == null)
+          .where((entry) => entry.systemdUnit == null)
           .toList();
       return filteredEntries;
     }
     final filteredEntries = oldEntries
-        .where((final entry) => entry.systemdUnit == unit)
+        .where((entry) => entry.systemdUnit == unit)
         .toList();
     return filteredEntries;
   }
 
-  List<ServerLogEntry> newEntriesForUnit(final String unit) {
+  List<ServerLogEntry> newEntriesForUnit(String unit) {
     if (unit == 'kernel') {
       final filteredEntries = newEntries
-          .where((final entry) => entry.systemdUnit == null)
+          .where((entry) => entry.systemdUnit == null)
           .toList();
       return filteredEntries;
     }
     final filteredEntries = newEntries
-        .where((final entry) => entry.systemdUnit == unit)
+        .where((entry) => entry.systemdUnit == unit)
         .toList();
     return filteredEntries;
   }

@@ -17,11 +17,11 @@ class ServerDiskVolume extends Equatable {
     required this.usedSpace,
   });
 
-  factory ServerDiskVolume.fromJson(final Map<String, dynamic> json) =>
+  factory ServerDiskVolume.fromJson(Map<String, dynamic> json) =>
       _$ServerDiskVolumeFromJson(json);
 
   factory ServerDiskVolume.fromGraphQL(
-    final Query$GetServerDiskVolumes$storage$volumes serverDiskVolume,
+    Query$GetServerDiskVolumes$storage$volumes serverDiskVolume,
   ) => ServerDiskVolume(
     freeSpace: serverDiskVolume.freeSpace,
     model: serverDiskVolume.model,

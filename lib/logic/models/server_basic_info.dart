@@ -28,9 +28,9 @@ class ServerBasicInfoWithValidators extends ServerBasicInfo {
   });
 
   ServerBasicInfoWithValidators.fromServerBasicInfo({
-    required final ServerBasicInfo serverBasicInfo,
-    required final String? expectedIp,
-    required final String? expectedDomain,
+    required ServerBasicInfo serverBasicInfo,
+    required String? expectedIp,
+    required String? expectedDomain,
   }) : this(
          providerId: serverBasicInfo.providerId,
          name: serverBasicInfo.name,

@@ -14,12 +14,12 @@ import 'package:selfprivacy/logic/get_it/resources_model.dart';
 
 class ServerConnectionHub {
   ServerConnectionHub({
-    required final ResourcesModel resourcesModel,
-    final ConnectionApiFactory? createApi,
-    final String? activeServerUuid,
-    final Future<void> Function(String?)? persistSelection,
-    final bool Function()? automaticRotationEnabled,
-    final DateTime Function()? now,
+    required ResourcesModel resourcesModel,
+    ConnectionApiFactory? createApi,
+    String? activeServerUuid,
+    Future<void> Function(String?)? persistSelection,
+    bool Function()? automaticRotationEnabled,
+    DateTime Function()? now,
   }) : _resources = resourcesModel,
        _activeServerUuid = activeServerUuid,
        _persistSelection = persistSelection,
@@ -37,9 +37,9 @@ class ServerConnectionHub {
   }
 
   static ServerApi _productionApi(
-    final ServerConnectionBinding binding,
-    final void Function(GraphQLTransportEvent) onEvent,
-    final void Function() beforeRequest,
+    ServerConnectionBinding binding,
+    void Function(GraphQLTransportEvent) onEvent,
+    void Function() beforeRequest,
   ) => ServerApi(
     transport: createGraphQLTransport(
       domainProvider: () => binding.domain,
@@ -78,7 +78,7 @@ class ServerConnectionHub {
   ReachabilityStatus? get reachability => active?.reachability;
   bool get isForeground => _lifecycle?.isForeground ?? true;
 
-  Future<void> selectServer(final String uuid) async {
+  Future<void> selectServer(String uuid) async {
     if (_disposed || _cleared) {
       throw StateError('Connections are not available.');
     }
@@ -109,8 +109,8 @@ class ServerConnectionHub {
   }
 
   void start({
-    final AppLifecycle? lifecycle,
-    final NetworkConnectivitySource? connectivity,
+    AppLifecycle? lifecycle,
+    NetworkConnectivitySource? connectivity,
   }) {
     if (_disposed || _lifecycle != null) {
       return;
@@ -182,7 +182,7 @@ class ServerConnectionHub {
     }
   }
 
-  void _detach(final String uuid) {
+  void _detach(String uuid) {
     unawaited(_connectionSubscriptions.remove(uuid)?.cancel());
     _connections.remove(uuid)?.dispose();
   }

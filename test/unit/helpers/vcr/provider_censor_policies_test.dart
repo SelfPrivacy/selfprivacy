@@ -38,7 +38,7 @@ void main() {
       cassette: Cassette(temporaryDirectory.path, 'porkbun_client'),
       mode: Mode.record,
       censorPolicy: porkbunCensorPolicy,
-      liveClientFactory: (final options) => Dio(options)
+      liveClientFactory: (options) => Dio(options)
         ..httpClientAdapter = _ResponseAdapter('{"credentialsValid":true}', {}),
     );
     final result = await PorkbunApi(
@@ -46,9 +46,8 @@ void main() {
       isWithToken: false,
     ).isApiTokenValid('secret-key-sentinel', 'api-key-sentinel');
     expect(result.data, isTrue);
-    final raw = await File(
-      '${temporaryDirectory.path}/porkbun_client.json',
-    ).readAsString();
+    final raw = await File('${temporaryDirectory.path}/porkbun_client.json')
+        .readAsString();
     expect(raw, isNot(contains('secret-key-sentinel')));
     expect(raw, isNot(contains('api-key-sentinel')));
     expect(raw, contains('credentialsValid'));
@@ -245,13 +244,13 @@ void main() {
 }
 
 Future<String> _recordInteraction({
-  required final Directory directory,
-  required final String cassetteName,
-  required final CensorPolicy policy,
-  required final Map<String, String> requestBody,
-  required final Map<String, String> responseBody,
-  final Map<String, String> headers = const <String, String>{},
-  final Map<String, String> responseHeaders = const <String, String>{},
+  required Directory directory,
+  required String cassetteName,
+  required CensorPolicy policy,
+  required Map<String, String> requestBody,
+  required Map<String, String> responseBody,
+  Map<String, String> headers = const <String, String>{},
+  Map<String, String> responseHeaders = const <String, String>{},
 }) async {
   final cassette = Cassette(directory.path, cassetteName);
   final vcr =
@@ -290,9 +289,9 @@ class _ResponseAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-    final RequestOptions options,
-    final Stream<Uint8List>? requestStream,
-    final Future<void>? cancelFuture,
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
   ) async {
     await requestStream?.drain<void>();
     return ResponseBody.fromString(
@@ -307,5 +306,5 @@ class _ResponseAdapter implements HttpClientAdapter {
   }
 
   @override
-  void close({final bool force = false}) {}
+  void close({bool force = false}) {}
 }

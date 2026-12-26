@@ -11,8 +11,8 @@ class UnknownProviderException implements Exception {
 
 class BackupsProviderFactory {
   static BackupsProvider createBackupsProviderInterface(
-    final BackupsProviderSettings settings, {
-    final RestApiClientFactory? clientFactory,
+    BackupsProviderSettings settings, {
+    RestApiClientFactory? clientFactory,
   }) {
     switch (settings.provider) {
       case BackupsProviderType.backblaze:

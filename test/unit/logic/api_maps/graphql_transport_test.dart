@@ -26,11 +26,11 @@ void main() {
   late List<ConsoleLog> logs;
 
   GraphQLTransport transport({
-    final GraphQLTokenProvider? tokenProvider,
-    final GraphQLAuthFailureHandler? onAuthFailure,
-    final TlsPolicy tlsPolicy = TlsPolicy.strict,
-    final void Function(GraphQLTransportEvent)? onEvent,
-    final void Function()? beforeRequest,
+    GraphQLTokenProvider? tokenProvider,
+    GraphQLAuthFailureHandler? onAuthFailure,
+    TlsPolicy tlsPolicy = TlsPolicy.strict,
+    void Function(GraphQLTransportEvent)? onEvent,
+    void Function()? beforeRequest,
   }) => GraphQLTransport(
     domainProvider: () => domain,
     tokenProvider: tokenProvider,
@@ -38,12 +38,12 @@ void main() {
     localeProvider: () => locale,
     tlsContext: tlsContext,
     tlsPolicy: tlsPolicy,
-    consoleLog: (final log) => logs.add(log),
+    consoleLog: (log) => logs.add(log),
     onEvent: onEvent,
     beforeRequest: beforeRequest,
   );
 
-  Future<QueryResult<Object?>> query(final GraphQLTransport transport) =>
+  Future<QueryResult<Object?>> query(GraphQLTransport transport) =>
       transport.client().query<Object?>(
         QueryOptions<Object?>(
           document: parseString('query { api { version } }'),
@@ -64,7 +64,7 @@ void main() {
         'api': {'version': '3.9.0'},
       },
     };
-    httpClient = MockClient((final request) async {
+    httpClient = MockClient((request) async {
       requests.add(request);
       return http.Response(
         jsonEncode(responseBody),
@@ -103,24 +103,21 @@ void main() {
     expect(requests.single.headers, isNot(contains('Authorization')));
   });
 
-  test(
-    'recipient cancellation after preparation prevents HTTP dispatch and logging',
-    () async {
-      final recipient = SecretRecipient();
-      final prepared = Completer<void>();
-      final graphQLTransport = transport(tokenProvider: () => token);
-      final pending = recipient.protect(() async {
-        await prepared.future;
-        return query(graphQLTransport);
-      });
-      final rejected = expectLater(pending, throwsA(isA<OperationNotSent>()));
-      recipient.dispose();
-      prepared.complete();
-      await rejected;
-      expect(requests, isEmpty);
-      expect(logs, isEmpty);
-    },
-  );
+  test('recipient cancellation after preparation prevents HTTP dispatch and logging', () async {
+    final recipient = SecretRecipient();
+    final prepared = Completer<void>();
+    final graphQLTransport = transport(tokenProvider: () => token);
+    final pending = recipient.protect(() async {
+      await prepared.future;
+      return query(graphQLTransport);
+    });
+    final rejected = expectLater(pending, throwsA(isA<OperationNotSent>()));
+    recipient.dispose();
+    prepared.complete();
+    await rejected;
+    expect(requests, isEmpty);
+    expect(logs, isEmpty);
+  });
 
   test(
     'reports protected request lifecycle without exposing payloads',

@@ -11,7 +11,7 @@ class DnsRecordItem extends StatelessWidget {
   final DesiredDnsRecord dnsRecord;
   final bool refreshing;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Color goodColor = Theme.of(context).colorScheme.onSurface;
     final Color errorColor = Theme.of(context).colorScheme.error;
     final Color neutralColor = Theme.of(context).colorScheme.onSurface;

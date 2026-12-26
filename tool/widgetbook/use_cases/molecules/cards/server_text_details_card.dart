@@ -5,14 +5,14 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 import '../../../catalog_case.dart';
 
 @UseCase(name: 'Loaded', type: ServerTextDetailsCard, path: '[Molecules]/cards')
-Widget serverTextDetailsCardLoaded(final BuildContext context) => CatalogCase(
+Widget serverTextDetailsCardLoaded(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Loaded'),
   id: 'ServerTextDetailsCard/Loaded',
   variant: 'Loaded',
   host: PreviewHost.content,
   width: 560,
   height: 850,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       const ServerTextDetailsCard(),
 );
 
@@ -21,14 +21,14 @@ Widget serverTextDetailsCardLoaded(final BuildContext context) => CatalogCase(
   type: ServerTextDetailsCard,
   path: '[Molecules]/cards',
 )
-Widget serverTextDetailsCardLoading(final BuildContext context) => CatalogCase(
+Widget serverTextDetailsCardLoading(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Loading'),
   id: 'ServerTextDetailsCard/Loading',
   variant: 'Loading',
   host: PreviewHost.content,
   width: 560,
   height: 850,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       const ServerTextDetailsCard(),
 );
 
@@ -37,26 +37,26 @@ Widget serverTextDetailsCardLoading(final BuildContext context) => CatalogCase(
   type: ServerTextDetailsCard,
   path: '[Molecules]/cards',
 )
-Widget serverTextDetailsCardNotReady(final BuildContext context) => CatalogCase(
+Widget serverTextDetailsCardNotReady(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Not ready'),
   id: 'ServerTextDetailsCard/Not ready',
   variant: 'Not ready',
   host: PreviewHost.content,
   width: 560,
   height: 850,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       const ServerTextDetailsCard(),
 );
 
 @UseCase(name: 'Error', type: ServerTextDetailsCard, path: '[Molecules]/cards')
-Widget serverTextDetailsCardError(final BuildContext context) => CatalogCase(
+Widget serverTextDetailsCardError(BuildContext context) => CatalogCase(
   key: const ValueKey('ServerTextDetailsCard/Error'),
   id: 'ServerTextDetailsCard/Error',
   variant: 'Error',
   host: PreviewHost.content,
   width: 560,
   height: 850,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       const ServerTextDetailsCard(),
 );
 
@@ -65,7 +65,7 @@ Widget serverTextDetailsCardError(final BuildContext context) => CatalogCase(
   type: ServerTextDetailsCard,
   path: '[Molecules]/cards',
 )
-Widget serverTextDetailsCardSettingsUnsupported(final BuildContext context) =>
+Widget serverTextDetailsCardSettingsUnsupported(BuildContext context) =>
     CatalogCase(
       key: const ValueKey('ServerTextDetailsCard/Settings unsupported'),
       id: 'ServerTextDetailsCard/Settings unsupported',
@@ -73,7 +73,6 @@ Widget serverTextDetailsCardSettingsUnsupported(final BuildContext context) =>
       host: PreviewHost.content,
       width: 560,
       height: 850,
-      builder:
-          (final context, final fixtures, final controller, final update) =>
-              const ServerTextDetailsCard(),
+      builder: (context, fixtures, controller, update) =>
+          const ServerTextDetailsCard(),
     );

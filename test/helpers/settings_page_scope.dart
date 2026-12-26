@@ -31,7 +31,7 @@ class _SettingsPageScopeState extends State<SettingsPageScope> {
   final router = PreviewRouter();
 
   @override
-  void didUpdateWidget(final SettingsPageScope oldWidget) {
+  void didUpdateWidget(SettingsPageScope oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.state != oldWidget.state) {
       bloc.states.add(widget.state);
@@ -39,7 +39,7 @@ class _SettingsPageScopeState extends State<SettingsPageScope> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final child = BlocProvider<ServerSettingsBloc>.value(
       value: bloc,
       child: widget.child,
@@ -65,7 +65,7 @@ class _SettingsBloc extends Mock implements ServerSettingsBloc {
   @override
   Stream<ServerSettingsState> get stream => states.stream;
   @override
-  void add(final ServerSettingsEvent event) => scope().onEvent?.call(event);
+  void add(ServerSettingsEvent event) => scope().onEvent?.call(event);
   @override
   Future<void> refresh() => Future.microtask(scope().onRefresh ?? () {});
 }

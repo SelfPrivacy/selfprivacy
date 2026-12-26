@@ -21,7 +21,7 @@ class TimezoneSelectionTile extends StatelessWidget {
   final bool enabled;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final local = TZDateTime.from(now, location);
     final city = location.name.split('/').last.replaceAll('_', ' ');
     final name = location.timeZone(now.millisecondsSinceEpoch).isDst
@@ -41,7 +41,7 @@ class TimezoneSelectionTile extends StatelessWidget {
       ),
     );
     return LayoutBuilder(
-      builder: (final context, final constraints) {
+      builder: (context, constraints) {
         final scaledFontSize = MediaQuery.textScalerOf(context).scale(14);
         final inlineTime = constraints.maxWidth / (scaledFontSize / 14) >= 280;
         return RadioListTile<String>(

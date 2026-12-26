@@ -32,7 +32,7 @@ class PorkbunDomain {
   @JsonKey(includeIfNull: false)
   final int? apiAccess;
 
-  static PorkbunDomain fromJson(final Map<String, dynamic> json) =>
+  static PorkbunDomain fromJson(Map<String, dynamic> json) =>
       _$PorkbunDomainFromJson(json);
   ServerDomain toServerDomain() => _toServerDomain(this);
 }
@@ -50,8 +50,8 @@ class PorkbunDnsRecord {
   });
 
   factory PorkbunDnsRecord.fromDnsRecord(
-    final DnsRecord dnsRecord,
-    final String domainName,
+    DnsRecord dnsRecord,
+    String domainName,
   ) => _fromDnsRecord(dnsRecord, domainName);
 
   /// Record value
@@ -77,9 +77,8 @@ class PorkbunDnsRecord {
   /// Available types: A, AAAA, MX, CNAME, ALIAS, NS, TXT, SRV, CAA, TLSA, SSHFP
   final String type;
 
-  static PorkbunDnsRecord fromJson(final Map<String, dynamic> json) =>
+  static PorkbunDnsRecord fromJson(Map<String, dynamic> json) =>
       _$PorkbunDnsRecordFromJson(json);
   Map<String, dynamic> toJson() => _$PorkbunDnsRecordToJson(this);
-  DnsRecord toDnsRecord(final String domainName) =>
-      _toDnsRecord(this, domainName);
+  DnsRecord toDnsRecord(String domainName) => _toDnsRecord(this, domainName);
 }

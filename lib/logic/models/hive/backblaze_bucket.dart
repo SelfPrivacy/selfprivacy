@@ -31,11 +31,11 @@ class BackblazeBucket {
   String toString() => bucketName;
 
   BackblazeBucket copyWith({
-    final String? bucketId,
-    final String? applicationKeyId,
-    final String? applicationKey,
-    final String? bucketName,
-    final String? encryptionKey,
+    String? bucketId,
+    String? applicationKeyId,
+    String? applicationKey,
+    String? bucketName,
+    String? encryptionKey,
   }) => BackblazeBucket(
     bucketId: bucketId ?? this.bucketId,
     applicationKeyId: applicationKeyId ?? this.applicationKeyId,

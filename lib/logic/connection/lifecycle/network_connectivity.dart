@@ -8,16 +8,16 @@ abstract interface class NetworkConnectivitySource {
 }
 
 class OsNetworkConnectivity implements NetworkConnectivitySource {
-  OsNetworkConnectivity({final Connectivity? connectivity})
+  OsNetworkConnectivity({Connectivity? connectivity})
     : _connectivity = connectivity ?? Connectivity();
 
   final Connectivity _connectivity;
 
-  static NetworkConnectivity _map(final List<ConnectivityResult> results) {
+  static NetworkConnectivity _map(List<ConnectivityResult> results) {
     if (results.isEmpty) {
       return NetworkConnectivity.unknown;
     }
-    return results.any((final result) => result != ConnectivityResult.none)
+    return results.any((result) => result != ConnectivityResult.none)
         ? NetworkConnectivity.available
         : NetworkConnectivity.offline;
   }

@@ -43,11 +43,11 @@ final class TokenDetailsAvailable extends TokenDetailsState {
       usage.canRemove && removal != TokenRemovalStatus.removing;
 
   TokenDetailsAvailable copyWith({
-    final TokenStatus? status,
-    final ProviderCredentialUsage? usage,
-    final TokenSection? accounts,
-    final TokenSection? resources,
-    final TokenRemovalStatus? removal,
+    TokenStatus? status,
+    ProviderCredentialUsage? usage,
+    TokenSection? accounts,
+    TokenSection? resources,
+    TokenRemovalStatus? removal,
   }) => TokenDetailsAvailable(
     provider: provider,
     maskedTokenId: maskedTokenId,
@@ -72,8 +72,7 @@ final class TokenSectionLoading extends TokenSection {
 }
 
 final class TokenSectionLoaded extends TokenSection {
-  TokenSectionLoaded(final List<String> values)
-    : values = List.unmodifiable(values);
+  TokenSectionLoaded(List<String> values) : values = List.unmodifiable(values);
 
   final List<String> values;
 }

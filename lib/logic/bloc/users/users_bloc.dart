@@ -12,9 +12,9 @@ part 'users_state.dart';
 
 class UsersBloc extends Bloc<UsersEvent, UsersState> {
   UsersBloc({
-    required final Stream<CachedValue<List<User>>?> users,
-    required final Future<void> Function() refresh,
-    required final Future<ServerMutationResult<User>?> Function(
+    required Stream<CachedValue<List<User>>?> users,
+    required Future<void> Function() refresh,
+    required Future<ServerMutationResult<User>?> Function(
       User, {
       required bool create,
     })
@@ -24,7 +24,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
        super(UsersInitial()) {
     on<_UsersObserved>(_observe, transformer: sequential());
     on<UsersListRefresh>(_reload, transformer: droppable());
-    _subscription = users.listen((final observation) {
+    _subscription = users.listen((observation) {
       _latest = observation;
       add(_UsersObserved(observation));
     });
@@ -41,7 +41,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
   late final StreamSubscription<CachedValue<List<User>>?> _subscription;
   CachedValue<List<User>>? _latest;
 
-  void _observe(final _UsersObserved event, final Emitter<UsersState> emit) {
+  void _observe(_UsersObserved event, Emitter<UsersState> emit) {
     final value = _latest == null ? null : event.observation;
     if (value == null) {
       emit(UsersInitial());
@@ -57,8 +57,8 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
   Future<void> refresh() => _refresh();
 
   Future<ServerMutationResult<User>?> saveUser(
-    final User user, {
-    required final bool create,
+    User user, {
+    required bool create,
   }) async {
     if (!_isActive) {
       return null;
@@ -67,10 +67,7 @@ class UsersBloc extends Bloc<UsersEvent, UsersState> {
     return _isActive ? result : null;
   }
 
-  Future<void> _reload(
-    final UsersListRefresh event,
-    final Emitter<UsersState> emit,
-  ) async {
+  Future<void> _reload(UsersListRefresh event, Emitter<UsersState> emit) async {
     if (!_isActive) {
       return;
     }

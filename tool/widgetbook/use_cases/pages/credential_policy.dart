@@ -10,43 +10,42 @@ import '../../../../test/helpers/settings_page_scope.dart';
 import '../../catalog_case.dart';
 
 @UseCase(name: 'Current', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyCurrent(final BuildContext context) => _example('Current');
+Widget policyCurrent(BuildContext context) => _example('Current');
 
 @UseCase(name: 'Attested passkey', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyAttested(final BuildContext context) =>
-    _example('Attested passkey');
+Widget policyAttested(BuildContext context) => _example('Attested passkey');
 
 @UseCase(name: 'Unknown', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyUnknown(final BuildContext context) => _example('Unknown');
+Widget policyUnknown(BuildContext context) => _example('Unknown');
 
 @UseCase(name: 'Loading', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyLoading(final BuildContext context) => _example('Loading');
+Widget policyLoading(BuildContext context) => _example('Loading');
 
 @UseCase(name: 'Error', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyError(final BuildContext context) => _example('Error');
+Widget policyError(BuildContext context) => _example('Error');
 
 @UseCase(name: 'Stale', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyStale(final BuildContext context) => _example('Stale');
+Widget policyStale(BuildContext context) => _example('Stale');
 
 @UseCase(name: 'Queued', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyQueued(final BuildContext context) => _example('Queued');
+Widget policyQueued(BuildContext context) => _example('Queued');
 
 @UseCase(name: 'Applying', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyApplying(final BuildContext context) => _example('Applying');
+Widget policyApplying(BuildContext context) => _example('Applying');
 
 @UseCase(name: 'Unsupported', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyUnsupported(final BuildContext context) => _example('Unsupported');
+Widget policyUnsupported(BuildContext context) => _example('Unsupported');
 
 @UseCase(name: 'Wide', type: CredentialPolicyPage, path: '[Pages]')
-Widget policyWide(final BuildContext context) => _example('Wide');
+Widget policyWide(BuildContext context) => _example('Wide');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   id: 'CredentialPolicyPage/$variant',
   variant: variant,
   width: variant == 'Wide' ? 640 : 360,
   host: PreviewHost.screen,
   height: 1040,
-  builder: (final context, final fixtures, final controller, final update) {
+  builder: (context, fixtures, controller, update) {
     final snapshot = CachedValue(
       data: switch (variant) {
         'Loading' || 'Error' || 'Unsupported' => null,
@@ -78,7 +77,7 @@ CatalogCase _example(final String variant) => CatalogCase(
             ChangeCredentialPolicyJob(policy: CredentialPolicy.mfa),
         ],
       ),
-      onEvent: (final event) => catalogActions.record(
+      onEvent: (event) => catalogActions.record(
         'Queue credential policy: ${(event as CredentialPolicySelected).policy.name}',
       ),
       onRefresh: () => catalogActions.record('Refresh credential policy'),

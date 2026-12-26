@@ -23,7 +23,7 @@ class RecoveryDeviceForm {
     ),
   });
 
-  Map<String, Object?>? _isValidToken(final AbstractControl<dynamic> control) {
+  Map<String, Object?>? _isValidToken(AbstractControl<dynamic> control) {
     if (tokenType == RecoveryDeviceTokenType.oldToken) {
       return (control.value as String? ?? '').trim().isEmpty
           ? {ValidationMessage.required: true}
@@ -79,6 +79,6 @@ class RecoveryDeviceForm {
         : _normalizedMnemonic(token);
   }
 
-  String _normalizedMnemonic(final String value) =>
+  String _normalizedMnemonic(String value) =>
       value.trim().toLowerCase().split(RegExp(r'\s+')).join(' ');
 }

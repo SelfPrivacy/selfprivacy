@@ -8,13 +8,13 @@ import 'package:selfprivacy/logic/cubit/metrics/metrics_repository.dart';
 
 void main() {
   testWidgets('month fallback refresh follows the 30-day range', (
-    final tester,
+    tester,
   ) async {
     final access = StreamController<bool?>(sync: true);
     final periods = <Period>[];
     final cubit = MetricsCubit(
       access: access.stream,
-      loadMetrics: (final period) async {
+      loadMetrics: (period) async {
         periods.add(period);
         return MetricsStateUpdate(MetricsUnsupported(period), 0);
       },
@@ -42,7 +42,7 @@ void main() {
     var calls = 0;
     final cubit = MetricsCubit(
       access: access.stream,
-      loadMetrics: (final period) => ++calls == 1
+      loadMetrics: (period) => ++calls == 1
           ? pending.future
           : Future.value(MetricsStateUpdate(MetricsUnsupported(period), 60)),
     );
@@ -67,7 +67,7 @@ void main() {
       final poll = Completer<MetricsStateUpdate>();
       final cubit = MetricsCubit(
         access: access.stream,
-        loadMetrics: (final period) => period == Period.day
+        loadMetrics: (period) => period == Period.day
             ? poll.future
             : Future.value(MetricsStateUpdate(MetricsUnsupported(period), 60)),
       );

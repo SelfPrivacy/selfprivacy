@@ -24,7 +24,7 @@ class WidgetSize extends StatefulWidget {
 
 class _WidgetSizeState extends State<WidgetSize> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     SchedulerBinding.instance.addPostFrameCallback(postFrameCallback);
     return Container(key: widgetKey, child: widget.child);
   }
@@ -32,7 +32,7 @@ class _WidgetSizeState extends State<WidgetSize> {
   var widgetKey = GlobalKey();
   Size? oldSize;
 
-  void postFrameCallback(final _) {
+  void postFrameCallback(_) {
     final context = widgetKey.currentContext;
     if (context == null) {
       return;

@@ -1,9 +1,6 @@
 part of 'cloudflare_dns_info.dart';
 
-CloudflareDnsRecord _fromDnsRecord(
-  final DnsRecord dnsRecord,
-  final String rootDomain,
-) {
+CloudflareDnsRecord _fromDnsRecord(DnsRecord dnsRecord, String rootDomain) {
   final String type = dnsRecord.type;
   String name = dnsRecord.name ?? '';
   if (name != rootDomain && name != '@') {
@@ -46,8 +43,8 @@ CloudflareDnsRecord _fromDnsRecord(
 }
 
 DnsRecord _toDnsRecord(
-  final CloudflareDnsRecord cloudflareRecord,
-  final String domainName,
+  CloudflareDnsRecord cloudflareRecord,
+  String domainName,
 ) {
   String? name = cloudflareRecord.name;
   if (name != null && name.endsWith('.$domainName')) {
@@ -65,8 +62,7 @@ DnsRecord _toDnsRecord(
   );
 }
 
-ServerDomain _toServerDomain(final CloudflareZone cloudflareZone) =>
-    ServerDomain(
-      domainName: cloudflareZone.name,
-      provider: DnsProviderType.cloudflare,
-    );
+ServerDomain _toServerDomain(CloudflareZone cloudflareZone) => ServerDomain(
+  domainName: cloudflareZone.name,
+  provider: DnsProviderType.cloudflare,
+);

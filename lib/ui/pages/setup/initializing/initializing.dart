@@ -33,7 +33,7 @@ class InitializingPage extends StatelessWidget {
   const InitializingPage({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final cubit = context.watch<ServerInstallationCubit>();
 
     if (cubit.state is ServerInstallationRecovery) {
@@ -67,7 +67,7 @@ class InitializingPage extends StatelessWidget {
       ];
 
       return BlocListener<ServerInstallationCubit, ServerInstallationState>(
-        listener: (final context, final state) {
+        listener: (context, state) {
           if (cubit.state is ServerInstallationFinished) {
             context.router.popUntilRoot();
           }
@@ -101,7 +101,7 @@ class InitializingPage extends StatelessWidget {
                   ),
                 ),
           body: LayoutBuilder(
-            builder: (final context, final constraints) => Row(
+            builder: (context, constraints) => Row(
               children: [
                 if (Breakpoints.large.isActive(context))
                   ProgressDrawer(
@@ -205,35 +205,32 @@ class InitializingPage extends StatelessWidget {
   }
 
   Widget _stepServerProviderToken(
-    final ServerInstallationCubit serverInstallationCubit,
+    ServerInstallationCubit serverInstallationCubit,
   ) => ServerProviderPicker(serverInstallationCubit: serverInstallationCubit);
 
-  Widget _stepServerType(
-    final ServerInstallationCubit serverInstallationCubit,
-  ) => ServerTypePicker(serverInstallationCubit: serverInstallationCubit);
+  Widget _stepServerType(ServerInstallationCubit serverInstallationCubit) =>
+      ServerTypePicker(serverInstallationCubit: serverInstallationCubit);
 
-  Widget _stepDnsProviderToken(
-    final ServerInstallationCubit initializingCubit,
-  ) => DnsProviderPicker(serverInstallationCubit: initializingCubit);
+  Widget _stepDnsProviderToken(ServerInstallationCubit initializingCubit) =>
+      DnsProviderPicker(serverInstallationCubit: initializingCubit);
 
-  Widget _stepDomain(final ServerInstallationCubit initializingCubit) =>
-      BlocProvider(
-        create: (final context) {
-          final cubit = DomainSetupCubit(initializingCubit);
-          unawaited(cubit.load());
-          return cubit;
-        },
-        child: const DomainPicker(),
-      );
+  Widget _stepDomain(ServerInstallationCubit initializingCubit) => BlocProvider(
+    create: (context) {
+      final cubit = DomainSetupCubit(initializingCubit);
+      unawaited(cubit.load());
+      return cubit;
+    },
+    child: const DomainPicker(),
+  );
 
-  Widget _stepServer(final ServerInstallationCubit appConfigCubit) {
+  Widget _stepServer(ServerInstallationCubit appConfigCubit) {
     final bool isLoading =
         (appConfigCubit.state as ServerInstallationNotFinished).isLoading;
     final bool hasSshKey =
         (appConfigCubit.state as ServerInstallationNotFinished).customSshKey !=
         null;
     return Builder(
-      builder: (final context) => ResponsiveLayoutWithInfobox(
+      builder: (context) => ResponsiveLayoutWithInfobox(
         topChild: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -272,7 +269,7 @@ class InitializingPage extends StatelessWidget {
                         context: context,
                         isScrollControlled: true,
                         useRootNavigator: true,
-                        builder: (final BuildContext context) => Padding(
+                        builder: (BuildContext context) => Padding(
                           padding: MediaQuery.of(context).viewInsets,
                           child: AddSshKey(appConfigCubit),
                         ),
@@ -288,8 +285,8 @@ class InitializingPage extends StatelessWidget {
   }
 
   Widget _stepCheck(
-    final BuildContext context,
-    final ServerInstallationCubit appConfigCubit,
+    BuildContext context,
+    ServerInstallationCubit appConfigCubit,
   ) {
     assert(
       appConfigCubit.state is ServerInstallationNotFinished,
@@ -315,7 +312,7 @@ class InitializingPage extends StatelessWidget {
       doneCount = 0;
     }
     return Builder(
-      builder: (final context) => SizedBox(
+      builder: (context) => SizedBox(
         width: double.infinity,
         child: ResponsiveLayoutWithInfobox(
           topChild: Column(
@@ -340,7 +337,7 @@ class InitializingPage extends StatelessWidget {
               const SizedBox(height: 10),
               if (doneCount == 0 && state.dnsMatches != null)
                 Column(
-                  children: state.dnsMatches!.entries.map((final entry) {
+                  children: state.dnsMatches!.entries.map((entry) {
                     final String domain = entry.key;
                     if (entry.value == DnsRecordStatus.nonexistent) {
                       return BrokenDomainOutlinedCard(
@@ -399,7 +396,7 @@ class AddSshKey extends StatefulWidget {
 
 class _AddSshKeyState extends State<AddSshKey> {
   late final SshKeyForm form = SshKeyForm(
-    onSubmit: (final key) async {
+    onSubmit: (key) async {
       await widget.serverInstallationCubit.setCustomSshKey(key);
       if (mounted) {
         Navigator.pop(context);
@@ -414,7 +411,7 @@ class _AddSshKeyState extends State<AddSshKey> {
   }
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 24, 16, 38),
     child: SshKeyFormView(sshKeyForm: form),
   );

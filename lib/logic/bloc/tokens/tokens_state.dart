@@ -21,13 +21,12 @@ sealed class TokensState extends Equatable {
   });
 
   TokensState._snapshot({
-    required final List<Server> servers,
-    required final List<TokenStatusWrapper<ServerProviderCredential>>
+    required List<Server> servers,
+    required List<TokenStatusWrapper<ServerProviderCredential>>
     serverProviderCredentials,
-    required final List<TokenStatusWrapper<DnsProviderCredential>>
+    required List<TokenStatusWrapper<DnsProviderCredential>>
     dnsProviderCredentials,
-    required final List<TokenStatusWrapper<BackupsCredential>>
-    backupsCredentials,
+    required List<TokenStatusWrapper<BackupsCredential>> backupsCredentials,
   }) : this._(
          servers: List.unmodifiable(servers),
          serverProviderCredentials: List.unmodifiable(
@@ -44,9 +43,7 @@ sealed class TokensState extends Equatable {
   final List<TokenStatusWrapper<BackupsCredential>> backupsCredentials;
 
   List<Server> get serversWithoutProviderCredentials {
-    final credentials = serverProviderCredentials.map(
-      (final entry) => entry.data,
-    );
+    final credentials = serverProviderCredentials.map((entry) => entry.data);
     return [
       for (final server in servers)
         if (server.hostingDetails.provider.isSpecified &&

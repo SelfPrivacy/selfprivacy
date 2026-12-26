@@ -1,19 +1,17 @@
 part of 'users_bloc.dart';
 
 sealed class UsersState extends Equatable {
-  UsersState({required final List<User> users})
-    : users = List.unmodifiable(users);
+  UsersState({required List<User> users}) : users = List.unmodifiable(users);
 
   final List<User> users;
 
-  User get rootUser =>
-      users.firstWhere((final user) => user.type == UserType.root);
+  User get rootUser => users.firstWhere((user) => user.type == UserType.root);
 
   User get primaryUser =>
-      users.firstWhere((final user) => user.type == UserType.primary);
+      users.firstWhere((user) => user.type == UserType.primary);
 
   List<User> get normalUsers =>
-      users.where((final user) => user.type == UserType.normal).toList();
+      users.where((user) => user.type == UserType.normal).toList();
 
   /// Makes a copy of existing users list, but places 'primary'
   /// to the beginning and sorts the rest alphabetically
@@ -34,20 +32,20 @@ sealed class UsersState extends Equatable {
     }
 
     normalUsers.sort(
-      (final User a, final User b) =>
+      (User a, User b) =>
           a.login.toLowerCase().compareTo(b.login.toLowerCase()),
     );
 
     primaryUsers.sort(
-      (final User a, final User b) =>
+      (User a, User b) =>
           a.login.toLowerCase().compareTo(b.login.toLowerCase()),
     );
 
     return [...primaryUsers, ...normalUsers];
   }
 
-  bool isLoginRegistered(final String login) =>
-      users.any((final User user) => user.login == login);
+  bool isLoginRegistered(String login) =>
+      users.any((User user) => user.login == login);
 
   bool get isEmpty => users.isEmpty;
 }

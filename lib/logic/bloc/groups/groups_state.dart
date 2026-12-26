@@ -1,7 +1,7 @@
 part of 'groups_bloc.dart';
 
 sealed class GroupsState extends Equatable {
-  GroupsState({required final List<String> groups})
+  GroupsState({required List<String> groups})
     : groups = List.unmodifiable(groups);
 
   final List<String> groups;
@@ -32,7 +32,7 @@ sealed class GroupsState extends Equatable {
     return serviceGroups;
   }
 
-  List<String> get unrecognizedGroups => groups.where((final String group) {
+  List<String> get unrecognizedGroups => groups.where((String group) {
     final parts = group.split('.');
     return parts.length != 3 && group != fullUsersGroup && group != adminsGroup;
   }).toList();

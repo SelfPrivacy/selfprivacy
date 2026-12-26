@@ -15,7 +15,7 @@ void main() {
     (7, 'GMT+02:00', '2:00 PM'),
   ]) {
     testWidgets('row uses the offset at the displayed instant: month=$month', (
-      final tester,
+      tester,
     ) async {
       await pumpForTest(
         tester,
@@ -40,13 +40,13 @@ void main() {
 
   testWidgets(
     'device row preserves fractional offset and submits its own choice',
-    (final tester) async {
+    (tester) async {
       String? selected;
       await pumpForTest(
         tester,
         RadioGroup<String>(
           groupValue: null,
-          onChanged: (final value) => selected = value,
+          onChanged: (value) => selected = value,
           child: TimezoneSelectionTile(
             location: getLocation('Asia/Kathmandu'),
             now: DateTime.utc(2026, 1, 1, 12),
@@ -63,7 +63,7 @@ void main() {
   );
 
   testWidgets('disabled long row fits a narrow window with large text', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(320, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -77,7 +77,7 @@ void main() {
         ),
         child: RadioGroup<String>(
           groupValue: null,
-          onChanged: (final value) => selected = value,
+          onChanged: (value) => selected = value,
           child: TimezoneSelectionTile(
             location: getLocation('America/Argentina/Buenos_Aires'),
             now: DateTime.utc(2026, 1, 1, 12),

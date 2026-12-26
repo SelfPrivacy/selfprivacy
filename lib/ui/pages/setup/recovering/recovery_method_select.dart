@@ -12,7 +12,7 @@ class RecoveryMethodSelect extends StatelessWidget {
   const RecoveryMethodSelect({super.key});
 
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('recovering.recovery_main_header'),
     heroSubtitle: context.tr('recovering.method_select_description'),
     hasBackButton: true,
@@ -50,9 +50,9 @@ class RecoveryMethodSelect extends StatelessWidget {
       const SizedBox(height: 16),
       BrandButton.text(
         title: context.tr('recovering.method_select_nothing'),
-        onPressed: () => Navigator.of(
-          context,
-        ).push(materialRoute(const RecoveryFallbackMethodSelect())),
+        onPressed: () =>
+            Navigator.of(context)
+                .push(materialRoute(const RecoveryFallbackMethodSelect())),
       ),
     ],
   );
@@ -62,9 +62,9 @@ class RecoveryFallbackMethodSelect extends StatelessWidget {
   const RecoveryFallbackMethodSelect({super.key});
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       BlocListener<ServerInstallationCubit, ServerInstallationState>(
-        listener: (final context, final state) {
+        listener: (context, state) {
           if (state is ServerInstallationRecovery &&
               state.recoveryCapabilities ==
                   ServerRecoveryCapabilities.loginTokens &&

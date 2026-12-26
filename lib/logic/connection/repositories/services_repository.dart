@@ -23,43 +23,41 @@ class ServicesRepository {
 
   CachedValue<List<Service>> get value => reader.value;
   Stream<CachedValue<List<Service>>> get changes => reader.changes;
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
-  Future<ServerMutationResult<void>> restart(final String id) => commands
-      .mutate(domains: [store], send: (final api) => api.restartService(id));
+  Future<ServerMutationResult<void>> restart(String id) =>
+      commands.mutate(domains: [store], send: (api) => api.restartService(id));
   Future<ServerMutationResult<void>> switchService({
-    required final String serviceId,
-    required final bool needTurnOn,
+    required String serviceId,
+    required bool needTurnOn,
   }) => commands.mutate(
     domains: [store],
-    send: (final api) =>
+    send: (api) =>
         api.switchService(serviceId: serviceId, needTurnOn: needTurnOn),
   );
   Future<ServerMutationResult<void>> setConfiguration(
-    final String id,
-    final Map<String, dynamic> settings,
+    String id,
+    Map<String, dynamic> settings,
   ) {
     final submitted = Map<String, dynamic>.unmodifiable(settings);
     return commands.mutate(
       domains: [store],
-      send: (final api) => api.setServiceConfiguration(id, submitted),
+      send: (api) => api.setServiceConfiguration(id, submitted),
     );
   }
 
-  Future<ServerMutationResult<ServerJob>> move(
-    final String id,
-    final String destination,
-  ) => commands.mutate(
-    domains: [store, jobs.store, volumesStore],
-    send: (final api) => api.moveService(id, destination),
-    applyConfirmed: (final result) {
-      final job = result.payload.value;
-      if (job == null) {
-        return [];
-      }
-      jobs.applyConfirmed(job, affectedDomains: [store, volumesStore]);
-      return [jobs.store];
-    },
-  );
+  Future<ServerMutationResult<ServerJob>> move(String id, String destination) =>
+      commands.mutate(
+        domains: [store, jobs.store, volumesStore],
+        send: (api) => api.moveService(id, destination),
+        applyConfirmed: (result) {
+          final job = result.payload.value;
+          if (job == null) {
+            return [];
+          }
+          jobs.applyConfirmed(job, affectedDomains: [store, volumesStore]);
+          return [jobs.store];
+        },
+      );
 }

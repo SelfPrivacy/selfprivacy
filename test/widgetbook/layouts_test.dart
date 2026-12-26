@@ -27,7 +27,7 @@ void main() {
   });
 
   testWidgets('navigation uses preview width inside a larger window', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -64,7 +64,7 @@ void main() {
 
   testWidgets(
     'navigation selection survives resizing across both breakpoints',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await pumpCase(
@@ -125,7 +125,7 @@ void main() {
 
   testWidgets(
     'detail navigation preserves the selected destination and supports back',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await pumpCase(
@@ -161,7 +161,7 @@ void main() {
 
   testWidgets(
     'jobs controls are hidden without a configured server at every navigation size',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final builder in [
@@ -178,7 +178,7 @@ void main() {
 
   testWidgets(
     'infobox moves from below the primary content to its side at 840',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final builder in [
@@ -205,7 +205,7 @@ void main() {
   );
 
   testWidgets('hero content stays centered and constrained on wide screens', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -228,9 +228,7 @@ void main() {
     }
   });
 
-  testWidgets('collapsed hero keeps a pinned mobile app bar', (
-    final tester,
-  ) async {
+  testWidgets('collapsed hero keeps a pinned mobile app bar', (tester) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     await pumpCase(tester, brandHeroScreenCollapsed(_Context()) as CatalogCase);
@@ -251,7 +249,7 @@ void main() {
   });
 
   testWidgets('search and footer stay accessible on mobile and desktop', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);

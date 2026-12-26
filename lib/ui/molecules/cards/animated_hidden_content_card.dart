@@ -21,7 +21,7 @@ class _AnimatedHiddenContentCardState extends State<AnimatedHiddenContentCard> {
   bool isKeyVisible = false;
 
   @override
-  Widget build(final BuildContext context) => Container(
+  Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(20),
       color: Theme.of(context).colorScheme.surfaceContainerHighest,

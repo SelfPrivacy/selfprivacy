@@ -4,7 +4,7 @@ ServerMetrics aServerMetrics() {
   final start = DateTime.utc(2026, 1, 1);
   final series = List.generate(
     24,
-    (final index) => TimeSeriesData(
+    (index) => TimeSeriesData(
       start.millisecondsSinceEpoch ~/ 1000 + index * 300,
       20 + index.toDouble(),
     ),

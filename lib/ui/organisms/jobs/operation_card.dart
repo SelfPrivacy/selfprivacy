@@ -23,7 +23,7 @@ class OperationCard extends StatelessWidget {
   final VoidCallback? onRemove;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final status = operation.status;
     final theme = Theme.of(context);
     final unverified =
@@ -98,7 +98,7 @@ class OperationCard extends StatelessWidget {
     );
   }
 
-  String _stepTitle(final BuildContext context, final OperationStep step) =>
+  String _stepTitle(BuildContext context, OperationStep step) =>
       switch (step.titleKey) {
         'jobs.create_ssh_key' ||
         'jobs.delete_ssh_key' ||
@@ -112,7 +112,7 @@ class OperationCard extends StatelessWidget {
         ].join(' '),
       };
 
-  IconData _icon(final OperationStatus status) => switch (status) {
+  IconData _icon(OperationStatus status) => switch (status) {
     OperationStatus.queued => Icons.schedule,
     OperationStatus.running ||
     OperationStatus.accepted => Icons.pending_outlined,
@@ -122,11 +122,10 @@ class OperationCard extends StatelessWidget {
     OperationStatus.rejected || OperationStatus.failed => Icons.error_outline,
   };
 
-  Color _color(final OperationStatus status, final ColorScheme colors) =>
-      switch (status) {
-        OperationStatus.rejected || OperationStatus.failed => colors.error,
-        OperationStatus.running || OperationStatus.accepted => colors.tertiary,
-        OperationStatus.succeeded => colors.primary,
-        _ => colors.onSurfaceVariant,
-      };
+  Color _color(OperationStatus status, ColorScheme colors) => switch (status) {
+    OperationStatus.rejected || OperationStatus.failed => colors.error,
+    OperationStatus.running || OperationStatus.accepted => colors.tertiary,
+    OperationStatus.succeeded => colors.primary,
+    _ => colors.onSurfaceVariant,
+  };
 }

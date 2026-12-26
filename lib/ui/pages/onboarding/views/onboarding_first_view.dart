@@ -9,10 +9,10 @@ class OnboardingFirstView extends StatelessWidget {
   final VoidCallback onProceed;
 
   String assetName({
-    required final BuildContext context,
-    required final String path,
-    required final String fileName,
-    required final String fileExtension,
+    required BuildContext context,
+    required String path,
+    required String fileName,
+    required String fileExtension,
   }) {
     final String suffix = Theme.of(context).brightness == Brightness.dark
         ? '-dark'
@@ -21,7 +21,7 @@ class OnboardingFirstView extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) => OnboardingView(
+  Widget build(BuildContext context) => OnboardingView(
     onProceed: onProceed,
     children: [
       Text(

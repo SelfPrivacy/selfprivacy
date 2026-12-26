@@ -1,9 +1,6 @@
 part of 'porkbun_dns_info.dart';
 
-PorkbunDnsRecord _fromDnsRecord(
-  final DnsRecord dnsRecord,
-  final String rootDomain,
-) {
+PorkbunDnsRecord _fromDnsRecord(DnsRecord dnsRecord, String rootDomain) {
   final String type = dnsRecord.type;
   final String content = dnsRecord.content ?? '';
   String name = dnsRecord.name ?? '';
@@ -21,10 +18,7 @@ PorkbunDnsRecord _fromDnsRecord(
   );
 }
 
-DnsRecord _toDnsRecord(
-  final PorkbunDnsRecord porkbunRecord,
-  final String rootDomain,
-) {
+DnsRecord _toDnsRecord(PorkbunDnsRecord porkbunRecord, String rootDomain) {
   final String type = porkbunRecord.type;
   String name = porkbunRecord.name;
   if (name == rootDomain) {
@@ -51,7 +45,7 @@ DnsRecord _toDnsRecord(
   );
 }
 
-ServerDomain _toServerDomain(final PorkbunDomain porkbunDomain) => ServerDomain(
+ServerDomain _toServerDomain(PorkbunDomain porkbunDomain) => ServerDomain(
   domainName: porkbunDomain.domain,
   provider: DnsProviderType.porkbun,
 );

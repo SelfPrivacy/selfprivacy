@@ -12,7 +12,7 @@ import '../../../fixtures.dart';
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget hostingTokenWithOneServer(final BuildContext context) => _preview(
+Widget hostingTokenWithOneServer(BuildContext context) => _preview(
   'Hosting with one server',
   ProviderTokenListItem(
     providerName: 'Hetzner Cloud',
@@ -28,7 +28,7 @@ Widget hostingTokenWithOneServer(final BuildContext context) => _preview(
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget hostingTokenCheckInProgress(final BuildContext context) => _preview(
+Widget hostingTokenCheckInProgress(BuildContext context) => _preview(
   'Hosting check in progress',
   const ProviderTokenListItem(
     providerName: 'Hetzner Cloud',
@@ -42,7 +42,7 @@ Widget hostingTokenCheckInProgress(final BuildContext context) => _preview(
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget dnsTokenWithoutAccess(final BuildContext context) => _preview(
+Widget dnsTokenWithoutAccess(BuildContext context) => _preview(
   'DNS without access to linked servers',
   ProviderTokenListItem(
     providerName: 'Cloudflare',
@@ -58,7 +58,7 @@ Widget dnsTokenWithoutAccess(final BuildContext context) => _preview(
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget invalidShortDnsToken(final BuildContext context) => _preview(
+Widget invalidShortDnsToken(BuildContext context) => _preview(
   'Invalid DNS key with short identifier',
   const ProviderTokenListItem(
     providerName: 'Cloudflare',
@@ -72,7 +72,7 @@ Widget invalidShortDnsToken(final BuildContext context) => _preview(
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget validBackupToken(final BuildContext context) =>
+Widget validBackupToken(BuildContext context) =>
     _backupTokenPreview('Valid backup key', TokenStatus.valid);
 
 @UseCase(
@@ -80,7 +80,7 @@ Widget validBackupToken(final BuildContext context) =>
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget invalidBackupToken(final BuildContext context) =>
+Widget invalidBackupToken(BuildContext context) =>
     _backupTokenPreview('Invalid backup key', TokenStatus.invalid);
 
 @UseCase(
@@ -88,7 +88,7 @@ Widget invalidBackupToken(final BuildContext context) =>
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget backupTokenCheckInProgress(final BuildContext context) =>
+Widget backupTokenCheckInProgress(BuildContext context) =>
     _backupTokenPreview('Backup key check in progress', TokenStatus.loading);
 
 @UseCase(
@@ -96,16 +96,13 @@ Widget backupTokenCheckInProgress(final BuildContext context) =>
   type: ProviderTokenListItem,
   path: '[Molecules]/list_items',
 )
-Widget backupTokenStatusUnavailable(final BuildContext context) =>
+Widget backupTokenStatusUnavailable(BuildContext context) =>
     _backupTokenPreview(
       'Backup key status unavailable',
       TokenStatus.unavailable,
     );
 
-CatalogCase _backupTokenPreview(
-  final String variant,
-  final TokenStatus status,
-) => _preview(
+CatalogCase _backupTokenPreview(String variant, TokenStatus status) => _preview(
   variant,
   ProviderTokenListItem(
     providerName: 'backblaze',
@@ -115,13 +112,10 @@ CatalogCase _backupTokenPreview(
   ),
 );
 
-CatalogCase _preview(final String variant, final ProviderTokenListItem row) =>
-    CatalogCase(
-      key: ValueKey('ProviderTokenListItem/$variant'),
-      id: 'ProviderTokenListItem/$variant',
-      variant: variant,
-      height: 180,
-      builder:
-          (final context, final fixtures, final controller, final update) =>
-              FilledCard(child: row),
-    );
+CatalogCase _preview(String variant, ProviderTokenListItem row) => CatalogCase(
+  key: ValueKey('ProviderTokenListItem/$variant'),
+  id: 'ProviderTokenListItem/$variant',
+  variant: variant,
+  height: 180,
+  builder: (context, fixtures, controller, update) => FilledCard(child: row),
+);

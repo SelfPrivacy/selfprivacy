@@ -16,8 +16,8 @@ class BrandLinearIndicator extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(final BuildContext context) => LayoutBuilder(
-    builder: (final context, final constraints) => Skeleton.leaf(
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => Skeleton.leaf(
       child: Container(
         height: height,
         width: constraints.maxWidth,

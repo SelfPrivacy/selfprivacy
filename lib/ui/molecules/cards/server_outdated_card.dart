@@ -13,7 +13,7 @@ class ServerOutdatedCard extends StatelessWidget {
   final String currentVersion;
 
   @override
-  Widget build(final BuildContext context) => FilledCard(
+  Widget build(BuildContext context) => FilledCard(
     error: true,
     child: ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -25,9 +25,8 @@ class ServerOutdatedCard extends StatelessWidget {
             'currentVersion': currentVersion,
           },
         ),
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          color: Theme.of(context).colorScheme.onErrorContainer,
-        ),
+        style: Theme.of(context).textTheme.titleSmall
+            ?.copyWith(color: Theme.of(context).colorScheme.onErrorContainer),
       ),
       trailing: Icon(
         Icons.error_outline,

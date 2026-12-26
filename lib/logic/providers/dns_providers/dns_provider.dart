@@ -24,7 +24,7 @@ abstract class DnsProvider {
   /// To generate a token for your account follow instructions of your
   /// DNS provider respectfully.
   Future<GenericResult<bool>> tryInitApiByToken(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   );
 
   /// Returns list of all available domain entries assigned to the account.
@@ -36,20 +36,20 @@ abstract class DnsProvider {
   /// Doesn't check for duplication, cleaning has
   /// to be done beforehand by [removeDomainRecords]
   Future<GenericResult<void>> createDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   });
 
   /// Tries to remove all records of requested
   /// domain that match our records list.
   Future<GenericResult<void>> removeDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   });
 
   /// Returns list of all [DnsRecord] entries assigned to requested domain.
   Future<GenericResult<List<DnsRecord>>> getDnsRecords({
-    required final ServerDomain domain,
+    required ServerDomain domain,
   });
 
   /// Tries to create or update a domain record needed
@@ -58,8 +58,8 @@ abstract class DnsProvider {
   /// Doesn't check for duplication, cleaning has
   /// to be done beforehand by [removeDomainRecords]
   Future<GenericResult<void>> setDnsRecord(
-    final DnsRecord record,
-    final ServerDomain domain,
+    DnsRecord record,
+    ServerDomain domain,
   );
 
   /// Tries to update existing domain records
@@ -67,14 +67,13 @@ abstract class DnsProvider {
   /// If [oldRecords] is provided, it will also remove the records that
   /// are not in [newRecords
   Future<GenericResult<void>> updateDnsRecords({
-    required final List<DnsRecord> newRecords,
-    required final ServerDomain domain,
-    final List<DnsRecord>? oldRecords,
+    required List<DnsRecord> newRecords,
+    required ServerDomain domain,
+    List<DnsRecord>? oldRecords,
   });
 
   /// Checks whether the API token has access to manage the given domain.
   /// Returns success for providers that do not have per-domain access controls.
-  Future<GenericResult<bool>> validateDomainAccess(
-    final String domainName,
-  ) async => GenericResult(success: true, data: true);
+  Future<GenericResult<bool>> validateDomainAccess(String domainName) async =>
+      GenericResult(success: true, data: true);
 }

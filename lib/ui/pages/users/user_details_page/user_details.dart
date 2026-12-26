@@ -21,11 +21,11 @@ class UserDetailsPage extends StatelessWidget {
   final String login;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final String domainName = context.watch<AppReadinessCubit>().state.domain;
 
     final User user = context.watch<UsersBloc>().state.users.firstWhere(
-      (final User user) => user.login == login,
+      (User user) => user.login == login,
       orElse: () => User(type: UserType.normal, login: 'error', note: 'ERROR'),
     );
 

@@ -52,9 +52,9 @@ void main() {
   });
 
   Future<void> pumpBackupDetails(
-    final WidgetTester tester,
-    final List<BackupsCredential> credentials, {
-    final BackupsState state = const BackupsUninitialized(),
+    WidgetTester tester,
+    List<BackupsCredential> credentials, {
+    BackupsState state = const BackupsUninitialized(),
   }) async {
     tester.view.physicalSize = const Size(1000, 900);
     tester.view.devicePixelRatio = 1;
@@ -103,7 +103,7 @@ void main() {
   }
 
   testWidgets('opens the backup provider picker without a saved key', (
-    final tester,
+    tester,
   ) async {
     await pumpBackupDetails(tester, []);
 
@@ -117,7 +117,7 @@ void main() {
     verifyNever(() => backups.add(any()));
   });
 
-  testWidgets('uses the only saved backup key directly', (final tester) async {
+  testWidgets('uses the only saved backup key directly', (tester) async {
     await pumpBackupDetails(tester, [firstCredential]);
     await tester.tap(find.text('Set up backup storage'));
     await tester.pumpAndSettle();
@@ -129,7 +129,7 @@ void main() {
   });
 
   testWidgets('retries setup with the saved bucket without an account key', (
-    final tester,
+    tester,
   ) async {
     await pumpBackupDetails(
       tester,
@@ -147,9 +147,7 @@ void main() {
     verifyNever(() => router.push<void>(any()));
   });
 
-  testWidgets('uses the backup key selected in the dialog', (
-    final tester,
-  ) async {
+  testWidgets('uses the backup key selected in the dialog', (tester) async {
     await pumpBackupDetails(tester, [firstCredential, secondCredential]);
     await tester.tap(find.text('Set up backup storage'));
     await tester.pumpAndSettle();
@@ -170,7 +168,7 @@ void main() {
   });
 
   testWidgets('cancelling the key dialog leaves setup available', (
-    final tester,
+    tester,
   ) async {
     await pumpBackupDetails(tester, [firstCredential, secondCredential]);
     await tester.tap(find.text('Set up backup storage'));
@@ -185,14 +183,13 @@ void main() {
   });
 
   testWidgets('ignores a key selected after the active server changes', (
-    final tester,
+    tester,
   ) async {
     await pumpBackupDetails(tester, [firstCredential, secondCredential]);
     await tester.tap(find.text('Set up backup storage'));
     await tester.pumpAndSettle();
-    when(
-      () => readiness.state,
-    ).thenReturn(ServerConfigured(aServer(uuid: 'another-server')));
+    when(() => readiness.state)
+        .thenReturn(ServerConfigured(aServer(uuid: 'another-server')));
 
     await tester.tap(find.text('0002…5678'));
     await tester.pumpAndSettle();

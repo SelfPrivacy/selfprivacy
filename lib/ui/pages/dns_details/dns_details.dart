@@ -24,7 +24,7 @@ class DnsDetailsPage extends StatefulWidget {
 
 class _DnsDetailsPageState extends State<DnsDetailsPage> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final AppReadinessState appReadinessState = context
         .watch<AppReadinessCubit>()
         .state;
@@ -50,15 +50,15 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
     final refreshing = checking || dnsRecords.isEmpty;
 
     List<Widget> recordsSection(
-      final String title,
-      final String subtitle,
-      final DnsRecordsCategory category,
+      String title,
+      String subtitle,
+      DnsRecordsCategory category,
     ) => [
       SectionHeadline(title: title, subtitle: subtitle),
       ...recordsToShow
-          .where((final dnsRecord) => dnsRecord.category == category)
+          .where((dnsRecord) => dnsRecord.category == category)
           .map(
-            (final dnsRecord) => Skeletonizer(
+            (dnsRecord) => Skeletonizer(
               enabled: refreshing,
               enableSwitchAnimation: true,
               child: DnsRecordItem(
@@ -77,9 +77,8 @@ class _DnsDetailsPageState extends State<DnsDetailsPage> {
       actions: [
         IconButton(
           icon: const Icon(Icons.refresh),
-          tooltip: MaterialLocalizations.of(
-            context,
-          ).refreshIndicatorSemanticLabel,
+          tooltip: MaterialLocalizations.of(context)
+              .refreshIndicatorSemanticLabel,
           onPressed: checking ? null : cubit.refresh,
         ),
       ],

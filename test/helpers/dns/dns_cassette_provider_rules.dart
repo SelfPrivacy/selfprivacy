@@ -1,7 +1,7 @@
 part of 'dns_cassette_anonymizer.dart';
 
-_Rule _schema(final Map<String, _Rule> fields) =>
-    (final value) => _object(value, fields);
+_Rule _schema(Map<String, _Rule> fields) =>
+    (value) => _object(value, fields);
 
 final _Rule _pagination = _schema(
   _fields('page per_page count total total_count total_pages', _number),
@@ -12,7 +12,7 @@ final _Rule _message = _schema({
   'type': _redact,
 });
 
-_ProviderRules _providerRules(final String name, final _DnsAnonymizer values) =>
+_ProviderRules _providerRules(String name, _DnsAnonymizer values) =>
     switch (name) {
       'cloudflare' => _cloudflareRules(values),
       'desec' => _desecRules(values),
@@ -21,7 +21,7 @@ _ProviderRules _providerRules(final String name, final _DnsAnonymizer values) =>
       _ => _invalid(),
     };
 
-_ProviderRules _cloudflareRules(final _DnsAnonymizer v) {
+_ProviderRules _cloudflareRules(_DnsAnonymizer v) {
   final identity = _schema({
     'id': v._hexId,
     'uuid': _redact,
@@ -79,7 +79,7 @@ _ProviderRules _cloudflareRules(final _DnsAnonymizer v) {
     'id': v._hexId,
     'priority': _number,
     ..._fields('proxiable proxied', _boolean),
-    'comment': (final value) =>
+    'comment': (value) =>
         value == 'Created by SelfPrivacy app' ? value : _redact(value),
     'tags': _list(_redact),
     'meta': _schema({}),
@@ -94,22 +94,23 @@ _ProviderRules _cloudflareRules(final _DnsAnonymizer v) {
     domainListKey: 'result',
     domainNameKey: 'name',
     request: record,
-    response: (final resource, _) => _schema({
+    response: (resource, _) => _schema({
       'result': switch (resource) {
         _Resource.check => _schema({
           'id': v._hexId,
           'status': _literal({'active', 'inactive', 'disabled', 'expired'}),
         }),
         _Resource.zones => _list(zone),
-        _Resource.records =>
-          (final value) => value is List ? _list(record)(value) : record(value),
+        _Resource.records => (
+          value,
+        ) => value is List ? _list(record)(value) : record(value),
       },
       'success': _boolean,
       'errors': _list(_message),
       'messages': _list(_message),
       'result_info': _pagination,
     }),
-    route: (final path) => switch (path) {
+    route: (path) => switch (path) {
       ['client', 'v4', 'user', 'tokens', 'verify'] => (
         resource: _Resource.check,
         path: path,
@@ -139,7 +140,7 @@ _ProviderRules _cloudflareRules(final _DnsAnonymizer v) {
   );
 }
 
-_ProviderRules _desecRules(final _DnsAnonymizer v) {
+_ProviderRules _desecRules(_DnsAnonymizer v) {
   final zone = _schema({
     'name': v._domain,
     'minimum_ttl': _number,
@@ -167,9 +168,9 @@ _ProviderRules _desecRules(final _DnsAnonymizer v) {
     domainListKey: null,
     domainNameKey: 'name',
     request: _list(record),
-    response: (final resource, _) =>
+    response: (resource, _) =>
         _list(resource == _Resource.zones ? zone : record),
-    route: (final path) => switch (path) {
+    route: (path) => switch (path) {
       ['api', 'v1', 'domains', ''] => (resource: _Resource.zones, path: path),
       ['api', 'v1', 'domains', final zone, 'rrsets', ''] when zone.isNotEmpty =>
         (
@@ -181,13 +182,13 @@ _ProviderRules _desecRules(final _DnsAnonymizer v) {
   );
 }
 
-_ProviderRules _digitalOceanRules(final _DnsAnonymizer v) {
+_ProviderRules _digitalOceanRules(_DnsAnonymizer v) {
   final record = v._recordRule({
     'id': v._numericId,
     ..._fields('priority port weight flags', _number),
     'tag': _redact,
   }, contentKey: 'data');
-  _Rule response(final Uri uri) => _schema({
+  _Rule response(Uri uri) => _schema({
     'account': _schema({
       ..._fields(
         'droplet_limit floating_ip_limit reserved_ip_limit volume_limit',
@@ -207,7 +208,7 @@ _ProviderRules _digitalOceanRules(final _DnsAnonymizer v) {
     'links': _schema({
       'pages': _schema({
         for (final key in ['first', 'prev', 'next', 'last'])
-          key: (final value) => v._uri(_string(value), uri),
+          key: (value) => v._uri(_string(value), uri),
       }),
     }),
     'id': _redact,
@@ -218,8 +219,8 @@ _ProviderRules _digitalOceanRules(final _DnsAnonymizer v) {
     domainListKey: 'domains',
     domainNameKey: 'name',
     request: record,
-    response: (_, final uri) => response(uri),
-    route: (final path) => switch (path) {
+    response: (_, uri) => response(uri),
+    route: (path) => switch (path) {
       ['v2', 'account'] => (resource: _Resource.check, path: path),
       ['v2', 'domains'] => (resource: _Resource.zones, path: path),
       ['v2', 'domains', final zone, 'records'] when zone.isNotEmpty => (
@@ -243,11 +244,11 @@ _ProviderRules _digitalOceanRules(final _DnsAnonymizer v) {
   );
 }
 
-_ProviderRules _porkbunRules(final _DnsAnonymizer v) {
+_ProviderRules _porkbunRules(_DnsAnonymizer v) {
   final record = v._recordRule({
     'id': v._numericId,
     'prio': _number,
-    'notes': (final value) =>
+    'notes': (value) =>
         value == 'Generated by SelfPrivacy app' ? value : _redact(value),
   });
   final response = _schema({
@@ -260,7 +261,7 @@ _ProviderRules _porkbunRules(final _DnsAnonymizer v) {
     'account': _redact,
     'scopes': _list(_literal({'read', 'dns'})),
     'domains': _list(
-      (final value) => _object(value, {
+      (value) => _object(value, {
         'domain': v._domain,
         'status': _literal({'ACTIVE', 'INACTIVE'}),
         ..._fields('createDate addedDate expireDate', _timestamp),
@@ -268,7 +269,7 @@ _ProviderRules _porkbunRules(final _DnsAnonymizer v) {
           'securityLock whoisPrivacy autoRenew apiAccess notLocal',
           _number,
         ),
-        'tld': (final tld) {
+        'tld': (tld) {
           _string(tld);
           return v._domain(_map(value)['domain']).split('.').last;
         },
@@ -286,7 +287,7 @@ _ProviderRules _porkbunRules(final _DnsAnonymizer v) {
     domainNameKey: 'domain',
     request: record,
     response: (_, _) => response,
-    route: (final path) => switch (path) {
+    route: (path) => switch (path) {
       ['api', 'json', 'v3', 'ping'] => (resource: _Resource.check, path: path),
       ['api', 'json', 'v3', 'domain', 'listAll'] => (
         resource: _Resource.zones,

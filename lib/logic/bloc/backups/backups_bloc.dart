@@ -20,25 +20,24 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 part 'backups_event.dart';
 part 'backups_state.dart';
 
-typedef AdmitBackupOperation =
-    Future<OperationResult<void>> Function(
-      OperationKind kind,
-      Future<void> Function(BackupsRepository) action,
-      BackupsCredential? credential,
-    );
+typedef AdmitBackupOperation = Future<OperationResult<void>> Function(
+  OperationKind kind,
+  Future<void> Function(BackupsRepository) action,
+  BackupsCredential? credential,
+);
 
 class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   BackupsBloc({
-    required final Stream<BackupsSnapshot?> backups,
-    required final AdmitBackupOperation admitOperation,
-    required final BackblazeBucket? Function() currentBucket,
-    required final Future<void> Function(BackblazeBucket?) removeBucket,
-    required final Future<ServerMutationResult<BackupConfiguration>> Function(
+    required Stream<BackupsSnapshot?> backups,
+    required AdmitBackupOperation admitOperation,
+    required BackblazeBucket? Function() currentBucket,
+    required Future<void> Function(BackblazeBucket?) removeBucket,
+    required Future<ServerMutationResult<BackupConfiguration>> Function(
       BackupsRepository,
       BackupsCredential?,
     )
     initialize,
-    required final void Function(String) showMessage,
+    required void Function(String) showMessage,
   }) : _admitOperation = admitOperation,
        _currentBucket = currentBucket,
        _removeBucket = removeBucket,
@@ -86,7 +85,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
       _removeRepository,
       droppable(),
     );
-    _subscription = backups.listen((final observation) {
+    _subscription = backups.listen((observation) {
       _latest = observation;
       add(_BackupsObserved(observation));
     });
@@ -107,16 +106,12 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   bool get _isActive => !isClosed && _latest != null;
 
   void _register<T extends BackupsEvent>(
-    final OperationKind kind,
-    final Future<void> Function(
-      T,
-      BackupsRepository,
-      void Function(BackupsState),
-    )
+    OperationKind kind,
+    Future<void> Function(T, BackupsRepository, void Function(BackupsState))
     action,
-    final EventTransformer<T> transformer,
+    EventTransformer<T> transformer,
   ) {
-    on<T>((final event, final emit) async {
+    on<T>((event, emit) async {
       if (!_isActive) {
         return;
       }
@@ -124,7 +119,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
       try {
         result = await _admitOperation(
           kind,
-          (final repository) => action(event, repository, (final value) {
+          (repository) => action(event, repository, (value) {
             if (!emit.isDone && _isActive) {
               emit(value);
             }
@@ -152,7 +147,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
     }, transformer: transformer);
   }
 
-  void _settleInterrupted(final Emitter<BackupsState> emit) {
+  void _settleInterrupted(Emitter<BackupsState> emit) {
     final snapshot = _latest!;
     final configuration = snapshot.configuration.data;
     final bucket = _currentBucket();
@@ -167,10 +162,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
     );
   }
 
-  void _observe(
-    final _BackupsObserved event,
-    final Emitter<BackupsState> emit,
-  ) {
+  void _observe(_BackupsObserved event, Emitter<BackupsState> emit) {
     if (event.observation == null) {
       emit(const BackupsInitial());
       return;
@@ -209,9 +201,9 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   Future<void> _initializeRepository(
-    final InitializeBackupsRepository event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    InitializeBackupsRepository event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) async {
     if (state is! BackupsUninitialized) {
       return;
@@ -259,9 +251,9 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   Future<void> _forceSnapshotListUpdate(
-    final ForceSnapshotListUpdate event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    ForceSnapshotListUpdate event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
@@ -277,16 +269,16 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   Future<void> _createBackups(
-    final CreateBackups event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    CreateBackups event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
       emit(BackupsBusy.fromState(currentState));
       final results = await startBackups(
         repository,
-        event.services.map((final service) => service.id),
+        event.services.map((service) => service.id),
       );
       if (!repository.commands.isAttached || !_isActive) {
         return;
@@ -301,9 +293,9 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   Future<void> _restoreBackup(
-    final RestoreBackup event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    RestoreBackup event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
@@ -323,33 +315,33 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   Future<void> _setAutobackupPeriod(
-    final SetAutobackupPeriod event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    SetAutobackupPeriod event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) => _changeConfiguration(
     repository,
-    (final repository) =>
+    (repository) =>
         repository.setAutobackupPeriod(period: event.period?.inMinutes),
     emit,
   );
 
   Future<void> _setAutobackupQuotas(
-    final SetAutobackupQuotas event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    SetAutobackupQuotas event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) => _changeConfiguration(
     repository,
-    (final repository) => repository.setAutobackupQuotas(event.quotas),
+    (repository) => repository.setAutobackupQuotas(event.quotas),
     emit,
   );
 
   Future<void> _changeConfiguration(
-    final BackupsRepository repository,
-    final Future<ServerMutationResult<BackupConfiguration>> Function(
+    BackupsRepository repository,
+    Future<ServerMutationResult<BackupConfiguration>> Function(
       BackupsRepository,
     )
     change,
-    final void Function(BackupsState) emit,
+    void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is! BackupsInitialized) {
@@ -365,9 +357,9 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   Future<void> _forgetSnapshot(
-    final ForgetSnapshot event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    ForgetSnapshot event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is BackupsInitialized) {
@@ -382,9 +374,9 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   Future<void> _removeRepository(
-    final RemoveBackupsRepository event,
-    final BackupsRepository repository,
-    final void Function(BackupsState) emit,
+    RemoveBackupsRepository event,
+    BackupsRepository repository,
+    void Function(BackupsState) emit,
   ) async {
     final currentState = state;
     if (currentState is! BackupsInitialized) {
@@ -409,8 +401,8 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   bool _isConfirmed<T>(
-    final ServerMutationResult<T> result, {
-    final bool sensitive = false,
+    ServerMutationResult<T> result, {
+    bool sensitive = false,
   }) {
     if (result.outcome == ServerMutationOutcome.confirmed) {
       return true;
@@ -420,7 +412,7 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   bool _configurationConfirmed(
-    final ServerMutationResult<BackupConfiguration> result,
+    ServerMutationResult<BackupConfiguration> result,
   ) {
     if (!_isConfirmed(result, sensitive: true)) {
       return false;
@@ -433,8 +425,8 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   BackupsState _configuredState(
-    final BackupsState previous,
-    final BackupConfiguration? config,
+    BackupsState previous,
+    BackupConfiguration? config,
   ) {
     if (config == null) {
       return previous;
@@ -449,8 +441,8 @@ class BackupsBloc extends Bloc<BackupsEvent, BackupsState> {
   }
 
   BackupsState _currentState(
-    final BackupsRepository repository,
-    final BackupsInitialized previous,
+    BackupsRepository repository,
+    BackupsInitialized previous,
   ) => _configuredState(
     BackupsInitialized(
       backups: repository.value.data ?? previous.backups,

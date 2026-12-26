@@ -96,9 +96,9 @@ class OperationSnapshot {
     required this.id,
     required this.serverId,
     required this.kind,
-    required final Iterable<OperationEvent> events,
-    final Iterable<String> jobIds = const [],
-    final Iterable<OperationStep> steps = const [],
+    required Iterable<OperationEvent> events,
+    Iterable<String> jobIds = const [],
+    Iterable<OperationStep> steps = const [],
   }) : events = List.unmodifiable(events),
        steps = List.unmodifiable(steps),
        jobIds = Set.unmodifiable(jobIds);
@@ -124,10 +124,10 @@ class OperationStep {
   });
 
   factory OperationStep.fromMutation({
-    required final String id,
-    required final String titleKey,
-    required final ServerMutationResult<Object?> result,
-    final String? target,
+    required String id,
+    required String titleKey,
+    required ServerMutationResult<Object?> result,
+    String? target,
   }) {
     final unavailable =
         result.payload.status == ServerMutationPayloadStatus.missing ||
@@ -172,9 +172,9 @@ class OperationStep {
   final String? messageKey;
 
   OperationStep withStatus(
-    final OperationStatus status, {
-    final String? messageKey,
-    final String? jobId,
+    OperationStatus status, {
+    String? messageKey,
+    String? jobId,
   }) => OperationStep(
     id: id,
     titleKey: titleKey,
@@ -186,7 +186,7 @@ class OperationStep {
 }
 
 class OperationReport {
-  OperationReport(this.status, {final Iterable<String> jobIds = const []})
+  OperationReport(this.status, {Iterable<String> jobIds = const []})
     : jobIds = Set.unmodifiable(jobIds);
   final OperationStatus status;
   final Set<String> jobIds;

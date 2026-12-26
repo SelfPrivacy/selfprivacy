@@ -18,22 +18,22 @@ class AboutApplicationPage extends StatelessWidget {
   const AboutApplicationPage({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final hub = getIt<ServerConnectionHub>();
     return StreamBuilder(
       stream: hub.changes,
-      builder: (final context, _) {
+      builder: (context, _) {
         final versions = hub.active?.cache.apiVersion;
         return StreamBuilder(
           stream: versions?.stream,
-          builder: (final context, _) =>
+          builder: (context, _) =>
               _content(context, versions?.value.data?.toString()),
         );
       },
     );
   }
 
-  Widget _content(final BuildContext context, final String? apiVersion) {
+  Widget _content(BuildContext context, String? apiVersion) {
     IconData getPlatformIcon() {
       if (Platform.isAndroid) {
         if (Breakpoints.small.isActive(context)) {
@@ -65,7 +65,7 @@ class AboutApplicationPage extends StatelessWidget {
         SectionTitle(title: context.tr('about_application_page.versions')),
         FutureBuilder(
           future: _packageVersion(),
-          builder: (final context, final snapshot) => ListTile(
+          builder: (context, snapshot) => ListTile(
             title: Text(
               context.tr('about_application_page.application_version_text'),
             ),
@@ -93,7 +93,7 @@ class AboutApplicationPage extends StatelessWidget {
           ),
         FutureBuilder(
           future: _packageVersion(),
-          builder: (final context, final snapshot) => ListTile(
+          builder: (context, snapshot) => ListTile(
             title: Text(
               context.tr('about_application_page.open_source_licenses'),
             ),
@@ -171,8 +171,7 @@ class AboutApplicationPage extends StatelessWidget {
         LinkListTile(
           title: context.tr('about_application_page.bug_report'),
           subtitle: context.tr('about_application_page.bug_report_subtitle'),
-          uri:
-              'https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues',
+          uri: 'https://git.selfprivacy.org/SelfPrivacy/selfprivacy.org.app/issues',
           icon: Icons.bug_report_outlined,
         ),
         LinkListTile(

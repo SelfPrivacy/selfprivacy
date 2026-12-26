@@ -34,13 +34,13 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
         .busyServices;
     selectedServices.addAll(
       widget.services.where(
-        (final Service service) => !busyServices.contains(service.id),
+        (Service service) => !busyServices.contains(service.id),
       ),
     );
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final List<String> busyServices = context
         .watch<ServerJobsBloc>()
         .state
@@ -59,7 +59,7 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
         const SizedBox(height: 16),
         // Select all services tile
         CheckboxListTile.adaptive(
-          onChanged: (final bool? value) {
+          onChanged: (bool? value) {
             setState(() {
               if (value ?? true) {
                 setState(() {
@@ -67,7 +67,7 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
                     ..clear()
                     ..addAll(
                       widget.services.where(
-                        (final service) => !busyServices.contains(service.id),
+                        (service) => !busyServices.contains(service.id),
                       ),
                     );
                 });
@@ -84,11 +84,11 @@ class _CreateBackupsModalState extends State<CreateBackupsModal> {
         ),
         const Divider(height: 1),
         ...widget.services.map(
-          (final Service service) => CreateBackupCheckboxItem(
+          (Service service) => CreateBackupCheckboxItem(
             service: service,
             busy: busyServices.contains(service.id),
             selected: selectedServices.contains(service),
-            onChanged: (final bool? value) {
+            onChanged: (bool? value) {
               setState(() {
                 if (value ?? true) {
                   setState(() {

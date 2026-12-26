@@ -10,7 +10,7 @@ part 'desec_dns_info.g.dart';
 class DesecDomain {
   DesecDomain({required this.name, this.minimumTtl});
 
-  factory DesecDomain.fromServerDomain(final ServerDomain serverDomain) =>
+  factory DesecDomain.fromServerDomain(ServerDomain serverDomain) =>
       _fromServerDomain(serverDomain);
 
   /// Restrictions on what is a valid domain name apply on
@@ -24,7 +24,7 @@ class DesecDomain {
   @JsonKey(name: 'minimum_ttl')
   final int? minimumTtl;
 
-  static DesecDomain fromJson(final Map<String, dynamic> json) =>
+  static DesecDomain fromJson(Map<String, dynamic> json) =>
       _$DesecDomainFromJson(json);
   ServerDomain toServerDomain() => _toServerDomain(this);
 }
@@ -40,8 +40,8 @@ class DesecDnsRecord {
   });
 
   factory DesecDnsRecord.fromDnsRecord(
-    final DnsRecord dnsRecord,
-    final String domainName,
+    DnsRecord dnsRecord,
+    String domainName,
   ) => _fromDnsRecord(dnsRecord, domainName);
 
   /// Subdomain string which, together with domain, defines the RRset name.
@@ -66,9 +66,8 @@ class DesecDnsRecord {
   /// and the maximum length of the array is 64,000 (after JSON encoding).
   final List<String> records;
 
-  static DesecDnsRecord fromJson(final Map<String, dynamic> json) =>
+  static DesecDnsRecord fromJson(Map<String, dynamic> json) =>
       _$DesecDnsRecordFromJson(json);
   Map<String, dynamic> toJson() => _$DesecDnsRecordToJson(this);
-  DnsRecord toDnsRecord(final String domainName) =>
-      _toDnsRecord(this, domainName);
+  DnsRecord toDnsRecord(String domainName) => _toDnsRecord(this, domainName);
 }

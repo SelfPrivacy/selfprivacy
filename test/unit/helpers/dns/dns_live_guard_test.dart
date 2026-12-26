@@ -88,7 +88,7 @@ void main() {
           providerType: entry.type,
           scope: DnsRecordScope(zoneName: 'example.org'),
         );
-        transport = ScriptedDnsTransport((final request) async {
+        transport = ScriptedDnsTransport((request) async {
           if (request.uri.path.endsWith('/zones')) {
             final zones = loadJsonFixture(
               'dns_providers/cloudflare/zones.json',
@@ -117,8 +117,7 @@ void main() {
                     ? {}
                     : {
                         'pages': {
-                          'next':
-                              'https://api.digitalocean.com/v2/domains/example.org/records?page=2',
+                          'next': 'https://api.digitalocean.com/v2/domains/example.org/records?page=2',
                         },
                       };
                 data['meta'] = {'total': 1};
@@ -169,13 +168,13 @@ void main() {
             if (entry.type == DnsProviderType.desec) {
               final deleting = (request.data as List).first as Map;
               listing.removeWhere(
-                (final record) =>
+                (record) =>
                     record['subname'] == deleting['subname'] &&
                     record['type'] == deleting['type'],
               );
             } else {
               listing.removeWhere(
-                (final record) =>
+                (record) =>
                     record['id'].toString() == request.uri.pathSegments.last,
               );
             }
@@ -230,7 +229,7 @@ void main() {
 
       tearDown(() => client.close(force: true));
 
-      Future<void> create({final String owner = 'api.sp-vcr'}) async {
+      Future<void> create({String owner = 'api.sp-vcr'}) async {
         final record = aWireRecord(entry.type, owner: owner);
         if (entry.type == DnsProviderType.porkbun) {
           record['name'] = owner;
@@ -260,26 +259,23 @@ void main() {
       });
 
       if (entry.type != DnsProviderType.cloudflare) {
-        test(
-          'relative wire names ending in zone labels cannot masquerade as absolute names',
-          () async {
-            await guard.preflight();
-            final count = transport.requests.length;
-            final record = aWireRecord(entry.type);
-            record[entry.type == DnsProviderType.desec ? 'subname' : 'name'] =
-                'sp-vcr.example.org';
-            await expectLater(
-              client.post<dynamic>(
-                entry.type == DnsProviderType.porkbun
-                    ? '/dns/create/example.org'
-                    : entry.records,
-                data: entry.type == DnsProviderType.desec ? [record] : record,
-              ),
-              throwsA(isA<DioException>()),
-            );
-            expect(transport.requests.length, count);
-          },
-        );
+        test('relative wire names ending in zone labels cannot masquerade as absolute names', () async {
+          await guard.preflight();
+          final count = transport.requests.length;
+          final record = aWireRecord(entry.type);
+          record[entry.type == DnsProviderType.desec ? 'subname' : 'name'] =
+              'sp-vcr.example.org';
+          await expectLater(
+            client.post<dynamic>(
+              entry.type == DnsProviderType.porkbun
+                  ? '/dns/create/example.org'
+                  : entry.records,
+              data: entry.type == DnsProviderType.desec ? [record] : record,
+            ),
+            throwsA(isA<DioException>()),
+          );
+          expect(transport.requests.length, count);
+        });
       }
 
       if (entry.type == DnsProviderType.digitalOcean) {
@@ -292,7 +288,7 @@ void main() {
               recordType: 'MX',
               content: 'sp-vcr.example.org',
             );
-            final scripted = ScriptedDnsTransport((final request) async {
+            final scripted = ScriptedDnsTransport((request) async {
               if (request.method == 'GET') {
                 return DnsReply(aWireListing(entry.type, listing));
               }
@@ -315,7 +311,7 @@ void main() {
             expect(listing, isEmpty);
             expect(
               scripted.requests
-                  .where((final r) => r.method == 'DELETE')
+                  .where((r) => r.method == 'DELETE')
                   .single
                   .uri
                   .path,
@@ -333,7 +329,7 @@ void main() {
             recordType: 'TXT',
             content: 'canary',
           );
-          final scripted = ScriptedDnsTransport((final request) async {
+          final scripted = ScriptedDnsTransport((request) async {
             if (request.method == 'GET') {
               return DnsReply(aWireListing(entry.type, listing));
             }
@@ -373,37 +369,34 @@ void main() {
             expect(transport.requests.length, count);
           },
         );
-        test(
-          'equivalent quoted TXT replies establish ownership and can be cleaned',
-          () async {
-            await guard.preflight();
-            final record = aWireRecord(
-              entry.type,
-              recordType: 'TXT',
-              content: 'canary',
-            );
-            final scripted = ScriptedDnsTransport((final request) async {
-              if (request.method == 'GET') {
-                return DnsReply(aWireListing(entry.type, listing));
-              }
-              if (request.method == 'DELETE') {
-                listing = [];
-                return const DnsReply({'success': true});
-              }
-              listing = [
-                {...record, 'content': '"canary"'},
-              ];
-              return DnsReply({'success': true, 'result': listing.single});
-            });
-            final txtClient = guard.wrap(scripted.call)(
-              BaseOptions(baseUrl: entry.base),
-            );
-            await txtClient.post<dynamic>(entry.records, data: record);
-            await guard.cleanup();
-            expect(listing, isEmpty);
-            txtClient.close();
-          },
-        );
+        test('equivalent quoted TXT replies establish ownership and can be cleaned', () async {
+          await guard.preflight();
+          final record = aWireRecord(
+            entry.type,
+            recordType: 'TXT',
+            content: 'canary',
+          );
+          final scripted = ScriptedDnsTransport((request) async {
+            if (request.method == 'GET') {
+              return DnsReply(aWireListing(entry.type, listing));
+            }
+            if (request.method == 'DELETE') {
+              listing = [];
+              return const DnsReply({'success': true});
+            }
+            listing = [
+              {...record, 'content': '"canary"'},
+            ];
+            return DnsReply({'success': true, 'result': listing.single});
+          });
+          final txtClient = guard.wrap(scripted.call)(
+            BaseOptions(baseUrl: entry.base),
+          );
+          await txtClient.post<dynamic>(entry.records, data: record);
+          await guard.cleanup();
+          expect(listing, isEmpty);
+          txtClient.close();
+        });
       }
 
       test('an occupied subtree prevents every write', () async {
@@ -444,9 +437,7 @@ void main() {
             listing = [record];
             await guard.preflight();
             expect(
-              transport.requests.every(
-                (final request) => request.method == 'GET',
-              ),
+              transport.requests.every((request) => request.method == 'GET'),
               isTrue,
             );
           },
@@ -464,14 +455,14 @@ void main() {
           expect(requests.last.method, 'GET');
           expect(
             requests.where(
-              (final r) =>
+              (r) =>
                   r.method == 'DELETE' ||
                   r.uri.path.contains('/dns/delete/') ||
                   r.method == 'PUT',
             ),
             hasLength(1),
           );
-          expect(requests.every((final r) => !r.followRedirects), isTrue);
+          expect(requests.every((r) => !r.followRedirects), isTrue);
         },
       );
 
@@ -494,9 +485,7 @@ void main() {
           final count = transport.requests.length;
           await expectLater(guard.cleanup(), throwsStateError);
           expect(
-            transport.requests
-                .skip(count)
-                .every((final r) => r.method == 'GET'),
+            transport.requests.skip(count).every((r) => r.method == 'GET'),
             isTrue,
           );
           expect(listing, isNotEmpty);
@@ -514,25 +503,22 @@ void main() {
         expect(listing, isEmpty);
       });
 
-      test(
-        'an applied uncertain write does not prevent independent confirmed cleanup',
-        () async {
-          await guard.preflight();
-          await create();
-          rejectAuthCreation = true;
-          applyAuthBeforeFailure = true;
-          await expectLater(
-            create(owner: 'auth.sp-vcr'),
-            throwsA(isA<DioException>()),
-          );
-          await expectLater(guard.cleanup(), throwsStateError);
-          expect(listing, hasLength(1));
-          expect(
-            '${listing.single['subname'] ?? listing.single['name']}',
-            startsWith('auth.sp-vcr'),
-          );
-        },
-      );
+      test('an applied uncertain write does not prevent independent confirmed cleanup', () async {
+        await guard.preflight();
+        await create();
+        rejectAuthCreation = true;
+        applyAuthBeforeFailure = true;
+        await expectLater(
+          create(owner: 'auth.sp-vcr'),
+          throwsA(isA<DioException>()),
+        );
+        await expectLater(guard.cleanup(), throwsStateError);
+        expect(listing, hasLength(1));
+        expect(
+          '${listing.single['subname'] ?? listing.single['name']}',
+          startsWith('auth.sp-vcr'),
+        );
+      });
 
       test(
         'a failed delete does not abandon other confirmed records',
@@ -565,7 +551,7 @@ void main() {
         final count = transport.requests.length;
         await expectLater(guard.cleanup(), throwsStateError);
         expect(
-          transport.requests.skip(count).every((final r) => r.method == 'GET'),
+          transport.requests.skip(count).every((r) => r.method == 'GET'),
           isTrue,
         );
       });

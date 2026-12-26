@@ -21,14 +21,14 @@ class DnsProviderPicker extends StatefulWidget {
 class _DnsProviderPickerState extends State<DnsProviderPicker> {
   DnsProviderType selectedProvider = DnsProviderType.unknown;
 
-  void setProvider(final DnsProviderType provider) {
+  void setProvider(DnsProviderType provider) {
     setState(() {
       selectedProvider = provider;
     });
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     switch (selectedProvider) {
       case DnsProviderType.unknown:
         return ProviderSelectionPage(
@@ -116,7 +116,7 @@ class _ProviderInputDataPageState extends State<ProviderInputDataPage> {
   }
 
   @override
-  Widget build(final BuildContext context) => Column(
+  Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
@@ -157,7 +157,7 @@ class ProviderSelectionPage extends StatelessWidget {
   final ServerInstallationCubit serverInstallationCubit;
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,

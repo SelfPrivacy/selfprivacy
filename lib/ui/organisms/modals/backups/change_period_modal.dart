@@ -38,7 +38,7 @@ class _ChangeAutobackupsPeriodModalState
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Duration? initialAutobackupPeriod = context
         .watch<BackupsBloc>()
         .state
@@ -57,7 +57,7 @@ class _ChangeAutobackupsPeriodModalState
         // Select all services tile
         RadioGroup<Duration?>(
           groupValue: selectedPeriod,
-          onChanged: (final Duration? value) {
+          onChanged: (Duration? value) {
             setState(() {
               selectedPeriod = value;
             });
@@ -70,7 +70,7 @@ class _ChangeAutobackupsPeriodModalState
               ),
               const Divider(height: 1),
               ...autobackupPeriods.map(
-                (final Duration period) => RadioListTile<Duration?>.adaptive(
+                (Duration period) => RadioListTile<Duration?>.adaptive(
                   title: Text(
                     context.tr(
                       'backup.autobackup_period_every',

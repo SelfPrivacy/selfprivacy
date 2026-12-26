@@ -7,8 +7,8 @@ import 'package:selfprivacy/logic/models/hive/wizards_data/server_installation_w
 import '../../../../helpers/fixtures/server_fixtures.dart';
 
 ServerInstallationWizardData _wizardData({
-  final bool isCertificateVerified = false,
-  final bool isServerRebooted = false,
+  bool isCertificateVerified = false,
+  bool isServerRebooted = false,
 }) => ServerInstallationWizardData.empty().copyWith(
   serverProviderKey: () => 'srv-token',
   serverTypeIdentifier: 'cx22',

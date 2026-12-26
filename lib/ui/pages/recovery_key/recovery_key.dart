@@ -23,7 +23,7 @@ class RecoveryKeyPage extends StatefulWidget {
 
 class _RecoveryKeyPageState extends State<RecoveryKeyPage> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final RecoveryKeyState keyStatus = context.watch<RecoveryKeyBloc>().state;
 
     final List<Widget> widgets;
@@ -70,7 +70,7 @@ class _RecoveryKeyContentState extends State<RecoveryKeyContent> {
   bool _isConfigurationVisible = false;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final RecoveryKeyState keyStatus = context.watch<RecoveryKeyBloc>().state;
 
     return Column(
@@ -115,7 +115,7 @@ class RecoveryKeyStatusCard extends StatelessWidget {
   final bool isValid;
 
   @override
-  Widget build(final BuildContext context) => FilledCard(
+  Widget build(BuildContext context) => FilledCard(
     child: ListTile(
       title: isValid
           ? Text(
@@ -152,7 +152,7 @@ class RecoveryKeyInformation extends StatelessWidget {
   final RecoveryKeyState state;
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -247,9 +247,8 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
       setState(() {
         _isLoading = false;
       });
-      await Navigator.of(
-        context,
-      ).push(materialRoute(NewRecoveryKeyPage(recoveryKey: token)));
+      await Navigator.of(context)
+          .push(materialRoute(NewRecoveryKeyPage(recoveryKey: token)));
     } on GenerationError catch (e) {
       if (!mounted) {
         return;
@@ -289,7 +288,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (_isDateSelected) {
       _expirationController.text = DateFormat.yMMMMd().format(_selectedDate);
     }
@@ -302,7 +301,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
         SwitchListTile.adaptive(
           value: _isAmountToggled,
           title: Text(context.tr('recovery_key.key_amount_toggle')),
-          onChanged: (final bool toggled) {
+          onChanged: (bool toggled) {
             setState(() {
               _isAmountToggled = toggled;
             });
@@ -339,7 +338,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
         SwitchListTile.adaptive(
           value: _isExpirationToggled,
           title: Text(context.tr('recovery_key.key_duedate_toggle')),
-          onChanged: (final bool toggled) {
+          onChanged: (bool toggled) {
             setState(() {
               _isExpirationToggled = toggled;
             });
@@ -387,7 +386,7 @@ class _RecoveryKeyConfigurationState extends State<RecoveryKeyConfiguration> {
     );
   }
 
-  Future<DateTime> _selectDate(final BuildContext context) async {
+  Future<DateTime> _selectDate(BuildContext context) async {
     final DateTime? selected = await showDatePicker(
       context: context,
       initialDate: _selectedDate,

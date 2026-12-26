@@ -12,23 +12,21 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
 class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
   ResetPasswordBloc({
-    required final Stream<CachedValue<Version>?> versions,
-    required final Future<ServerMutationResult<String>?> Function(
-      SecretRecipient,
-    )
+    required Stream<CachedValue<Version>?> versions,
+    required Future<ServerMutationResult<String>?> Function(SecretRecipient)
     generate,
   }) : _generate = generate,
        super(const ResetPasswordState()) {
     on<RequestNewPassword>(_request, transformer: droppable());
-    on<CancelNewPasswordRequest>((_, final emit) {
+    on<CancelNewPasswordRequest>((_, emit) {
       _recipient.dispose();
       _recipient = SecretRecipient();
       emit(const ResetPasswordState());
     });
-    on<_BindingLost>((_, final emit) {
+    on<_BindingLost>((_, emit) {
       emit(ResetPasswordState(errorMessage: 'server_mutation.not_sent'.tr()));
     });
-    _subscription = versions.listen((final observation) {
+    _subscription = versions.listen((observation) {
       _valid = observation != null;
       _version = _valid ? observation?.data : null;
       if (!_valid) {
@@ -47,8 +45,8 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvent, ResetPasswordState> {
   bool _valid = false;
 
   Future<void> _request(
-    final RequestNewPassword event,
-    final Emitter<ResetPasswordState> emit,
+    RequestNewPassword event,
+    Emitter<ResetPasswordState> emit,
   ) async {
     if (!_valid) {
       emit(ResetPasswordState(errorMessage: 'server_mutation.not_sent'.tr()));

@@ -45,7 +45,7 @@ void main() {
   });
 
   for (final phase in ['initial', 'loading', 'error', 'unsupported', 'empty']) {
-    testWidgets('catalog renders $phase state', (final tester) async {
+    testWidgets('catalog renders $phase state', (tester) async {
       tester.view.physicalSize = const Size(1200, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);

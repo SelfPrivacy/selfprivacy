@@ -49,39 +49,39 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
     }
   }
 
-  Widget _buildDrawer(
-    final BuildContext context,
-    final List<String> systemdUnits,
-  ) => Drawer(
-    child: ListView(
-      padding: EdgeInsets.zero,
-      children: [
-        DrawerHeader(child: Text(context.tr('server.filter_by_systemd_unit'))),
-        RadioGroup<String?>(
-          groupValue: _selectedSystemdUnit,
-          onChanged: (final value) {
-            setState(() {
-              _selectedSystemdUnit = value;
-            });
-          },
-          child: Column(
-            children: [
-              // a tile to reset filter
-              RadioListTile<String?>(
-                title: Text(context.tr('server.all_units')),
-                value: null,
+  Widget _buildDrawer(BuildContext context, List<String> systemdUnits) =>
+      Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            DrawerHeader(
+              child: Text(context.tr('server.filter_by_systemd_unit')),
+            ),
+            RadioGroup<String?>(
+              groupValue: _selectedSystemdUnit,
+              onChanged: (value) {
+                setState(() {
+                  _selectedSystemdUnit = value;
+                });
+              },
+              child: Column(
+                children: [
+                  // a tile to reset filter
+                  RadioListTile<String?>(
+                    title: Text(context.tr('server.all_units')),
+                    value: null,
+                  ),
+                  for (final unit in systemdUnits.sorted())
+                    RadioListTile<String?>(title: Text(unit), value: unit),
+                ],
               ),
-              for (final unit in systemdUnits.sorted())
-                RadioListTile<String?>(title: Text(unit), value: unit),
-            ],
-          ),
+            ),
+          ],
         ),
-      ],
-    ),
-  );
+      );
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     const Key centerKey = ValueKey<String>('server-logs-center-key');
     return Scaffold(
       appBar: AppBar(
@@ -92,7 +92,7 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
         ),
       ),
       endDrawer: BlocBuilder<ServerLogsBloc, ServerLogsState>(
-        builder: (final context, final state) {
+        builder: (context, state) {
           if (state is ServerLogsLoaded) {
             return _buildDrawer(context, state.systemdUnits);
           }
@@ -101,7 +101,7 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
         },
       ),
       body: BlocBuilder<ServerLogsBloc, ServerLogsState>(
-        builder: (final context, final state) {
+        builder: (context, state) {
           final isLoadingMore = state is ServerLogsLoaded && state.loadingMore;
           if (state is ServerLogsLoading) {
             return const Center(child: CircularProgressIndicator());
@@ -127,10 +127,7 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
               controller: _scrollController,
               slivers: [
                 SliverList(
-                  delegate: SliverChildBuilderDelegate((
-                    final context,
-                    final index,
-                  ) {
+                  delegate: SliverChildBuilderDelegate((context, index) {
                     final logEntry =
                         filteredNewLogs[(filteredNewLogs.length - 1) - index];
                     return LogEntryWidget(
@@ -142,7 +139,7 @@ class _ServerLogsPageState extends State<ServerLogsPage> {
                 SliverList(
                   key: centerKey,
                   delegate: SliverChildBuilderDelegate(
-                    (final context, final index) {
+                    (context, index) {
                       if (isLoadingMore && index == filteredOldLogs.length) {
                         return const Center(child: CircularProgressIndicator());
                       }
@@ -184,7 +181,7 @@ class LogEntryWidget extends StatelessWidget {
   final ServerLogEntry logEntry;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Color color = logEntry.priority == 4
         ? Theme.of(context).colorScheme.primary
         : logEntry.priority != null && logEntry.priority! <= 3
@@ -220,7 +217,7 @@ class LogEntryWidget extends StatelessWidget {
         onTap: () => showDialog(
           useRootNavigator: false,
           context: context,
-          builder: (final BuildContext context) =>
+          builder: (BuildContext context) =>
               ServerLogEntryDialog(log: logEntry),
         ),
       ),
@@ -235,7 +232,7 @@ class ServerLogEntryDialog extends StatelessWidget {
   final ServerLogEntry log;
 
   @override
-  Widget build(final BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => AlertDialog(
     scrollable: true,
     title: Text(log.localTimeString),
     contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
@@ -293,7 +290,7 @@ class _SectionRow extends StatelessWidget {
   final String title;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: DecoratedBox(
       decoration: BoxDecoration(
@@ -319,7 +316,7 @@ class _KeyValueRow extends StatelessWidget {
   final String? value;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12),
     child: SelectableText.rich(
       TextSpan(
@@ -342,7 +339,7 @@ class _DataRow extends StatelessWidget {
   final String? data;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12),
     child: SelectableText(
       data ?? 'null',

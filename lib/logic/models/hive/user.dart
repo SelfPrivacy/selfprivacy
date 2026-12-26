@@ -15,14 +15,14 @@ class User extends Equatable {
     required this.login,
     required this.type,
     this.password,
-    final List<String> sshKeys = const [],
+    List<String> sshKeys = const [],
     this.isFoundOnServer = true,
     this.note,
     this.email,
     this.displayName,
-    final List<String>? directmemberof,
-    final List<String>? memberof,
-    final List<EmailPasswordMetadata>? emailPasswordMetadata,
+    List<String>? directmemberof,
+    List<String>? memberof,
+    List<EmailPasswordMetadata>? emailPasswordMetadata,
   }) : sshKeys = List.unmodifiable(sshKeys),
        directmemberof = directmemberof == null
            ? null
@@ -32,7 +32,7 @@ class User extends Equatable {
            ? null
            : List.unmodifiable(emailPasswordMetadata);
 
-  User.fromGraphQL(final Fragment$userFields user)
+  User.fromGraphQL(Fragment$userFields user)
     : this(
         login: user.username,
         type: UserType.fromGraphQL(user.userType),
@@ -48,17 +48,17 @@ class User extends Equatable {
       );
 
   User.fake({
-    final String login = 'fake_username',
-    final UserType type = UserType.normal,
-    final String? password = 'fake',
-    final List<String> sshKeys = const [],
-    final bool isFoundOnServer = true,
-    final String? note,
-    final String? email,
-    final String? displayName,
-    final List<String>? directmemberof,
-    final List<String>? memberof,
-    final List<EmailPasswordMetadata>? emailPasswordMetadata,
+    String login = 'fake_username',
+    UserType type = UserType.normal,
+    String? password = 'fake',
+    List<String> sshKeys = const [],
+    bool isFoundOnServer = true,
+    String? note,
+    String? email,
+    String? displayName,
+    List<String>? directmemberof,
+    List<String>? memberof,
+    List<EmailPasswordMetadata>? emailPasswordMetadata,
   }) : this(
          login: login,
          type: type,
@@ -128,17 +128,17 @@ class User extends Equatable {
       '$login, ${isFoundOnServer ? 'found' : 'not found'}, ${sshKeys.length} ssh keys, note: $note';
 
   User copyWith({
-    final String? login,
-    final String? password,
-    final List<String>? sshKeys,
-    final bool? isFoundOnServer,
-    final String? note,
-    final UserType? type,
-    final String? email,
-    final String? displayName,
-    final List<String>? directmemberof,
-    final List<String>? memberof,
-    final List<EmailPasswordMetadata>? emailPasswordMetadata,
+    String? login,
+    String? password,
+    List<String>? sshKeys,
+    bool? isFoundOnServer,
+    String? note,
+    UserType? type,
+    String? email,
+    String? displayName,
+    List<String>? directmemberof,
+    List<String>? memberof,
+    List<EmailPasswordMetadata>? emailPasswordMetadata,
   }) => User(
     login: login ?? this.login,
     password: password ?? this.password,
@@ -163,7 +163,7 @@ enum UserType {
   @HiveField(2)
   normal;
 
-  factory UserType.fromGraphQL(final Enum$UserType type) {
+  factory UserType.fromGraphQL(Enum$UserType type) {
     switch (type) {
       case Enum$UserType.ROOT:
         return root;

@@ -8,7 +8,7 @@ import 'package:selfprivacy/logic/models/provider_credential_details.dart';
 import 'package:selfprivacy/logic/providers/backups_providers/backups_provider.dart';
 
 class ApiAdapter {
-  ApiAdapter({final String? token, final String? tokenId, this.clientFactory})
+  ApiAdapter({String? token, String? tokenId, this.clientFactory})
     : _api = BackblazeApi(
         isWithToken: true,
         token: token ?? '',
@@ -16,7 +16,7 @@ class ApiAdapter {
         clientFactory: clientFactory,
       );
 
-  BackblazeApi api({final bool getInitialized = true}) => getInitialized
+  BackblazeApi api({bool getInitialized = true}) => getInitialized
       ? _api
       : BackblazeApi(isWithToken: false, clientFactory: clientFactory);
 
@@ -25,12 +25,12 @@ class ApiAdapter {
 }
 
 class BackblazeBackupsProvider extends BackupsProvider {
-  BackblazeBackupsProvider({final RestApiClientFactory? clientFactory})
+  BackblazeBackupsProvider({RestApiClientFactory? clientFactory})
     : _adapter = ApiAdapter(clientFactory: clientFactory);
   BackblazeBackupsProvider.load({
-    final String? token,
-    final String? tokenId,
-    final RestApiClientFactory? clientFactory,
+    String? token,
+    String? tokenId,
+    RestApiClientFactory? clientFactory,
   }) : _adapter = ApiAdapter(
          token: token,
          tokenId: tokenId,
@@ -49,7 +49,7 @@ class BackblazeBackupsProvider extends BackupsProvider {
   String get howToRegister => 'how_backblaze';
 
   @override
-  Future<GenericResult<bool>> tryInitApiByToken(final String token) =>
+  Future<GenericResult<bool>> tryInitApiByToken(String token) =>
       _adapter.api(getInitialized: false).isApiTokenValid(token);
 
   @override
@@ -58,7 +58,7 @@ class BackblazeBackupsProvider extends BackupsProvider {
     final auth = api.getAuthorizationToken();
     return ProviderCredentialDetails(
       accounts: auth.then(
-        (final authorization) => GenericResult(
+        (authorization) => GenericResult(
           success: true,
           data: [
             if (authorization.accountId.isNotEmpty) authorization.accountId,
@@ -70,7 +70,7 @@ class BackblazeBackupsProvider extends BackupsProvider {
     );
   }
 
-  GenericResult<List<String>> _authorizationFailure(final Object error) =>
+  GenericResult<List<String>> _authorizationFailure(Object error) =>
       GenericResult(
         success: false,
         data: const [],
@@ -78,7 +78,7 @@ class BackblazeBackupsProvider extends BackupsProvider {
       );
 
   @override
-  Future<GenericResult<String>> createStorage(final String desiredName) async {
+  Future<GenericResult<String>> createStorage(String desiredName) async {
     final api = _adapter.api();
     final result = await api.createBucket(desiredName);
     return result;
@@ -86,7 +86,7 @@ class BackblazeBackupsProvider extends BackupsProvider {
 
   @override
   Future<GenericResult<BackupsApplicationKey?>> createApplicationKey(
-    final String storageId,
+    String storageId,
   ) async {
     final api = _adapter.api();
     final result = await api.createKey(storageId);
@@ -104,8 +104,8 @@ class BackblazeBackupsProvider extends BackupsProvider {
 
   @override
   Future<GenericResult<BackblazeBucket?>> getStorage(
-    final BackupsCredential credentials,
-    final BackupConfiguration configuration,
+    BackupsCredential credentials,
+    BackupConfiguration configuration,
   ) async {
     final api = _adapter.api();
     final result = await api.fetchBucket(credentials, configuration);

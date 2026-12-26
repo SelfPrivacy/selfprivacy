@@ -19,7 +19,7 @@ class AppReadinessCubit extends Cubit<AppReadinessState> {
   void _update() {
     final serverId = _hub.active?.serverId;
     final server = _resources.servers.firstWhereOrNull(
-      (final server) => server.uuid == serverId,
+      (server) => server.uuid == serverId,
     );
     emit(server == null ? NoServer() : ServerConfigured(server));
   }

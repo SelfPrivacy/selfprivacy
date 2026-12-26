@@ -3,11 +3,11 @@ import 'package:easy_localization/easy_localization.dart';
 class DiskSize {
   const DiskSize({this.byte = 0});
 
-  DiskSize.fromKibibyte(final double kibibyte)
+  DiskSize.fromKibibyte(double kibibyte)
     : this(byte: (kibibyte * 1024).round());
-  DiskSize.fromMebibyte(final double mebibyte)
+  DiskSize.fromMebibyte(double mebibyte)
     : this(byte: (mebibyte * 1024 * 1024).round());
-  DiskSize.fromGibibyte(final double gibibyte)
+  DiskSize.fromGibibyte(double gibibyte)
     : this(byte: (gibibyte * 1024 * 1024 * 1024).round());
 
   final int byte;
@@ -16,12 +16,9 @@ class DiskSize {
   double get mebibyte => byte / 1024.0 / 1024.0;
   double get gibibyte => byte / 1024.0 / 1024.0 / 1024.0;
 
-  DiskSize operator +(final DiskSize other) =>
-      DiskSize(byte: byte + other.byte);
-  DiskSize operator -(final DiskSize other) =>
-      DiskSize(byte: byte - other.byte);
-  DiskSize operator *(final double other) =>
-      DiskSize(byte: (byte * other).round());
+  DiskSize operator +(DiskSize other) => DiskSize(byte: byte + other.byte);
+  DiskSize operator -(DiskSize other) => DiskSize(byte: byte - other.byte);
+  DiskSize operator *(double other) => DiskSize(byte: (byte * other).round());
 
   @override
   String toString() {

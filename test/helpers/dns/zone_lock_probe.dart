@@ -1,6 +1,6 @@
 import 'dart:io';
 
-Future<void> main(final List<String> arguments) async {
+Future<void> main(List<String> arguments) async {
   final file = await File(arguments.single).open(mode: FileMode.append);
   try {
     await file.lock(FileLock.exclusive);

@@ -8,7 +8,7 @@ class UpdateChannel {
     required this.description,
   });
 
-  UpdateChannel.fromGraphQL(final Fragment$updateChannelFields channel)
+  UpdateChannel.fromGraphQL(Fragment$updateChannelFields channel)
     : this(
         id: channel.id,
         updateUrl: channel.updateUrl,
@@ -25,12 +25,11 @@ class UpdateChannel {
 class UpdateChannels {
   UpdateChannels({
     required this.currentChannel,
-    required final Iterable<UpdateChannel> channels,
+    required Iterable<UpdateChannel> channels,
   }) : channels = List.unmodifiable(channels);
 
-  UpdateChannels.fromGraphQL(
-    final Query$GetUpdateChannels$system$updates updates,
-  ) : this(
+  UpdateChannels.fromGraphQL(Query$GetUpdateChannels$system$updates updates)
+    : this(
         currentChannel: UpdateChannel.fromGraphQL(updates.currentChannel),
         channels: updates.channels.map(UpdateChannel.fromGraphQL),
       );

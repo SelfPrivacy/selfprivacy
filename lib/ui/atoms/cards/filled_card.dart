@@ -18,7 +18,7 @@ class FilledCard extends StatelessWidget {
   final bool secondary;
   final bool mergeSemantics;
   @override
-  Widget build(final BuildContext context) => Card.filled(
+  Widget build(BuildContext context) => Card.filled(
     clipBehavior: clipped ? Clip.antiAlias : Clip.none,
     color: error
         ? Theme.of(context).colorScheme.errorContainer

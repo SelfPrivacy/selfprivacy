@@ -4,8 +4,8 @@ class TokenRenewalSchedule {
   const TokenRenewalSchedule._({required this.state, this.renewalAt});
 
   factory TokenRenewalSchedule.fromToken({
-    required final String? token,
-    required final DateTime? rotatedAt,
+    required String? token,
+    required DateTime? rotatedAt,
   }) {
     if (token == null || token.isEmpty) {
       return const TokenRenewalSchedule._(state: TokenRenewalState.noToken);
@@ -25,8 +25,8 @@ class TokenRenewalSchedule {
   final DateTime? renewalAt;
 
   bool shouldRefreshAutomatically({
-    required final bool enabled,
-    required final DateTime now,
+    required bool enabled,
+    required DateTime now,
   }) =>
       enabled &&
       switch (state) {

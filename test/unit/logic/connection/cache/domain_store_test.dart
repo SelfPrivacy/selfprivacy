@@ -5,10 +5,10 @@ import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 
 DomainStore<T> createStore<T extends Object>(
-  final WidgetTester tester, {
-  required final Future<T> Function() fetch,
-  final DomainSupport support = DomainSupport.supported,
-  final Duration? staleAfter,
+  WidgetTester tester, {
+  required Future<T> Function() fetch,
+  DomainSupport support = DomainSupport.supported,
+  Duration? staleAfter,
 }) {
   final store = DomainStore<T>(
     name: 'test',
@@ -25,7 +25,7 @@ DomainStore<T> createStore<T extends Object>(
 void main() {
   testWidgets(
     'partial effects preserve unrelated data and snapshot deadlines',
-    (final tester) async {
+    (tester) async {
       final store = createStore<Map<String, int>>(
         tester,
         fetch: () async => const {'changed': 1, 'retained': 2},
@@ -34,7 +34,7 @@ void main() {
       final original = store.value;
       await tester.pump(const Duration(seconds: 9));
       expect(
-        store.patch((final data) => Map.unmodifiable({...data, 'changed': 3})),
+        store.patch((data) => Map.unmodifiable({...data, 'changed': 3})),
         isTrue,
       );
       expect(store.value.data, {'changed': 3, 'retained': 2});
@@ -53,7 +53,7 @@ void main() {
   );
 
   testWidgets('partial effects cannot establish a complete initial list', (
-    final tester,
+    tester,
   ) async {
     final store = createStore<List<int>>(tester, fetch: () async => const [1]);
     expect(
@@ -70,16 +70,14 @@ void main() {
 
   for (final fails in [false, true]) {
     testWidgets('partial deletion fences old reads and errors ($fails)', (
-      final tester,
+      tester,
     ) async {
       final response = Completer<List<int>>();
       final store = createStore<List<int>>(tester, fetch: () => response.future)
         ..push(const [1, 2]);
       final updatedAt = store.value.updatedAt;
       final attempt = store.refresh(force: true);
-      store.patch(
-        (final data) => List.unmodifiable(data.where((final id) => id != 1)),
-      );
+      store.patch((data) => List.unmodifiable(data.where((id) => id != 1)));
       expect(await store.refresh(), RefreshResult.superseded);
       if (fails) {
         response.completeError(StateError('obsolete error'));
@@ -100,12 +98,12 @@ void main() {
   }
 
   testWidgets('patch retains stale state and existing reconciliation', (
-    final tester,
+    tester,
   ) async {
     final store = createStore<int>(tester, fetch: () async => 1)
       ..push(1)
       ..invalidate()
-      ..patch((final data) => data + 1);
+      ..patch((data) => data + 1);
     expect(store.value.freshness, Freshness.stale);
     expect(store.value.needsReconciliation, isTrue);
     expect(store.value.data, 2);
@@ -115,7 +113,7 @@ void main() {
   });
 
   testWidgets('failed reducers leave the snapshot and active read unchanged', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<int>();
     final store = createStore<int>(tester, fetch: () => response.future)
@@ -130,13 +128,13 @@ void main() {
     response.complete(2);
     expect(await attempt, RefreshResult.applied);
     store.setSupport(DomainSupport.unsupported);
-    expect(() => store.patch((final value) => value), throwsStateError);
+    expect(() => store.patch((value) => value), throwsStateError);
     store.dispose();
-    expect(() => store.patch((final value) => value), throwsStateError);
+    expect(() => store.patch((value) => value), throwsStateError);
   });
 
   testWidgets('complete push covers old reads even after a later patch', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<int>();
     final store = createStore<int>(tester, fetch: () => response.future);
@@ -144,7 +142,7 @@ void main() {
     store
       ..invalidate()
       ..push(2)
-      ..patch((final value) => value + 1);
+      ..patch((value) => value + 1);
     response.complete(1);
     expect(await attempt, RefreshResult.superseded);
     expect(store.value.data, 3);
@@ -154,15 +152,13 @@ void main() {
   });
 
   test('rejects invalid timing policies', () {
-    DomainStore<int> create(
-      final Duration interval,
-      final Duration staleAfter,
-    ) => DomainStore<int>(
-      name: 'test',
-      fetch: () async => 1,
-      refreshInterval: interval,
-      staleAfter: staleAfter,
-    );
+    DomainStore<int> create(Duration interval, Duration staleAfter) =>
+        DomainStore<int>(
+          name: 'test',
+          fetch: () async => 1,
+          refreshInterval: interval,
+          staleAfter: staleAfter,
+        );
 
     expect(
       () => create(Duration.zero, const Duration(seconds: 1)),
@@ -183,7 +179,7 @@ void main() {
   });
 
   testWidgets('empty data is a loaded result, distinct from initial state', (
-    final tester,
+    tester,
   ) async {
     final store = createStore<List<int>>(tester, fetch: () async => []);
     expect(store.value.data, isNull);
@@ -202,7 +198,7 @@ void main() {
   });
 
   testWidgets('refresh becomes due before automatic staleness, without I/O', (
-    final tester,
+    tester,
   ) async {
     var requests = 0;
     final store = createStore<int>(tester, fetch: () async => ++requests);
@@ -219,7 +215,7 @@ void main() {
     store.dispose();
   });
 
-  testWidgets('honors a custom staleness deadline', (final tester) async {
+  testWidgets('honors a custom staleness deadline', (tester) async {
     final store = createStore<int>(
       tester,
       fetch: () async => 1,
@@ -233,7 +229,7 @@ void main() {
     store.dispose();
   });
 
-  testWidgets('skips a fresh result unless forced', (final tester) async {
+  testWidgets('skips a fresh result unless forced', (tester) async {
     var requests = 0;
     final store = createStore<int>(tester, fetch: () async => ++requests);
     await store.refresh();
@@ -246,7 +242,7 @@ void main() {
   });
 
   testWidgets('unchanged success renews deadlines and emits its timestamp', (
-    final tester,
+    tester,
   ) async {
     final store = createStore<int>(tester, fetch: () async => 1);
     final states = <CachedValue<int>>[];
@@ -267,7 +263,7 @@ void main() {
   });
 
   testWidgets('concurrent and forced refreshes share one pending request', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<int>();
     var requests = 0;
@@ -290,7 +286,7 @@ void main() {
   });
 
   testWidgets('failure retains data and its deadline, recovery clears error', (
-    final tester,
+    tester,
   ) async {
     final error = Exception('fetch failed');
     var fails = false;
@@ -325,7 +321,7 @@ void main() {
   });
 
   testWidgets('initial synchronous fetch failure is recorded without data', (
-    final tester,
+    tester,
   ) async {
     final error = Exception('fetch failed');
     final store = createStore<int>(tester, fetch: () => throw error);
@@ -339,7 +335,7 @@ void main() {
   });
 
   testWidgets('expiry does not hide an active background refresh', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<int>();
     final store = createStore<int>(tester, fetch: () => response.future)
@@ -360,7 +356,7 @@ void main() {
 
   for (final fails in [false, true]) {
     testWidgets('push supersedes pending fetch (failure: $fails)', (
-      final tester,
+      tester,
     ) async {
       final response = Completer<int>();
       final store = createStore<int>(tester, fetch: () => response.future);
@@ -384,7 +380,7 @@ void main() {
   }
 
   testWidgets('idle invalidation marks stale without fetching or losing data', (
-    final tester,
+    tester,
   ) async {
     var requests = 0;
     final store = createStore<int>(tester, fetch: () async => ++requests);
@@ -401,7 +397,7 @@ void main() {
 
   for (final fails in [false, true]) {
     testWidgets('invalidations coalesce and discard old response ($fails)', (
-      final tester,
+      tester,
     ) async {
       final responses = [Completer<int>(), Completer<int>()];
       var requests = 0;
@@ -435,7 +431,7 @@ void main() {
   }
 
   testWidgets('each invalidated attempt requires a separate refresh call', (
-    final tester,
+    tester,
   ) async {
     final responses = List.generate(3, (_) => Completer<int>());
     var requests = 0;
@@ -461,7 +457,7 @@ void main() {
     store.dispose();
   });
 
-  testWidgets('push satisfies pending invalidation', (final tester) async {
+  testWidgets('push satisfies pending invalidation', (tester) async {
     final response = Completer<int>();
     var requests = 0;
     final store = createStore<int>(
@@ -483,7 +479,7 @@ void main() {
   });
 
   testWidgets('unknown and unsupported domains skip even forced refreshes', (
-    final tester,
+    tester,
   ) async {
     var requests = 0;
     final store = createStore<int>(
@@ -505,7 +501,7 @@ void main() {
   });
 
   testWidgets('losing support supersedes fetch and cancels follow-up', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<int>();
     var requests = 0;
@@ -531,7 +527,7 @@ void main() {
   });
 
   testWidgets('regaining support does not start another request', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<int>();
     var requests = 0;
@@ -557,7 +553,7 @@ void main() {
   });
 
   testWidgets('stream broadcasts state changes but does not replay', (
-    final tester,
+    tester,
   ) async {
     final store = createStore<int>(tester, fetch: () async => 1);
     final first = <CachedValue<int>>[];
@@ -570,7 +566,7 @@ void main() {
     expect(first, isEmpty);
     await store.refresh();
     await tester.pump();
-    expect(first.map((final state) => state.isRefreshing), [true, true, false]);
+    expect(first.map((state) => state.isRefreshing), [true, true, false]);
     expect(second, first);
     store
       ..setSupport(DomainSupport.supported)
@@ -583,7 +579,7 @@ void main() {
 
   for (final fails in [false, true]) {
     testWidgets('disposal completes waiters and ignores late I/O ($fails)', (
-      final tester,
+      tester,
     ) async {
       final response = Completer<int>();
       var requests = 0;

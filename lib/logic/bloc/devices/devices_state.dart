@@ -2,7 +2,7 @@ part of 'devices_bloc.dart';
 
 sealed class DevicesState extends Equatable {
   DevicesState({
-    required final List<ApiToken> devices,
+    required List<ApiToken> devices,
     this.hasError = false,
     this.isRefreshing = false,
     this.pendingDeviceName,
@@ -16,10 +16,10 @@ sealed class DevicesState extends Equatable {
   bool get isLoaded => this is DevicesLoaded || this is DevicesDeleting;
 
   ApiToken? get thisDevice =>
-      devices.firstWhereOrNull((final device) => device.isCaller);
+      devices.firstWhereOrNull((device) => device.isCaller);
 
   List<ApiToken> get otherDevices =>
-      List.unmodifiable(devices.where((final device) => !device.isCaller));
+      List.unmodifiable(devices.where((device) => !device.isCaller));
 
   @override
   List<Object?> get props => [

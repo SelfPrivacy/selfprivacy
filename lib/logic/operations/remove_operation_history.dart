@@ -4,14 +4,12 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
 Future<bool> removeOperationHistory({
-  required final OperationQueue queue,
-  required final JobsRepository jobs,
-  required final int id,
-  required final Future<ServerJob?> Function(String) readJob,
+  required OperationQueue queue,
+  required JobsRepository jobs,
+  required int id,
+  required Future<ServerJob?> Function(String) readJob,
 }) async {
-  final operation = queue.history
-      .where((final item) => item.id == id)
-      .firstOrNull;
+  final operation = queue.history.where((item) => item.id == id).firstOrNull;
   if (operation == null || operation.status.isPending) {
     return false;
   }

@@ -35,14 +35,14 @@ class _ScheduledDomain {
 
   Duration get interval => interests.fold(
     store.refreshInterval,
-    (final interval, final interest) =>
+    (interval, interest) =>
         interest.interval < interval ? interest.interval : interval,
   );
 
   bool get forced =>
-      request != null || interests.any((final interest) => interest.pending);
+      request != null || interests.any((interest) => interest.pending);
 
-  void observe(final DateTime now) {
+  void observe(DateTime now) {
     final value = store.value;
     if (value.lastError == null) {
       failedAt = null;
@@ -55,7 +55,7 @@ class _ScheduledDomain {
     }
   }
 
-  DateTime deadline(final DateTime now) {
+  DateTime deadline(DateTime now) {
     if (forced) {
       return now;
     }
@@ -94,10 +94,10 @@ typedef SyncPoolActivity = ({String domain, DateTime startedAt});
 
 class SyncScheduler {
   SyncScheduler({
-    required final ServerStateCache cache,
-    required final ServerCommandCoordinator commands,
-    final DateTime Function()? now,
-    final CacheTimerFactory? createTimer,
+    required ServerStateCache cache,
+    required ServerCommandCoordinator commands,
+    DateTime Function()? now,
+    CacheTimerFactory? createTimer,
   }) : _cache = cache,
        _commands = commands,
        _now = now ?? DateTime.now,
@@ -153,7 +153,7 @@ class SyncScheduler {
 
   bool get _allowed => _readAllowed && _commands.isAttached;
 
-  void setBackground({required final bool background}) {
+  void setBackground({required bool background}) {
     if (_disposed || _background == background) {
       return;
     }
@@ -161,7 +161,7 @@ class SyncScheduler {
     _queue();
   }
 
-  void setReadAllowed({required final bool allowed}) {
+  void setReadAllowed({required bool allowed}) {
     if (_disposed || _readAllowed == allowed) {
       return;
     }
@@ -179,8 +179,8 @@ class SyncScheduler {
   }
 
   Future<RefreshResult> refresh(
-    final DomainStore<Object> store, {
-    final bool force = true,
+    DomainStore<Object> store, {
+    bool force = true,
   }) {
     final entry = _domains[store.name];
     if (entry == null || !identical(entry.store, store)) {
@@ -190,8 +190,8 @@ class SyncScheduler {
   }
 
   Future<RefreshResult> _prepare(
-    final _ScheduledDomain entry, {
-    required final bool force,
+    _ScheduledDomain entry, {
+    required bool force,
   }) async {
     if (_disposed || !_commands.isAttached || entry.store.isDisposed) {
       return RefreshResult.disposed;
@@ -229,7 +229,7 @@ class SyncScheduler {
     return _request(entry);
   }
 
-  Future<RefreshResult> _request(final _ScheduledDomain entry) {
+  Future<RefreshResult> _request(_ScheduledDomain entry) {
     _settleBlocked(entry);
     if (_blocked(entry) case final result?) {
       if (!entry.store.isDisposed && !_disposed) {
@@ -248,14 +248,14 @@ class SyncScheduler {
       unawaited(
         entry.store
             .refresh(force: true)
-            .then((final result) => _finishRequest(entry, request, result)),
+            .then((result) => _finishRequest(entry, request, result)),
       );
     }
     _queue();
     return request.completion.future;
   }
 
-  RefreshResult? _blocked(final _ScheduledDomain domain) {
+  RefreshResult? _blocked(_ScheduledDomain domain) {
     if (_disposed || domain.store.isDisposed || !_commands.isAttached) {
       return RefreshResult.disposed;
     }
@@ -272,9 +272,9 @@ class SyncScheduler {
   }
 
   void _finishRequest(
-    final _ScheduledDomain domain,
-    final _RefreshRequest request,
-    final RefreshResult result,
+    _ScheduledDomain domain,
+    _RefreshRequest request,
+    RefreshResult result,
   ) {
     if (!request.completion.isCompleted) {
       request.completion.complete(result);
@@ -284,7 +284,7 @@ class SyncScheduler {
     }
   }
 
-  void _settleBlocked(final _ScheduledDomain domain) {
+  void _settleBlocked(_ScheduledDomain domain) {
     final request = domain.request;
     if (request == null) {
       return;
@@ -306,10 +306,7 @@ class SyncScheduler {
     }
   }
 
-  InterestHandle boost(
-    final String domain, {
-    required final Duration interval,
-  }) {
+  InterestHandle boost(String domain, {required Duration interval}) {
     _ensureOpen();
     if (interval <= Duration.zero) {
       throw ArgumentError.value(interval, 'interval');
@@ -347,7 +344,7 @@ class SyncScheduler {
     _queue();
   }
 
-  void _observe(final _ScheduledDomain domain) {
+  void _observe(_ScheduledDomain domain) {
     if (_disposed) {
       return;
     }
@@ -356,7 +353,7 @@ class SyncScheduler {
     _queue();
   }
 
-  bool _eligible(final _ScheduledDomain domain) {
+  bool _eligible(_ScheduledDomain domain) {
     final value = domain.store.value;
     return (_started || domain.request != null) &&
         (!_background ||
@@ -372,7 +369,7 @@ class SyncScheduler {
             identical(domain.store, _cache.apiVersion));
   }
 
-  List<_Candidate> _candidates(final DateTime now) =>
+  List<_Candidate> _candidates(DateTime now) =>
       [
         for (final domain in _domains.values.where(_eligible))
           (
@@ -384,7 +381,7 @@ class SyncScheduler {
                       ? (domain.forced ? 2 : 1)
                       : (domain.forced ? 1 : 2)),
           ),
-      ]..sort((final a, final b) {
+      ]..sort((a, b) {
         final priority = a.priority.compareTo(b.priority);
         if (priority != 0) {
           return priority;
@@ -416,9 +413,7 @@ class SyncScheduler {
     }
     final now = _now();
     final candidates = _candidates(now);
-    if (!candidates.any(
-      (final candidate) => !candidate.deadline.isAfter(now),
-    )) {
+    if (!candidates.any((candidate) => !candidate.deadline.isAfter(now))) {
       _scheduleNext(candidates);
       return;
     }
@@ -452,7 +447,7 @@ class SyncScheduler {
     _scheduleNext(candidates);
   }
 
-  void _scheduleNext(final List<_Candidate> candidates) {
+  void _scheduleNext(List<_Candidate> candidates) {
     if (!_allowed) {
       return;
     }
@@ -471,7 +466,7 @@ class SyncScheduler {
     }
   }
 
-  void _setSlot(final int slot, final SyncPoolActivity? activity) {
+  void _setSlot(int slot, SyncPoolActivity? activity) {
     if (_disposed) {
       return;
     }
@@ -479,7 +474,7 @@ class SyncScheduler {
     _poolStatusChanges.add(_poolStatus);
   }
 
-  Future<void> _refresh(final _ScheduledDomain domain, final int slot) async {
+  Future<void> _refresh(_ScheduledDomain domain, int slot) async {
     final request = domain.request;
     if (request != null) {
       request.dispatched = true;

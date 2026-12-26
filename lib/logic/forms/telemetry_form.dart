@@ -5,9 +5,9 @@ import 'package:selfprivacy/logic/models/telemetry_settings.dart';
 
 class TelemetryForm {
   TelemetryForm(
-    final TelemetrySettings settings, {
-    final TelemetryUpdate? pending,
-    final bool editable = true,
+    TelemetrySettings settings, {
+    TelemetryUpdate? pending,
+    bool editable = true,
   }) : _initial = pending ?? TelemetryUpdate.fromSettings(settings),
        _editable = editable {
     form = FormGroup(
@@ -48,16 +48,13 @@ class TelemetryForm {
 
   bool get hasChanges => value != _initial;
 
-  void setEditable({required final bool editable}) {
+  void setEditable({required bool editable}) {
     _editable = editable;
     _syncEnabled();
   }
 
   void _syncEnabled() {
-    void enabled(
-      final AbstractControl<dynamic> control, {
-      required final bool enable,
-    }) {
+    void enabled(AbstractControl<dynamic> control, {required bool enable}) {
       if (control.enabled == enable) {
         return;
       }
@@ -91,7 +88,7 @@ class TelemetryForm {
   final _headers = FormArray<Map<String, Object?>>([]);
   List<FormGroup> get headers => _headers.controls.cast<FormGroup>();
 
-  FormGroup _header(final String? name) => FormGroup({
+  FormGroup _header(String? name) => FormGroup({
     'name': FormControl<String>(value: name),
     'existing': FormControl<bool>(value: name != null),
     'removed': FormControl<bool>(value: false),
@@ -104,7 +101,7 @@ class TelemetryForm {
     _syncEnabled();
   }
 
-  void removeHeader(final int index) {
+  void removeHeader(int index) {
     final header = headers[index];
     if (header.control('existing').value == true) {
       header.control('removed').value = true;
@@ -115,13 +112,13 @@ class TelemetryForm {
     _syncEnabled();
   }
 
-  void restoreHeader(final int index) {
+  void restoreHeader(int index) {
     headers[index].control('removed').value = false;
     form.markAsDirty();
     _syncEnabled();
   }
 
-  Map<String, dynamic>? _validate(final AbstractControl<dynamic> control) {
+  Map<String, dynamic>? _validate(AbstractControl<dynamic> control) {
     final group = control as FormGroup;
     final endpoint = (group.control('endpoint').value as String? ?? '').trim();
     if ((group.control('enable').value == true || endpoint.isNotEmpty) &&
@@ -142,7 +139,7 @@ class TelemetryForm {
       final value = header.control('value').value as String? ?? '';
       if ((value.isEmpty && header.control('existing').value != true) ||
           value.codeUnits.any(
-            (final char) => char == 127 || (char < 32 && char != 9),
+            (char) => char == 127 || (char < 32 && char != 9),
           )) {
         return {invalidHeaderValue: true};
       }
@@ -150,7 +147,7 @@ class TelemetryForm {
     return null;
   }
 
-  bool _validEndpoint(final String endpoint) {
+  bool _validEndpoint(String endpoint) {
     final uri = Uri.tryParse(endpoint);
     if (uri == null ||
         uri.scheme != 'https' ||
@@ -166,7 +163,7 @@ class TelemetryForm {
     return number != null && number > 0 && number <= 65535;
   }
 
-  bool _validHost(final String host) {
+  bool _validHost(String host) {
     if (host.contains(':')) {
       try {
         Uri.parseIPv6Address(host);

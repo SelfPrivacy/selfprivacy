@@ -9,10 +9,10 @@ part 'dns_cassette_provider_rules.dart';
 typedef _Rule = Object? Function(Object?);
 
 Future<File> anonymizeDnsCassetteFile({
-  required final String provider,
-  required final String zone,
-  required final File input,
-  required final File output,
+  required String provider,
+  required String zone,
+  required File input,
+  required File output,
 }) async {
   final destination = await _protectedOutput(output);
   final Map<String, dynamic> cassette;
@@ -33,7 +33,7 @@ Future<File> anonymizeDnsCassetteFile({
   return output;
 }
 
-Future<File> _protectedOutput(final File output) async {
+Future<File> _protectedOutput(File output) async {
   final parent = Directory(await output.parent.resolveSymbolicLinks());
   if (parent.statSync().mode & 0x12 != 0) {
     throw const FileSystemException(
@@ -60,9 +60,9 @@ Future<File> _protectedOutput(final File output) async {
 }
 
 Map<String, dynamic> anonymizeDnsCassette(
-  final Map<String, dynamic> cassette, {
-  required final String provider,
-  required final String zone,
+  Map<String, dynamic> cassette, {
+  required String provider,
+  required String zone,
 }) {
   try {
     return _DnsAnonymizer(provider, zone).transform(cassette);
@@ -77,42 +77,39 @@ Map<String, dynamic> anonymizeDnsCassette(
 Never _invalid() =>
     throw const FormatException('Unsupported DNS cassette structure.');
 
-Map<String, dynamic> _map(final Object? value) =>
+Map<String, dynamic> _map(Object? value) =>
     value is Map<String, dynamic> ? value : _invalid();
 
-String _string(final Object? value) => value is String ? value : _invalid();
+String _string(Object? value) => value is String ? value : _invalid();
 
-void _require(final Map<String, dynamic> value, final Set<String> fields) {
-  if (fields.any((final key) => !value.containsKey(key))) {
+void _require(Map<String, dynamic> value, Set<String> fields) {
+  if (fields.any((key) => !value.containsKey(key))) {
     _invalid();
   }
 }
 
-Object _number(final Object? value) =>
+Object _number(Object? value) =>
     value is num || (value is String && num.tryParse(value) != null)
     ? value!
     : _invalid();
 
-bool _boolean(final Object? value) => value is bool ? value : _invalid();
+bool _boolean(Object? value) => value is bool ? value : _invalid();
 
-String _timestamp(final Object? value) {
+String _timestamp(Object? value) {
   final text = _string(value);
   return DateTime.tryParse(text) != null ? text : _invalid();
 }
 
-String _redact(final Object? value) => _string(value).isEmpty ? '' : '******';
+String _redact(Object? value) => _string(value).isEmpty ? '' : '******';
 
-_Rule _list(final _Rule transform) =>
-    (final value) => value is List
-    ? value.map((final item) => item == null ? null : transform(item)).toList()
+_Rule _list(_Rule transform) =>
+    (value) => value is List
+    ? value.map((item) => item == null ? null : transform(item)).toList()
     : _invalid();
 
-Map<String, dynamic> _object(
-  final Object? value,
-  final Map<String, _Rule> rules,
-) {
+Map<String, dynamic> _object(Object? value, Map<String, _Rule> rules) {
   final object = _map(value);
-  if (object.keys.any((final key) => !rules.containsKey(key))) {
+  if (object.keys.any((key) => !rules.containsKey(key))) {
     _invalid();
   }
   return {
@@ -121,14 +118,14 @@ Map<String, dynamic> _object(
   };
 }
 
-Map<String, _Rule> _fields(final String names, final _Rule rule) => {
+Map<String, _Rule> _fields(String names, _Rule rule) => {
   for (final name in names.split(' ')) name: rule,
 };
 
-_Rule _literal(final Set<String> values) =>
-    (final value) => values.contains(value) ? value : _invalid();
+_Rule _literal(Set<String> values) =>
+    (value) => values.contains(value) ? value : _invalid();
 
-String _dnsType(final Object? value) => _string(
+String _dnsType(Object? value) => _string(
   _literal({
     'A',
     'AAAA',
@@ -158,15 +155,15 @@ typedef _ProviderRules = ({
 });
 
 class _DnsAnonymizer {
-  _DnsAnonymizer(final String provider, final String zone)
+  _DnsAnonymizer(String provider, String zone)
     : zone = zone.toLowerCase().replaceFirst(RegExp(r'\.$'), '') {
     final labels = this.zone.split('.');
     if (this.zone.length > 253 ||
         labels.length < 2 ||
         labels.any(
-          (final label) => !RegExp(
-            r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$',
-          ).hasMatch(label),
+          (label) =>
+              !RegExp(r'^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$')
+                  .hasMatch(label),
         )) {
       _invalid();
     }
@@ -185,7 +182,7 @@ class _DnsAnonymizer {
   final _cursors = <String, String>{};
   final _quotas = <String, String>{};
 
-  Map<String, dynamic> transform(final Map<String, dynamic> input) {
+  Map<String, dynamic> transform(Map<String, dynamic> input) {
     if (input['cassetteFormatVersion'] is! int ||
         input['cassetteFormatVersion'] != 1 ||
         input['interactions'] is! List) {
@@ -223,7 +220,7 @@ class _DnsAnonymizer {
     });
   }
 
-  Map<String, dynamic> _interaction(final Object? value) {
+  Map<String, dynamic> _interaction(Object? value) {
     final input = _map(value);
     _require(input, {'duration', 'recorded_at', 'request', 'response'});
     _number(input['duration']);
@@ -233,17 +230,16 @@ class _DnsAnonymizer {
     return _object(input, {
       'duration': _number,
       'recorded_at': _timestamp,
-      'request': (final value) => _element(value, endpoint, uri, request: true),
-      'response': (final value) =>
-          _element(value, endpoint, uri, request: false),
+      'request': (value) => _element(value, endpoint, uri, request: true),
+      'response': (value) => _element(value, endpoint, uri, request: false),
     });
   }
 
   Map<String, dynamic> _element(
-    final Object? value,
-    final _Resource endpoint,
-    final Uri uri, {
-    required final bool request,
+    Object? value,
+    _Resource endpoint,
+    Uri uri, {
+    required bool request,
   }) {
     final input = _map(value);
     _require(input, {
@@ -278,19 +274,19 @@ class _DnsAnonymizer {
             ),
           );
     return _object(input, {
-      'bodyEncoding': (final value) => value == 'text' ? value : _invalid(),
+      'bodyEncoding': (value) => value == 'text' ? value : _invalid(),
       'body': (_) => body,
-      'headers': (final value) => _headers(value, uri, body as String?),
+      'headers': (value) => _headers(value, uri, body as String?),
       if (request) ...{
-        'method': (final value) =>
+        'method': (value) =>
             const {'GET', 'POST', 'PATCH', 'PUT', 'DELETE'}.contains(value)
             ? value
             : _invalid(),
-        'uri': (final value) => _uri(_string(value), uri),
+        'uri': (value) => _uri(_string(value), uri),
       } else
-        'status': (final value) => _object(value, {
+        'status': (value) => _object(value, {
           'code': _number,
-          'message': (final value) =>
+          'message': (value) =>
               const {
                 'OK',
                 'Created',
@@ -316,10 +312,10 @@ class _DnsAnonymizer {
   }
 
   Object? _body(
-    final Object? value,
-    final _Resource resource,
-    final Uri uri, {
-    required final bool request,
+    Object? value,
+    _Resource resource,
+    Uri uri, {
+    required bool request,
   }) {
     if (value == null) {
       return null;
@@ -333,19 +329,18 @@ class _DnsAnonymizer {
   }
 
   _Rule _recordRule(
-    final Map<String, _Rule> extra, {
-    final String ownerKey = 'name',
-    final String contentKey = 'content',
-    final bool rrset = false,
-  }) => (final value) {
+    Map<String, _Rule> extra, {
+    String ownerKey = 'name',
+    String contentKey = 'content',
+    bool rrset = false,
+  }) => (value) {
     final record = _map(value);
-    if (extra.containsKey('id') &&
-        record.keys.every((final key) => key == 'id')) {
+    if (extra.containsKey('id') && record.keys.every((key) => key == 'id')) {
       return _object(value, {'id': extra['id']!});
     }
     final type = _dnsType(record['type']);
     final reserved = _reserved(_string(record[ownerKey]));
-    String content(final Object? value) {
+    String content(Object? value) {
       if (rrset && type == 'MX') {
         final match = RegExp(r'^([0-9]+\s+)(.+)$').firstMatch(_string(value));
         if (match == null) {
@@ -368,7 +363,7 @@ class _DnsAnonymizer {
       ...extra,
     });
   };
-  String _relative(final String value) {
+  String _relative(String value) {
     final name = value.toLowerCase().replaceFirst(RegExp(r'\.$'), '');
     if (name == zone) {
       return '';
@@ -378,12 +373,12 @@ class _DnsAnonymizer {
         : name;
   }
 
-  bool _reserved(final String owner) {
+  bool _reserved(String owner) {
     final relative = _relative(owner);
     return relative == 'sp-vcr' || relative.endsWith('.sp-vcr');
   }
 
-  String _owner(final Object? value) {
+  String _owner(Object? value) {
     final name = _string(value);
     if (name.isEmpty || name == '@') {
       return name;
@@ -401,7 +396,7 @@ class _DnsAnonymizer {
     return mapped;
   }
 
-  String _domain(final Object? value) {
+  String _domain(Object? value) {
     final original = _string(value);
     if (original.isEmpty || original == '@' || original == '.') {
       return original;
@@ -416,22 +411,22 @@ class _DnsAnonymizer {
     return '$replacement${original.endsWith('.') ? "." : ""}';
   }
 
-  int _idIndex(final Object? value) {
+  int _idIndex(Object? value) {
     if (value is! String && value is! int) {
       _invalid();
     }
     return _ids.putIfAbsent(value.toString(), () => _ids.length + 1);
   }
 
-  String _hexId(final Object? value) =>
+  String _hexId(Object? value) =>
       _idIndex(_string(value)).toRadixString(16).padLeft(32, '0');
 
-  Object _numericId(final Object? value) {
+  Object _numericId(Object? value) {
     final index = 1000 + _idIndex(value);
     return value is int ? index : index.toString();
   }
 
-  String _ip(final Object? value) {
+  String _ip(Object? value) {
     final text = _string(value);
     final address = InternetAddress.tryParse(text);
     if (address == null) {
@@ -466,11 +461,7 @@ class _DnsAnonymizer {
     });
   }
 
-  String _content(
-    final Object? value,
-    final String type, {
-    required final bool reserved,
-  }) {
+  String _content(Object? value, String type, {required bool reserved}) {
     final text = _string(value);
     if (const {'MX', 'NS', 'CNAME', 'ALIAS', 'PTR'}.contains(type)) {
       return _domain(text);
@@ -496,14 +487,13 @@ class _DnsAnonymizer {
       if (reserved &&
           (synthetic == dnsTestCanary ||
               synthetic == dnsTestDkim.replaceAll(' ', '') ||
-              RegExp(
-                r'^v=spf1amxip4:192\.0\.2\.(10|20|99)-all$',
-              ).hasMatch(synthetic) ||
+              RegExp(r'^v=spf1amxip4:192\.0\.2\.(10|20|99)-all$')
+                  .hasMatch(synthetic) ||
               synthetic == 'v=DMARC1;p=none')) {
         return text;
       }
       return text.replaceAllMapped(RegExp(r'\\(?:[0-9]{3}|.)|[^"\\\s]'), (
-        final match,
+        match,
       ) {
         final token = match[0]!;
         return token == r'\"' || token == r'\\'
@@ -516,7 +506,7 @@ class _DnsAnonymizer {
     return _redact(text);
   }
 
-  ({_Resource resource, Uri uri}) _target(final Uri uri) {
+  ({_Resource resource, Uri uri}) _target(Uri uri) {
     if (uri.scheme != 'https' ||
         uri.host != _rules.host ||
         uri.port != 443 ||
@@ -531,12 +521,12 @@ class _DnsAnonymizer {
     );
   }
 
-  String _uri(final String value, final Uri base) {
+  String _uri(String value, Uri base) {
     final reference = Uri.parse(value);
     final uri = base.resolveUri(reference);
     final query = uri.query
         .split('&')
-        .map((final part) {
+        .map((part) {
           if (part.isEmpty) {
             return part;
           }
@@ -567,11 +557,7 @@ class _DnsAnonymizer {
         : mapped.toString();
   }
 
-  Map<String, String> _headers(
-    final Object? value,
-    final Uri base,
-    final String? body,
-  ) {
+  Map<String, String> _headers(Object? value, Uri base, String? body) {
     final headers = _map(value);
     headers.values.forEach(_string);
     final output = <String, String>{};
@@ -616,7 +602,7 @@ class _DnsAnonymizer {
     return output;
   }
 
-  String _retryAfter(final String value) {
+  String _retryAfter(String value) {
     if (RegExp(r'^[0-9]+$').hasMatch(value)) {
       return value;
     }
@@ -637,7 +623,7 @@ class _DnsAnonymizer {
     return value;
   }
 
-  String _rateLimit(final String value) {
+  String _rateLimit(String value) {
     final quota = RegExp(r'"([^"\\]*)"((?:;\s*[qrtw]=[0-9]+)+)');
     if (value.replaceAll(quota, '').replaceAll(',', '').trim().isNotEmpty ||
         quota.allMatches(value).isEmpty) {
@@ -645,7 +631,7 @@ class _DnsAnonymizer {
     }
     return quota
         .allMatches(value)
-        .map((final match) {
+        .map((match) {
           final label = _quotas.putIfAbsent(
             match[1]!,
             () => 'quota-${_quotas.length + 1}',
@@ -655,7 +641,7 @@ class _DnsAnonymizer {
         .join(', ');
   }
 
-  String? _link(final String value, final Uri base) {
+  String? _link(String value, Uri base) {
     final link = RegExp(
       r'<([^>]*)>\s*;\s*rel="((?:first|prev|next|last|describedby)(?: (?:first|prev|next|last))*)"',
     );
@@ -664,8 +650,8 @@ class _DnsAnonymizer {
     }
     final pagination = link
         .allMatches(value)
-        .where((final match) => match[2] != 'describedby')
-        .map((final match) => '<${_uri(match[1]!, base)}>; rel="${match[2]}"')
+        .where((match) => match[2] != 'describedby')
+        .map((match) => '<${_uri(match[1]!, base)}>; rel="${match[2]}"')
         .toList();
     return pagination.isEmpty ? null : pagination.join(', ');
   }

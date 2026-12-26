@@ -13,10 +13,10 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class ProviderSelectionCard extends StatelessWidget {
   factory ProviderSelectionCard.hosting({
-    required final ServerProviderType provider,
-    required final VoidCallback onSelect,
-    final VoidCallback? onWebsite,
-    final Key? key,
+    required ServerProviderType provider,
+    required VoidCallback onSelect,
+    VoidCallback? onWebsite,
+    Key? key,
   }) {
     final (suffix, notice, website) = switch (provider) {
       ServerProviderType.hetzner => (
@@ -45,10 +45,10 @@ class ProviderSelectionCard extends StatelessWidget {
   }
 
   factory ProviderSelectionCard.dns({
-    required final DnsProviderType provider,
-    required final VoidCallback onSelect,
-    final VoidCallback? onWebsite,
-    final Key? key,
+    required DnsProviderType provider,
+    required VoidCallback onSelect,
+    VoidCallback? onWebsite,
+    Key? key,
   }) {
     final website = switch (provider) {
       DnsProviderType.desec => 'https://desec.io/',
@@ -72,9 +72,9 @@ class ProviderSelectionCard extends StatelessWidget {
   }
 
   factory ProviderSelectionCard.backblaze({
-    required final VoidCallback onSelect,
-    final VoidCallback? onWebsite,
-    final Key? key,
+    required VoidCallback onSelect,
+    VoidCallback? onWebsite,
+    Key? key,
   }) => ProviderSelectionCard._(
     key: key,
     provider: BackupsProviderType.backblaze,
@@ -117,7 +117,7 @@ class ProviderSelectionCard extends StatelessWidget {
   final VoidCallback onWebsite;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final region = regionKey;
     final price = priceKey;

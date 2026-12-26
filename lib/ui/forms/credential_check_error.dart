@@ -14,7 +14,7 @@ class CredentialCheckError extends StatelessWidget {
   final String rejectedMessage;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final error = switch (failure) {
       CredentialValidationRejected() => rejectedMessage,
       CredentialValidationNoAccess() => context.tr(

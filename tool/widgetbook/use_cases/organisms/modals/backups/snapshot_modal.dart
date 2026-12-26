@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/organisms/modals/backups/snapshot_modal.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
+
 import '../../../../catalog_case.dart';
 import '../../../../fixtures.dart';
 
@@ -11,26 +12,26 @@ import '../../../../preparation.dart';
   type: SnapshotModal,
   path: '[Organisms]/modals/backups',
 )
-Widget snapshotModalDefault(final BuildContext context) => CatalogCase(
+Widget snapshotModalDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Default'),
   id: 'SnapshotModal/Default',
   variant: 'Default',
   host: PreviewHost.sheet,
   width: 600,
   height: 1000,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       SnapshotModal(snapshot: demoBackup(), scrollController: controller),
 );
 
 @UseCase(name: 'Busy', type: SnapshotModal, path: '[Organisms]/modals/backups')
-Widget snapshotModalBusy(final BuildContext context) => CatalogCase(
+Widget snapshotModalBusy(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Busy'),
   id: 'SnapshotModal/Busy',
   variant: 'Busy',
   host: PreviewHost.sheet,
   width: 600,
   height: 1000,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       SnapshotModal(snapshot: demoBackup(), scrollController: controller),
 );
 
@@ -39,14 +40,14 @@ Widget snapshotModalBusy(final BuildContext context) => CatalogCase(
   type: SnapshotModal,
   path: '[Organisms]/modals/backups',
 )
-Widget snapshotModalMissingService(final BuildContext context) => CatalogCase(
+Widget snapshotModalMissingService(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Missing service'),
   id: 'SnapshotModal/Missing service',
   variant: 'Missing service',
   host: PreviewHost.sheet,
   width: 600,
   height: 1000,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       SnapshotModal(snapshot: demoBackup(), scrollController: controller),
 );
 
@@ -55,7 +56,7 @@ Widget snapshotModalMissingService(final BuildContext context) => CatalogCase(
   type: SnapshotModal,
   path: '[Organisms]/modals/backups',
 )
-Widget snapshotModalInplaceRestore(final BuildContext context) => CatalogCase(
+Widget snapshotModalInplaceRestore(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotModal/Inplace restore'),
   id: 'SnapshotModal/Inplace restore',
   variant: 'Inplace restore',
@@ -63,6 +64,6 @@ Widget snapshotModalInplaceRestore(final BuildContext context) => CatalogCase(
   host: PreviewHost.sheet,
   width: 600,
   height: 1000,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       SnapshotModal(snapshot: demoBackup(), scrollController: controller),
 );

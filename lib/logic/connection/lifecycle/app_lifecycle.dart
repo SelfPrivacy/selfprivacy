@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 class AppLifecycle with WidgetsBindingObserver {
-  AppLifecycle({final WidgetsBinding? binding})
+  AppLifecycle({WidgetsBinding? binding})
     : _binding = binding ?? WidgetsBinding.instance {
     _isForeground = _isVisible(_binding.lifecycleState);
     _binding.addObserver(this);
@@ -18,11 +18,11 @@ class AppLifecycle with WidgetsBindingObserver {
 
   Stream<bool> get foregroundChanges => _changes.stream;
 
-  static bool _isVisible(final AppLifecycleState? state) =>
+  static bool _isVisible(AppLifecycleState? state) =>
       state == AppLifecycleState.resumed || state == AppLifecycleState.inactive;
 
   @override
-  void didChangeAppLifecycleState(final AppLifecycleState state) {
+  void didChangeAppLifecycleState(AppLifecycleState state) {
     if (_disposed) {
       return;
     }

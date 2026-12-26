@@ -34,7 +34,7 @@ class GraphQLDispatchGuard {
       Zone.current[_zoneKey] as GraphQLDispatchGuard?;
   final void Function() check;
 
-  Future<T> run<T>(final Future<T> Function() action) =>
+  Future<T> run<T>(Future<T> Function() action) =>
       runZoned(action, zoneValues: {_zoneKey: this});
 }
 
@@ -50,10 +50,7 @@ class _RequestFeedbackLink extends Link {
   final bool subscription;
 
   @override
-  Stream<Response> request(
-    final Request request, [
-    final NextLink? forward,
-  ]) async* {
+  Stream<Response> request(Request request, [NextLink? forward]) async* {
     GraphQLDispatchGuard.current?.check();
     transport.beforeRequest?.call();
     if (!subscription) {
@@ -88,12 +85,10 @@ class _SocketStateLink extends Link {
   StreamSubscription<SocketConnectionState>? _subscription;
 
   @override
-  Stream<Response> request(final Request request, [final NextLink? forward]) {
+  Stream<Response> request(Request request, [NextLink? forward]) {
     if (socket.getSocketClient == null) {
       socket.connectOrReconnect();
-      _subscription = socket.getSocketClient!.connectionState.listen((
-        final state,
-      ) {
+      _subscription = socket.getSocketClient!.connectionState.listen((state) {
         onState?.call(connected: state == SocketConnectionState.connected);
       });
     }
@@ -123,19 +118,16 @@ final sensitiveGraphQLContext = const Context().withEntry(
 );
 
 class GraphQLLoggingLink extends Link {
-  GraphQLLoggingLink({required final ConsoleLogSink consoleLog})
+  GraphQLLoggingLink({required ConsoleLogSink consoleLog})
     : _consoleLog = consoleLog;
 
   final ConsoleLogSink _consoleLog;
 
   @override
-  Stream<Response> request(
-    final Request request, [
-    final NextLink? forward,
-  ]) async* {
+  Stream<Response> request(Request request, [NextLink? forward]) async* {
     final sensitive = request.context.entry<SensitiveGraphQLRequest>() != null;
 
-    void logSensitive(final String phase, [final String? error]) {
+    void logSensitive(String phase, [String? error]) {
       _consoleLog(
         ManualConsoleLog(
           customTitle: 'GraphQL $phase',
@@ -231,7 +223,7 @@ class GraphQLTransport {
   bool get isAuthenticated => tokenProvider != null;
   String get _host => 'api.$domain';
 
-  GraphQLTransport withTlsPolicy(final TlsPolicy policy) => GraphQLTransport(
+  GraphQLTransport withTlsPolicy(TlsPolicy policy) => GraphQLTransport(
     domainProvider: domainProvider,
     tokenProvider: tokenProvider,
     localeProvider: localeProvider,
@@ -251,15 +243,15 @@ class GraphQLTransport {
     }
   }
 
-  Link _watchAuthFailures(final Link link) {
+  Link _watchAuthFailures(Link link) {
     final callback = onAuthFailure;
     if (callback == null && onEvent == null) {
       return link;
     }
 
     return ErrorLink(
-      onGraphQLError: (final request, final forward, final response) {
-        final hasAuthenticationError = response.errors?.any((final error) {
+      onGraphQLError: (request, forward, response) {
+        final hasAuthenticationError = response.errors?.any((error) {
           final code = error.extensions?['code'];
           return code == _unauthenticatedErrorCode ||
               (code == null &&
@@ -289,9 +281,8 @@ class GraphQLTransport {
           .concat(GraphQLLoggingLink(consoleLog: consoleLog))
           .concat(
             isAuthenticated
-                ? AuthLink(
-                    getToken: () => 'Bearer $currentToken',
-                  ).concat(httpLink)
+                ? AuthLink(getToken: () => 'Bearer $currentToken')
+                      .concat(httpLink)
                 : httpLink,
           ),
     );
@@ -300,8 +291,8 @@ class GraphQLTransport {
   }
 
   GraphQLClient subscriptionClient({
-    final Future<Duration?>? Function(int?, String?)? onConnectionLost,
-    final void Function({required bool connected})? onConnectionState,
+    Future<Duration?>? Function(int?, String?)? onConnectionLost,
+    void Function({required bool connected})? onConnectionState,
   }) {
     _validateTlsPolicy();
     final currentToken = token;
@@ -322,7 +313,7 @@ class GraphQLTransport {
             ? null
             : {'Authorization': 'Bearer $currentToken'},
         headers: headers,
-        connectFn: (final Uri uri, final Iterable<String>? protocols) =>
+        connectFn: (Uri uri, Iterable<String>? protocols) =>
             IOWebSocketChannel.connect(
               uri,
               protocols: protocols,

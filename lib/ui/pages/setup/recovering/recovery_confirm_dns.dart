@@ -41,7 +41,7 @@ class _RecoveryConfirmDnsState extends State<RecoveryConfirmDns> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final String providerDisplayName = providerType.displayName;
     final String providerSupportArticle = providerType.supportArticle;
     return BrandHeroScreen(
@@ -71,7 +71,7 @@ class _RecoveryConfirmDnsState extends State<RecoveryConfirmDns> {
         ),
         const SizedBox(height: 16),
         Builder(
-          builder: (final context) => BrandButton.text(
+          builder: (context) => BrandButton.text(
             onPressed: () => context.read<SupportSystemCubit>().showArticle(
               article: providerSupportArticle,
               context: context,

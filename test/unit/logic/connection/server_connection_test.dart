@@ -41,7 +41,7 @@ void main() {
     ).api.devices.map(ApiToken.fromGraphQL).toList();
     groupNames = Query$AllGroups.fromJson(
       fixture['AllGroups'] as Map<String, dynamic>,
-    ).groups.allGroups.map((final group) => group.name).toList();
+    ).groups.allGroups.map((group) => group.name).toList();
     when(api.fetchApiVersion).thenAnswer((_) async => '3.6.0');
     when(api.getApiTokens).thenAnswer((_) async => tokens);
     when(api.getAllGroups).thenAnswer((_) async => groupNames);
@@ -55,56 +55,50 @@ void main() {
   });
   tearDown(() => connection.dispose());
 
-  test(
-    'explicit reads use the observable dispatcher without starting passive reads',
-    () async {
-      connection.cache.setVersion(Version(3, 6, 0));
-      final pending = Completer<List<String>>();
-      when(api.getAllGroups).thenAnswer((_) => pending.future);
-      final reading = connection.refresh(groups, force: true);
-      await pumpEventQueue();
-      expect(connection.scheduler.poolStatus.whereType<Object>(), hasLength(1));
-      expect(
-        connection.scheduler.poolStatus
-            .singleWhere((final slot) => slot != null)
-            ?.domain,
-        'groups',
-      );
-      verifyNever(api.getAllUsers);
-      pending.complete(groupNames);
-      expect(await reading, RefreshResult.applied);
-      expect(await connection.refresh(groups), RefreshResult.current);
-      verify(api.getAllGroups).called(1);
-      when(api.getAllGroups).thenAnswer((_) async => groupNames);
-      expect(
-        await connection.refresh(groups, force: true),
-        RefreshResult.applied,
-      );
-      verify(api.getAllGroups).called(1);
-    },
-  );
+  test('explicit reads use the observable dispatcher without starting passive reads', () async {
+    connection.cache.setVersion(Version(3, 6, 0));
+    final pending = Completer<List<String>>();
+    when(api.getAllGroups).thenAnswer((_) => pending.future);
+    final reading = connection.refresh(groups, force: true);
+    await pumpEventQueue();
+    expect(connection.scheduler.poolStatus.whereType<Object>(), hasLength(1));
+    expect(
+      connection.scheduler.poolStatus
+          .singleWhere((slot) => slot != null)
+          ?.domain,
+      'groups',
+    );
+    verifyNever(api.getAllUsers);
+    pending.complete(groupNames);
+    expect(await reading, RefreshResult.applied);
+    expect(await connection.refresh(groups), RefreshResult.current);
+    verify(api.getAllGroups).called(1);
+    when(api.getAllGroups).thenAnswer((_) async => groupNames);
+    expect(
+      await connection.refresh(groups, force: true),
+      RefreshResult.applied,
+    );
+    verify(api.getAllGroups).called(1);
+  });
 
-  test(
-    'repository observations exclude unrelated domains but include prerequisite errors',
-    () async {
-      connection.cache.setVersion(Version(3, 6, 0));
-      await pumpEventQueue();
-      final seen = <Object>[];
-      final subscription = connection.users.changes.listen(seen.add);
-      groups.push(groupNames);
-      await pumpEventQueue();
-      expect(seen, isEmpty);
-      when(api.fetchApiVersion).thenThrow(StateError('version unavailable'));
-      await connection.cache.apiVersion.refresh(force: true);
-      await pumpEventQueue();
-      expect(seen, hasLength(1));
-      expect(connection.users.value.lastError, isA<StateError>());
-      groups.push(groupNames);
-      await pumpEventQueue();
-      expect(seen, hasLength(1));
-      await subscription.cancel();
-    },
-  );
+  test('repository observations exclude unrelated domains but include prerequisite errors', () async {
+    connection.cache.setVersion(Version(3, 6, 0));
+    await pumpEventQueue();
+    final seen = <Object>[];
+    final subscription = connection.users.changes.listen(seen.add);
+    groups.push(groupNames);
+    await pumpEventQueue();
+    expect(seen, isEmpty);
+    when(api.fetchApiVersion).thenThrow(StateError('version unavailable'));
+    await connection.cache.apiVersion.refresh(force: true);
+    await pumpEventQueue();
+    expect(seen, hasLength(1));
+    expect(connection.users.value.lastError, isA<StateError>());
+    groups.push(groupNames);
+    await pumpEventQueue();
+    expect(seen, hasLength(1));
+    await subscription.cancel();
+  });
 
   test(
     'initial apply orders settings writes after version discovery',
@@ -201,7 +195,7 @@ void main() {
       final both = Completer<ServerMutationResult<void>>();
       final first = connection.commands.submit<void>(
         domains: connection.cache.stores,
-        send: (final boundApi) {
+        send: (boundApi) {
           expect(identical(boundApi, api), isTrue);
           return both.future;
         },
@@ -216,7 +210,7 @@ void main() {
         },
         applyConfirmed: (_) => [groups],
       );
-      final name = tokens.firstWhere((final token) => !token.isCaller).name;
+      final name = tokens.firstWhere((token) => !token.isCaller).name;
       expect(await connection.devices.revoke(name), isNull);
       expect(await connection.devices.refresh(), RefreshResult.deferred);
       expect(await connection.refresh(groups), RefreshResult.deferred);
@@ -239,7 +233,7 @@ void main() {
       domains: [groups],
       send: (_) => pendingGroups.future,
     );
-    final name = tokens.firstWhere((final token) => !token.isCaller).name;
+    final name = tokens.firstWhere((token) => !token.isCaller).name;
     when(() => api.deleteApiToken(name)).thenAnswer((_) async => confirmed);
     expect(
       (await connection.devices.revoke(name))!.application,
@@ -272,7 +266,7 @@ void main() {
       expect((await second).application, CommandApplication.detached);
       expect(queuedSent, isFalse);
       expect(
-        connection.cache.stores.every((final store) => store.isDisposed),
+        connection.cache.stores.every((store) => store.isDisposed),
         isTrue,
       );
       pending.complete(confirmed);

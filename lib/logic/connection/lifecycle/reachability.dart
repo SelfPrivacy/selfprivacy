@@ -11,15 +11,17 @@ enum ReachabilityStatus {
   unauthorized,
 }
 
-typedef ReachabilityTimerFactory =
-    Timer Function(Duration delay, void Function() callback);
+typedef ReachabilityTimerFactory = Timer Function(
+  Duration delay,
+  void Function() callback,
+);
 
 class Reachability {
   Reachability({
-    required final NetworkConnectivitySource connectivity,
-    required final Future<bool> Function() probe,
-    final ReachabilityTimerFactory? createTimer,
-    final double Function()? random,
+    required NetworkConnectivitySource connectivity,
+    required Future<bool> Function() probe,
+    ReachabilityTimerFactory? createTimer,
+    double Function()? random,
   }) : _connectivity = connectivity,
        _probe = probe,
        _createTimer = createTimer ?? Timer.new,
@@ -48,7 +50,7 @@ class Reachability {
   int _failures = 0;
   int _retrySeconds = 5;
 
-  void start({final bool paused = false}) {
+  void start({bool paused = false}) {
     _ensureOpen();
     if (_started) {
       return;
@@ -57,8 +59,7 @@ class Reachability {
     _paused = paused;
     _subscription = _connectivity.changes.listen(
       _networkChanged,
-      onError: (final Object error) =>
-          _networkChanged(NetworkConnectivity.unknown),
+      onError: (Object error) => _networkChanged(NetworkConnectivity.unknown),
     );
     if (!_paused) {
       unawaited(_readInitialNetwork(_networkRevision));
@@ -90,7 +91,7 @@ class Reachability {
     unawaited(_readInitialNetwork(_networkRevision));
   }
 
-  Future<void> _readInitialNetwork(final int revision) async {
+  Future<void> _readInitialNetwork(int revision) async {
     NetworkConnectivity network;
     try {
       network = await _connectivity.check();
@@ -102,7 +103,7 @@ class Reachability {
     }
   }
 
-  void _networkChanged(final NetworkConnectivity network) {
+  void _networkChanged(NetworkConnectivity network) {
     if (_disposed) {
       return;
     }
@@ -143,7 +144,7 @@ class Reachability {
     return completion.future;
   }
 
-  Future<void> _runProbe(final Completer<void> completion) async {
+  Future<void> _runProbe(Completer<void> completion) async {
     var success = false;
     try {
       success = await _probe();
@@ -153,7 +154,7 @@ class Reachability {
     _finishProbe(completion, success);
   }
 
-  void _finishProbe(final Completer<void> completion, final bool success) {
+  void _finishProbe(Completer<void> completion, bool success) {
     if (_disposed || !identical(_pending, completion)) {
       return;
     }
@@ -204,7 +205,7 @@ class Reachability {
     _setStatus(ReachabilityStatus.unauthorized);
   }
 
-  void reportWsState({required final bool alive}) {
+  void reportWsState({required bool alive}) {
     _ensureStarted();
     if (alive) {
       reportSuccess();
@@ -228,7 +229,7 @@ class Reachability {
     });
   }
 
-  void _setStatus(final ReachabilityStatus status) {
+  void _setStatus(ReachabilityStatus status) {
     if (_current != status) {
       _current = status;
       _changes.add(status);

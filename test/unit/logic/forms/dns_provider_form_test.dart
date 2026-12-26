@@ -44,11 +44,11 @@ void main() {
         var validationCalls = 0;
         final form = DnsProviderForm(
           providerType: DnsProviderType.porkbun,
-          validateCredential: (final _) async {
+          validateCredential: (_) async {
             validationCalls++;
             return const CredentialValidationValid();
           },
-          onSubmit: (final _) async {},
+          onSubmit: (_) async {},
         );
         addTearDown(form.dispose);
 
@@ -71,11 +71,11 @@ void main() {
       DnsProviderCredential? submitted;
       final form = DnsProviderForm(
         providerType: DnsProviderType.porkbun,
-        validateCredential: (final credential) async {
+        validateCredential: (credential) async {
           checked = credential;
           return const CredentialValidationValid();
         },
-        onSubmit: (final credential) async => submitted = credential,
+        onSubmit: (credential) async => submitted = credential,
       );
       addTearDown(form.dispose);
       form.form.control(DnsProviderForm.tokenControlName).value = 'secret';
@@ -97,7 +97,7 @@ void main() {
       var validationCalls = 0;
       final form = _form(
         DnsProviderType.cloudflare,
-        validateCredential: (final _) async {
+        validateCredential: (_) async {
           validationCalls++;
           return const CredentialValidationRejected();
         },
@@ -116,7 +116,7 @@ void main() {
     test('editing any credential clears a remote failure', () async {
       final form = _form(
         DnsProviderType.porkbun,
-        validateCredential: (final _) async =>
+        validateCredential: (_) async =>
             const CredentialValidationUnavailable(),
       );
       addTearDown(form.dispose);
@@ -136,11 +136,11 @@ void main() {
       var submitCalls = 0;
       final form = _form(
         DnsProviderType.cloudflare,
-        validateCredential: (final _) {
+        validateCredential: (_) {
           validationCalls++;
           return validation.future;
         },
-        onSubmit: (final _) async => submitCalls++,
+        onSubmit: (_) async => submitCalls++,
       );
       addTearDown(form.dispose);
       form.form.control(DnsProviderForm.tokenControlName).value = 'token';
@@ -157,7 +157,7 @@ void main() {
     test('turns exceptions into unavailable failures', () async {
       final form = _form(
         DnsProviderType.cloudflare,
-        validateCredential: (final _) => Future.error(StateError('failed')),
+        validateCredential: (_) => Future.error(StateError('failed')),
       );
       addTearDown(form.dispose);
       form.form.control(DnsProviderForm.tokenControlName).value = 'token';
@@ -176,8 +176,8 @@ void main() {
       var submitCalls = 0;
       final form = _form(
         DnsProviderType.cloudflare,
-        validateCredential: (final _) => validation.future,
-        onSubmit: (final _) async => submitCalls++,
+        validateCredential: (_) => validation.future,
+        onSubmit: (_) async => submitCalls++,
       );
       form.form.control(DnsProviderForm.tokenControlName).value = 'token';
 
@@ -192,16 +192,13 @@ void main() {
 }
 
 DnsProviderForm _form(
-  final DnsProviderType providerType, {
-  final Future<CredentialValidationResult> Function(
-    DnsProviderCredential credential,
-  )?
+  DnsProviderType providerType, {
+  Future<CredentialValidationResult> Function(DnsProviderCredential credential)?
   validateCredential,
-  final Future<void> Function(DnsProviderCredential credential)? onSubmit,
+  Future<void> Function(DnsProviderCredential credential)? onSubmit,
 }) => DnsProviderForm(
   providerType: providerType,
   validateCredential:
-      validateCredential ??
-      (final _) async => const CredentialValidationValid(),
-  onSubmit: onSubmit ?? (final _) async {},
+      validateCredential ?? (_) async => const CredentialValidationValid(),
+  onSubmit: onSubmit ?? (_) async {},
 );

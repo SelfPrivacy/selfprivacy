@@ -17,7 +17,7 @@ class UserEmailLoginCard extends StatelessWidget {
   final String domainName;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final email = '${user.login}@$domainName';
 
     return FilledCard(

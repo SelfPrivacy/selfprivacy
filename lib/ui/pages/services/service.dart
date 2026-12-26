@@ -30,7 +30,7 @@ class ServicePage extends StatefulWidget {
 
 class _ServicePageState extends State<ServicePage> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Service? service = context.watch<ServicesBloc>().state.getServiceById(
       widget.serviceId,
     );
@@ -194,9 +194,8 @@ class _ServicePageState extends State<ServicePage> {
                         .displayName,
                   },
                 ),
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.outline,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.outline),
               ),
               enabled: isMovingEnabled,
             ),
@@ -241,7 +240,7 @@ class _ServicePageState extends State<ServicePage> {
             icon: Icons.code_outlined,
           ),
         ...service.license.map(
-          (final license) => LinkListTile(
+          (license) => LinkListTile(
             title: context.tr('service_page.license'),
             subtitle: license.fullName,
             uri: license.url,

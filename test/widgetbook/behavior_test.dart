@@ -26,9 +26,9 @@ class _Context extends Mock implements BuildContext {}
 class _Messenger extends Mock implements BinaryMessenger {}
 
 Future<void> pumpCase(
-  final WidgetTester tester,
-  final CatalogCase example, {
-  final Locale locale = const Locale('en'),
+  WidgetTester tester,
+  CatalogCase example, {
+  Locale locale = const Locale('en'),
 }) async {
   rootBundle.clear();
   tester.view.physicalSize = Size(example.width, example.height);
@@ -67,7 +67,7 @@ void main() {
   });
   for (final kind in ['CPU', 'memory', 'swap']) {
     testWidgets('$kind screen reader reports the mean of its data points', (
-      final tester,
+      tester,
     ) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -81,28 +81,26 @@ void main() {
         CatalogCase(
           id: 'ChartAverage/$kind',
           variant: 'Average',
-          builder:
-              (final context, final fixtures, final controller, final update) =>
-                  SizedBox(
-                    height: 240,
-                    child: kind == 'CPU'
-                        ? CpuChart(
-                            data: [series],
-                            period: Period.hour,
-                            start: referenceTime,
-                          )
-                        : MemoryChart(
-                            data: [series],
-                            period: Period.hour,
-                            start: referenceTime,
-                            isSwap: kind == 'swap',
-                          ),
+          builder: (context, fixtures, controller, update) => SizedBox(
+            height: 240,
+            child: kind == 'CPU'
+                ? CpuChart(
+                    data: [series],
+                    period: Period.hour,
+                    start: referenceTime,
+                  )
+                : MemoryChart(
+                    data: [series],
+                    period: Period.hour,
+                    start: referenceTime,
+                    isSwap: kind == 'swap',
                   ),
+          ),
         ),
       );
       expect(
         find.byWidgetPredicate(
-          (final widget) =>
+          (widget) =>
               widget is Semantics &&
               (widget.properties.label?.contains('30.0%') ?? false),
         ),
@@ -113,7 +111,7 @@ void main() {
   }
   testWidgets(
     'default content host sizes future cards independently of viewport height',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       const cardKey = ValueKey('natural-card');
@@ -125,18 +123,12 @@ void main() {
             id: 'NaturalCard/$height',
             variant: 'Default',
             height: height,
-            builder:
-                (
-                  final context,
-                  final fixtures,
-                  final controller,
-                  final update,
-                ) => const Card(
-                  key: cardKey,
-                  child: Column(
-                    children: [SizedBox(height: 30), SizedBox(height: 40)],
-                  ),
-                ),
+            builder: (context, fixtures, controller, update) => const Card(
+              key: cardKey,
+              child: Column(
+                children: [SizedBox(height: 30), SizedBox(height: 40)],
+              ),
+            ),
           ),
         );
         final size = tester.getSize(find.byKey(cardKey));
@@ -181,7 +173,7 @@ void main() {
     expect(catalogActions.value.last, contains('External link (preview)'));
   });
   testWidgets('local selections work and reset when the example changes', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -208,7 +200,7 @@ void main() {
   });
   testWidgets(
     'inplace example selects the strategy without submitting a restore',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await pumpCase(
@@ -233,7 +225,7 @@ void main() {
     },
   );
   testWidgets('provider token dialog only confirms removal on Remove', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -262,7 +254,7 @@ void main() {
     const Locale('ar'),
   ]) {
     testWidgets('locale ${locale.languageCode} uses the app delegates', (
-      final tester,
+      tester,
     ) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -284,7 +276,7 @@ void main() {
     });
   }
   testWidgets('Widgetbook opens a real example with knobs and theme controls', (
-    final tester,
+    tester,
   ) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;

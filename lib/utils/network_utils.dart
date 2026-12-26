@@ -15,14 +15,14 @@ enum DnsRecordStatus { ok, waiting, nonexistent }
 /// - [subdomains] - list of all subdomains we want to validate recods of (e.g. api, cloud...)
 /// - [ip4] - IP address of our server we want to validate DNS records by (e.g. 127.0.0.1)
 Future<Map<String, DnsRecordStatus>> validateDnsMatch(
-  final String domain,
-  final List<String> subdomains,
-  final String ip4,
+  String domain,
+  List<String> subdomains,
+  String ip4,
 ) async {
   final Map<String, DnsRecordStatus> matches = <String, DnsRecordStatus>{};
 
-  Future<void> lookup(final String address) async {
-    await InternetAddress.lookup(address).then((final records) {
+  Future<void> lookup(String address) async {
+    await InternetAddress.lookup(address).then((records) {
       for (final record in records) {
         final bool isIpCorrect = record.address == ip4;
         matches[record.host] = isIpCorrect
@@ -50,7 +50,7 @@ Future<Map<String, DnsRecordStatus>> validateDnsMatch(
   return matches;
 }
 
-DnsRecord? extractDkimRecord(final List<DnsRecord> records) {
+DnsRecord? extractDkimRecord(List<DnsRecord> records) {
   DnsRecord? dkimRecord;
 
   for (final DnsRecord record in records) {
@@ -62,7 +62,7 @@ DnsRecord? extractDkimRecord(final List<DnsRecord> records) {
   return dkimRecord;
 }
 
-String getHostnameFromDomain(final String domain) {
+String getHostnameFromDomain(String domain) {
   // Replace all non-alphanumeric characters with an underscore
   String hostname = domain
       .split('.')[0]
@@ -81,9 +81,9 @@ String getHostnameFromDomain(final String domain) {
 }
 
 List<DnsRecord> getProjectDnsRecords({
-  required final bool isCreating,
-  final String? domainName,
-  final String? ip4,
+  required bool isCreating,
+  String? domainName,
+  String? ip4,
 }) {
   final DnsRecord domainA = DnsRecord(
     type: 'A',

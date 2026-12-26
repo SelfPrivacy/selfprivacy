@@ -38,7 +38,7 @@ class BackupsRepository {
   CachedValue<BackupConfiguration> get configValue => configuration.value;
   BackupsSnapshot get snapshot => (backups: value, configuration: configValue);
   Stream<BackupsSnapshot> get changes =>
-      Stream<BackupsSnapshot>.multi((final output) {
+      Stream<BackupsSnapshot>.multi((output) {
         void publish() {
           if (commands.isAttached) {
             output.addSync(snapshot);
@@ -55,38 +55,35 @@ class BackupsRepository {
           await config.cancel();
         };
       }).distinct();
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
   Future<ServerMutationResult<BackupConfiguration>> initializeRepository(
-    final InitializeRepositoryInput input,
+    InitializeRepositoryInput input,
   ) => _configure(
-    (final api) => api.initializeRepository(input),
+    (api) => api.initializeRepository(input),
     repositoryChanged: true,
   );
 
   Future<ServerMutationResult<BackupConfiguration>> removeRepository() =>
-      _configure(
-        (final api) => api.removeRepository(),
-        repositoryChanged: true,
-      );
+      _configure((api) => api.removeRepository(), repositoryChanged: true);
 
   Future<ServerMutationResult<BackupConfiguration>> setAutobackupPeriod({
-    final int? period,
-  }) => _configure((final api) => api.setAutobackupPeriod(period: period));
+    int? period,
+  }) => _configure((api) => api.setAutobackupPeriod(period: period));
 
   Future<ServerMutationResult<BackupConfiguration>> setAutobackupQuotas(
-    final AutobackupQuotas quotas,
-  ) => _configure((final api) => api.setAutobackupQuotas(quotas));
+    AutobackupQuotas quotas,
+  ) => _configure((api) => api.setAutobackupQuotas(quotas));
 
   Future<ServerMutationResult<BackupConfiguration>> _configure(
-    final Future<ServerMutationResult<BackupConfiguration>> Function(ServerApi)
+    Future<ServerMutationResult<BackupConfiguration>> Function(ServerApi)
     send, {
-    final bool repositoryChanged = false,
+    bool repositoryChanged = false,
   }) => commands.mutate(
     domains: [configStore, if (repositoryChanged) store],
     send: send,
-    applyConfirmed: (final result) {
+    applyConfirmed: (result) {
       final config = result.payload.value;
       if (config == null) {
         return const [];
@@ -98,27 +95,24 @@ class BackupsRepository {
 
   Future<ServerMutationResult<void>> forceBackupListReload() => commands.mutate(
     domains: [store],
-    send: (final api) => api.forceBackupListReload(),
+    send: (api) => api.forceBackupListReload(),
   );
 
-  Future<ServerMutationResult<ServerJob>> startBackup(final String serviceId) =>
-      _job((final api) => api.startBackup(serviceId));
+  Future<ServerMutationResult<ServerJob>> startBackup(String serviceId) =>
+      _job((api) => api.startBackup(serviceId));
 
   Future<ServerMutationResult<ServerJob>> restoreBackup(
-    final String snapshotId,
-    final BackupRestoreStrategy strategy,
-  ) => _job(
-    (final api) => api.restoreBackup(snapshotId, strategy),
-    restore: true,
-  );
+    String snapshotId,
+    BackupRestoreStrategy strategy,
+  ) => _job((api) => api.restoreBackup(snapshotId, strategy), restore: true);
 
   Future<ServerMutationResult<ServerJob>> _job(
-    final Future<ServerMutationResult<ServerJob>> Function(ServerApi) send, {
-    final bool restore = false,
+    Future<ServerMutationResult<ServerJob>> Function(ServerApi) send, {
+    bool restore = false,
   }) => commands.mutate(
     domains: [store, jobs.store, if (restore) servicesStore],
     send: send,
-    applyConfirmed: (final result) {
+    applyConfirmed: (result) {
       final job = result.payload.value;
       if (job == null) {
         return const [];
@@ -131,14 +125,14 @@ class BackupsRepository {
     },
   );
 
-  Future<ServerMutationResult<void>> forgetSnapshot(final String snapshotId) =>
+  Future<ServerMutationResult<void>> forgetSnapshot(String snapshotId) =>
       commands.mutate(
         domains: [store],
-        send: (final api) => api.forgetSnapshot(snapshotId),
+        send: (api) => api.forgetSnapshot(snapshotId),
         applyConfirmed: (_) {
           store.patch(
-            (final backups) => List.unmodifiable(
-              backups.where((final backup) => backup.id != snapshotId),
+            (backups) => List.unmodifiable(
+              backups.where((backup) => backup.id != snapshotId),
             ),
           );
           return [store];

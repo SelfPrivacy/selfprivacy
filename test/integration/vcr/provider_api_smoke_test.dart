@@ -46,7 +46,7 @@ void main() {
         'meta',
         'servers',
       ]),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final token = credential('HETZNER_API_TOKEN');
         final result = await HetznerApi(
           isWithToken: false,
@@ -67,7 +67,7 @@ void main() {
         digitalOceanServerCensorPolicy,
         const <String>['account'],
       ),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final result = await DigitalOceanApi(
           token: credential('DIGITAL_OCEAN_API_TOKEN'),
           clientFactory: clientFactory,
@@ -87,7 +87,7 @@ void main() {
         digitalOceanServerCensorPolicy,
         const <String>['droplets', 'links', 'meta'],
       ),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final token = credential('DIGITAL_OCEAN_API_TOKEN');
         final result = await DigitalOceanApi(
           isWithToken: false,
@@ -107,7 +107,7 @@ void main() {
       censorPolicy: _withJsonBodyKeys(cloudflareCensorPolicy, const <String>[
         'id',
       ]),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final token = credential('CLOUDFLARE_API_TOKEN');
         final result = await CloudflareApi(
           isWithToken: false,
@@ -127,7 +127,7 @@ void main() {
       censorPolicy: _withJsonBodyKeys(desecCensorPolicy, const <String>[
         'name',
       ]),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final token = credential('DESEC_API_TOKEN');
         final result = await DesecApi(
           isWithToken: false,
@@ -149,7 +149,7 @@ void main() {
         digitalOceanDnsCensorPolicy,
         const <String>['domains', 'links', 'meta'],
       ),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final token = credential('DIGITAL_OCEAN_API_TOKEN');
         final result = await DigitalOceanDnsApi(
           isWithToken: false,
@@ -174,7 +174,7 @@ void main() {
         'xForwardedFor',
         'yourIp',
       ]),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final apiKey = credential('PORKBUN_API_KEY');
         final secretApiKey = credential('PORKBUN_SECRET_API_KEY');
         final result = await PorkbunApi(
@@ -201,7 +201,7 @@ void main() {
         'downloadUrl',
         's3ApiUrl',
       ]),
-      request: (final clientFactory, final credential) async {
+      request: (clientFactory, credential) async {
         final keyId = credential('BACKBLAZE_APPLICATION_KEY_ID');
         final key = credential('BACKBLAZE_APPLICATION_KEY');
         final result = await BackblazeApi(
@@ -216,8 +216,8 @@ void main() {
 }
 
 CensorPolicy _withJsonBodyKeys(
-  final CensorPolicy policy,
-  final List<String> jsonBodyKeys,
+  CensorPolicy policy,
+  List<String> jsonBodyKeys,
 ) => CensorPolicy(
   headerKeys: policy.headerKeys,
   jsonBodyKeys: <String>[...policy.jsonBodyKeys, ...jsonBodyKeys],
@@ -227,22 +227,22 @@ CensorPolicy _withJsonBodyKeys(
 );
 
 void _providerSmokeTest({
-  required final String name,
-  required final String cassetteDirectory,
-  required final Mode mode,
-  required final Map<String, String> environment,
-  required final List<String> credentialNames,
-  required final CensorPolicy censorPolicy,
-  required final Future<void> Function(
+  required String name,
+  required String cassetteDirectory,
+  required Mode mode,
+  required Map<String, String> environment,
+  required List<String> credentialNames,
+  required CensorPolicy censorPolicy,
+  required Future<void> Function(
     RestApiClientFactory clientFactory,
     String Function(String name) credential,
   )
   request,
-  final String cassetteName = 'token_validation',
+  String cassetteName = 'token_validation',
 }) {
   final cassetteFile = File('$cassetteDirectory/$cassetteName.json');
   final hasCredentials = credentialNames.every(
-    (final name) => environment[name]?.isNotEmpty ?? false,
+    (name) => environment[name]?.isNotEmpty ?? false,
   );
   final needsLiveRequest = switch (mode) {
     Mode.record || Mode.bypass => true,
@@ -270,7 +270,7 @@ void _providerSmokeTest({
       mode: mode,
       censorPolicy: censorPolicy,
     );
-    String credential(final String name) =>
+    String credential(String name) =>
         needsLiveRequest ? environment[name]! : 'vcr-replay-placeholder';
 
     await request(clientFactory, credential);

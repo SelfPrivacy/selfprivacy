@@ -5,24 +5,23 @@ import 'package:selfprivacy/logic/operations/configuration/apply_changes_operati
 
 import 'fixtures/server_fixtures.dart';
 
-ServerConnection seededConnection(final ServerApi api) => ServerConnection(
+ServerConnection seededConnection(ServerApi api) => ServerConnection(
   api: api,
   serverId: 'fixture-server',
   isAttached: () => true,
 )..cache.setVersion(Version(3, 6, 0));
 
-ApplyChangesOperation configurationOperation(
-  final ServerConnection connection,
-) => ApplyChangesOperation(
-  users: connection.users,
-  settings: connection.settings,
-  updateChannels: connection.updateChannels,
-  credentialPolicy: connection.credentialPolicy,
-  telemetry: connection.telemetry,
-  services: connection.services,
-  jobs: connection.jobs,
-  volumes: connection.volumes,
-  readDns: () => connection.api.getDnsRecords(),
-  dnsProvider: null,
-  domain: aServer().domain,
-);
+ApplyChangesOperation configurationOperation(ServerConnection connection) =>
+    ApplyChangesOperation(
+      users: connection.users,
+      settings: connection.settings,
+      updateChannels: connection.updateChannels,
+      credentialPolicy: connection.credentialPolicy,
+      telemetry: connection.telemetry,
+      services: connection.services,
+      jobs: connection.jobs,
+      volumes: connection.volumes,
+      readDns: () => connection.api.getDnsRecords(),
+      dnsProvider: null,
+      domain: aServer().domain,
+    );

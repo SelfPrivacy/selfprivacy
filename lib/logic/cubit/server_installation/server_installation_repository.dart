@@ -41,15 +41,14 @@ class ServerAuthorizationException implements Exception {
   final String message;
 }
 
-typedef ServerApiFactory =
-    ServerApi Function({
-      required GraphQLDomainProvider domainProvider,
-      GraphQLTokenProvider? tokenProvider,
-    });
+typedef ServerApiFactory = ServerApi Function({
+  required GraphQLDomainProvider domainProvider,
+  GraphQLTokenProvider? tokenProvider,
+});
 
 ServerApi _createServerApi({
-  required final GraphQLDomainProvider domainProvider,
-  final GraphQLTokenProvider? tokenProvider,
+  required GraphQLDomainProvider domainProvider,
+  GraphQLTokenProvider? tokenProvider,
 }) => ServerApi(
   transport: createGraphQLTransport(
     domainProvider: domainProvider,
@@ -61,9 +60,9 @@ typedef DeviceNameProvider = Future<String> Function();
 
 class ServerInstallationRepository {
   ServerInstallationRepository({
-    final ServerApiFactory? serverApi,
-    final DeviceNameProvider? deviceName,
-    final DnsProvider? dnsProvider,
+    ServerApiFactory? serverApi,
+    DeviceNameProvider? deviceName,
+    DnsProvider? dnsProvider,
   }) : _serverApi = serverApi ?? _createServerApi,
        _dnsProvider = dnsProvider,
        _deviceName = deviceName ?? (() => PlatformAdapter.deviceName);
@@ -136,10 +135,10 @@ class ServerInstallationRepository {
   }
 
   void _initProviders({
-    final ServerProviderType? serverProvider,
-    final String? hostingToken,
-    final DnsProviderType? dnsProvider,
-    final DnsProviderCredential? dnsCredential,
+    ServerProviderType? serverProvider,
+    String? hostingToken,
+    DnsProviderType? dnsProvider,
+    DnsProviderCredential? dnsCredential,
   }) {
     if (serverProvider case final provider? when provider.isSpecified) {
       ProvidersController.initServerProvider(
@@ -171,9 +170,9 @@ class ServerInstallationRepository {
   }
 
   RecoveryStep _getCurrentRecoveryStep(
-    final String? serverProviderToken,
-    final ServerDomain serverDomain,
-    final ServerHostingDetails? serverDetails,
+    String? serverProviderToken,
+    ServerDomain serverDomain,
+    ServerHostingDetails? serverDetails,
   ) {
     if (serverDetails == null) {
       return RecoveryStep.selecting;
@@ -197,9 +196,7 @@ class ServerInstallationRepository {
     await getIt<WizardDataModel>().clear();
   }
 
-  Future<ServerHostingDetails> startServer(
-    final ServerHostingDetails server,
-  ) async {
+  Future<ServerHostingDetails> startServer(ServerHostingDetails server) async {
     final providerId = server.providerId;
     if (providerId == null) {
       return server;
@@ -216,8 +213,8 @@ class ServerInstallationRepository {
   }
 
   Future<GenericResult<bool>> validateDnsToken(
-    final DnsProviderCredential credential,
-    final String domain,
+    DnsProviderCredential credential,
+    String domain,
   ) async {
     final provider =
         _dnsProvider ??
@@ -242,14 +239,14 @@ class ServerInstallationRepository {
       data:
           domainResult.success &&
           domainResult.data.any(
-            (final serverDomain) => serverDomain.domainName == domain,
+            (serverDomain) => serverDomain.domainName == domain,
           ),
       code: domainResult.code,
       message: domainResult.success ? null : domainResult.message,
     );
   }
 
-  Future<void> createDkimRecord(final ServerDomain domain) async {
+  Future<void> createDkimRecord(ServerDomain domain) async {
     final ServerApi api = _serverApi(
       domainProvider: () => domain.domainName,
       tokenProvider: () =>
@@ -301,7 +298,7 @@ class ServerInstallationRepository {
       startServer(getIt<ResourcesModel>().servers.first.hostingDetails);
 
   Future<ServerRecoveryCapabilities> getRecoveryCapabilities(
-    final ServerDomain serverDomain,
+    ServerDomain serverDomain,
   ) async {
     final ServerApi serverApi = _serverApi(
       domainProvider: () => serverDomain.domainName,
@@ -321,9 +318,9 @@ class ServerInstallationRepository {
     }
   }
 
-  Future<String> getServerIpFromDomain(final ServerDomain serverDomain) async {
+  Future<String> getServerIpFromDomain(ServerDomain serverDomain) async {
     String? domain;
-    await InternetAddress.lookup(serverDomain.domainName).then((final records) {
+    await InternetAddress.lookup(serverDomain.domainName).then((records) {
       for (final record in records) {
         domain = record.address;
       }
@@ -335,9 +332,9 @@ class ServerInstallationRepository {
   }
 
   Future<ServerHostingDetails> authorizeByNewDeviceKey(
-    final ServerDomain serverDomain,
-    final String newDeviceKey,
-    final ServerRecoveryCapabilities recoveryCapabilities,
+    ServerDomain serverDomain,
+    String newDeviceKey,
+    ServerRecoveryCapabilities recoveryCapabilities,
   ) async {
     final ServerApi serverApi = _serverApi(
       domainProvider: () => serverDomain.domainName,
@@ -373,9 +370,9 @@ class ServerInstallationRepository {
   }
 
   Future<ServerHostingDetails> authorizeByRecoveryKey(
-    final ServerDomain serverDomain,
-    final String recoveryKey,
-    final ServerRecoveryCapabilities recoveryCapabilities,
+    ServerDomain serverDomain,
+    String recoveryKey,
+    ServerRecoveryCapabilities recoveryCapabilities,
   ) async {
     final ServerApi serverApi = _serverApi(
       domainProvider: () => serverDomain.domainName,
@@ -411,9 +408,9 @@ class ServerInstallationRepository {
   }
 
   Future<ServerHostingDetails> authorizeByApiToken(
-    final ServerDomain serverDomain,
-    final String apiToken,
-    final ServerRecoveryCapabilities recoveryCapabilities,
+    ServerDomain serverDomain,
+    String apiToken,
+    ServerRecoveryCapabilities recoveryCapabilities,
   ) async {
     final ServerApi serverApi = _serverApi(
       domainProvider: () => serverDomain.domainName,
@@ -482,9 +479,7 @@ class ServerInstallationRepository {
   Future<List<ServerBasicInfo>> getServersOnProviderAccount() async =>
       (await ProvidersController.currentServerProvider!.getServers()).data;
 
-  Future<void> saveServerDetails(
-    final ServerHostingDetails serverDetails,
-  ) async {
+  Future<void> saveServerDetails(ServerHostingDetails serverDetails) async {
     await getIt<WizardDataModel>().setServerDetails(serverDetails);
   }
 
@@ -492,15 +487,15 @@ class ServerInstallationRepository {
     await getIt<WizardDataModel>().deleteServerDetails();
   }
 
-  Future<void> saveServerProviderType(final ServerProviderType type) async {
+  Future<void> saveServerProviderType(ServerProviderType type) async {
     await getIt<WizardDataModel>().setServerProviderType(type);
   }
 
-  Future<void> saveDnsProviderType(final DnsProviderType type) async {
+  Future<void> saveDnsProviderType(DnsProviderType type) async {
     await getIt<WizardDataModel>().setDnsProviderType(type);
   }
 
-  Future<void> saveServerProviderKey(final String key) async {
+  Future<void> saveServerProviderKey(String key) async {
     final wizard = getIt<WizardDataModel>();
     await getIt<ResourcesModel>().addServerProviderToken(
       ServerProviderCredential.create(
@@ -524,7 +519,7 @@ class ServerInstallationRepository {
     await getIt<WizardDataModel>().clearServerProviderKey();
   }
 
-  Future<void> saveServerType(final ServerType serverType) async {
+  Future<void> saveServerType(ServerType serverType) async {
     await getIt<WizardDataModel>().setServerTypeIdentifier(
       serverType.identifier,
     );
@@ -533,7 +528,7 @@ class ServerInstallationRepository {
     );
   }
 
-  Future<void> setDnsApiToken(final DnsProviderCredential credential) async {
+  Future<void> setDnsApiToken(DnsProviderCredential credential) async {
     await getIt<ResourcesModel>().addDnsProviderToken(
       credential,
       prepareInstallation: () =>
@@ -552,7 +547,7 @@ class ServerInstallationRepository {
     );
   }
 
-  Future<void> saveDomain(final ServerDomain serverDomain) async {
+  Future<void> saveDomain(ServerDomain serverDomain) async {
     await getIt<WizardDataModel>().setServerDomain(serverDomain);
   }
 
@@ -560,37 +555,33 @@ class ServerInstallationRepository {
     await getIt<WizardDataModel>().deleteServerDomain();
   }
 
-  Future<void> saveIsServerStarted({required final bool serverStarted}) async {
+  Future<void> saveIsServerStarted({required bool serverStarted}) async {
     await getIt<WizardDataModel>().setIsServerStarted(isStarted: serverStarted);
   }
 
   Future<void> saveIsCertificateVerified({
-    required final bool certificateVerified,
+    required bool certificateVerified,
   }) async {
     await getIt<WizardDataModel>().setIsCertificateVerified(
       isVerified: certificateVerified,
     );
   }
 
-  Future<void> saveIsServerRebooted({
-    required final bool serverRebooted,
-  }) async {
+  Future<void> saveIsServerRebooted({required bool serverRebooted}) async {
     await getIt<WizardDataModel>().setIsServerRebooted(
       isRebooted: serverRebooted,
     );
   }
 
   Future<void> saveIsRecoveringServer({
-    required final bool isRecoveringServer,
+    required bool isRecoveringServer,
   }) async {
     await getIt<WizardDataModel>().setIsRecoveringServer(
       isRecovering: isRecoveringServer,
     );
   }
 
-  Future<void> saveHasFinalChecked({
-    required final bool finalCheckCompleted,
-  }) async {
+  Future<void> saveHasFinalChecked({required bool finalCheckCompleted}) async {
     // We are finished here. Time to save the state and finish the wizard
     // TODO(inex): A lot of null checks are skipped here. Implication that every value exists might become false in the future.
     // TODO(inex): We would actually want to handle token creation elsewhere.
@@ -606,7 +597,7 @@ class ServerInstallationRepository {
       final serverProviderCredential = getIt<ResourcesModel>()
           .serverProviderCredentials
           .firstWhere(
-            (final credential) =>
+            (credential) =>
                 (!wizardData.serverProviderType.isSpecified ||
                     credential.provider == wizardData.serverProviderType) &&
                 credential.bearerToken == wizardData.serverProviderKey,

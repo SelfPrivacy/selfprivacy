@@ -28,13 +28,12 @@ typedef ResizeVolume =
 
 class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
   VolumesBloc({
-    required final Stream<CachedValue<List<ServerDiskVolume>>?> volumes,
-    required final Stream<void> providerChanges,
-    required final Future<List<ServerProviderVolume>> Function()
-    loadProviderVolumes,
-    required final Future<Price?> Function(String?) loadPrice,
-    required final ResizeVolume resize,
-    required final void Function(String) showMessage,
+    required Stream<CachedValue<List<ServerDiskVolume>>?> volumes,
+    required Stream<void> providerChanges,
+    required Future<List<ServerProviderVolume>> Function() loadProviderVolumes,
+    required Future<Price?> Function(String?) loadPrice,
+    required ResizeVolume resize,
+    required void Function(String) showMessage,
   }) : _loadProviderVolumes = loadProviderVolumes,
        _loadPrice = loadPrice,
        _resize = resize,
@@ -43,7 +42,7 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
     on<_VolumesObserved>(_observe, transformer: sequential());
     on<_LoadProviderVolumes>(_loadProvider, transformer: restartable());
     on<VolumeResize>(_resizeVolume, transformer: droppable());
-    _subscription = volumes.listen((final observation) {
+    _subscription = volumes.listen((observation) {
       _latest = observation;
       add(_VolumesObserved(observation));
     });
@@ -67,10 +66,7 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
 
   bool get _isActive => !isClosed && _latest != null;
 
-  void _observe(
-    final _VolumesObserved event,
-    final Emitter<VolumesState> emit,
-  ) {
+  void _observe(_VolumesObserved event, Emitter<VolumesState> emit) {
     if (event.observation == null) {
       _resizing = false;
       emit(VolumesInitial());
@@ -86,8 +82,8 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
   }
 
   void _publish(
-    final Emitter<VolumesState> emit, [
-    final List<ServerProviderVolume>? providers,
+    Emitter<VolumesState> emit, [
+    List<ServerProviderVolume>? providers,
   ]) {
     final providerVolumes = providers ?? state.providerVolumes;
     final volumes = _latest?.data;
@@ -122,8 +118,8 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
   }
 
   Future<void> _loadProvider(
-    final _LoadProviderVolumes event,
-    final Emitter<VolumesState> emit,
+    _LoadProviderVolumes event,
+    Emitter<VolumesState> emit,
   ) async {
     if (!_isActive) {
       return;
@@ -157,8 +153,8 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
   }
 
   Future<void> _resizeVolume(
-    final VolumeResize action,
-    final Emitter<VolumesState> emit,
+    VolumeResize action,
+    Emitter<VolumesState> emit,
   ) async {
     if (!_isActive ||
         state is! VolumesLoaded ||
@@ -169,7 +165,7 @@ class VolumesBloc extends Bloc<VolumesEvent, VolumesState> {
     _publish(emit);
     final OperationResult<ServerMutationResult<void>?> result;
     try {
-      result = await _resize(action.volume, action.newSize, (final stage) {
+      result = await _resize(action.volume, action.newSize, (stage) {
         if (_isActive) {
           _showMessage(switch (stage) {
             VolumeResizeStage.started =>

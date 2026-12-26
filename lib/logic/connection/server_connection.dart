@@ -36,21 +36,20 @@ import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
 part 'server_connection_session.dart';
 
-typedef ConnectionApiFactory =
-    ServerApi Function(
-      ServerConnectionBinding binding,
-      void Function(GraphQLTransportEvent) onEvent,
-      void Function() beforeRequest,
-    );
+typedef ConnectionApiFactory = ServerApi Function(
+  ServerConnectionBinding binding,
+  void Function(GraphQLTransportEvent) onEvent,
+  void Function() beforeRequest,
+);
 
 /// Owns domain stores and coordinates commands for one server connection.
 class ServerConnection {
   ServerConnection({
     required this.api,
     required this.serverId,
-    required final bool Function() isAttached,
-    final DateTime Function()? now,
-    final CacheTimerFactory? createTimer,
+    required bool Function() isAttached,
+    DateTime Function()? now,
+    CacheTimerFactory? createTimer,
   }) : _isAttached = isAttached {
     operations = OperationQueue(serverId: serverId, now: now);
     changeDraft = ChangeDraft(isAttached: () => this.isAttached);
@@ -153,12 +152,12 @@ class ServerConnection {
   }
 
   factory ServerConnection.connect({
-    required final Server server,
-    required final ResourcesModel resources,
-    required final ConnectionApiFactory createApi,
-    required final TokenRotationHistory rotationHistory,
-    required final bool Function() automaticRotationEnabled,
-    required final DateTime Function() now,
+    required Server server,
+    required ResourcesModel resources,
+    required ConnectionApiFactory createApi,
+    required TokenRotationHistory rotationHistory,
+    required bool Function() automaticRotationEnabled,
+    required DateTime Function() now,
   }) {
     final session = _Session(
       server: server,
@@ -213,13 +212,13 @@ class ServerConnection {
   bool get isAttached => !_disposed && _isAttached();
   bool get _isAdmitted => identical(Zone.current[_admissionKey], this);
 
-  Future<T> _admit<T>(final Future<T> Function() action) =>
+  Future<T> _admit<T>(Future<T> Function() action) =>
       runZoned(action, zoneValues: {_admissionKey: this});
 
   Future<T?> run<T>(
-    final OperationKind kind,
-    final Future<T> Function(ServerConnection) action, {
-    final void Function()? onNotSent,
+    OperationKind kind,
+    Future<T> Function(ServerConnection) action, {
+    void Function()? onNotSent,
   }) async {
     if (_isAdmitted) {
       _checkDispatch();
@@ -234,9 +233,9 @@ class ServerConnection {
   }
 
   OperationHandle<T> submit<T>(
-    final OperationKind kind,
-    final Future<T> Function(ServerConnection) action, {
-    final OperationReport Function(T)? describe,
+    OperationKind kind,
+    Future<T> Function(ServerConnection) action, {
+    OperationReport Function(T)? describe,
   }) => operations.submit(kind, () {
     _checkDispatch();
     return _admit(() => action(this));
@@ -248,7 +247,7 @@ class ServerConnection {
     }
   }
 
-  bool matches(final Server? server) => _session?.matches(server) ?? false;
+  bool matches(Server? server) => _session?.matches(server) ?? false;
   ReachabilityStatus? get reachability =>
       _session?.runtime?.reachability.current;
   bool get isForeground => _session?.lifecycle?.isForeground ?? true;
@@ -266,13 +265,13 @@ class ServerConnection {
   bool cancelRotation() => _session?.cancelRotation() ?? false;
 
   void start({
-    required final AppLifecycle lifecycle,
-    required final NetworkConnectivitySource connectivity,
+    required AppLifecycle lifecycle,
+    required NetworkConnectivitySource connectivity,
   }) {
     _session?.start(lifecycle, connectivity);
   }
 
-  Future<T> read<T>(final Future<T> Function(ServerConnection) fetch) async {
+  Future<T> read<T>(Future<T> Function(ServerConnection) fetch) async {
     if (!canRead) {
       throw const GraphQLDispatchDeferred();
     }
@@ -299,7 +298,7 @@ class ServerConnection {
     scheduleMicrotask(() => _session?.rotateAutomatically());
   }
 
-  DomainReader<T> _reader<T extends Object>(final DomainStore<T> store) {
+  DomainReader<T> _reader<T extends Object>(DomainStore<T> store) {
     _checkOwner(store);
     return DomainReader(
       store: store,
@@ -309,11 +308,11 @@ class ServerConnection {
   }
 
   Future<RefreshResult> refresh<T extends Object>(
-    final DomainStore<T> store, {
-    final bool force = false,
+    DomainStore<T> store, {
+    bool force = false,
   }) => scheduler.refresh(store, force: force);
 
-  void _checkOwner(final DomainStore<Object> store) {
+  void _checkOwner(DomainStore<Object> store) {
     if (!cache.stores.contains(store)) {
       throw ArgumentError('Store belongs to another connection.');
     }

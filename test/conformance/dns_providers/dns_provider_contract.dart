@@ -11,16 +11,15 @@ import '../../helpers/fixtures/dns_record_fixtures.dart';
 import '../../helpers/fixtures/dns_txt_values.dart';
 
 void registerDnsProviderContract(
-  final DnsProviderType providerType, {
-  final Map<String, String>? environment,
+  DnsProviderType providerType, {
+  Map<String, String>? environment,
 }) {
   final values = environment ?? Platform.environment;
   String? skip;
   final config = DnsTestConfig.fromEnvironment(providerType, values);
   if (config.mode == Mode.replay &&
-      !File(
-        '${config.cassetteDirectory}/installer_lifecycle.json',
-      ).existsSync()) {
+      !File('${config.cassetteDirectory}/installer_lifecycle.json')
+          .existsSync()) {
     skip =
         'Record the ${providerType.name} installer lifecycle before replaying it.';
   }
@@ -38,7 +37,7 @@ void registerDnsProviderContract(
   );
 }
 
-Future<void> exerciseDnsLifecycle(final DnsTestSession session) async {
+Future<void> exerciseDnsLifecycle(DnsTestSession session) async {
   final provider = session.provider;
   final domain = session.domain;
   final canary = aDnsRecord(
@@ -53,24 +52,21 @@ Future<void> exerciseDnsLifecycle(final DnsTestSession session) async {
   );
   final desired = session.scope.installationRecords(ipv4: '192.0.2.10');
 
-  void accepted(final GenericResult<void> result, final String step) =>
+  void accepted(GenericResult<void> result, String step) =>
       expect(result.success, isTrue, reason: step);
   Future<List<DnsRecord>> read() async {
     final result = await provider.getDnsRecords(domain: domain);
     expect(result.success, isTrue, reason: 'Read back test records');
     return result.data
-        .where((final record) => session.scope.containsOwner(record.name ?? ''))
+        .where((record) => session.scope.containsOwner(record.name ?? ''))
         .toList();
   }
 
-  void containsRecords(
-    final List<DnsRecord> actual,
-    final List<DnsRecord> expected,
-  ) {
+  void containsRecords(List<DnsRecord> actual, List<DnsRecord> expected) {
     for (final expectedRecord in expected) {
       final match = actual
           .where(
-            (final record) =>
+            (record) =>
                 session.scope.fqdn(record.name ?? '') ==
                     session.scope.fqdn(expectedRecord.name!) &&
                 record.type == expectedRecord.type,
@@ -124,7 +120,7 @@ Future<void> exerciseDnsLifecycle(final DnsTestSession session) async {
 
   final updated = session.scope
       .installationRecords(ipv4: '192.0.2.20')
-      .where((final record) => record.name != 'cloud.sp-vcr')
+      .where((record) => record.name != 'cloud.sp-vcr')
       .toList();
   accepted(
     await provider.updateDnsRecords(
@@ -136,10 +132,7 @@ Future<void> exerciseDnsLifecycle(final DnsTestSession session) async {
   );
   final afterUpdate = await read();
   containsRecords(afterUpdate, [...updated, dkim, canary]);
-  expect(
-    afterUpdate.where((final record) => record.name == 'cloud.sp-vcr'),
-    isEmpty,
-  );
+  expect(afterUpdate.where((record) => record.name == 'cloud.sp-vcr'), isEmpty);
   accepted(
     await provider.removeDomainRecords(
       records: [...updated, dkim],

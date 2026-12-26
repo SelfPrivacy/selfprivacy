@@ -14,9 +14,7 @@ class SshValidator {
     'sk-ecdsa-sha2-nistp256@openssh.com',
   ];
 
-  static (String keyType, int keyTypeSize)? getBlobKeyType(
-    final Uint8List bytes,
-  ) {
+  static (String keyType, int keyTypeSize)? getBlobKeyType(Uint8List bytes) {
     if (bytes.lengthInBytes <= 4) {
       return null;
     }
@@ -36,7 +34,7 @@ class SshValidator {
   }
 
   /// returns RSA modulus bit-length from OpenSSH key blob. doesn't check if n is a prime or if e is sane.
-  static int? rsaModulusFromBlob(final Uint8List bytes) {
+  static int? rsaModulusFromBlob(Uint8List bytes) {
     if (bytes.lengthInBytes < 4) {
       return null;
     }
@@ -67,14 +65,14 @@ class SshValidator {
     final n = BigInt.parse(
       nBytes
           .sublist(start)
-          .map((final b) => b.toRadixString(16).padLeft(2, '0'))
+          .map((b) => b.toRadixString(16).padLeft(2, '0'))
           .join(),
       radix: 16,
     );
     return n.bitLength;
   }
 
-  static bool validate(final String key) {
+  static bool validate(String key) {
     if (key.trim().isEmpty) {
       return false;
     }

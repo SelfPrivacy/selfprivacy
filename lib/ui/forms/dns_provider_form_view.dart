@@ -26,20 +26,19 @@ class DnsProviderFormView extends StatelessWidget {
   final VoidCallback? onChanged;
 
   @override
-  Widget build(final BuildContext context) => legacy.reactiveForm(
+  Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: dnsProviderForm.form,
     child: checkState != null
         ? _fields(context, checkState!)
         : ValueListenableBuilder<CredentialCheckState>(
             valueListenable: dnsProviderForm.credentialCheckState,
-            builder: (final context, final state, final _) =>
-                _fields(context, state),
+            builder: (context, state, _) => _fields(context, state),
           ),
   );
 
   Widget _fields(
-    final BuildContext context,
-    final CredentialCheckState checkState,
+    BuildContext context,
+    CredentialCheckState checkState,
   ) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -99,7 +98,7 @@ class DnsProviderFormView extends StatelessWidget {
       ],
       const Gap(32),
       ReactiveFormConsumer(
-        builder: (final context, final form, final _) => BrandButton.filled(
+        builder: (context, form, _) => BrandButton.filled(
           onPressed: form.valid && checkState is! CredentialCheckRunning
               ? dnsProviderForm.submit
               : null,
@@ -124,10 +123,10 @@ class _CredentialField extends StatelessWidget {
   final VoidCallback? onChanged;
 
   @override
-  Widget build(final BuildContext context) => ReactiveTextField<String>(
+  Widget build(BuildContext context) => ReactiveTextField<String>(
     formControlName: controlName,
     readOnly: readOnly,
-    onChanged: (final _) => onChanged?.call(),
+    onChanged: (_) => onChanged?.call(),
     autofocus: true,
     scrollPadding: const EdgeInsets.only(bottom: 70),
     decoration: legacy.InputDecoration(
@@ -135,8 +134,7 @@ class _CredentialField extends StatelessWidget {
       labelText: label,
     ),
     validationMessages: {
-      ValidationMessage.required: (final _) =>
-          context.tr('validations.required'),
+      ValidationMessage.required: (_) => context.tr('validations.required'),
     },
   );
 }

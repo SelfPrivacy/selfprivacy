@@ -36,7 +36,7 @@ void main() {
         migrations++;
         return null;
       },
-      showMessage: (_, {final behavior}) {},
+      showMessage: (_, {behavior}) {},
     );
   });
   tearDown(() async {

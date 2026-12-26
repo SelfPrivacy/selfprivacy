@@ -143,7 +143,7 @@ void main() {
       final data = anUpdateChannels(custom: true);
       connection.cache.updateChannels.push(data);
       final selected = data.channels.firstWhere(
-        (final channel) => channel.id != data.currentChannel.id,
+        (channel) => channel.id != data.currentChannel.id,
       );
       final draft = connection.changeDraft
         ..add(
@@ -168,7 +168,7 @@ void main() {
     final data = anUpdateChannels(custom: true);
     connection.cache.updateChannels.push(data);
     final selected = data.channels.firstWhere(
-      (final channel) => channel.id != data.currentChannel.id,
+      (channel) => channel.id != data.currentChannel.id,
     );
     final draft = connection.changeDraft;
     connection.cache.updateChannels.invalidate();

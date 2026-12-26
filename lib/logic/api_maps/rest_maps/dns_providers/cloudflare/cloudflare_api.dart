@@ -51,14 +51,14 @@ class CloudflareApi extends RestApiMap {
   @override
   String rootAddress = 'https://api.cloudflare.com/client/v4';
 
-  Future<GenericResult<bool>> isApiTokenValid(final String token) async {
+  Future<GenericResult<bool>> isApiTokenValid(String token) async {
     final client = await getClient();
     try {
       final response = await client.get<dynamic>(
         '/user/tokens/verify',
         options: Options(
           followRedirects: false,
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Bearer $token'},
         ),
@@ -103,7 +103,7 @@ class CloudflareApi extends RestApiMap {
         client: client,
         path: url,
         parse: CloudflareZone.fromJson,
-        onResponse: (final value) => response = value,
+        onResponse: (value) => response = value,
       );
     } catch (e) {
       final failedResponse = e is DioException ? e.response : response;
@@ -126,8 +126,8 @@ class CloudflareApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> createMultipleDnsRecords({
-    required final String zoneId,
-    required final List<CloudflareDnsRecord> records,
+    required String zoneId,
+    required List<CloudflareDnsRecord> records,
   }) async {
     final List<Future> allCreateFutures = <Future>[];
 
@@ -151,8 +151,8 @@ class CloudflareApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> removeSimilarRecords({
-    required final String zoneId,
-    required final List<CloudflareDnsRecord> records,
+    required String zoneId,
+    required List<CloudflareDnsRecord> records,
   }) async {
     final String url = '/zones/$zoneId/dns_records';
 
@@ -174,7 +174,7 @@ class CloudflareApi extends RestApiMap {
   }
 
   Future<GenericResult<List<CloudflareDnsRecord>>> getDnsRecords({
-    required final String zoneId,
+    required String zoneId,
   }) async {
     List<CloudflareDnsRecord> allRecords = [];
 
@@ -196,11 +196,11 @@ class CloudflareApi extends RestApiMap {
   }
 
   Future<List<T>> _getAllPages<T>({
-    required final Dio client,
-    required final String path,
-    required final T Function(Map<String, dynamic>) parse,
-    final void Function(Response<dynamic>)? onResponse,
-  }) => getAllPages((final page) async {
+    required Dio client,
+    required String path,
+    required T Function(Map<String, dynamic>) parse,
+    void Function(Response<dynamic>)? onResponse,
+  }) => getAllPages((page) async {
     final response = await client.get<dynamic>(
       path,
       queryParameters: {'page': page, 'per_page': 50},
@@ -218,7 +218,7 @@ class CloudflareApi extends RestApiMap {
     }
     return PaginatedPage(
       items: (data['result'] as List<dynamic>)
-          .map((final item) => parse(item as Map<String, dynamic>))
+          .map((item) => parse(item as Map<String, dynamic>))
           .toList(),
       nextPage: total != null && page < total ? page + 1 : null,
     );

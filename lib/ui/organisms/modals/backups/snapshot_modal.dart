@@ -34,7 +34,7 @@ class _SnapshotModalState extends State<SnapshotModal> {
       BackupRestoreStrategy.downloadVerifyOverwrite;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final List<String> busyServices = context
         .watch<ServerJobsBloc>()
         .state

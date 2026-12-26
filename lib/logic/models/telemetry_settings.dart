@@ -7,11 +7,11 @@ class TelemetrySettings extends Equatable {
     required this.endpoint,
     required this.uploadSystemLogs,
     required this.uploadSystemMetrics,
-    required final Iterable<String> headerNames,
+    required Iterable<String> headerNames,
     required this.memoryTracingEnabled,
   }) : headerNames = List.unmodifiable(headerNames);
 
-  TelemetrySettings.fromGraphQL(final Fragment$telemetryFields value)
+  TelemetrySettings.fromGraphQL(Fragment$telemetryFields value)
     : this(
         enable: value.enable,
         endpoint: value.endpoint,
@@ -47,10 +47,10 @@ class TelemetryUpdate extends Equatable {
     required this.endpoint,
     required this.uploadSystemLogs,
     required this.uploadSystemMetrics,
-    required final Map<String, String?> headers,
+    required Map<String, String?> headers,
   }) : headers = Map.unmodifiable(headers);
 
-  TelemetryUpdate.fromSettings(final TelemetrySettings settings)
+  TelemetryUpdate.fromSettings(TelemetrySettings settings)
     : this(
         enable: settings.enable,
         endpoint: settings.endpoint,

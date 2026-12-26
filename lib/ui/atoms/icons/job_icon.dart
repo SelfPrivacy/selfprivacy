@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 
-IconData getJobIcon(final JobStatusEnum status) {
+IconData getJobIcon(JobStatusEnum status) {
   switch (status) {
     case JobStatusEnum.created:
       return Icons.query_builder_outlined;
@@ -14,7 +14,7 @@ IconData getJobIcon(final JobStatusEnum status) {
   }
 }
 
-Color getJobColor(final JobStatusEnum status, final BuildContext context) {
+Color getJobColor(JobStatusEnum status, BuildContext context) {
   switch (status) {
     case JobStatusEnum.created:
       return Theme.of(context).colorScheme.secondary;

@@ -35,11 +35,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
         context.read<BackupsBloc>().state.autobackupQuotas ?? selectedQuotas;
   }
 
-  String _generateSubtitle(
-    final BuildContext context,
-    final int value,
-    final QuotaUnits unit,
-  ) {
+  String _generateSubtitle(BuildContext context, int value, QuotaUnits unit) {
     switch (unit) {
       case QuotaUnits.last:
         return value == -1
@@ -77,7 +73,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final AutobackupQuotas? initialAutobackupQuotas = context
         .watch<BackupsBloc>()
         .state
@@ -111,7 +107,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           value: selectedQuotas.last,
           min: 1,
           max: 30,
-          callback: (final double value) {
+          callback: (double value) {
             setState(() {
               if (value == 31) {
                 selectedQuotas = selectedQuotas.copyWith(last: -1);
@@ -131,7 +127,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           value: selectedQuotas.daily,
           min: 0,
           max: 30,
-          callback: (final double value) {
+          callback: (double value) {
             setState(() {
               if (value == 31) {
                 selectedQuotas = selectedQuotas.copyWith(daily: -1);
@@ -151,7 +147,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           value: selectedQuotas.weekly,
           min: 0,
           max: 15,
-          callback: (final double value) {
+          callback: (double value) {
             setState(() {
               if (value == 16) {
                 selectedQuotas = selectedQuotas.copyWith(weekly: -1);
@@ -171,7 +167,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           value: selectedQuotas.monthly,
           min: 0,
           max: 24,
-          callback: (final double value) {
+          callback: (double value) {
             setState(() {
               if (value == 25) {
                 selectedQuotas = selectedQuotas.copyWith(monthly: -1);
@@ -191,7 +187,7 @@ class _ChangeRotationQuotasModalState extends State<ChangeRotationQuotasModal> {
           value: selectedQuotas.yearly,
           min: 0,
           max: 5,
-          callback: (final double value) {
+          callback: (double value) {
             setState(() {
               if (value == 6) {
                 selectedQuotas = selectedQuotas.copyWith(yearly: -1);

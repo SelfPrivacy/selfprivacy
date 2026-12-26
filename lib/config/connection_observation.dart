@@ -4,22 +4,21 @@ import 'package:selfprivacy/logic/connection/lifecycle/reachability.dart';
 import 'package:selfprivacy/logic/connection/server_connection.dart';
 import 'package:selfprivacy/logic/connection/server_connection_hub.dart';
 
-Stream<ReachabilityStatus?> observeReachability(
-  final ServerConnectionHub hub,
-) => Stream<ReachabilityStatus?>.multi((final output) {
-  output.addSync(hub.reachability);
-  final subscription = hub.changes.listen(
-    (_) => output.addSync(hub.reachability),
-    onDone: output.close,
-  );
-  output.onCancel = subscription.cancel;
-}).distinct();
+Stream<ReachabilityStatus?> observeReachability(ServerConnectionHub hub) =>
+    Stream<ReachabilityStatus?>.multi((output) {
+      output.addSync(hub.reachability);
+      final subscription = hub.changes.listen(
+        (_) => output.addSync(hub.reachability),
+        onDone: output.close,
+      );
+      output.onCancel = subscription.cancel;
+    }).distinct();
 
 Stream<T?> observeConnection<T extends Object>({
-  required final ServerConnection connection,
-  required final T Function(ServerConnection) read,
-  required final Stream<Object?> Function(ServerConnection) changes,
-}) => Stream.multi((final output) {
+  required ServerConnection connection,
+  required T Function(ServerConnection) read,
+  required Stream<Object?> Function(ServerConnection) changes,
+}) => Stream.multi((output) {
   StreamSubscription<Object?>? domainSubscription;
   T? previous;
   void publish() {
@@ -50,8 +49,8 @@ Stream<T?> observeConnection<T extends Object>({
   publish();
 });
 
-Stream<bool?> observeReadAccess(final ServerConnection connection) =>
-    Stream<bool?>.multi((final output) {
+Stream<bool?> observeReadAccess(ServerConnection connection) =>
+    Stream<bool?>.multi((output) {
       void publish() {
         output.addSync(connection.isAttached ? connection.canRead : null);
       }

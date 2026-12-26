@@ -30,7 +30,7 @@ class ServiceRestart extends ServicesEvent {
 }
 
 class ServicesMove extends ServicesEvent {
-  ServicesMove(final Map<String, String> destinations)
+  ServicesMove(Map<String, String> destinations)
     : destinations = Map.unmodifiable(destinations);
 
   final Map<String, String> destinations;

@@ -12,9 +12,8 @@ class _PreferencesRepositoryInjector extends InheritedWidget {
   final PreferencesRepository settingsRepository;
 
   @override
-  bool updateShouldNotify(
-    covariant final _PreferencesRepositoryInjector oldWidget,
-  ) => oldWidget.settingsRepository != settingsRepository;
+  bool updateShouldNotify(covariant _PreferencesRepositoryInjector oldWidget) =>
+      oldWidget.settingsRepository != settingsRepository;
 }
 
 /// Creates and injects app preferences repository inside widget tree.
@@ -32,7 +31,7 @@ class InheritedPreferencesRepository extends StatefulWidget {
   State<InheritedPreferencesRepository> createState() =>
       _InheritedPreferencesRepositoryState();
 
-  static PreferencesRepository? of(final BuildContext context) => context
+  static PreferencesRepository? of(BuildContext context) => context
       .dependOnInheritedWidgetOfExactType<_PreferencesRepositoryInjector>()
       ?.settingsRepository;
 }
@@ -56,7 +55,7 @@ class _InheritedPreferencesRepositoryState
   }
 
   @override
-  Widget build(final BuildContext context) => _PreferencesRepositoryInjector(
+  Widget build(BuildContext context) => _PreferencesRepositoryInjector(
     settingsRepository: repo,
     child: widget.child,
   );

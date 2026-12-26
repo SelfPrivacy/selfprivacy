@@ -18,22 +18,22 @@ import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 /// ambiguous, or the bearer token is blank. Use [hasHostingAssociation] to
 /// decide whether to offer a new link.
 ServerProviderCredential? hostingCredentialFor(
-  final Server server,
-  final Iterable<ServerProviderCredential> credentials,
+  Server server,
+  Iterable<ServerProviderCredential> credentials,
 ) {
   final details = server.hostingDetails;
   if (!details.provider.isSpecified) {
     return null;
   }
   final providerKeys = credentials.where(
-    (final key) => key.provider == details.provider,
+    (key) => key.provider == details.provider,
   );
   final linked = providerKeys.where(
-    (final key) => key.associatedServerUuids.contains(server.uuid),
+    (key) => key.associatedServerUuids.contains(server.uuid),
   );
   final candidates = linked.isNotEmpty
       ? linked
-      : providerKeys.where((final key) => _matchesLegacyId(server, key));
+      : providerKeys.where((key) => _matchesLegacyId(server, key));
   final credential = candidates.singleOrNull;
   return (credential?.bearerToken?.trim().isNotEmpty ?? false)
       ? credential
@@ -44,16 +44,16 @@ ServerProviderCredential? hostingCredentialFor(
 ///
 /// Each server can have only one hosting key. Several servers can share it.
 bool hasHostingAssociation(
-  final Server server,
-  final Iterable<ServerProviderCredential> credentials,
+  Server server,
+  Iterable<ServerProviderCredential> credentials,
 ) => credentials.any(
-  (final key) =>
+  (key) =>
       key.associatedServerUuids.contains(server.uuid) ||
       (key.provider == server.hostingDetails.provider &&
           _matchesLegacyId(server, key)),
 );
 
-bool _matchesLegacyId(final Server server, final ServerProviderCredential key) {
+bool _matchesLegacyId(Server server, ServerProviderCredential key) {
   final details = server.hostingDetails;
   final legacyId =
       details.legacyProviderId ??
@@ -72,9 +72,9 @@ bool _matchesLegacyId(final Server server, final ServerProviderCredential key) {
 /// For older keys with only numeric provider IDs, the lookup matches
 /// [credential] by UUID. An empty or duplicate key UUID yields no matches.
 List<String> hostingServerUuids(
-  final ServerProviderCredential credential,
-  final List<Server> servers,
-  final List<ServerProviderCredential> credentials,
+  ServerProviderCredential credential,
+  List<Server> servers,
+  List<ServerProviderCredential> credentials,
 ) {
   if (credential.associatedServerUuids.isNotEmpty ||
       credential.legacyAssociatedServerIds.isEmpty) {
@@ -82,7 +82,7 @@ List<String> hostingServerUuids(
   }
   final uuid = credential.uuid;
   if (uuid.isEmpty ||
-      credentials.where((final key) => key.uuid == uuid).singleOrNull == null) {
+      credentials.where((key) => key.uuid == uuid).singleOrNull == null) {
     return const [];
   }
   return [
@@ -96,8 +96,8 @@ List<String> hostingServerUuids(
 /// Returns `null` if the provider is unspecified, the match is missing or
 /// ambiguous, or the token or a required token ID is blank.
 DnsProviderCredential? dnsCredentialFor(
-  final Server server,
-  final Iterable<DnsProviderCredential> credentials,
+  Server server,
+  Iterable<DnsProviderCredential> credentials,
 ) {
   final domain = server.domain;
   if (!domain.provider.isSpecified) {
@@ -105,7 +105,7 @@ DnsProviderCredential? dnsCredentialFor(
   }
   final credential = credentials
       .where(
-        (final key) =>
+        (key) =>
             key.provider == domain.provider &&
             key.associatedDomainNames.contains(domain.domainName),
       )

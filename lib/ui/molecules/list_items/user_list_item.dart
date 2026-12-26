@@ -16,7 +16,7 @@ class UserListItem extends StatelessWidget {
 
   // TODO(inex): Show user's display name and avatar when supported by backend
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     onTap: () async {
       await context.pushRoute(UserDetailsRoute(login: user.login));
     },

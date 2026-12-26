@@ -11,7 +11,7 @@ class ServerJobCard extends StatelessWidget {
   final VoidCallback? onRemove;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     Color color;
     IconData icon;
 

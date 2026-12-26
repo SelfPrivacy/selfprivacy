@@ -10,9 +10,8 @@ part 'digital_ocean_dns_adapter.dart';
 class DigitalOceanDomain {
   DigitalOceanDomain({required this.name, this.ttl});
 
-  factory DigitalOceanDomain.fromServerDomain(
-    final ServerDomain serverDomain,
-  ) => _fromServerDomain(serverDomain);
+  factory DigitalOceanDomain.fromServerDomain(ServerDomain serverDomain) =>
+      _fromServerDomain(serverDomain);
 
   /// The name of the domain itself.
   /// This should follow the standard domain format of domain.TLD.
@@ -25,7 +24,7 @@ class DigitalOceanDomain {
   /// This defines the time frame that clients can cache queried information before a refresh should be requested.
   final int? ttl;
 
-  static DigitalOceanDomain fromJson(final Map<String, dynamic> json) =>
+  static DigitalOceanDomain fromJson(Map<String, dynamic> json) =>
       _$DigitalOceanDomainFromJson(json);
   ServerDomain toServerDomain() => _toServerDomain(this);
 }
@@ -45,8 +44,8 @@ class DigitalOceanDnsRecord {
   });
 
   factory DigitalOceanDnsRecord.fromDnsRecord(
-    final DnsRecord dnsRecord,
-    final String rootDomain,
+    DnsRecord dnsRecord,
+    String rootDomain,
   ) => _fromDnsRecord(dnsRecord, rootDomain);
 
   /// A unique identifier for each domain record.
@@ -78,9 +77,8 @@ class DigitalOceanDnsRecord {
   /// The tag for CAA records.
   final String? tag;
 
-  static DigitalOceanDnsRecord fromJson(final Map<String, dynamic> json) =>
+  static DigitalOceanDnsRecord fromJson(Map<String, dynamic> json) =>
       _$DigitalOceanDnsRecordFromJson(json);
   Map<String, dynamic> toJson() => _$DigitalOceanDnsRecordToJson(this);
-  DnsRecord toDnsRecord(final String rootDomain) =>
-      _toDnsRecord(this, rootDomain);
+  DnsRecord toDnsRecord(String rootDomain) => _toDnsRecord(this, rootDomain);
 }

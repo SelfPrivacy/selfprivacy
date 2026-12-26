@@ -51,9 +51,9 @@ void main() {
   late _Network network;
 
   void start(
-    final WidgetTester tester, {
-    final bool withServer = true,
-    final List<Server> additionalServers = const [],
+    WidgetTester tester, {
+    bool withServer = true,
+    List<Server> additionalServers = const [],
   }) {
     api = _Api();
     resources = _Resources();
@@ -67,30 +67,25 @@ void main() {
     logSockets = [];
     visibility = StreamController<bool>.broadcast(sync: true);
     resourceChanges = StreamController<ResourcesModelEvent>.broadcast();
-    when(
-      () => resources.servers,
-    ).thenAnswer((_) => configured ? [stored, ...additionalServers] : []);
-    when(
-      () => resources.statusStream,
-    ).thenAnswer((_) => resourceChanges.stream);
-    when(() => resources.updateServerByUuid(any())).thenAnswer((
-      final call,
-    ) async {
+    when(() => resources.servers)
+        .thenAnswer((_) => configured ? [stored, ...additionalServers] : []);
+    when(() => resources.statusStream)
+        .thenAnswer((_) => resourceChanges.stream);
+    when(() => resources.updateServerByUuid(any())).thenAnswer((call) async {
       stored = call.positionalArguments.single as Server;
       resourceChanges.add(const ChangedServers());
     });
     lifecycle = _Lifecycle();
     when(() => lifecycle.isForeground).thenAnswer((_) => foreground);
-    when(
-      () => lifecycle.foregroundChanges,
-    ).thenAnswer((_) => visibility.stream);
+    when(() => lifecycle.foregroundChanges)
+        .thenAnswer((_) => visibility.stream);
     network = _Network();
     when(network.check).thenAnswer((_) async => NetworkConnectivity.available);
     when(() => network.changes).thenAnswer((_) => const Stream.empty());
     final fixtures = loadJsonFixture('graphql/domain_reads.json');
     final reads = ServerApi(
       transport: transportWithLink(
-        Link.function((final request, [final forward]) {
+        Link.function((request, [forward]) {
           final name = request.operation.document.definitions
               .whereType<OperationDefinitionNode>()
               .single
@@ -112,22 +107,19 @@ void main() {
     when(api.getAllGroups).thenAnswer((_) => reads.getAllGroups());
     when(api.getAllServices).thenAnswer((_) => reads.getAllServices());
     when(api.getApiTokens).thenAnswer((_) => reads.getApiTokens());
-    when(
-      api.getRecoveryTokenStatus,
-    ).thenAnswer((_) => reads.getRecoveryTokenStatus());
+    when(api.getRecoveryTokenStatus)
+        .thenAnswer((_) => reads.getRecoveryTokenStatus());
     when(api.getSystemSettings).thenAnswer((_) => reads.getSystemSettings());
-    when(
-      api.getServerDiskVolumes,
-    ).thenAnswer((_) => reads.getServerDiskVolumes());
+    when(api.getServerDiskVolumes)
+        .thenAnswer((_) => reads.getServerDiskVolumes());
     when(api.getBackups).thenAnswer((_) => reads.getBackups());
-    when(
-      api.getBackupsConfiguration,
-    ).thenAnswer((_) => reads.getBackupsConfiguration());
+    when(api.getBackupsConfiguration)
+        .thenAnswer((_) => reads.getBackupsConfiguration());
     when(
       () => api.getServerJobsStream(
         onConnectionState: any(named: 'onConnectionState'),
       ),
-    ).thenAnswer((final call) {
+    ).thenAnswer((call) {
       socketHealth =
           call.namedArguments[#onConnectionState]
               as void Function({required bool connected});
@@ -150,7 +142,7 @@ void main() {
       resourcesModel: resources,
       now: tester.binding.clock.now,
       automaticRotationEnabled: () => automatic,
-      createApi: (final binding, final onEvent, final before) {
+      createApi: (binding, onEvent, before) {
         events[binding.token] = onEvent;
         dispatch[binding.token] = before;
         return api;
@@ -166,8 +158,8 @@ void main() {
     });
   }
 
-  void runtimeTest(final String name, final WidgetTesterCallback body) {
-    testWidgets(name, (final tester) async {
+  void runtimeTest(String name, WidgetTesterCallback body) {
+    testWidgets(name, (tester) async {
       try {
         await body(tester);
       } finally {
@@ -177,7 +169,7 @@ void main() {
   }
 
   runtimeTest('background servers poll jobs but not other domains', (
-    final tester,
+    tester,
   ) async {
     start(
       tester,
@@ -213,7 +205,7 @@ void main() {
   });
 
   runtimeTest('background job completion stays with its operation owner', (
-    final tester,
+    tester,
   ) async {
     start(
       tester,
@@ -253,7 +245,7 @@ void main() {
   });
 
   runtimeTest('foreground cannot resume probes while rotation drains work', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -281,7 +273,7 @@ void main() {
   });
 
   runtimeTest('missing jobs are verified once before becoming unknown', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -289,7 +281,7 @@ void main() {
     when(() => api.getServerJob('backup')).thenAnswer((_) => lookup.future);
     final operation = hub.active!.submit(
       OperationKind.createBackups,
-      (final owner) async {},
+      (owner) async {},
       describe: (_) =>
           OperationReport(OperationStatus.accepted, jobIds: {'backup'}),
     );
@@ -307,7 +299,7 @@ void main() {
 
   runtimeTest(
     'failed job verification retries on a new snapshot without resending',
-    (final tester) async {
+    (tester) async {
       start(tester);
       await tester.pump();
       when(() => api.getServerJob('backup')).thenThrow(StateError('offline'));
@@ -337,7 +329,7 @@ void main() {
   );
 
   runtimeTest('a newer running job supersedes a pending missing-job lookup', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -365,7 +357,7 @@ void main() {
 
   runtimeTest(
     'rotation and network loss preserve accepted jobs without resend',
-    (final tester) async {
+    (tester) async {
       start(tester);
       await tester.pump();
       final running = aBackupJob(uid: 'backup', status: JobStatusEnum.running);
@@ -400,7 +392,7 @@ void main() {
   );
 
   runtimeTest('job completion before the dispatch receipt is not lost', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -422,7 +414,7 @@ void main() {
   });
 
   runtimeTest('a late lookup cannot settle work on a replacement connection', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -457,7 +449,7 @@ void main() {
 
   runtimeTest(
     'startup without a server activates one runtime when installation supplies it',
-    (final tester) async {
+    (tester) async {
       start(tester, withServer: false);
       await tester.pump();
       expect(hub.active, isNull);
@@ -487,9 +479,7 @@ void main() {
     },
   );
 
-  runtimeTest('one store change is forwarded to the hub once', (
-    final tester,
-  ) async {
+  runtimeTest('one store change is forwarded to the hub once', (tester) async {
     start(tester);
     await tester.pump();
     foreground = false;
@@ -510,7 +500,7 @@ void main() {
   });
 
   runtimeTest('healthy idle socket uses sixty-second polling; loss uses ten', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -535,7 +525,7 @@ void main() {
 
   runtimeTest(
     'hidden stops reads immediately and sockets after thirty seconds',
-    (final tester) async {
+    (tester) async {
       start(tester);
       await tester.pump();
       socketHealth(connected: true);
@@ -565,7 +555,7 @@ void main() {
 
   runtimeTest(
     'resume cancels socket grace without reconnecting healthy sockets',
-    (final tester) async {
+    (tester) async {
       start(tester);
       await tester.pump();
       foreground = false;
@@ -580,7 +570,7 @@ void main() {
   );
 
   runtimeTest('rotation ignores health callbacks from the previous socket', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -603,14 +593,12 @@ void main() {
   });
 
   runtimeTest('rotation drains HTTP and fences old feedback after saving', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
     final saved = Completer<void>();
-    when(() => resources.updateServerByUuid(any())).thenAnswer((
-      final call,
-    ) async {
+    when(() => resources.updateServerByUuid(any())).thenAnswer((call) async {
       await saved.future;
       stored = call.positionalArguments.single as Server;
       resourceChanges.add(const ChangedServers());
@@ -619,9 +607,7 @@ void main() {
     final rotation = hub.active!.rotateToken();
     var actionSent = false;
     String? actionToken;
-    final queued = hub.active!.submit(OperationKind.manageUsers, (
-      final owner,
-    ) async {
+    final queued = hub.active!.submit(OperationKind.manageUsers, (owner) async {
       actionSent = true;
       actionToken = stored.hostingDetails.apiToken;
       dispatch['replacement']!();
@@ -654,7 +640,7 @@ void main() {
   });
 
   runtimeTest('public success cannot clear an authentication failure', (
-    final tester,
+    tester,
   ) async {
     start(tester);
     await tester.pump();
@@ -669,7 +655,7 @@ void main() {
 
   runtimeTest(
     'automatic rotation waits for complete workflows and respects its setting',
-    (final tester) async {
+    (tester) async {
       start(tester);
       await tester.pump();
       verifyNever(api.refreshDeviceApiToken);

@@ -2,7 +2,7 @@ import 'package:graphql/client.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';
 
 /// Rejects partial responses and preserves the original request exception.
-T requireServerApiData<T extends Object>(final QueryResult<T> response) {
+T requireServerApiData<T extends Object>(QueryResult<T> response) {
   final exception = response.exception;
   if (exception != null) {
     if (exception.linkException?.originalException

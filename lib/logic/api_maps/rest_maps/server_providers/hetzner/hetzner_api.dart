@@ -77,14 +77,14 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<ResourceCreationResult<HetznerServerInfo>> createServer({
-    required final DnsProviderCredential dnsApiCredential,
-    required final String serverApiToken,
-    required final String domainName,
-    required final String hostName,
-    required final int volumeId,
-    required final String serverType,
-    required final String? customSshKey,
-    required final String region,
+    required DnsProviderCredential dnsApiCredential,
+    required String serverApiToken,
+    required String domainName,
+    required String hostName,
+    required int volumeId,
+    required String serverType,
+    required String? customSshKey,
+    required String region,
   }) async {
     final String stagingAcme = getIt<DeveloperSettingsModel>().stagingAcme
         ? 'true'
@@ -164,9 +164,9 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> createReverseDns({
-    required final int serverId,
-    required final String ip4,
-    required final String dnsPtr,
+    required int serverId,
+    required String ip4,
+    required String dnsPtr,
   }) async {
     final Dio client = await getClient();
     try {
@@ -183,9 +183,7 @@ class HetznerApi extends RestApiMap {
     return GenericResult(success: true, data: null);
   }
 
-  Future<GenericResult<void>> deleteServer({
-    required final int serverId,
-  }) async {
+  Future<GenericResult<void>> deleteServer({required int serverId}) async {
     final Dio client = await getClient();
     try {
       await client.delete('/servers/$serverId');
@@ -204,14 +202,14 @@ class HetznerApi extends RestApiMap {
     return GenericResult(success: true, data: null);
   }
 
-  Future<GenericResult<bool>> isApiTokenValid(final String token) async {
+  Future<GenericResult<bool>> isApiTokenValid(String token) async {
     final client = await getClient();
     try {
       final response = await client.get<dynamic>(
         '/servers',
         options: Options(
           followRedirects: false,
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Bearer $token'},
         ),
@@ -278,7 +276,7 @@ class HetznerApi extends RestApiMap {
     return GenericResult(data: types, success: true);
   }
 
-  Future<GenericResult<void>> powerOn(final int serverId) async {
+  Future<GenericResult<void>> powerOn(int serverId) async {
     final Dio client = await getClient();
     try {
       await client.post('/servers/$serverId/actions/poweron');
@@ -291,7 +289,7 @@ class HetznerApi extends RestApiMap {
     return GenericResult(success: true, data: null);
   }
 
-  Future<GenericResult<void>> restart(final int serverId) async {
+  Future<GenericResult<void>> restart(int serverId) async {
     final Dio client = await getClient();
     try {
       await client.post('/servers/$serverId/actions/reset');
@@ -305,7 +303,7 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<GenericResult<HetznerPricing?>> getPricing({
-    required final String region,
+    required String region,
   }) async {
     HetznerPricing? pricing;
 
@@ -356,7 +354,7 @@ class HetznerApi extends RestApiMap {
         path: '/volumes',
         resourceKey: 'volumes',
         parseItem: HetznerVolume.fromJson,
-        onResponse: (final response) => getVolumesResponse = response,
+        onResponse: (response) => getVolumesResponse = response,
       );
     } catch (e) {
       return GenericResult(data: [], success: false, message: e.toString());
@@ -373,12 +371,12 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<List<T>> _getAllPages<T>({
-    required final Dio client,
-    required final String path,
-    required final String resourceKey,
-    required final T Function(Map<String, dynamic>) parseItem,
-    final void Function(Response<dynamic>)? onResponse,
-  }) => getAllPages((final page) async {
+    required Dio client,
+    required String path,
+    required String resourceKey,
+    required T Function(Map<String, dynamic>) parseItem,
+    void Function(Response<dynamic>)? onResponse,
+  }) => getAllPages((page) async {
     final response = await client.get<dynamic>(
       path,
       queryParameters: {'page': page, 'per_page': 50},
@@ -388,13 +386,13 @@ class HetznerApi extends RestApiMap {
     final rawItems = data[resourceKey] as List<dynamic>;
     return PaginatedPage(
       items: rawItems
-          .map((final item) => parseItem(item as Map<String, dynamic>))
+          .map((item) => parseItem(item as Map<String, dynamic>))
           .toList(),
       nextPage: _getNextPage(data),
     );
   });
 
-  int? _getNextPage(final Map<String, dynamic> data) {
+  int? _getNextPage(Map<String, dynamic> data) {
     final rawMeta = data['meta'];
     if (rawMeta == null) {
       return null;
@@ -412,8 +410,8 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<ResourceCreationResult<HetznerVolume>> createVolume({
-    required final int gb,
-    required final String region,
+    required int gb,
+    required String region,
   }) async {
     Response? createVolumeResponse;
     HetznerVolume? volume;
@@ -468,7 +466,7 @@ class HetznerApi extends RestApiMap {
     );
   }
 
-  Future<GenericResult<bool>> deleteVolume(final int volumeId) async {
+  Future<GenericResult<bool>> deleteVolume(int volumeId) async {
     final Dio client = await getClient();
     try {
       await client.delete('/volumes/$volumeId');
@@ -487,7 +485,7 @@ class HetznerApi extends RestApiMap {
     return GenericResult(success: true, data: true);
   }
 
-  Future<GenericResult<HetznerVolume?>> getVolume(final String volumeId) async {
+  Future<GenericResult<HetznerVolume?>> getVolume(String volumeId) async {
     HetznerVolume? volume;
 
     final Response getVolumeResponse;
@@ -504,7 +502,7 @@ class HetznerApi extends RestApiMap {
     return GenericResult(data: volume, success: true);
   }
 
-  Future<GenericResult<bool>> detachVolume(final int volumeId) async {
+  Future<GenericResult<bool>> detachVolume(int volumeId) async {
     bool success = false;
 
     final Response detachVolumeResponse;
@@ -525,8 +523,8 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<GenericResult<bool>> attachVolume(
-    final HetznerVolume volume,
-    final int serverId,
+    HetznerVolume volume,
+    int serverId,
   ) async {
     bool success = false;
 
@@ -557,8 +555,8 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<GenericResult<bool>> resizeVolume(
-    final HetznerVolume volume,
-    final DiskSize size,
+    HetznerVolume volume,
+    DiskSize size,
   ) async {
     bool success = false;
 
@@ -581,10 +579,10 @@ class HetznerApi extends RestApiMap {
   }
 
   Future<GenericResult<Map<String, dynamic>>> getMetrics(
-    final int serverId,
-    final DateTime start,
-    final DateTime end,
-    final String type,
+    int serverId,
+    DateTime start,
+    DateTime end,
+    String type,
   ) async {
     Map<String, dynamic> metrics = {};
     final Dio client = await getClient();

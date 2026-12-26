@@ -18,8 +18,8 @@ part 'server_settings_state.dart';
 class ServerSettingsBloc
     extends Bloc<ServerSettingsEvent, ServerSettingsState> {
   ServerSettingsBloc({
-    required final ServerConnection connection,
-    required final void Function(String) showMessage,
+    required ServerConnection connection,
+    required void Function(String) showMessage,
   }) : _connection = connection,
        _showMessage = showMessage,
        super(ServerSettingsState.fromConnection(connection)) {
@@ -44,9 +44,7 @@ class ServerSettingsBloc
       connection.operations.changes.listen(
         (_) => add(const _SettingsObserved()),
       ),
-      connection.updateChannels.notices.listen(
-        (final key) => _showMessage(key.tr()),
-      ),
+      connection.updateChannels.notices.listen((key) => _showMessage(key.tr())),
     ]);
   }
 
@@ -54,10 +52,7 @@ class ServerSettingsBloc
   final void Function(String) _showMessage;
   final _subscriptions = <StreamSubscription<Object?>>[];
 
-  void _handle(
-    final ServerSettingsEvent event,
-    final Emitter<ServerSettingsState> emit,
-  ) {
+  void _handle(ServerSettingsEvent event, Emitter<ServerSettingsState> emit) {
     final current = ServerSettingsState.fromConnection(_connection);
     final JobDraft? change = switch (event) {
       SshSettingChanged(:final enabled) when current.canEditSettings =>

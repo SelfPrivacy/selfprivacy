@@ -33,7 +33,7 @@ class _BrandTimerState extends State<BrandTimer> {
 
   void _timerStart() {
     _seconds = _secondsRemaining;
-    timer = Timer.periodic(const Duration(seconds: 1), (final Timer t) {
+    timer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
       final Duration timePassed = widget.now().difference(widget.startDateTime);
       if (timePassed > widget.duration) {
         t.cancel();
@@ -44,7 +44,7 @@ class _BrandTimerState extends State<BrandTimer> {
   }
 
   @override
-  void didUpdateWidget(final BrandTimer oldWidget) {
+  void didUpdateWidget(BrandTimer oldWidget) {
     if (timer.isActive) {
       timer.cancel();
     }
@@ -53,7 +53,7 @@ class _BrandTimerState extends State<BrandTimer> {
   }
 
   @override
-  Widget build(final BuildContext context) => Text(
+  Widget build(BuildContext context) => Text(
     context.tr('timer.sec', args: [_seconds]),
     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
       fontWeight: NamedFontWeight.demiBold,

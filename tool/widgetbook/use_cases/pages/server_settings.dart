@@ -13,41 +13,40 @@ import '../../catalog_case.dart';
 import '../../fixtures/models.dart';
 
 @UseCase(name: 'Current', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsCurrent(final BuildContext context) => _example('Current');
+Widget settingsCurrent(BuildContext context) => _example('Current');
 
 @UseCase(name: 'Auto upgrade off', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsAutoUpgradeOff(final BuildContext context) =>
+Widget settingsAutoUpgradeOff(BuildContext context) =>
     _example('Auto upgrade off');
 
 @UseCase(name: 'Modified', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsModified(final BuildContext context) => _example('Modified');
+Widget settingsModified(BuildContext context) => _example('Modified');
 
 @UseCase(name: 'Applying', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsApplying(final BuildContext context) => _example('Applying');
+Widget settingsApplying(BuildContext context) => _example('Applying');
 
 @UseCase(name: 'Loading', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsLoading(final BuildContext context) => _example('Loading');
+Widget settingsLoading(BuildContext context) => _example('Loading');
 
 @UseCase(name: 'Stale', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsStale(final BuildContext context) => _example('Stale');
+Widget settingsStale(BuildContext context) => _example('Stale');
 
 @UseCase(name: 'Partial', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsPartial(final BuildContext context) => _example('Partial');
+Widget settingsPartial(BuildContext context) => _example('Partial');
 
 @UseCase(name: 'Unsupported', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsUnsupported(final BuildContext context) =>
-    _example('Unsupported');
+Widget settingsUnsupported(BuildContext context) => _example('Unsupported');
 
 @UseCase(name: 'Wide', type: ServerSettingsPage, path: '[Pages]')
-Widget settingsWide(final BuildContext context) => _example('Wide');
+Widget settingsWide(BuildContext context) => _example('Wide');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   id: 'ServerSettingsPage/$variant',
   variant: variant,
   width: variant == 'Wide' ? 800 : 360,
   host: PreviewHost.screen,
   height: 1280,
-  builder: (final context, final fixtures, final controller, final update) {
+  builder: (context, fixtures, controller, update) {
     final createState = switch (variant) {
       'Loading' => ServerSettingsLoading.new,
       'Applying' => ServerSettingsApplying.new,
@@ -115,8 +114,7 @@ CatalogCase _example(final String variant) => CatalogCase(
           ],
         ],
       ),
-      onEvent: (final event) =>
-          catalogActions.record(event.runtimeType.toString()),
+      onEvent: (event) => catalogActions.record(event.runtimeType.toString()),
       onRefresh: () => catalogActions.record('Refresh settings'),
       child: const ServerSettingsPage(),
     );

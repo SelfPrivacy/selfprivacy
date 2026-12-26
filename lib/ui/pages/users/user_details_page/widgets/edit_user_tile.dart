@@ -10,7 +10,7 @@ class EditUserTile extends StatelessWidget {
   final User user;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     iconColor: Theme.of(context).colorScheme.onSurface,
     onTap: () => context.pushRoute(NewUserRoute(user: user)),
     leading: const Icon(Icons.edit_outlined),

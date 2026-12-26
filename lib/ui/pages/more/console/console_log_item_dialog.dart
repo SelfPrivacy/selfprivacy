@@ -4,7 +4,7 @@ import 'package:selfprivacy/logic/models/console_log.dart';
 import 'package:selfprivacy/utils/platform_adapter.dart';
 
 extension on ConsoleLog {
-  List<Widget> unwrapContent(final BuildContext context) => switch (this) {
+  List<Widget> unwrapContent(BuildContext context) => switch (this) {
     (final RestApiRequestConsoleLog log) => [
       if (log.method != null) _KeyValueRow('method', log.method),
       if (log.uri != null) _KeyValueRow('uri', '${log.uri}'),
@@ -93,7 +93,7 @@ class ConsoleItemDialog extends StatelessWidget {
   final ConsoleLog log;
 
   @override
-  Widget build(final BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => AlertDialog(
     scrollable: true,
     title: Text(log.title),
     contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
@@ -156,7 +156,7 @@ class _SectionRow extends StatelessWidget {
   final String title;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: DecoratedBox(
       decoration: BoxDecoration(
@@ -189,7 +189,7 @@ class _KeyValueRow extends StatelessWidget {
   final String? value;
 
   @override
-  Widget build(final BuildContext context) => hideList.contains(title)
+  Widget build(BuildContext context) => hideList.contains(title)
       ? _ObscuredKeyValueRow(title, value)
       : Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -223,7 +223,7 @@ class _ObscuredKeyValueRowState extends State<_ObscuredKeyValueRow> {
   bool _obscureValue = true;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12),
     child: Row(
       children: [
@@ -271,7 +271,7 @@ class _DataRow extends StatelessWidget {
   final String? data;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12),
     child: SelectableText(
       data ?? 'null',

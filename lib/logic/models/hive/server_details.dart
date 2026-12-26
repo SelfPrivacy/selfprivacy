@@ -56,16 +56,16 @@ class ServerHostingDetails {
   final String? providerId;
 
   ServerHostingDetails copyWith({
-    final String? ip4,
-    final String? providerId,
-    final DateTime? startTime,
-    final DateTime? createTime,
-    final ServerProviderVolume? volume,
-    final ServerProviderType? provider,
-    final String? serverLocation,
-    final String? serverType,
-    final String? apiToken,
-    final DateTime? apiTokenRotatedAt,
+    String? ip4,
+    String? providerId,
+    DateTime? startTime,
+    DateTime? createTime,
+    ServerProviderVolume? volume,
+    ServerProviderType? provider,
+    String? serverLocation,
+    String? serverType,
+    String? apiToken,
+    DateTime? apiTokenRotatedAt,
   }) => ServerHostingDetails(
     startTime: startTime ?? this.startTime,
     serverLocation: serverLocation ?? this.serverLocation,
@@ -127,7 +127,7 @@ enum ServerProviderType implements ProviderIdentity {
   @HiveField(2)
   digitalOcean;
 
-  factory ServerProviderType.fromGraphQL(final Enum$ServerProvider provider) {
+  factory ServerProviderType.fromGraphQL(Enum$ServerProvider provider) {
     switch (provider) {
       case Enum$ServerProvider.HETZNER:
         return hetzner;

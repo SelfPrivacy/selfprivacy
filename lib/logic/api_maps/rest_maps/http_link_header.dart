@@ -1,6 +1,6 @@
 import 'dart:io';
 
-Uri? nextPageLink(final Iterable<String> headerValues) {
+Uri? nextPageLink(Iterable<String> headerValues) {
   Uri? next;
   for (final header in headerValues) {
     for (final value in _splitHeader(header, ',')) {
@@ -26,7 +26,7 @@ Uri? nextPageLink(final Iterable<String> headerValues) {
   return next;
 }
 
-Map<String, String?> _parseParameters(final String tail) {
+Map<String, String?> _parseParameters(String tail) {
   final parameters = <String, String?>{};
   if (tail.trim().isEmpty) {
     return parameters;
@@ -53,10 +53,7 @@ Map<String, String?> _parseParameters(final String tail) {
   return parameters;
 }
 
-Iterable<String> _splitHeader(
-  final String value,
-  final String separator,
-) sync* {
+Iterable<String> _splitHeader(String value, String separator) sync* {
   var start = 0;
   var inUri = false;
   var quoted = false;

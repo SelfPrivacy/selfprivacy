@@ -8,7 +8,7 @@ class ServiceStatusCard extends StatelessWidget {
   final ServiceStatus status;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     late IconData icon;
     late String buttonTitle;
 

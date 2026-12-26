@@ -116,11 +116,11 @@ void main() {
   });
 
   Future<void> pumpApp(
-    final WidgetTester tester,
-    final RootRouter router, {
-    final List<Locale> supportedLocales = const [Locale('en')],
-    final String? initialPath,
-    final VoidCallback? afterFrame,
+    WidgetTester tester,
+    RootRouter router, {
+    List<Locale> supportedLocales = const [Locale('en')],
+    String? initialPath,
+    VoidCallback? afterFrame,
   }) async {
     final initialPage = switch (initialPath) {
       '/' => ProvidersPage,
@@ -143,7 +143,7 @@ void main() {
             dataSource: PreferencesHiveDataSource(),
             child: InheritedAppController(
               child: Builder(
-                builder: (final context) {
+                builder: (context) {
                   final app = InheritedAppController.of(context);
                   if (!app.loaded) {
                     return const SizedBox.shrink();
@@ -201,7 +201,7 @@ void main() {
   }
 
   testWidgets('desktop startup shows Providers and Operations together', (
-    final tester,
+    tester,
   ) async {
     tester.view.physicalSize = const Size(1200, 800);
     tester.view.devicePixelRatio = 1;
@@ -245,17 +245,14 @@ void main() {
 
   testWidgets(
     'predictive back restores More navigation after console and settings',
-    (final tester) async {
+    (tester) async {
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
 
-      Future<void> gesture(
-        final String method, [
-        final double? progress,
-      ]) async {
+      Future<void> gesture(String method, [double? progress]) async {
         const channel = SystemChannels.backGesture;
         final event = progress == null
             ? null
@@ -307,7 +304,7 @@ void main() {
   for (final width in [720.0, 1200.0]) {
     testWidgets(
       'desktop panel stays mounted during More transitions at $width',
-      (final tester) async {
+      (tester) async {
         tester.view.physicalSize = Size(width, 800);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
@@ -378,7 +375,7 @@ void main() {
 
   testWidgets(
     'a direct settings link can return to the main section on mobile',
-    (final tester) async {
+    (tester) async {
       tester.view.physicalSize = const Size(390, 800);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -401,7 +398,7 @@ void main() {
   );
 
   testWidgets('back from the recovery entry returns to the main shell', (
-    final tester,
+    tester,
   ) async {
     tester.view.physicalSize = const Size(390, 800);
     tester.view.devicePixelRatio = 1;
@@ -432,7 +429,7 @@ void main() {
 
   testWidgets(
     'channel settings use actual state, queue locally and reset with the server',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -530,7 +527,7 @@ void main() {
 
   testWidgets(
     'credential policy stays queued on its server when switching with an open editor',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -540,9 +537,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       final connection = hub.active!;
-      when(
-        api.getCredentialPolicy,
-      ).thenAnswer((_) async => CredentialPolicy.any);
+      when(api.getCredentialPolicy)
+          .thenAnswer((_) async => CredentialPolicy.any);
       connection.cache
         ..setVersion(Version(3, 9, 0))
         ..credentialPolicy.push(CredentialPolicy.any);
@@ -570,7 +566,7 @@ void main() {
       expect(
         tester
             .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-            .map((final card) => card.isSelected),
+            .map((card) => card.isSelected),
         [false, true, false],
       );
       await tester.ensureVisible(find.text('Passkey'));
@@ -603,7 +599,7 @@ void main() {
 
   testWidgets(
     'telemetry editor preserves edits and binds queued changes to its server',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -613,9 +609,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       final connection = hub.active!;
-      when(
-        api.getTelemetrySettings,
-      ).thenAnswer((_) async => aTelemetrySettings());
+      when(api.getTelemetrySettings)
+          .thenAnswer((_) async => aTelemetrySettings());
       connection.cache
         ..setVersion(Version(3, 9, 0))
         ..telemetry.push(aTelemetrySettings());
@@ -684,11 +679,11 @@ void main() {
     final useDevice = deviceZone == 'Asia/Kathmandu';
     testWidgets(
       'timezone editor queues only after explicit confirmation: device=$deviceZone',
-      (final tester) async {
+      (tester) async {
         const timezoneChannel = MethodChannel('flutter_timezone');
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
           timezoneChannel,
-          (final call) async {
+          (call) async {
             if (call.method == 'getAvailableTimezones') {
               return <String>[];
             }
@@ -810,7 +805,7 @@ void main() {
   for (final switching in [false, true]) {
     testWidgets(
       'server change preserves global routes and resets details: switching=$switching',
-      (final tester) async {
+      (tester) async {
         final router = RootRouter(getIt<NavigationService>().navigatorKey);
         await pumpApp(tester, router);
         await tester.runAsync(() async {
@@ -890,7 +885,7 @@ void main() {
         );
         expect(firstUsers.isClosed, isTrue);
         expect(original.isAttached, switching);
-        expect(router.serverRouter!.stack.map((final entry) => entry.name), [
+        expect(router.serverRouter!.stack.map((entry) => entry.name), [
           UsersRoute.name,
         ]);
 
@@ -910,7 +905,7 @@ void main() {
 
   testWidgets(
     'confirming user deletion closes the dialog and returns to users',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -959,7 +954,7 @@ void main() {
   );
 
   testWidgets('reset removes server UI before persistence completes', (
-    final tester,
+    tester,
   ) async {
     final router = RootRouter(getIt<NavigationService>().navigatorKey);
     await pumpApp(tester, router);
@@ -1008,7 +1003,7 @@ void main() {
   });
 
   testWidgets('open application settings follow language changes', (
-    final tester,
+    tester,
   ) async {
     tester.view.physicalSize = const Size(390, 1000);
     tester.view.devicePixelRatio = 1;
@@ -1089,7 +1084,7 @@ void main() {
   });
 
   testWidgets('all main sections work without server providers', (
-    final tester,
+    tester,
   ) async {
     final router = RootRouter(getIt<NavigationService>().navigatorKey);
     await pumpApp(tester, router);
@@ -1133,7 +1128,7 @@ void main() {
 
   testWidgets(
     'global server information follows replacement and migration opens locally',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -1214,7 +1209,7 @@ void main() {
 
   testWidgets(
     'moving services opens progress once for the submitted selection',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -1231,9 +1226,8 @@ void main() {
       final connection = hub.active!;
       final service = aService();
       final pending = Completer<ServerMutationResult<ServerJob>>();
-      when(
-        () => api.moveService(service.id, 'sdb'),
-      ).thenAnswer((_) => pending.future);
+      when(() => api.moveService(service.id, 'sdb'))
+          .thenAnswer((_) => pending.future);
       connection
         ..cache.setVersion(Version(3, 6, 0))
         ..services.store.push([service]);
@@ -1283,7 +1277,7 @@ void main() {
 
   testWidgets(
     'removing server closes its root jobs sheet, not a global route',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -1355,7 +1349,7 @@ void main() {
 
   testWidgets(
     'server replacement closes a device confirmation without revoking',
-    (final tester) async {
+    (tester) async {
       final router = RootRouter(getIt<NavigationService>().navigatorKey);
       await pumpApp(tester, router);
       await tester.runAsync(() async {
@@ -1380,7 +1374,7 @@ void main() {
       unawaited(serverRouter.push(const DevicesRoute()));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
-      final device = tokens.firstWhere((final token) => !token.isCaller);
+      final device = tokens.firstWhere((token) => !token.isCaller);
       await tester.tap(find.text(device.name));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
@@ -1402,7 +1396,7 @@ void main() {
   );
 
   testWidgets('server BLoCs follow connection lifetime, not token rotation', (
-    final tester,
+    tester,
   ) async {
     UsersBloc? users;
     ServerInstallationCubit? installation;
@@ -1410,12 +1404,12 @@ void main() {
       tester,
       BlocAndProviderConfig(
         child: Builder(
-          builder: (final context) {
+          builder: (context) {
             expect(context.read<UsersBloc?>(), isNull);
             installation = context.read<ServerInstallationCubit>();
             return StreamBuilder<void>(
               stream: hub.changes,
-              builder: (final context, _) {
+              builder: (context, _) {
                 final connection = hub.active;
                 if (connection == null) {
                   users = null;
@@ -1425,7 +1419,7 @@ void main() {
                   key: ObjectKey(connection),
                   connection: connection,
                   child: Builder(
-                    builder: (final context) {
+                    builder: (context) {
                       users = context.read<UsersBloc>();
                       return const SizedBox.shrink();
                     },

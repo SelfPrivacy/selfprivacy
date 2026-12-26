@@ -26,7 +26,7 @@ void main() {
 
   ServerApi api() => ServerApi(
     transport: transportWithLink(
-      Link.function((final request, [final forward]) {
+      Link.function((request, [forward]) {
         final name = request.operation.document.definitions
             .whereType<OperationDefinitionNode>()
             .single
@@ -44,19 +44,19 @@ void main() {
     ),
   );
 
-  ServerStateCache cache(final WidgetTester tester) {
+  ServerStateCache cache(WidgetTester tester) {
     final result = ServerStateCache(api: api, now: tester.binding.clock.now);
     addTearDown(result.dispose);
     return result;
   }
 
-  void version(final String value) {
+  void version(String value) {
     final data = responses['GetApiVersion'] as Map<String, dynamic>;
     (data['api'] as Map<String, dynamic>)['version'] = value;
   }
 
   testWidgets('construction and unknown domains do not request data', (
-    final tester,
+    tester,
   ) async {
     final state = cache(tester);
     expect(requests, isEmpty);
@@ -71,7 +71,7 @@ void main() {
   });
 
   testWidgets('loads every typed domain through the API parsers', (
-    final tester,
+    tester,
   ) async {
     final state = cache(tester);
     await state.apiVersion.refresh();
@@ -100,7 +100,7 @@ void main() {
       'AllServices',
     });
     expect(
-      state.users.value.data!.map((final user) => user.login),
+      state.users.value.data!.map((user) => user.login),
       contains('alice'),
     );
     expect(state.groups.value.data, contains('sp.nextcloud.users'));
@@ -128,7 +128,7 @@ void main() {
   for (final apiVersion in ['3.8.9', '3.9.0', '3.10.0']) {
     testWidgets(
       'channel reads respect API $apiVersion without blocking settings',
-      (final tester) async {
+      (tester) async {
         final connection = ServerConnection(
           api: api(),
           serverId: 'server',
@@ -160,12 +160,12 @@ void main() {
   }
 
   testWidgets('channel read errors retain data and leave settings usable', (
-    final tester,
+    tester,
   ) async {
     final state = cache(tester)..setVersion(Version(3, 9, 0));
     await state.updateChannels.refresh();
     final previous = state.updateChannels.value.data;
-    intercept = (final name) => name == 'GetUpdateChannels'
+    intercept = (name) => name == 'GetUpdateChannels'
         ? Stream.error(StateError('offline'))
         : Stream.value(
             Response(
@@ -183,7 +183,7 @@ void main() {
   });
 
   testWidgets('custom current channel is not added to available choices', (
-    final tester,
+    tester,
   ) async {
     responses['GetUpdateChannels'] = loadJsonFixture(
       'graphql/custom_update_channels.json',
@@ -196,13 +196,13 @@ void main() {
       channels.currentChannel.updateUrl,
       'git+https://example.org/server.git?ref=custom',
     );
-    expect(channels.channels.map((final channel) => channel.id), ['stable']);
+    expect(channels.channels.map((channel) => channel.id), ['stable']);
     state.dispose();
   });
 
   testWidgets(
     'malformed channel response fails without fabricating a current channel',
-    (final tester) async {
+    (tester) async {
       final data = responses['GetUpdateChannels'] as Map<String, dynamic>;
       final system = data['system'] as Map<String, dynamic>;
       (system['updates'] as Map<String, dynamic>).remove('currentChannel');
@@ -215,7 +215,7 @@ void main() {
   );
 
   testWidgets('registry preserves refresh policies and is immutable', (
-    final tester,
+    tester,
   ) async {
     final state = cache(tester);
     const intervals = {
@@ -234,7 +234,7 @@ void main() {
       'credentialPolicy': 600,
       'telemetry': 600,
     };
-    expect(state.stores.map((final store) => store.name), intervals.keys);
+    expect(state.stores.map((store) => store.name), intervals.keys);
     for (final store in state.stores) {
       expect(store.refreshInterval, Duration(seconds: intervals[store.name]!));
       expect(store.staleAfter, store.refreshInterval * 2);
@@ -315,7 +315,7 @@ void main() {
     },
   }.entries) {
     testWidgets('applies capability boundaries at ${entry.key}', (
-      final tester,
+      tester,
     ) async {
       version(entry.key);
       final state = cache(tester);
@@ -338,7 +338,7 @@ void main() {
   }
 
   testWidgets('invalid initial version keeps support unknown and can recover', (
-    final tester,
+    tester,
   ) async {
     version('invalid');
     final state = cache(tester);
@@ -354,7 +354,7 @@ void main() {
   });
 
   testWidgets('same version and failed version refresh retain domain state', (
-    final tester,
+    tester,
   ) async {
     final state = cache(tester);
     await state.apiVersion.refresh();
@@ -362,7 +362,7 @@ void main() {
     final users = state.users.value;
     await state.apiVersion.refresh(force: true);
     expect(state.users.value, same(users));
-    intercept = (final name) => Stream.error(StateError('offline'));
+    intercept = (name) => Stream.error(StateError('offline'));
     await state.apiVersion.refresh(force: true);
     expect(state.apiVersion.value.lastError, isNotNull);
     expect(state.apiVersion.value.data, Version(3, 9, 0));
@@ -370,13 +370,11 @@ void main() {
     state.dispose();
   });
 
-  testWidgets('downgrade supersedes an in-flight domain fetch', (
-    final tester,
-  ) async {
+  testWidgets('downgrade supersedes an in-flight domain fetch', (tester) async {
     final state = cache(tester);
     await state.apiVersion.refresh();
     final pending = Completer<Response>();
-    intercept = (final name) => name == 'AllGroups'
+    intercept = (name) => name == 'AllGroups'
         ? Stream.fromFuture(pending.future)
         : Stream.value(
             Response(
@@ -405,7 +403,7 @@ void main() {
   });
 
   testWidgets('instances are isolated and disposal does not close their API', (
-    final tester,
+    tester,
   ) async {
     final sharedApi = api();
     final first = ServerStateCache(
@@ -436,9 +434,9 @@ void main() {
 
   testWidgets(
     'disposal resolves pending version refresh and ignores its result',
-    (final tester) async {
+    (tester) async {
       final pending = Completer<Response>();
-      intercept = (final name) => Stream.fromFuture(pending.future);
+      intercept = (name) => Stream.fromFuture(pending.future);
       final state = cache(tester);
       final refresh = state.apiVersion.refresh();
       await tester.pump();

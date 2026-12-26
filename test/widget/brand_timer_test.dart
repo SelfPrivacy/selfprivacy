@@ -10,7 +10,7 @@ void main() {
   setUpAll(setUpWidgetTestHarness);
 
   testWidgets('translates the countdown as soon as the locale changes', (
-    final tester,
+    tester,
   ) async {
     final start = DateTime.utc(2026);
     final timer = BrandTimer(
@@ -28,7 +28,7 @@ void main() {
           fallbackLocale: const Locale('en'),
           saveLocale: false,
           child: Builder(
-            builder: (final context) => MaterialApp(
+            builder: (context) => MaterialApp(
               localizationsDelegates: Localization.delegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,

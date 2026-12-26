@@ -9,37 +9,35 @@ import '../../catalog_case.dart';
 import '../../form_preview.dart';
 
 @UseCase(name: 'Empty', type: ServerProviderFormView, path: '[Forms]')
-Widget serverProviderFormViewEmpty(final BuildContext context) =>
-    _example('Empty');
+Widget serverProviderFormViewEmpty(BuildContext context) => _example('Empty');
 
 @UseCase(name: 'Required', type: ServerProviderFormView, path: '[Forms]')
-Widget serverProviderFormViewRequired(final BuildContext context) =>
+Widget serverProviderFormViewRequired(BuildContext context) =>
     _example('Required');
 
 @UseCase(name: 'Ready', type: ServerProviderFormView, path: '[Forms]')
-Widget serverProviderFormViewReady(final BuildContext context) =>
-    _example('Ready');
+Widget serverProviderFormViewReady(BuildContext context) => _example('Ready');
 
 @UseCase(name: 'Checking', type: ServerProviderFormView, path: '[Forms]')
-Widget serverProviderFormViewChecking(final BuildContext context) =>
+Widget serverProviderFormViewChecking(BuildContext context) =>
     _example('Checking');
 
 @UseCase(name: 'Rejected', type: ServerProviderFormView, path: '[Forms]')
-Widget serverProviderFormViewRejected(final BuildContext context) =>
+Widget serverProviderFormViewRejected(BuildContext context) =>
     _example('Rejected');
 
 @UseCase(name: 'Unavailable', type: ServerProviderFormView, path: '[Forms]')
-Widget serverProviderFormViewUnavailable(final BuildContext context) =>
+Widget serverProviderFormViewUnavailable(BuildContext context) =>
     _example('Unavailable');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   key: ValueKey('ServerProviderFormView/$variant'),
   id: 'ServerProviderFormView/$variant',
   variant: variant,
   height: 900,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       FormPreview<ServerProviderForm>(
-        create: (final scope) {
+        create: (scope) {
           final form = ServerProviderForm(
             validateCredential: (_) => scope.check(variant),
             onSubmit: (_) => scope.submit(variant),
@@ -58,7 +56,7 @@ CatalogCase _example(final String variant) => CatalogCase(
           }
           return form;
         },
-        builder: (final context, final form) => ServerProviderFormView(
+        builder: (context, form) => ServerProviderFormView(
           serverProviderForm: form,
           fieldLabel: 'Hetzner API token',
           submitLabel: 'Connect',

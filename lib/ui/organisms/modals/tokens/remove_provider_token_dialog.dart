@@ -16,7 +16,7 @@ class RemoveProviderTokenDialog extends StatelessWidget {
   final VoidCallback onConfirm;
 
   @override
-  Widget build(final BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => AlertDialog(
     title: Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -48,9 +48,8 @@ class RemoveProviderTokenDialog extends StatelessWidget {
         onPressed: onConfirm,
         child: Text(
           context.tr('tokens.remove'),
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Theme.of(context).colorScheme.error,
-          ),
+          style: Theme.of(context).textTheme.labelLarge
+              ?.copyWith(color: Theme.of(context).colorScheme.error),
         ),
       ),
     ],

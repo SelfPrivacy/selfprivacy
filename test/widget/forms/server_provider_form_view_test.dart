@@ -9,18 +9,17 @@ import 'package:selfprivacy/ui/forms/server_provider_form_view.dart';
 
 import '../../helpers/widget_harness.dart';
 
-FilledButton _submitButton(final WidgetTester tester) =>
+FilledButton _submitButton(WidgetTester tester) =>
     tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Continue'));
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
 
   group('ServerProviderFormView', () {
-    testWidgets('renders the supplied labels', (final tester) async {
+    testWidgets('renders the supplied labels', (tester) async {
       final form = ServerProviderForm(
-        validateCredential: (final _) async =>
-            const CredentialValidationValid(),
-        onSubmit: (final _) async {},
+        validateCredential: (_) async => const CredentialValidationValid(),
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -38,12 +37,11 @@ void main() {
     });
 
     testWidgets('shows the required error after invalid submit', (
-      final tester,
+      tester,
     ) async {
       final form = ServerProviderForm(
-        validateCredential: (final _) async =>
-            const CredentialValidationValid(),
-        onSubmit: (final _) async {},
+        validateCredential: (_) async => const CredentialValidationValid(),
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
       await pumpForTest(
@@ -62,15 +60,12 @@ void main() {
       expect(_submitButton(tester).onPressed, isNull);
     });
 
-    testWidgets('shows rejected key and provider messages', (
-      final tester,
-    ) async {
+    testWidgets('shows rejected key and provider messages', (tester) async {
       final form = ServerProviderForm(
-        validateCredential: (final _) async =>
-            const CredentialValidationRejected(
-              providerMessage: 'Account is disabled',
-            ),
-        onSubmit: (final _) async {},
+        validateCredential: (_) async => const CredentialValidationRejected(
+          providerMessage: 'Account is disabled',
+        ),
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
       await pumpForTest(
@@ -93,12 +88,12 @@ void main() {
     });
 
     testWidgets('disables the form while checking and permits retry', (
-      final tester,
+      tester,
     ) async {
       final validation = Completer<CredentialValidationResult>();
       final form = ServerProviderForm(
-        validateCredential: (final _) => validation.future,
-        onSubmit: (final _) async {},
+        validateCredential: (_) => validation.future,
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
       await pumpForTest(
@@ -126,11 +121,11 @@ void main() {
       expect(_submitButton(tester).onPressed, isNotNull);
     });
 
-    testWidgets('times out a stalled credential check', (final tester) async {
+    testWidgets('times out a stalled credential check', (tester) async {
       final form = ServerProviderForm(
-        validateCredential: (final _) =>
+        validateCredential: (_) =>
             Completer<CredentialValidationResult>().future,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
       await pumpForTest(

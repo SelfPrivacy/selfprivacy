@@ -3,7 +3,7 @@ import 'package:skeletonizer/skeletonizer.dart';
 
 const EdgeInsets paddingH16V0 = EdgeInsets.symmetric(horizontal: 16);
 
-Widget wrapWithAppTheme(final BuildContext context, final Widget child) =>
+Widget wrapWithAppTheme(BuildContext context, Widget child) =>
     SkeletonizerConfig(
       data: SkeletonizerConfigData(brightness: Theme.of(context).brightness),
       // reactive_forms and flutter_markdown_plus still use bundled Material.

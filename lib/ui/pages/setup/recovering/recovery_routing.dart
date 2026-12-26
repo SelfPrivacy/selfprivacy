@@ -20,7 +20,7 @@ class RecoveryRoutingPage extends StatelessWidget {
   const RecoveryRoutingPage({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final serverInstallation = context.watch<ServerInstallationCubit>().state;
 
     Widget currentPage = const SelectDomainToRecover();
@@ -52,9 +52,9 @@ class RecoveryRoutingPage extends StatelessWidget {
     }
 
     return BlocListener<ServerInstallationCubit, ServerInstallationState>(
-      listener: (final context, final state) {
+      listener: (context, state) {
         if (state is ServerInstallationFinished) {
-          Navigator.of(context).popUntil((final route) => route.isFirst);
+          Navigator.of(context).popUntil((route) => route.isFirst);
         }
       },
       child: AnimatedSwitcher(
@@ -93,9 +93,9 @@ class _SelectDomainToRecoverState extends State<SelectDomainToRecover> {
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       BlocListener<ServerInstallationCubit, ServerInstallationState>(
-        listener: (final context, final state) {
+        listener: (context, state) {
           if (state is ServerInstallationRecovery &&
               state.currentStep == RecoveryStep.selecting &&
               state.recoveryCapabilities == ServerRecoveryCapabilities.none) {

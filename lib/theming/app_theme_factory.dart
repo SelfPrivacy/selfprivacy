@@ -6,13 +6,13 @@ abstract class AppThemeFactory {
   AppThemeFactory._();
 
   static Future<ThemeData> create({
-    required final bool isDark,
-    required final Color fallbackColor,
+    required bool isDark,
+    required Color fallbackColor,
   }) => _createAppTheme(isDark: isDark, fallbackColor: fallbackColor);
 
   static Future<ThemeData> _createAppTheme({
-    required final Color fallbackColor,
-    final bool isDark = false,
+    required Color fallbackColor,
+    bool isDark = false,
   }) async {
     final Brightness brightness = isDark ? Brightness.dark : Brightness.light;
 
@@ -32,7 +32,7 @@ abstract class AppThemeFactory {
     return fromColorScheme(colorScheme);
   }
 
-  static ThemeData fromColorScheme(final ColorScheme colorScheme) {
+  static ThemeData fromColorScheme(ColorScheme colorScheme) {
     final Typography appTypography = Typography.material2021();
 
     final ThemeData materialThemeData = ThemeData(
@@ -49,9 +49,7 @@ abstract class AppThemeFactory {
     return materialThemeData;
   }
 
-  static Future<ColorScheme?> _getDynamicColors(
-    final Brightness brightness,
-  ) async {
+  static Future<ColorScheme?> _getDynamicColors(Brightness brightness) async {
     try {
       final palette = await DynamicColorPlugin.getCorePalette();
       return palette?.toColorScheme(brightness: brightness);

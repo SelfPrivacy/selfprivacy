@@ -20,7 +20,7 @@ class DevicesPage extends StatefulWidget {
 
 class _DevicesPageState extends State<DevicesPage> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final DevicesState devicesStatus = context.watch<DevicesBloc>().state;
 
     return RefreshIndicator(
@@ -81,7 +81,7 @@ class _DevicesInfo extends StatelessWidget {
   final DevicesState devicesStatus;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bloc = context.read<DevicesBloc>();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +90,7 @@ class _DevicesInfo extends StatelessWidget {
         if (devicesStatus.thisDevice case final device?)
           StreamBuilder<RotationStatus>(
             stream: context.read<DevicesBloc>().rotationChanges,
-            builder: (final context, final snapshot) => DeviceItem(
+            builder: (context, snapshot) => DeviceItem(
               device: device,
               rotationStatus: snapshot.data ?? RotationStatus.idle,
               onCancelRotation: context.read<DevicesBloc>().cancelRotation,
@@ -111,7 +111,7 @@ class _DevicesInfo extends StatelessWidget {
             child: Text(context.tr('devices.main_screen.no_other_devices')),
           ),
         ...devicesStatus.otherDevices.map(
-          (final device) => DeviceItem(
+          (device) => DeviceItem(
             key: ValueKey(device.name),
             device: device,
             pending: devicesStatus.pendingDeviceName == device.name,

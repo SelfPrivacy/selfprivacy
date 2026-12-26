@@ -21,13 +21,13 @@ class DnsProviderCredential implements StoredProviderCredential {
   });
 
   factory DnsProviderCredential.create({
-    required final String token,
-    required final DnsProviderType provider,
-    required final List<String> associatedDomainNames,
-    final String? tokenId,
-    final String? url,
-    final String? tenant,
-    final String? secondaryToken,
+    required String token,
+    required DnsProviderType provider,
+    required List<String> associatedDomainNames,
+    String? tokenId,
+    String? url,
+    String? tenant,
+    String? secondaryToken,
   }) => DnsProviderCredential(
     uuid: const Uuid().v4(),
     token: token,

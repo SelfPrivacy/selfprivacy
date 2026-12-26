@@ -36,15 +36,15 @@ class ServerMetrics {
   });
 
   ServerMetrics.fromGraphQL({
-    required final Query$GetOverallCpuAndNetworkMetrics$monitoring data,
-    required final int stepsInSecond,
-    required final DateTime start,
-    required final DateTime end,
+    required Query$GetOverallCpuAndNetworkMetrics$monitoring data,
+    required int stepsInSecond,
+    required DateTime start,
+    required DateTime end,
   }) : this(
          stepsInSecond: stepsInSecond,
          cpu: (data.cpuUsage.overallUsage as Fragment$MonitoringValues).values
              .map(
-               (final metric) => TimeSeriesData(
+               (metric) => TimeSeriesData(
                  // Convert DateTime to seconds since epoch
                  metric.timestamp.millisecondsSinceEpoch ~/ 1000,
                  // Parse string as a float
@@ -55,10 +55,10 @@ class ServerMetrics {
          bandwidthIn:
              (data.networkUsage.overallUsage as Fragment$MonitoringMetrics)
                  .metrics
-                 .firstWhere((final element) => element.metricId == 'receive')
+                 .firstWhere((element) => element.metricId == 'receive')
                  .values
                  .map(
-                   (final metric) => TimeSeriesData(
+                   (metric) => TimeSeriesData(
                      metric.timestamp.millisecondsSinceEpoch ~/ 1000,
                      double.parse(metric.value),
                    ),
@@ -67,10 +67,10 @@ class ServerMetrics {
          bandwidthOut:
              (data.networkUsage.overallUsage as Fragment$MonitoringMetrics)
                  .metrics
-                 .firstWhere((final element) => element.metricId == 'transmit')
+                 .firstWhere((element) => element.metricId == 'transmit')
                  .values
                  .map(
-                   (final metric) => TimeSeriesData(
+                   (metric) => TimeSeriesData(
                      metric.timestamp.millisecondsSinceEpoch ~/ 1000,
                      double.parse(metric.value),
                    ),
@@ -101,16 +101,16 @@ class MemoryMetrics {
   });
 
   MemoryMetrics.fromGraphQL({
-    required final Query$GetMemoryMetrics$monitoring data,
-    required final int stepsInSecond,
-    required final DateTime start,
-    required final DateTime end,
+    required Query$GetMemoryMetrics$monitoring data,
+    required int stepsInSecond,
+    required DateTime start,
+    required DateTime end,
   }) : this(
          stepsInSecond: stepsInSecond,
          overallMetrics:
              (data.memoryUsage.overallUsage as Fragment$MonitoringValues).values
                  .map(
-                   (final metric) => TimeSeriesData(
+                   (metric) => TimeSeriesData(
                      metric.timestamp.millisecondsSinceEpoch ~/ 1000,
                      double.parse(metric.value),
                    ),
@@ -120,7 +120,7 @@ class MemoryMetrics {
              (data.memoryUsage.swapUsageOverall as Fragment$MonitoringValues)
                  .values
                  .map(
-                   (final metric) => TimeSeriesData(
+                   (metric) => TimeSeriesData(
                      metric.timestamp.millisecondsSinceEpoch ~/ 1000,
                      double.parse(metric.value),
                    ),
@@ -131,7 +131,7 @@ class MemoryMetrics {
                    as Fragment$MonitoringMetrics)
                .metrics
                .map(
-                 (final metric) => MapEntry(
+                 (metric) => MapEntry(
                    metric.metricId,
                    double.parse(metric.values.first.value),
                  ),
@@ -141,7 +141,7 @@ class MemoryMetrics {
            (data.memoryUsage.maxUsageByService as Fragment$MonitoringMetrics)
                .metrics
                .map(
-                 (final metric) => MapEntry(
+                 (metric) => MapEntry(
                    metric.metricId,
                    double.parse(metric.values.first.value),
                  ),
@@ -170,20 +170,20 @@ class DiskMetrics {
   });
 
   DiskMetrics.fromGraphQL({
-    required final Query$GetDiskMetrics$monitoring data,
-    required final int stepsInSecond,
-    required final DateTime start,
-    required final DateTime end,
+    required Query$GetDiskMetrics$monitoring data,
+    required int stepsInSecond,
+    required DateTime start,
+    required DateTime end,
   }) : this(
          stepsInSecond: stepsInSecond,
          diskMetrics: Map.fromEntries(
            (data.diskUsage.overallUsage as Fragment$MonitoringMetrics).metrics
                .map(
-                 (final metric) => MapEntry(
+                 (metric) => MapEntry(
                    metric.metricId,
                    metric.values
                        .map(
-                         (final value) => TimeSeriesData(
+                         (value) => TimeSeriesData(
                            value.timestamp.millisecondsSinceEpoch ~/ 1000,
                            double.parse(value.value),
                          ),

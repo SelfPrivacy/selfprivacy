@@ -4,9 +4,9 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 
 Future<List<ServerMetadataEntity>> fetchServerMetadata({
-  required final Server server,
-  required final ServerProvider? serverProvider,
-  required final DnsProvider? dnsProvider,
+  required Server server,
+  required ServerProvider? serverProvider,
+  required DnsProvider? dnsProvider,
 }) async {
   final hosting = server.hostingDetails;
   final dnsName = dnsProvider != null && dnsProvider.isAuthorized

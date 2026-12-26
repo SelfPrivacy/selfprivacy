@@ -20,7 +20,7 @@ class ChartCard extends StatelessWidget {
   final List<Widget> legendItems;
 
   @override
-  Widget build(final BuildContext context) => FilledCard(
+  Widget build(BuildContext context) => FilledCard(
     clipped: false,
     mergeSemantics: trailing.isEmpty,
     child: Padding(
@@ -79,7 +79,7 @@ class _GraphLoadingCardContent extends StatelessWidget {
   const _GraphLoadingCardContent();
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     height: 200,
     child: Semantics(
       label: context.tr('resource_chart.loading'),

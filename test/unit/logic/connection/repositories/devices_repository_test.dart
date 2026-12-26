@@ -24,7 +24,7 @@ void main() {
   late List<ApiToken> tokens;
   late bool attached;
 
-  ServerMutationResult<void> result(final ServerMutationOutcome outcome) =>
+  ServerMutationResult<void> result(ServerMutationOutcome outcome) =>
       ServerMutationResult(
         outcome: outcome,
         payload: const ServerMutationPayload.notExpected(),
@@ -66,9 +66,8 @@ void main() {
         }
         final before = repository.value;
         when(api.getApiTokens).thenAnswer(
-          (_) async => empty
-              ? []
-              : tokens.where((final token) => !token.isCaller).toList(),
+          (_) async =>
+              empty ? [] : tokens.where((token) => !token.isCaller).toList(),
         );
         expect(await repository.refresh(force: true), RefreshResult.failed);
         expect(repository.value.data, before.data);
@@ -79,9 +78,9 @@ void main() {
   }
 
   test('the current device alone is valid', () async {
-    when(api.getApiTokens).thenAnswer(
-      (_) async => tokens.where((final token) => token.isCaller).toList(),
-    );
+    when(
+      api.getApiTokens,
+    ).thenAnswer((_) async => tokens.where((token) => token.isCaller).toList());
     expect(await repository.refresh(), RefreshResult.applied);
     expect(repository.value.data, hasLength(1));
   });
@@ -92,7 +91,7 @@ void main() {
       () async {
         await repository.refresh();
         final before = repository.value;
-        final name = tokens.firstWhere((final token) => !token.isCaller).name;
+        final name = tokens.firstWhere((token) => !token.isCaller).name;
         final pending = Completer<ServerMutationResult<void>>();
         when(() => api.deleteApiToken(name)).thenAnswer((_) => pending.future);
         final command = repository.revoke(name);
@@ -105,7 +104,7 @@ void main() {
         expect(
           repository.value.data,
           outcome == ServerMutationOutcome.confirmed
-              ? tokens.where((final token) => token.name != name).toList()
+              ? tokens.where((token) => token.name != name).toList()
               : tokens,
         );
         expect(repository.value.updatedAt, before.updatedAt);
@@ -129,10 +128,9 @@ void main() {
         when(api.getApiTokens).thenAnswer((_) => read.future);
         final reading = repository.refresh(force: true);
         await pumpEventQueue();
-        final name = tokens.firstWhere((final token) => !token.isCaller).name;
-        when(
-          () => api.deleteApiToken(name),
-        ).thenAnswer((_) async => result(ServerMutationOutcome.confirmed));
+        final name = tokens.firstWhere((token) => !token.isCaller).name;
+        when(() => api.deleteApiToken(name))
+            .thenAnswer((_) async => result(ServerMutationOutcome.confirmed));
         await repository.revoke(name);
         if (fails) {
           read.completeError(StateError('old read'));
@@ -141,7 +139,7 @@ void main() {
         }
         expect(await reading, RefreshResult.superseded);
         expect(
-          repository.value.data!.any((final token) => token.name == name),
+          repository.value.data!.any((token) => token.name == name),
           isFalse,
         );
         expect(repository.value.lastError, isNull);
@@ -154,7 +152,7 @@ void main() {
     'coalesces reads and carries a refresh requested during a command',
     () async {
       await repository.refresh();
-      final name = tokens.firstWhere((final token) => !token.isCaller).name;
+      final name = tokens.firstWhere((token) => !token.isCaller).name;
       final pending = Completer<ServerMutationResult<void>>();
       when(() => api.deleteApiToken(name)).thenAnswer((_) => pending.future);
       final command = repository.revoke(name);
@@ -165,7 +163,7 @@ void main() {
       when(api.getApiTokens).thenAnswer((_) => read.future);
       final first = repository.refresh();
       final second = repository.refresh();
-      read.complete(tokens.where((final token) => token.name != name).toList());
+      read.complete(tokens.where((token) => token.name != name).toList());
       expect(await first, RefreshResult.applied);
       expect(await second, RefreshResult.applied);
       expect(repository.value.needsReconciliation, isFalse);
@@ -179,7 +177,7 @@ void main() {
     expect(await repository.revoke('absent'), isNull);
     expect(
       await repository.revoke(
-        tokens.firstWhere((final token) => token.isCaller).name,
+        tokens.firstWhere((token) => token.isCaller).name,
       ),
       isNull,
     );
@@ -255,7 +253,7 @@ void main() {
     'detachment preserves remote confirmation without applying it',
     () async {
       await repository.refresh();
-      final name = tokens.firstWhere((final token) => !token.isCaller).name;
+      final name = tokens.firstWhere((token) => !token.isCaller).name;
       final pending = Completer<ServerMutationResult<void>>();
       when(() => api.deleteApiToken(name)).thenAnswer((_) => pending.future);
       final command = repository.revoke(name);

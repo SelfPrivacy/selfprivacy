@@ -19,11 +19,11 @@ void main() {
           '${provider.name} $resource deletion handles HTTP $status',
           () async {
             final requests = <RequestOptions>[];
-            Dio clientFactory(final BaseOptions options) =>
+            Dio clientFactory(BaseOptions options) =>
                 Dio(options)
                   ..interceptors.add(
                     InterceptorsWrapper(
-                      onRequest: (final request, final handler) {
+                      onRequest: (request, handler) {
                         requests.add(request);
                         handler.reject(
                           DioException(

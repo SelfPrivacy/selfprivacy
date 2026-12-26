@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/ui/forms/ssh_key_form_view.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
+
 import 'fixtures.dart';
 
 enum PreviewAction {
@@ -41,7 +42,7 @@ class _PreparedPreviewState extends State<PreparedPreview> {
 
   List<T> widgets<T extends Widget>() {
     final found = <T>[];
-    void visit(final Element element) {
+    void visit(Element element) {
       if (element.widget is T) {
         found.add(element.widget as T);
       }
@@ -72,7 +73,7 @@ class _PreparedPreviewState extends State<PreparedPreview> {
       case PreviewAction.removeTelemetryHeader:
         widgets<IconButton>()
             .firstWhere(
-              (final button) =>
+              (button) =>
                   button.icon is Icon &&
                   (button.icon as Icon).icon == Icons.delete_outline,
             )
@@ -96,5 +97,5 @@ class _PreparedPreviewState extends State<PreparedPreview> {
   }
 
   @override
-  Widget build(final BuildContext context) => widget.child;
+  Widget build(BuildContext context) => widget.child;
 }

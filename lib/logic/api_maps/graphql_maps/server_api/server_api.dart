@@ -61,7 +61,7 @@ class ServerApi extends GraphQLApiMap
         BackupsApi,
         LogsApi,
         MonitoringApi {
-  ServerApi({required final GraphQLTransport transport}) : super(transport);
+  ServerApi({required GraphQLTransport transport}) : super(transport);
 
   bool get isWithToken => transport.isAuthenticated;
   String get apiToken => transport.token;
@@ -71,9 +71,7 @@ class ServerApi extends GraphQLApiMap
 
   Future<String> fetchApiVersion() => _fetchApiVersion();
 
-  Future<String> _fetchApiVersion({
-    final GraphQLTransport? clientTransport,
-  }) async {
+  Future<String> _fetchApiVersion({GraphQLTransport? clientTransport}) async {
     final client = clientTransport?.client() ?? await getClient();
     return requireServerApiData(
       await client.query$GetApiVersion(
@@ -84,9 +82,7 @@ class ServerApi extends GraphQLApiMap
     ).api.version;
   }
 
-  Future<String?> _getApiVersion({
-    final GraphQLTransport? clientTransport,
-  }) async {
+  Future<String?> _getApiVersion({GraphQLTransport? clientTransport}) async {
     try {
       return await _fetchApiVersion(clientTransport: clientTransport);
     } catch (e) {
@@ -138,12 +134,12 @@ class ServerApi extends GraphQLApiMap
   }
 
   Future<ServerMutationResult<void>> switchService({
-    required final String serviceId,
-    required final bool needTurnOn,
+    required String serviceId,
+    required bool needTurnOn,
   }) => needTurnOn ? enableService(serviceId) : disableService(serviceId);
 
   Future<ServerMutationResult<AutoUpgradeSettings>> setAutoUpgradeSettings(
-    final AutoUpgradeSettings settings,
+    AutoUpgradeSettings settings,
   ) async {
     final client = await getClient();
     final response = await client.mutate$ChangeAutoUpgradeSettings(
@@ -160,17 +156,15 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.changeAutoUpgradeSettings,
-      decodePayload: (final mutation) => AutoUpgradeSettings(
+      select: (data) => data.system.changeAutoUpgradeSettings,
+      decodePayload: (mutation) => AutoUpgradeSettings(
         allowReboot: mutation.allowReboot,
         enable: mutation.enableAutoUpgrade,
       ),
     );
   }
 
-  Future<ServerMutationResult<String>> setTimezone(
-    final String timezone,
-  ) async {
+  Future<ServerMutationResult<String>> setTimezone(String timezone) async {
     final client = await getClient();
     final response = await client.mutate$ChangeTimezone(
       Options$Mutation$ChangeTimezone(
@@ -181,13 +175,13 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.changeTimezone,
-      decodePayload: (final mutation) => mutation.timezone,
+      select: (data) => data.system.changeTimezone,
+      decodePayload: (mutation) => mutation.timezone,
     );
   }
 
   Future<ServerMutationResult<SshSettings>> setSshSettings(
-    final SshSettings settings,
+    SshSettings settings,
   ) async {
     final client = await getClient();
     final response = await client.mutate$ChangeSshSettings(
@@ -201,8 +195,8 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.changeSshSettings,
-      decodePayload: (final mutation) => SshSettings(enable: mutation.enable),
+      select: (data) => data.system.changeSshSettings,
+      decodePayload: (mutation) => SshSettings(enable: mutation.enable),
     );
   }
 
@@ -216,15 +210,13 @@ class ServerApi extends GraphQLApiMap
   Future<UpdateChannels> getUpdateChannels() async {
     final client = await getClient();
     return UpdateChannels.fromGraphQL(
-      requireServerApiData(
-        await client.query$GetUpdateChannels(),
-      ).system.updates,
+      requireServerApiData(await client.query$GetUpdateChannels())
+          .system
+          .updates,
     );
   }
 
-  Future<ServerMutationResult<void>> setUpdateChannel(
-    final String channelId,
-  ) async {
+  Future<ServerMutationResult<void>> setUpdateChannel(String channelId) async {
     final client = await getClient();
     final response = await client.mutate$SetUpdateChannel(
       Options$Mutation$SetUpdateChannel(
@@ -235,21 +227,21 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.system.setUpdateChannel,
+      select: (data) => data.system.setUpdateChannel,
     );
   }
 
   Future<CredentialPolicy> getCredentialPolicy() async {
     final client = await getClient();
     return CredentialPolicy.fromGraphQL(
-      requireServerApiData(
-        await client.query$GetCredentialPolicy(),
-      ).users.minimumCredentialType,
+      requireServerApiData(await client.query$GetCredentialPolicy())
+          .users
+          .minimumCredentialType,
     );
   }
 
   Future<ServerMutationResult<CredentialPolicy>> setCredentialPolicy(
-    final CredentialPolicy policy,
+    CredentialPolicy policy,
   ) async {
     final value = policy.graphQL;
     final client = await getClient();
@@ -261,8 +253,8 @@ class ServerApi extends GraphQLApiMap
           fetchPolicy: FetchPolicy.noCache,
         ),
       ),
-      select: (final data) => data.users.setKanidmMinimumCredentialType,
-      decodePayload: (final data) => data.minimumCredentialType == null
+      select: (data) => data.users.setKanidmMinimumCredentialType,
+      decodePayload: (data) => data.minimumCredentialType == null
           ? null
           : CredentialPolicy.fromGraphQL(data.minimumCredentialType!),
     );
@@ -280,7 +272,7 @@ class ServerApi extends GraphQLApiMap
   }
 
   Future<ServerMutationResult<TelemetrySettings>> setTelemetrySettings(
-    final TelemetryUpdate settings,
+    TelemetryUpdate settings,
   ) async {
     final client = await getClient();
     return decodeServerMutation(
@@ -293,9 +285,9 @@ class ServerApi extends GraphQLApiMap
               uploadSystemMetrics: settings.uploadSystemMetrics,
               headers: settings.headers.entries
                   .map(
-                    (final entry) => Input$OpenTelemetryHeaderInput(
-                      name: entry.key,
-                    ).copyWith(value: entry.value),
+                    (entry) =>
+                        Input$OpenTelemetryHeaderInput(name: entry.key)
+                            .copyWith(value: entry.value),
                   )
                   .toList(),
             ).copyWith(endpoint: settings.endpoint),
@@ -305,9 +297,8 @@ class ServerApi extends GraphQLApiMap
           fetchPolicy: FetchPolicy.noCache,
         ),
       ),
-      select: (final data) => data.system.changeOpenTelemetrySettings,
-      decodePayload: (final data) =>
-          TelemetrySettings.fromGraphQL(data.settings),
+      select: (data) => data.system.changeOpenTelemetrySettings,
+      decodePayload: (data) => TelemetrySettings.fromGraphQL(data.settings),
     );
   }
 
@@ -319,8 +310,8 @@ class ServerApi extends GraphQLApiMap
   }
 
   Future<ServerMutationResult<String>> generateRecoveryToken(
-    final DateTime? expirationDate,
-    final int? numberOfUses,
+    DateTime? expirationDate,
+    int? numberOfUses,
   ) async {
     final client = await getClient();
     final response = await client.mutate$GetNewRecoveryApiKey(
@@ -338,8 +329,8 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.api.getNewRecoveryApiKey,
-      decodePayload: (final mutation) => nonEmptySecret(mutation.key),
+      select: (data) => data.api.getNewRecoveryApiKey,
+      decodePayload: (mutation) => nonEmptySecret(mutation.key),
     );
   }
 
@@ -360,12 +351,12 @@ class ServerApi extends GraphQLApiMap
 
   Future<List<ApiToken>> getApiTokens() async {
     final client = await getClient();
-    return requireServerApiData(
-      await client.query$GetApiTokens(),
-    ).api.devices.map(ApiToken.fromGraphQL).toList();
+    return requireServerApiData(await client.query$GetApiTokens()).api.devices
+        .map(ApiToken.fromGraphQL)
+        .toList();
   }
 
-  Future<ServerMutationResult<void>> deleteApiToken(final String name) async {
+  Future<ServerMutationResult<void>> deleteApiToken(String name) async {
     final client = await getClient();
     final response = await client.mutate$DeleteDeviceApiToken(
       Options$Mutation$DeleteDeviceApiToken(
@@ -376,7 +367,7 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.api.deleteDeviceApiToken,
+      select: (data) => data.api.deleteDeviceApiToken,
     );
   }
 
@@ -391,8 +382,8 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.api.getNewDeviceApiKey,
-      decodePayload: (final mutation) => nonEmptySecret(mutation.key),
+      select: (data) => data.api.getNewDeviceApiKey,
+      decodePayload: (mutation) => nonEmptySecret(mutation.key),
     );
   }
 
@@ -407,8 +398,8 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.api.refreshDeviceApiToken,
-      decodePayload: (final mutation) => nonEmptySecret(mutation.token),
+      select: (data) => data.api.refreshDeviceApiToken,
+      decodePayload: (mutation) => nonEmptySecret(mutation.token),
     );
   }
 
@@ -432,7 +423,7 @@ class ServerApi extends GraphQLApiMap
   }
 
   Future<ServerMutationResult<String>> authorizeDevice(
-    final DeviceToken deviceToken,
+    DeviceToken deviceToken,
   ) async {
     final client = await getClient();
     final response = await client.mutate$AuthorizeWithNewDeviceApiKey(
@@ -450,13 +441,13 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.api.authorizeWithNewDeviceApiKey,
-      decodePayload: (final mutation) => nonEmptySecret(mutation.token),
+      select: (data) => data.api.authorizeWithNewDeviceApiKey,
+      decodePayload: (mutation) => nonEmptySecret(mutation.token),
     );
   }
 
   Future<ServerMutationResult<String>> useRecoveryToken(
-    final DeviceToken deviceToken,
+    DeviceToken deviceToken,
   ) async {
     final client = await getClient();
     final response = await client.mutate$UseRecoveryApiKey(
@@ -474,8 +465,8 @@ class ServerApi extends GraphQLApiMap
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.api.useRecoveryApiKey,
-      decodePayload: (final mutation) => nonEmptySecret(mutation.token),
+      select: (data) => data.api.useRecoveryApiKey,
+      decodePayload: (mutation) => nonEmptySecret(mutation.token),
     );
   }
 }

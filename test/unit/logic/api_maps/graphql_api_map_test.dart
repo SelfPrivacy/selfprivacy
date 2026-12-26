@@ -44,8 +44,8 @@ void main() {
   });
 
   ServerApi serverApi({
-    required final GraphQLDomainProvider domainProvider,
-    final GraphQLTokenProvider? tokenProvider,
+    required GraphQLDomainProvider domainProvider,
+    GraphQLTokenProvider? tokenProvider,
   }) => ServerApi(
     transport: createGraphQLTransport(
       domainProvider: domainProvider,

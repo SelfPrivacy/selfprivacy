@@ -36,7 +36,7 @@ void main() {
       isAttached: () => attached,
       api: ServerApi(
         transport: transportWithLink(
-          Link.function((final request, [final forward]) {
+          Link.function((request, [forward]) {
             final name = request.operation.document.definitions
                 .whereType<OperationDefinitionNode>()
                 .single
@@ -214,9 +214,7 @@ void main() {
           _ => OperationStatus.unknown,
         });
         expect(
-          progress.every(
-            (final item) => item.stage == ConfigurationStage.change,
-          ),
+          progress.every((item) => item.stage == ConfigurationStage.change),
           true,
         );
       },

@@ -13,7 +13,7 @@ class UpdateChannelsRepository {
   UpdateChannelsRepository({
     required this.reader,
     required this.commands,
-    required final ChangeDraft draft,
+    required ChangeDraft draft,
   }) : _draft = draft {
     if (!commands.owns(reader.store)) {
       throw ArgumentError('Channels store belongs to another connection.');
@@ -29,10 +29,10 @@ class UpdateChannelsRepository {
 
   CachedValue<UpdateChannels> get value => reader.value;
   Stream<CachedValue<UpdateChannels>> get changes => reader.changes;
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
-  bool stageChange(final ChangeUpdateChannelJob change) {
+  bool stageChange(ChangeUpdateChannelJob change) {
     final snapshot = value;
     if (snapshot.support != DomainSupport.supported) {
       return false;
@@ -41,7 +41,7 @@ class UpdateChannelsRepository {
       return _draft.removeWhere(change.replaces);
     }
     if (!(snapshot.data?.channels.any(
-          (final channel) => channel.id == change.channelId,
+          (channel) => channel.id == change.channelId,
         ) ??
         false)) {
       return false;
@@ -59,16 +59,14 @@ class UpdateChannelsRepository {
       return;
     }
     var removedChannel = false;
-    _draft.removeWhere((final change) {
+    _draft.removeWhere((change) {
       if (change is! ChangeUpdateChannelJob) {
         return false;
       }
       if (change.channelId == data.currentChannel.id) {
         return true;
       }
-      if (!data.channels.any(
-        (final channel) => channel.id == change.channelId,
-      )) {
+      if (!data.channels.any((channel) => channel.id == change.channelId)) {
         removedChannel = true;
         return true;
       }
@@ -79,10 +77,10 @@ class UpdateChannelsRepository {
     }
   }
 
-  Future<ServerMutationResult<void>> setChannel(final String channelId) =>
+  Future<ServerMutationResult<void>> setChannel(String channelId) =>
       commands.mutate(
         domains: [reader.store],
-        send: (final api) => api.setUpdateChannel(channelId),
+        send: (api) => api.setUpdateChannel(channelId),
       );
 
   void dispose() => unawaited(_notices.close());

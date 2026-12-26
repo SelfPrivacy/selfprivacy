@@ -66,9 +66,8 @@ void main() {
     resourcesModel = ResourcesModel(wizardData: WizardDataModel()..init())
       ..init();
     tokensBloc = _MockTokensBloc();
-    when(
-      () => tokensBloc.stream,
-    ).thenAnswer((_) => const Stream<TokensState>.empty());
+    when(() => tokensBloc.stream)
+        .thenAnswer((_) => const Stream<TokensState>.empty());
     when(() => tokensBloc.add(any())).thenReturn(null);
     getIt
       ..registerSingleton<ResourcesModel>(resourcesModel)
@@ -84,7 +83,7 @@ void main() {
     await Hive.box(BNames.wizardDataBox).close();
   });
 
-  Future<void> pumpPage(final WidgetTester tester, final Widget child) async {
+  Future<void> pumpPage(WidgetTester tester, Widget child) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         wrapForTest(
@@ -92,7 +91,7 @@ void main() {
             providers: [
               BlocProvider<TokensBloc>.value(value: tokensBloc),
               BlocProvider<SupportSystemCubit>(
-                create: (final _) => SupportSystemCubit(),
+                create: (_) => SupportSystemCubit(),
               ),
             ],
             child: PreviewRouter().wrap(child),
@@ -106,9 +105,9 @@ void main() {
   }
 
   Future<Widget> tokenDetailsPage(
-    final WidgetTester tester, {
-    required final ProviderCredentialRef reference,
-    required final ProviderCredentialDetails Function(ProviderCredentialRef)
+    WidgetTester tester, {
+    required ProviderCredentialRef reference,
+    required ProviderCredentialDetails Function(ProviderCredentialRef)
     loadDetails,
   }) async {
     final bloc = await tester.runAsync(
@@ -127,7 +126,7 @@ void main() {
   }
 
   testWidgets('shows token identifiers, masked tokens, and server usage', (
-    final tester,
+    tester,
   ) async {
     final server = aServer(uuid: 'server-a');
     await tester.runAsync(() => resourcesModel.addServer(server));
@@ -155,7 +154,7 @@ void main() {
     final state = TokensChecked(
       serverProviderCredentials: credentials
           .map(
-            (final credential) =>
+            (credential) =>
                 TokenStatusWrapper(data: credential, status: TokenStatus.valid),
           )
           .toList(),
@@ -176,7 +175,7 @@ void main() {
 
   testWidgets(
     'does not offer to attach a third key to a server with conflicting links',
-    (final tester) async {
+    (tester) async {
       final server = aServer();
       when(() => tokensBloc.state).thenReturn(
         TokensChecked(
@@ -203,7 +202,7 @@ void main() {
   );
 
   testWidgets('waits for the saved key and then for the saved server link', (
-    final tester,
+    tester,
   ) async {
     final server = aServer();
     final created = DateTime.utc(2025);
@@ -216,19 +215,17 @@ void main() {
       location: 'test',
     );
     final provider = _MockServerProvider();
-    when(
-      () => provider.tryInitApiByToken('entered-key'),
-    ).thenAnswer((final _) async => GenericResult(success: true, data: true));
+    when(() => provider.tryInitApiByToken('entered-key'))
+        .thenAnswer((_) async => GenericResult(success: true, data: true));
     when(provider.getServers).thenAnswer(
-      (final _) async => GenericResult(success: true, data: [listedServer]),
+      (_) async => GenericResult(success: true, data: [listedServer]),
     );
     final box = _Box();
-    when(
-      () => box.get(any(), defaultValue: any(named: 'defaultValue')),
-    ).thenAnswer((final call) => call.namedArguments[#defaultValue]);
-    when(() => box.put(any(), any())).thenAnswer((final _) => Future.value());
-    when(() => box.putAll(any())).thenAnswer((final _) => Future.value());
-    when(box.flush).thenAnswer((final _) => Future.value());
+    when(() => box.get(any(), defaultValue: any(named: 'defaultValue')))
+        .thenAnswer((call) => call.namedArguments[#defaultValue]);
+    when(() => box.put(any(), any())).thenAnswer((_) => Future.value());
+    when(() => box.putAll(any())).thenAnswer((_) => Future.value());
+    when(box.flush).thenAnswer((_) => Future.value());
     final resources = (await tester.runAsync(() async {
       final model = ResourcesModel(box: box)..init();
       await model.addServer(server);
@@ -243,7 +240,7 @@ void main() {
         Completer<void>(),
       ),
     ))!;
-    when(box.flush).thenAnswer((final _) {
+    when(box.flush).thenAnswer((_) {
       saving.complete();
       return save.future;
     });
@@ -253,7 +250,7 @@ void main() {
       () async => AddProviderTokenBloc.forServer(
         resources,
         server: server,
-        createProvider: (final settings) {
+        createProvider: (settings) {
           requestedProvider = settings.provider;
           requestedToken =
               (settings.credentials as BearerTokenCredential?)?.token;
@@ -262,7 +259,7 @@ void main() {
       ),
     ))!;
     final submissions = bloc.stream.map(
-      (final state) => (state as HostingTokenFormState).submission,
+      (state) => (state as HostingTokenFormState).submission,
     );
     addTearDown(() async {
       if (!save.isCompleted) {
@@ -303,7 +300,7 @@ void main() {
     expect(resources.serverProviderCredentials, isEmpty);
     await tester.runAsync(() async {
       final chosen = submissions.firstWhere(
-        (final submission) => submission is HostingServerChoosing,
+        (submission) => submission is HostingServerChoosing,
       );
       save.complete();
       await chosen.timeout(const Duration(seconds: 5));
@@ -320,7 +317,7 @@ void main() {
     expect(saved.associatedServerUuids, isEmpty);
     final reference = (kind: ProviderCredentialKind.hosting, uuid: saved.uuid);
     expect(resources.providerCredentialUsage(reference).canRemove, isFalse);
-    when(box.flush).thenAnswer((final _) {
+    when(box.flush).thenAnswer((_) {
       linking.complete();
       return link.future;
     });
@@ -340,7 +337,7 @@ void main() {
     expect(resources.providerCredentialUsage(reference).canRemove, isFalse);
     await tester.runAsync(() async {
       final linked = submissions.firstWhere(
-        (final submission) => submission is AddProviderTokenSaved,
+        (submission) => submission is AddProviderTokenSaved,
       );
       link.complete();
       await linked.timeout(const Duration(seconds: 5));
@@ -361,11 +358,10 @@ void main() {
     'reports insufficient permissions when listing servers is denied',
     () async {
       final provider = _MockServerProvider();
-      when(
-        () => provider.tryInitApiByToken('synthetic-key'),
-      ).thenAnswer((final _) async => GenericResult(success: true, data: true));
+      when(() => provider.tryInitApiByToken('synthetic-key'))
+          .thenAnswer((_) async => GenericResult(success: true, data: true));
       when(provider.getServers).thenAnswer(
-        (final _) async => GenericResult(
+        (_) async => GenericResult(
           success: false,
           code: 403,
           data: [],
@@ -375,19 +371,17 @@ void main() {
       final bloc = AddProviderTokenBloc.forServer(
         resourcesModel,
         server: aServer(),
-        createProvider: (final _) => provider,
+        createProvider: (_) => provider,
       );
       addTearDown(bloc.close);
       final outcome = bloc.stream
-          .map((final state) => (state as HostingTokenFormState).submission)
-          .firstWhere(
-            (final submission) => submission is! AddProviderTokenSaving,
-          );
+          .map((state) => (state as HostingTokenFormState).submission)
+          .firstWhere((submission) => submission is! AddProviderTokenSaving);
       bloc.add(const HostingTokenSubmitted('synthetic-key'));
       expect(
         (await outcome as AddProviderTokenRejected).failure,
         isA<CredentialValidationNoAccess>().having(
-          (final error) => error.providerMessage,
+          (error) => error.providerMessage,
           'providerMessage',
           'Missing server read permission',
         ),
@@ -401,9 +395,8 @@ void main() {
     final initial = aServerProviderCredential(uuid: 'initial');
     final duplicate = aServerProviderCredential(uuid: 'duplicate');
     final provider = _MockServerProvider();
-    when(
-      () => provider.tryInitApiByToken(initial.bearerToken!),
-    ).thenAnswer((final _) async => GenericResult(success: true, data: true));
+    when(() => provider.tryInitApiByToken(initial.bearerToken!))
+        .thenAnswer((_) async => GenericResult(success: true, data: true));
     final selected = ServerBasicInfo(
       providerId: server.hostingDetails.providerId!,
       name: 'Existing server',
@@ -412,35 +405,35 @@ void main() {
       created: DateTime.utc(2025),
       location: 'test',
     );
-    when(provider.getServers).thenAnswer(
-      (final _) async => GenericResult(success: true, data: [selected]),
-    );
+    when(
+      provider.getServers,
+    ).thenAnswer((_) async => GenericResult(success: true, data: [selected]));
     await resourcesModel.addServer(server);
     await resourcesModel.addServerProviderToken(initial);
     await resourcesModel.addServerProviderToken(duplicate);
     final bloc = AddProviderTokenBloc.forServer(
       resourcesModel,
       server: server,
-      createProvider: (final _) => provider,
+      createProvider: (_) => provider,
     );
     addTearDown(bloc.close);
 
     final submissions = bloc.stream.map(
-      (final state) => (state as HostingTokenFormState).submission,
+      (state) => (state as HostingTokenFormState).submission,
     );
     final choice = submissions.firstWhere(
-      (final submission) => submission is! AddProviderTokenSaving,
+      (submission) => submission is! AddProviderTokenSaving,
     );
     bloc.add(HostingTokenSubmitted(initial.bearerToken!));
     expect(await choice, isA<HostingServerChoosing>());
     final outcome = submissions.firstWhere(
-      (final submission) => submission is! HostingServerLinking,
+      (submission) => submission is! HostingServerLinking,
     );
     bloc.add(HostingServerConfirmed(selected.providerId));
     expect(await outcome, isA<AddProviderTokenSaved>());
     expect(
       resourcesModel.serverProviderCredentials.map(
-        (final credential) => credential.associatedServerUuids,
+        (credential) => credential.associatedServerUuids,
       ),
       [
         [server.uuid],
@@ -450,7 +443,7 @@ void main() {
   });
 
   testWidgets('each token row opens details using its type and UUID', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 1100));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -481,7 +474,7 @@ void main() {
     final routes = verify(() => router.push<void>(captureAny())).captured;
     expect(
       routes.map(
-        (final route) => (route as ProviderTokenDetailsRoute).args!.reference,
+        (route) => (route as ProviderTokenDetailsRoute).args!.reference,
       ),
       [
         (kind: ProviderCredentialKind.hosting, uuid: hosting.uuid),
@@ -492,7 +485,7 @@ void main() {
   });
 
   testWidgets('only removes the selected backup credential on confirmation', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -511,7 +504,7 @@ void main() {
           kind: ProviderCredentialKind.backups,
           uuid: credential.uuid,
         ),
-        loadDetails: (final _) => ProviderCredentialDetails(
+        loadDetails: (_) => ProviderCredentialDetails(
           resources: Future.value(
             GenericResult(success: true, data: ['my-backup-bucket']),
           ),
@@ -546,7 +539,7 @@ void main() {
   });
 
   testWidgets('confirming deletion rechecks a newly added server link', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -565,7 +558,7 @@ void main() {
           kind: ProviderCredentialKind.hosting,
           uuid: credential.uuid,
         ),
-        loadDetails: (final _) => ProviderCredentialDetails(
+        loadDetails: (_) => ProviderCredentialDetails(
           resources: Future.value(GenericResult(success: true, data: [])),
         ),
       ),
@@ -601,7 +594,7 @@ void main() {
   });
 
   testWidgets('linked servers remain visible when provider data fails', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 420));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -622,7 +615,7 @@ void main() {
           kind: ProviderCredentialKind.hosting,
           uuid: credential.uuid,
         ),
-        loadDetails: (final _) => ProviderCredentialDetails(
+        loadDetails: (_) => ProviderCredentialDetails(
           accounts: Future.value(
             GenericResult(success: false, code: 403, data: []),
           ),
@@ -649,7 +642,7 @@ void main() {
   });
 
   testWidgets('retry keeps the successful provider section visible', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 1000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -670,7 +663,7 @@ void main() {
           kind: ProviderCredentialKind.hosting,
           uuid: credential.uuid,
         ),
-        loadDetails: (final _) => ++requests == 1
+        loadDetails: (_) => ++requests == 1
             ? ProviderCredentialDetails(
                 accounts: Future.value(
                   GenericResult(success: false, code: 403, data: []),
@@ -725,7 +718,7 @@ void main() {
             kind: ProviderCredentialKind.hosting,
             uuid: credential.uuid,
           ),
-          loadDetails: (final _) => ProviderCredentialDetails(
+          loadDetails: (_) => ProviderCredentialDetails(
             accounts: Future.value(
               GenericResult(success: true, data: ['Example account']),
             ),
@@ -738,7 +731,7 @@ void main() {
         final failed =
             await bloc.stream
                     .firstWhere(
-                      (final state) =>
+                      (state) =>
                           state is TokenDetailsAvailable &&
                           state.resources is TokenSectionFailed,
                     )
@@ -748,7 +741,7 @@ void main() {
         expect(
           failed.resources,
           isA<TokenSectionFailed>().having(
-            (final failure) => failure.failure,
+            (failure) => failure.failure,
             'failure',
             TokenReadFailure.unavailable,
           ),
@@ -756,7 +749,7 @@ void main() {
 
         final retry = bloc.stream
             .firstWhere(
-              (final state) =>
+              (state) =>
                   state is TokenDetailsAvailable &&
                   state.resources is TokenSectionLoaded,
             )
@@ -768,14 +761,8 @@ void main() {
         );
       },
       zoneSpecification: ZoneSpecification(
-        createTimer:
-            (
-              final self,
-              final parent,
-              final zone,
-              final duration,
-              final callback,
-            ) => parent.createTimer(
+        createTimer: (self, parent, zone, duration, callback) =>
+            parent.createTimer(
               zone,
               duration == const Duration(seconds: 30)
                   ? Duration.zero
@@ -787,7 +774,7 @@ void main() {
   });
 
   testWidgets('each section can add a token from an empty list', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 1000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -799,16 +786,16 @@ void main() {
 
   testWidgets(
     'editing a rejected backup key clears the error without a request',
-    (final tester) async {
+    (tester) async {
       await tester.binding.setSurfaceSize(const Size(800, 900));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       var requests = 0;
       final bloc = AddProviderTokenBloc(
         resourcesModel,
-        clientFactory: (final options) => Dio(options)
+        clientFactory: (options) => Dio(options)
           ..interceptors.add(
             InterceptorsWrapper(
-              onRequest: (final request, final handler) {
+              onRequest: (request, handler) {
                 requests++;
                 handler.resolve(
                   Response<void>(requestOptions: request, statusCode: 401),
@@ -820,7 +807,7 @@ void main() {
       await pumpPage(
         tester,
         BlocProvider(
-          create: (final _) => bloc,
+          create: (_) => bloc,
           child: const AddProviderTokenPage(
             kind: ProviderCredentialKind.backups,
           ),
@@ -849,19 +836,19 @@ void main() {
   );
 
   testWidgets('shows provider details when adding a backup token', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(800, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await pumpPage(
       tester,
       BlocProvider(
-        create: (final _) => AddProviderTokenBloc(
+        create: (_) => AddProviderTokenBloc(
           resourcesModel,
-          clientFactory: (final options) => Dio(options)
+          clientFactory: (options) => Dio(options)
             ..interceptors.add(
               InterceptorsWrapper(
-                onRequest: (final request, final handler) {
+                onRequest: (request, handler) {
                   handler.reject(
                     DioException(
                       requestOptions: request,
@@ -891,9 +878,7 @@ void main() {
     expect(resourcesModel.backupsCredentials, isEmpty);
   });
 
-  testWidgets('offer to open an already saved backup token', (
-    final tester,
-  ) async {
+  testWidgets('offer to open an already saved backup token', (tester) async {
     await tester.binding.setSurfaceSize(const Size(800, 900));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final credential = aBackupsCredential();
@@ -903,9 +888,9 @@ void main() {
     await pumpPage(
       tester,
       Builder(
-        builder: (final context) => const AddProviderTokenPage(
-          kind: ProviderCredentialKind.backups,
-        ).wrappedRoute(context),
+        builder: (context) =>
+            const AddProviderTokenPage(kind: ProviderCredentialKind.backups)
+                .wrappedRoute(context),
       ),
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Select'));
@@ -926,7 +911,7 @@ void main() {
 
   for (final kind in ProviderCredentialKind.values) {
     testWidgets('save a submitted ${kind.name} token without linking it', (
-      final tester,
+      tester,
     ) async {
       await tester.binding.setSurfaceSize(const Size(800, 1200));
       addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -935,10 +920,10 @@ void main() {
       final bloc = (await tester.runAsync(
         () async => AddProviderTokenBloc(
           resourcesModel,
-          clientFactory: (final options) => Dio(options)
+          clientFactory: (options) => Dio(options)
             ..interceptors.add(
               InterceptorsWrapper(
-                onRequest: (final request, final handler) {
+                onRequest: (request, handler) {
                   paths.add(request.uri.path);
                   final response = Response<Map<String, dynamic>>(
                     requestOptions: request,
@@ -970,7 +955,7 @@ void main() {
         ),
       );
 
-      Finder selectProvider(final String name) {
+      Finder selectProvider(String name) {
         final card = find.ancestor(
           of: find.text(name),
           matching: find.byType(ProviderSelectionCard),
@@ -985,10 +970,10 @@ void main() {
         );
       }
 
-      Future<void> select(final String name) async {
+      Future<void> select(String name) async {
         await tester.runAsync(() async {
           final edited = bloc.stream.firstWhere(
-            (final state) =>
+            (state) =>
                 state is AddProviderTokenFormState &&
                 state.submission is AddProviderTokenEditing,
           );
@@ -1024,7 +1009,7 @@ void main() {
       await tester.ensureVisible(submit);
       await tester.runAsync(() async {
         final outcome = bloc.stream.firstWhere(
-          (final state) =>
+          (state) =>
               state is! AddProviderTokenFormState ||
               state.submission is! AddProviderTokenSaving,
         );
@@ -1032,7 +1017,7 @@ void main() {
         expect(
           await outcome.timeout(const Duration(seconds: 5)),
           isA<AddProviderTokenFormState>().having(
-            (final state) => state.submission,
+            (state) => state.submission,
             'submission',
             isA<AddProviderTokenSaved>(),
           ),
@@ -1066,7 +1051,7 @@ void main() {
 
   testWidgets(
     'shortens a long Porkbun public ID and leaves a short ID intact',
-    (final tester) async {
+    (tester) async {
       const longId = 'pk1_demo-public-identifier-00000000-wxyz';
       const shortId = 'demo-id';
       when(() => tokensBloc.state).thenReturn(
@@ -1108,7 +1093,7 @@ void main() {
     (name: 'token identifier', token: 'secret', tokenId: 'id', prefix: 'id'),
   ]) {
     testWidgets('shows a safe DNS credential prefix for ${scenario.name}', (
-      final tester,
+      tester,
     ) async {
       when(() => tokensBloc.state).thenReturn(
         TokensChecked(

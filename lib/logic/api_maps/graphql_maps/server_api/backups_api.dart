@@ -3,9 +3,11 @@ part of 'server_api.dart';
 mixin BackupsApi on GraphQLApiMap {
   Future<List<Backup>> getBackups() async {
     final client = await getClient();
-    return requireServerApiData(
-      await client.query$AllBackupSnapshots(),
-    ).backup.allSnapshots.map(Backup.fromGraphQL).toList();
+    return requireServerApiData(await client.query$AllBackupSnapshots())
+        .backup
+        .allSnapshots
+        .map(Backup.fromGraphQL)
+        .toList();
   }
 
   Future<BackupConfiguration> getBackupsConfiguration() async {
@@ -29,13 +31,11 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.forceSnapshotsReload,
+      select: (data) => data.backup.forceSnapshotsReload,
     );
   }
 
-  Future<ServerMutationResult<ServerJob>> startBackup(
-    final String serviceId,
-  ) async {
+  Future<ServerMutationResult<ServerJob>> startBackup(String serviceId) async {
     final client = await getClient();
     final response = await client.mutate$StartBackup(
       Options$Mutation$StartBackup(
@@ -46,14 +46,14 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.startBackup,
-      decodePayload: (final mutation) =>
+      select: (data) => data.backup.startBackup,
+      decodePayload: (mutation) =>
           mutation.job == null ? null : ServerJob.fromGraphQL(mutation.job!),
     );
   }
 
   Future<ServerMutationResult<BackupConfiguration>> setAutobackupPeriod({
-    final int? period,
+    int? period,
   }) async {
     final client = await getClient();
     final response = await client.mutate$SetAutobackupPeriod(
@@ -66,15 +66,15 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.setAutobackupPeriod,
-      decodePayload: (final mutation) => mutation.configuration == null
+      select: (data) => data.backup.setAutobackupPeriod,
+      decodePayload: (mutation) => mutation.configuration == null
           ? null
           : BackupConfiguration.fromGraphQL(mutation.configuration!),
     );
   }
 
   Future<ServerMutationResult<BackupConfiguration>> setAutobackupQuotas(
-    final AutobackupQuotas quotas,
+    AutobackupQuotas quotas,
   ) async {
     final client = await getClient();
     final response = await client.mutate$setAutobackupQuotas(
@@ -95,8 +95,8 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.setAutobackupQuotas,
-      decodePayload: (final mutation) => mutation.configuration == null
+      select: (data) => data.backup.setAutobackupQuotas,
+      decodePayload: (mutation) => mutation.configuration == null
           ? null
           : BackupConfiguration.fromGraphQL(mutation.configuration!),
     );
@@ -113,15 +113,15 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.removeRepository,
-      decodePayload: (final mutation) => mutation.configuration == null
+      select: (data) => data.backup.removeRepository,
+      decodePayload: (mutation) => mutation.configuration == null
           ? null
           : BackupConfiguration.fromGraphQL(mutation.configuration!),
     );
   }
 
   Future<ServerMutationResult<BackupConfiguration>> initializeRepository(
-    final InitializeRepositoryInput input,
+    InitializeRepositoryInput input,
   ) async {
     final client = await getClient();
     final response = await client.mutate$InitializeRepository(
@@ -142,16 +142,16 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.initializeRepository,
-      decodePayload: (final mutation) => mutation.configuration == null
+      select: (data) => data.backup.initializeRepository,
+      decodePayload: (mutation) => mutation.configuration == null
           ? null
           : BackupConfiguration.fromGraphQL(mutation.configuration!),
     );
   }
 
   Future<ServerMutationResult<ServerJob>> restoreBackup(
-    final String snapshotId,
-    final BackupRestoreStrategy strategy,
+    String snapshotId,
+    BackupRestoreStrategy strategy,
   ) async {
     final client = await getClient();
     final response = await client.mutate$RestoreBackup(
@@ -166,15 +166,13 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.restoreBackup,
-      decodePayload: (final mutation) =>
+      select: (data) => data.backup.restoreBackup,
+      decodePayload: (mutation) =>
           mutation.job == null ? null : ServerJob.fromGraphQL(mutation.job!),
     );
   }
 
-  Future<ServerMutationResult<void>> forgetSnapshot(
-    final String snapshotId,
-  ) async {
+  Future<ServerMutationResult<void>> forgetSnapshot(String snapshotId) async {
     final client = await getClient();
     final response = await client.mutate$ForgetSnapshot(
       Options$Mutation$ForgetSnapshot(
@@ -185,7 +183,7 @@ mixin BackupsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.backup.forgetSnapshot,
+      select: (data) => data.backup.forgetSnapshot,
     );
   }
 }

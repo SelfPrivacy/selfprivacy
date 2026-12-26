@@ -15,7 +15,7 @@ class EmailPasswordMetadata extends Equatable {
   });
 
   EmailPasswordMetadata.fromGraphQL(
-    final Fragment$userFields$emailPasswordMetadata metadata,
+    Fragment$userFields$emailPasswordMetadata metadata,
   ) : this(
         uuid: metadata.uuid,
         displayName: metadata.displayName,

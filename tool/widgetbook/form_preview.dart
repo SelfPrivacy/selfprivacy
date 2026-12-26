@@ -10,7 +10,7 @@ class FormPreviewScope {
   final List<VoidCallback> _disposers = [];
   bool _isDisposed = false;
 
-  void _record(final String message) {
+  void _record(String message) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_isDisposed) {
         catalogActions.record(message);
@@ -18,20 +18,20 @@ class FormPreviewScope {
     });
   }
 
-  void onDispose(final VoidCallback dispose) => _disposers.add(dispose);
+  void onDispose(VoidCallback dispose) => _disposers.add(dispose);
 
-  Future<T> hold<T>(final T result) {
+  Future<T> hold<T>(T result) {
     final completer = Completer<T>();
     onDispose(() => completer.complete(result));
     return completer.future;
   }
 
-  Future<void> submit(final String variant) {
+  Future<void> submit(String variant) {
     _record('Form submitted (preview)');
     return variant == 'Submitting' ? hold<void>(null) : Future<void>.value();
   }
 
-  Future<CredentialValidationResult> check(final String variant) {
+  Future<CredentialValidationResult> check(String variant) {
     _record('Credentials checked (preview)');
     return switch (variant) {
       'Checking' => hold<CredentialValidationResult>(
@@ -55,11 +55,7 @@ class FormPreviewScope {
   }
 }
 
-void prepareForm(
-  final FormGroup form,
-  final String variant,
-  final Map<String, Object?> values,
-) {
+void prepareForm(FormGroup form, String variant, Map<String, Object?> values) {
   if (!['Empty', 'Required'].contains(variant)) {
     form.patchValue(values);
   }
@@ -71,7 +67,7 @@ void prepareForm(
 class FormPreview<T> extends StatefulWidget {
   const FormPreview({
     required this.create,
-    required final Widget Function(BuildContext context, T form) builder,
+    required Widget Function(BuildContext context, T form) builder,
     super.key,
   }) : _builder = builder;
   final T Function(FormPreviewScope scope) create;
@@ -88,7 +84,7 @@ class _FormPreviewState<T> extends State<FormPreview<T>> {
   late final T form = widget.create(scope);
 
   @override
-  Widget build(final BuildContext context) => widget._builder(context, form);
+  Widget build(BuildContext context) => widget._builder(context, form);
 
   @override
   void dispose() {

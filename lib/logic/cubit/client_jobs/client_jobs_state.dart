@@ -6,13 +6,13 @@ sealed class JobsState extends Equatable {
   List<Object?> get props => [];
 }
 
-JobsState _draftState(final List<JobDraft> changes) =>
+JobsState _draftState(List<JobDraft> changes) =>
     changes.isEmpty ? JobsStateEmpty() : JobsStateWithJobs(changes);
 
 class JobsStateEmpty extends JobsState {}
 
 class JobsStateWithJobs extends JobsState {
-  JobsStateWithJobs(final List<JobDraft> changes)
+  JobsStateWithJobs(List<JobDraft> changes)
     : clientJobList = List.unmodifiable(changes);
   final List<JobDraft> clientJobList;
   @override

@@ -6,8 +6,8 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider_factory.d
 import 'package:selfprivacy/logic/providers/provider_settings.dart';
 
 Future<CredentialValidationResult> checkDnsProviderCredential(
-  final DnsProviderCredential credential, {
-  final RestApiClientFactory? clientFactory,
+  DnsProviderCredential credential, {
+  RestApiClientFactory? clientFactory,
 }) async {
   if (credential.provider == DnsProviderType.unknown) {
     return const CredentialValidationUnavailable();

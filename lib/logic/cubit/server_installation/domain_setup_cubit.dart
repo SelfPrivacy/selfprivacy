@@ -19,15 +19,11 @@ class DomainSetupCubit extends Cubit<DomainSetupState> {
     } else if (result.data.length == 1) {
       emit(Loaded(result.data.first.domainName));
     } else {
-      emit(
-        MoreThenOne(
-          result.data.map<String>((final d) => d.domainName).toList(),
-        ),
-      );
+      emit(MoreThenOne(result.data.map<String>((d) => d.domainName).toList()));
     }
   }
 
-  Future<void> saveDomain(final String domainName) async {
+  Future<void> saveDomain(String domainName) async {
     emit(Loading(LoadingTypes.saving));
 
     final dnsProvider = ProvidersController.currentDnsProvider!;

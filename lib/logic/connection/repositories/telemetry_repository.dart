@@ -11,7 +11,7 @@ class TelemetryRepository {
   TelemetryRepository({
     required this.commands,
     required this.reader,
-    required final ChangeDraft draft,
+    required ChangeDraft draft,
   }) : _draft = draft {
     if (!commands.owns(reader.store)) {
       throw ArgumentError('Telemetry store belongs to another connection.');
@@ -23,10 +23,10 @@ class TelemetryRepository {
 
   CachedValue<TelemetrySettings> get value => reader.value;
   Stream<CachedValue<TelemetrySettings>> get changes => reader.changes;
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
-  bool stageChange(final ChangeTelemetrySettingsJob change) {
+  bool stageChange(ChangeTelemetrySettingsJob change) {
     if (!commands.isAttached ||
         value.support != DomainSupport.supported ||
         value.data == null) {
@@ -46,23 +46,23 @@ class TelemetryRepository {
       return;
     }
     _draft.removeWhere(
-      (final change) =>
+      (change) =>
           change is ChangeTelemetrySettingsJob &&
           _matchesCurrent(change.settings),
     );
   }
 
-  bool _matchesCurrent(final TelemetryUpdate settings) {
+  bool _matchesCurrent(TelemetryUpdate settings) {
     final current = value.data;
     return current != null && settings == TelemetryUpdate.fromSettings(current);
   }
 
   Future<ServerMutationResult<TelemetrySettings>> save(
-    final TelemetryUpdate settings,
+    TelemetryUpdate settings,
   ) => commands.mutate(
     domains: [reader.store],
-    send: (final api) => api.setTelemetrySettings(settings),
-    applyConfirmed: (final result) {
+    send: (api) => api.setTelemetrySettings(settings),
+    applyConfirmed: (result) {
       final returned = result.payload.value;
       if (returned == null) {
         return [];

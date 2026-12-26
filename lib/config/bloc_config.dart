@@ -36,7 +36,7 @@ class BlocAndProviderConfig extends StatelessWidget {
   final Widget? child;
 
   @override
-  Widget build(final BuildContext context) => MultiProvider(
+  Widget build(BuildContext context) => MultiProvider(
     providers: [
       BlocProvider(create: (_) => SupportSystemCubit()),
       BlocProvider(
@@ -89,8 +89,8 @@ class _ServerBlocConfigState extends State<ServerBlocConfig> {
     groupsBloc = GroupsBloc(
       groups: observeConnection(
         connection: connection,
-        read: (final connection) => connection.groups.value,
-        changes: (final connection) => connection.groups.changes,
+        read: (connection) => connection.groups.value,
+        changes: (connection) => connection.groups.changes,
       ),
       refresh: () async {
         await connection.groups.refresh(force: true);
@@ -130,7 +130,7 @@ class _ServerBlocConfigState extends State<ServerBlocConfig> {
           return [];
         }
         final server = getIt<ResourcesModel>().servers
-            .where((final server) => server.uuid == connection.serverId)
+            .where((server) => server.uuid == connection.serverId)
             .firstOrNull;
         if (server == null) {
           return [];
@@ -151,7 +151,7 @@ class _ServerBlocConfigState extends State<ServerBlocConfig> {
     volumesBloc = createVolumesBloc(
       connection,
       providerChanges: getIt<ResourcesModel>().statusStream.where(
-        (final event) => event is ChangedServerProviderCredentials,
+        (event) => event is ChangedServerProviderCredentials,
       ),
       serverProvider: () =>
           resolveServerProvider(getIt<ResourcesModel>(), connection.serverId),
@@ -161,14 +161,14 @@ class _ServerBlocConfigState extends State<ServerBlocConfig> {
     outdatedServerCheckerBloc = OutdatedServerCheckerBloc(
       versions: observeConnection(
         connection: connection,
-        read: (final connection) => connection.cache.apiVersion.value,
-        changes: (final connection) => connection.cache.apiVersion.stream,
+        read: (connection) => connection.cache.apiVersion.value,
+        changes: (connection) => connection.cache.apiVersion.stream,
       ),
     );
   }
 
   @override
-  Widget build(final BuildContext context) => MultiProvider(
+  Widget build(BuildContext context) => MultiProvider(
     providers: [
       Provider<ServerConnection>.value(value: widget.connection),
       BlocProvider(create: (_) => serverSettingsBloc, lazy: false),
@@ -179,18 +179,18 @@ class _ServerBlocConfigState extends State<ServerBlocConfig> {
         ),
         lazy: false,
       ),
-      BlocProvider(create: (final _) => usersBloc, lazy: false),
-      BlocProvider(create: (final _) => groupsBloc, lazy: false),
-      BlocProvider(create: (final _) => servicesBloc, lazy: false),
-      BlocProvider(create: (final _) => backupsBloc, lazy: false),
-      BlocProvider(create: (final _) => dnsRecordsCubit, lazy: false),
-      BlocProvider(create: (final _) => recoveryKeyBloc, lazy: false),
-      BlocProvider(create: (final _) => devicesBloc, lazy: false),
-      BlocProvider(create: (final _) => serverJobsBloc, lazy: false),
-      BlocProvider(create: (final _) => serverMetadataBloc, lazy: false),
-      BlocProvider(create: (final _) => volumesBloc, lazy: false),
+      BlocProvider(create: (_) => usersBloc, lazy: false),
+      BlocProvider(create: (_) => groupsBloc, lazy: false),
+      BlocProvider(create: (_) => servicesBloc, lazy: false),
+      BlocProvider(create: (_) => backupsBloc, lazy: false),
+      BlocProvider(create: (_) => dnsRecordsCubit, lazy: false),
+      BlocProvider(create: (_) => recoveryKeyBloc, lazy: false),
+      BlocProvider(create: (_) => devicesBloc, lazy: false),
+      BlocProvider(create: (_) => serverJobsBloc, lazy: false),
+      BlocProvider(create: (_) => serverMetadataBloc, lazy: false),
+      BlocProvider(create: (_) => volumesBloc, lazy: false),
       BlocProvider(
-        create: (final _) => createJobsCubit(
+        create: (_) => createJobsCubit(
           widget.connection,
           resources: getIt<ResourcesModel>(),
           dnsProvider: () => resolveDnsProvider(
@@ -200,13 +200,13 @@ class _ServerBlocConfigState extends State<ServerBlocConfig> {
           showMessage: getIt<NavigationService>().showSnackBar,
         ),
       ),
-      BlocProvider(create: (final _) => serverLogsBloc, lazy: false),
-      BlocProvider(create: (final _) => outdatedServerCheckerBloc, lazy: false),
+      BlocProvider(create: (_) => serverLogsBloc, lazy: false),
+      BlocProvider(create: (_) => outdatedServerCheckerBloc, lazy: false),
     ],
     child: BlocListener<OperationsCubit, OperationsState>(
-      listenWhen: (final previous, final next) =>
+      listenWhen: (previous, next) =>
           previous.focusId != next.focusId && next.focusId != null,
-      listener: (final context, _) {
+      listener: (context, _) {
         unawaited(showModalJobsSheet(context: context));
       },
       child: widget.child,

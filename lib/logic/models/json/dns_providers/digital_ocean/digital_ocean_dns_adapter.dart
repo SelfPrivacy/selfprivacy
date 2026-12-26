@@ -1,10 +1,7 @@
 part of 'digital_ocean_dns_info.dart';
 
-DigitalOceanDnsRecord _fromDnsRecord(
-  final DnsRecord dnsRecord,
-  final String rootDomain,
-) {
-  String convert(final String entry) => (entry == rootDomain) ? '@' : entry;
+DigitalOceanDnsRecord _fromDnsRecord(DnsRecord dnsRecord, String rootDomain) {
+  String convert(String entry) => (entry == rootDomain) ? '@' : entry;
   final String name = convert(dnsRecord.name ?? '');
   final rawContent = dnsRecord.content ?? '';
   final content = dnsRecord.type == 'MX'
@@ -41,11 +38,11 @@ DigitalOceanDnsRecord _fromDnsRecord(
 }
 
 DnsRecord _toDnsRecord(
-  final DigitalOceanDnsRecord digitalOceanRecord,
-  final String rootDomain,
+  DigitalOceanDnsRecord digitalOceanRecord,
+  String rootDomain,
 ) {
   final String type = digitalOceanRecord.type;
-  String? convert(final String? entry) => (entry == '@') ? rootDomain : entry;
+  String? convert(String? entry) => (entry == '@') ? rootDomain : entry;
   final String? name = convert(digitalOceanRecord.name);
   final content = type == 'MX'
       ? digitalOceanRecord.data?.replaceFirst(RegExp(r'\.$'), '')
@@ -59,11 +56,11 @@ DnsRecord _toDnsRecord(
   );
 }
 
-ServerDomain _toServerDomain(final DigitalOceanDomain digitalOceanDomain) =>
+ServerDomain _toServerDomain(DigitalOceanDomain digitalOceanDomain) =>
     ServerDomain(
       domainName: digitalOceanDomain.name,
       provider: DnsProviderType.digitalOcean,
     );
 
-DigitalOceanDomain _fromServerDomain(final ServerDomain serverDomain) =>
+DigitalOceanDomain _fromServerDomain(ServerDomain serverDomain) =>
     DigitalOceanDomain(name: serverDomain.domainName);

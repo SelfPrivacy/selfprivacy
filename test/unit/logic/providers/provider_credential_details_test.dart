@@ -20,9 +20,9 @@ class _ProviderAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-    final RequestOptions options,
-    final Stream<Uint8List>? requestStream,
-    final Future<void>? cancelFuture,
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
   ) async {
     final response = reply(options);
     return ResponseBody.fromString(
@@ -35,7 +35,7 @@ class _ProviderAdapter implements HttpClientAdapter {
   }
 
   @override
-  void close({final bool force = false}) {}
+  void close({bool force = false}) {}
 }
 
 void main() {
@@ -48,8 +48,8 @@ void main() {
       final pages = <String?>[];
       final details = DigitalOceanServerProvider.load(
         token: 'fixture-key',
-        clientFactory: (final options) => Dio(options)
-          ..httpClientAdapter = _ProviderAdapter((final request) {
+        clientFactory: (options) => Dio(options)
+          ..httpClientAdapter = _ProviderAdapter((request) {
             expect(request.headers['Authorization'], 'Bearer fixture-key');
             if (request.uri.path == '/v2/account') {
               return (status: 403, body: {'message': 'no account scope'});
@@ -93,9 +93,9 @@ void main() {
       final details = CloudflareDnsProvider.load(
         isAuthorized: true,
         token: 'fixture-key',
-        clientFactory: (final options) =>
+        clientFactory: (options) =>
             Dio(options)
-              ..httpClientAdapter = _ProviderAdapter((final request) {
+              ..httpClientAdapter = _ProviderAdapter((request) {
                 requests++;
                 expect(request.uri.path, '/client/v4/zones');
                 return (
@@ -135,9 +135,9 @@ void main() {
       isAuthorized: true,
       token: 'fixture-key',
       tokenId: 'fixture-id',
-      clientFactory: (final options) =>
+      clientFactory: (options) =>
           Dio(options)
-            ..httpClientAdapter = _ProviderAdapter((final request) {
+            ..httpClientAdapter = _ProviderAdapter((request) {
               expect(request.headers['X-Secret-API-Key'], 'fixture-key');
               return (
                 status: 200,
@@ -172,9 +172,9 @@ void main() {
       final details = DesecDnsProvider.load(
         isAuthorized: true,
         token: 'fixture-key',
-        clientFactory: (final options) =>
+        clientFactory: (options) =>
             Dio(options)
-              ..httpClientAdapter = _ProviderAdapter((final request) {
+              ..httpClientAdapter = _ProviderAdapter((request) {
                 expect(request.headers['Authorization'], 'Token fixture-key');
                 if (request.uri.path == '/api/v1/auth/account/') {
                   return (status: 200, body: {'email': 'owner@example.org'});
@@ -202,8 +202,8 @@ void main() {
       final details = BackblazeBackupsProvider.load(
         tokenId: 'fixture-id',
         token: 'fixture-key',
-        clientFactory: (final options) => Dio(options)
-          ..httpClientAdapter = _ProviderAdapter((final request) {
+        clientFactory: (options) => Dio(options)
+          ..httpClientAdapter = _ProviderAdapter((request) {
             if (request.uri.path.endsWith('/b2_authorize_account')) {
               authorizations++;
               return (
@@ -251,17 +251,17 @@ void main() {
     final details = BackblazeBackupsProvider.load(
       tokenId: 'fixture-id',
       token: 'fixture-key',
-      clientFactory: (final options) =>
+      clientFactory: (options) =>
           Dio(options)
-            ..httpClientAdapter = _ProviderAdapter((final request) {
+            ..httpClientAdapter = _ProviderAdapter((request) {
               expect(request.uri.path, '/b2api/v2/b2_authorize_account');
               return (status: 403, body: {'code': 'unauthorized'});
             }),
     ).getCredentialDetails();
 
     final results = await Future.wait([details.accounts!, details.resources]);
-    expect(results.map((final result) => result.success), [false, false]);
-    expect(results.map((final result) => result.code), [403, 403]);
+    expect(results.map((result) => result.success), [false, false]);
+    expect(results.map((result) => result.code), [403, 403]);
     expect(getIt<ConsoleModel>().logs, isEmpty);
   });
 }

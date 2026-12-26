@@ -13,8 +13,8 @@ class UnknownProviderException implements Exception {
 
 class ServerProviderFactory {
   static ServerProvider createServerProviderInterface(
-    final ServerProviderSettings settings, {
-    final RestApiClientFactory? clientFactory,
+    ServerProviderSettings settings, {
+    RestApiClientFactory? clientFactory,
   }) {
     switch (settings.provider) {
       case ServerProviderType.hetzner:

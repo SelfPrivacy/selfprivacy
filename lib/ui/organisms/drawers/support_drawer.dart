@@ -8,7 +8,7 @@ class SupportDrawer extends StatelessWidget {
   const SupportDrawer({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final currentArticle = context
         .watch<SupportSystemCubit>()
         .state

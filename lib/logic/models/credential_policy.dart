@@ -7,7 +7,7 @@ enum CredentialPolicy {
   attestedPasskey,
   unknown;
 
-  static CredentialPolicy fromGraphQL(final Enum$KanidmCredentialType value) =>
+  static CredentialPolicy fromGraphQL(Enum$KanidmCredentialType value) =>
       switch (value) {
         Enum$KanidmCredentialType.any => any,
         Enum$KanidmCredentialType.mfa => mfa,

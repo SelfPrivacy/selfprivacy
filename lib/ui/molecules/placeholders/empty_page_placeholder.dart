@@ -17,7 +17,7 @@ class EmptyPagePlaceholder extends StatelessWidget {
   final String? description;
 
   @override
-  Widget build(final BuildContext context) => showReadyCard
+  Widget build(BuildContext context) => showReadyCard
       ? Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -54,7 +54,7 @@ class _ContentWidget extends StatelessWidget {
   final String? description;
 
   @override
-  Widget build(final BuildContext context) => Container(
+  Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 16),
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -68,9 +68,8 @@ class _ContentWidget extends StatelessWidget {
         const Gap(16),
         Text(
           title,
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
+          style: Theme.of(context).textTheme.headlineMedium
+              ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
           textAlign: TextAlign.center,
         ),
         if (description != null) const Gap(8),
@@ -78,9 +77,8 @@ class _ContentWidget extends StatelessWidget {
           Text(
             description!,
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
+            style: Theme.of(context).textTheme.titleSmall
+                ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
           ),
       ],
     ),

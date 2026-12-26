@@ -6,7 +6,7 @@ class PreviewRouter extends Mock implements StackRouter {
   @override
   final pagelessRoutesObserver = PagelessRoutesObserver();
 
-  Widget wrap(final Widget child) => RouterScope(
+  Widget wrap(Widget child) => RouterScope(
     controller: this,
     stateHash: 0,
     inheritableObserversBuilder: () => const [],
@@ -15,13 +15,12 @@ class PreviewRouter extends Mock implements StackRouter {
 
   @override
   bool canPop({
-    final bool ignoreChildRoutes = false,
-    final bool ignoreParentRoutes = false,
-    final bool ignorePagelessRoutes = false,
+    bool ignoreChildRoutes = false,
+    bool ignoreParentRoutes = false,
+    bool ignorePagelessRoutes = false,
   }) => true;
   @override
-  Future<bool> maybePop<T extends Object?>([final T? result]) async => false;
+  Future<bool> maybePop<T extends Object?>([T? result]) async => false;
   @override
-  Future<bool> maybePopTop<T extends Object?>([final T? result]) =>
-      maybePop(result);
+  Future<bool> maybePopTop<T extends Object?>([T? result]) => maybePop(result);
 }

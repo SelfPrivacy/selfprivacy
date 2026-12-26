@@ -5,10 +5,9 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 import '../../catalog_case.dart';
 
 @UseCase(name: 'Default', type: NotAppliedLabel, path: '[Atoms]')
-Widget notAppliedLabel(final BuildContext context) => CatalogCase(
+Widget notAppliedLabel(BuildContext context) => CatalogCase(
   id: 'NotAppliedLabel/Default',
   variant: 'Default',
   width: 360,
-  builder: (final context, final fixtures, final controller, final update) =>
-      const NotAppliedLabel(),
+  builder: (context, fixtures, controller, update) => const NotAppliedLabel(),
 );

@@ -17,7 +17,7 @@ import '../../layout_router_preview.dart';
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorMobile(final BuildContext context) =>
+Widget rootScaffoldWithSubrouteSelectorMobile(BuildContext context) =>
     _example('Mobile', 390);
 
 @UseCase(
@@ -25,7 +25,7 @@ Widget rootScaffoldWithSubrouteSelectorMobile(final BuildContext context) =>
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorRail(final BuildContext context) =>
+Widget rootScaffoldWithSubrouteSelectorRail(BuildContext context) =>
     _example('Rail', 720);
 
 @UseCase(
@@ -33,7 +33,7 @@ Widget rootScaffoldWithSubrouteSelectorRail(final BuildContext context) =>
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorDrawer(final BuildContext context) =>
+Widget rootScaffoldWithSubrouteSelectorDrawer(BuildContext context) =>
     _example('Drawer', 1200);
 
 @UseCase(
@@ -41,7 +41,7 @@ Widget rootScaffoldWithSubrouteSelectorDrawer(final BuildContext context) =>
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorBelowRail(final BuildContext context) =>
+Widget rootScaffoldWithSubrouteSelectorBelowRail(BuildContext context) =>
     _example('Below rail', 599);
 
 @UseCase(
@@ -49,72 +49,64 @@ Widget rootScaffoldWithSubrouteSelectorBelowRail(final BuildContext context) =>
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorRailBoundary(
-  final BuildContext context,
-) => _example('Rail boundary', 600);
+Widget rootScaffoldWithSubrouteSelectorRailBoundary(BuildContext context) =>
+    _example('Rail boundary', 600);
 
 @UseCase(
   name: 'Below drawer',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorBelowDrawer(
-  final BuildContext context,
-) => _example('Below drawer', 839);
+Widget rootScaffoldWithSubrouteSelectorBelowDrawer(BuildContext context) =>
+    _example('Below drawer', 839);
 
 @UseCase(
   name: 'Drawer boundary',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorDrawerBoundary(
-  final BuildContext context,
-) => _example('Drawer boundary', 840);
+Widget rootScaffoldWithSubrouteSelectorDrawerBoundary(BuildContext context) =>
+    _example('Drawer boundary', 840);
 
 @UseCase(
   name: 'Services selected',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorServicesSelected(
-  final BuildContext context,
-) => _example('Services selected', 720);
+Widget rootScaffoldWithSubrouteSelectorServicesSelected(BuildContext context) =>
+    _example('Services selected', 720);
 
 @UseCase(
   name: 'Users selected',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorUsersSelected(
-  final BuildContext context,
-) => _example('Users selected', 1200);
+Widget rootScaffoldWithSubrouteSelectorUsersSelected(BuildContext context) =>
+    _example('Users selected', 1200);
 
 @UseCase(
   name: 'More selected',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorMoreSelected(
-  final BuildContext context,
-) => _example('More selected', 390);
+Widget rootScaffoldWithSubrouteSelectorMoreSelected(BuildContext context) =>
+    _example('More selected', 390);
 
 @UseCase(
   name: 'Mobile detail',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorMobileDetail(
-  final BuildContext context,
-) => _example('Mobile detail', 390);
+Widget rootScaffoldWithSubrouteSelectorMobileDetail(BuildContext context) =>
+    _example('Mobile detail', 390);
 
 @UseCase(
   name: 'Desktop detail',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorDesktopDetail(
-  final BuildContext context,
-) => _example('Desktop detail', 1200);
+Widget rootScaffoldWithSubrouteSelectorDesktopDetail(BuildContext context) =>
+    _example('Desktop detail', 1200);
 
 @UseCase(
   name: 'Mobile without configured server',
@@ -122,7 +114,7 @@ Widget rootScaffoldWithSubrouteSelectorDesktopDetail(
   path: '[Layouts]',
 )
 Widget rootScaffoldWithSubrouteSelectorMobileWithoutConfiguredServer(
-  final BuildContext context,
+  BuildContext context,
 ) => _example('Mobile without configured server', 390);
 
 @UseCase(
@@ -131,7 +123,7 @@ Widget rootScaffoldWithSubrouteSelectorMobileWithoutConfiguredServer(
   path: '[Layouts]',
 )
 Widget rootScaffoldWithSubrouteSelectorRailWithoutConfiguredServer(
-  final BuildContext context,
+  BuildContext context,
 ) => _example('Rail without configured server', 720);
 
 @UseCase(
@@ -140,7 +132,7 @@ Widget rootScaffoldWithSubrouteSelectorRailWithoutConfiguredServer(
   path: '[Layouts]',
 )
 Widget rootScaffoldWithSubrouteSelectorDrawerWithoutConfiguredServer(
-  final BuildContext context,
+  BuildContext context,
 ) => _example('Drawer without configured server', 1200);
 
 @UseCase(
@@ -148,20 +140,18 @@ Widget rootScaffoldWithSubrouteSelectorDrawerWithoutConfiguredServer(
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorSupportOpen(
-  final BuildContext context,
-) => _example('Support open', 1200);
+Widget rootScaffoldWithSubrouteSelectorSupportOpen(BuildContext context) =>
+    _example('Support open', 1200);
 
 @UseCase(
   name: 'Jobs pending',
   type: RootScaffoldWithSubrouteSelector,
   path: '[Layouts]',
 )
-Widget rootScaffoldWithSubrouteSelectorJobsPending(
-  final BuildContext context,
-) => _example('Jobs pending', 390);
+Widget rootScaffoldWithSubrouteSelectorJobsPending(BuildContext context) =>
+    _example('Jobs pending', 390);
 
-CatalogCase _example(final String variant, final double width) => CatalogCase(
+CatalogCase _example(String variant, double width) => CatalogCase(
   key: ValueKey('RootScaffoldWithSubrouteSelector/$variant'),
   id: 'RootScaffoldWithSubrouteSelector/$variant',
   variant: variant.endsWith('without configured server')
@@ -172,31 +162,29 @@ CatalogCase _example(final String variant, final double width) => CatalogCase(
   host: PreviewHost.screen,
   width: width,
   height: 800,
-  builder: (final context, final fixtures, final controller, final update) =>
-      LayoutRouterPreview(
-        initialRoute: switch (variant) {
-          'Services selected' => 'ServicesRoute',
-          'Users selected' => 'UsersRoute',
-          'More selected' => 'MoreRoute',
-          _ => 'ProvidersRoute',
-        },
-        detail: variant.endsWith('detail'),
-        builder: (final context, final route) =>
-            RootScaffoldWithSubrouteSelector(
-              destinations: rootDestinations,
-              showBottomBar: route != 'ServerDetailsRoute',
-              showFab: !variant.endsWith('without configured server'),
-              jobsButton: BrandFab(
-                extended: width >= 840,
-                elevation: width >= 600 && width < 840 ? 0 : null,
-                onPressed: () => catalogActions.record('Open jobs'),
-              ),
-              child: _NavigationBody(
-                route: route,
-                openSupport: variant == 'Support open',
-              ),
-            ),
+  builder: (context, fixtures, controller, update) => LayoutRouterPreview(
+    initialRoute: switch (variant) {
+      'Services selected' => 'ServicesRoute',
+      'Users selected' => 'UsersRoute',
+      'More selected' => 'MoreRoute',
+      _ => 'ProvidersRoute',
+    },
+    detail: variant.endsWith('detail'),
+    builder: (context, route) => RootScaffoldWithSubrouteSelector(
+      destinations: rootDestinations,
+      showBottomBar: route != 'ServerDetailsRoute',
+      showFab: !variant.endsWith('without configured server'),
+      jobsButton: BrandFab(
+        extended: width >= 840,
+        elevation: width >= 600 && width < 840 ? 0 : null,
+        onPressed: () => catalogActions.record('Open jobs'),
       ),
+      child: _NavigationBody(
+        route: route,
+        openSupport: variant == 'Support open',
+      ),
+    ),
+  ),
 );
 
 class _NavigationBody extends StatefulWidget {
@@ -221,7 +209,7 @@ class _NavigationBodyState extends State<_NavigationBody> {
   }
 
   @override
-  Widget build(final BuildContext context) => Center(
+  Widget build(BuildContext context) => Center(
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [

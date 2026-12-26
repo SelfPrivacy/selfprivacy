@@ -26,7 +26,7 @@ class _ServerTypePickerState extends State<ServerTypePicker> {
   ServerType? serverType;
 
   Future<void> setServerProviderLocation(
-    final ServerProviderLocation? location,
+    ServerProviderLocation? location,
   ) async {
     if (location != null) {
       await widget.serverInstallationCubit.setLocationIdentifier(
@@ -39,7 +39,7 @@ class _ServerTypePickerState extends State<ServerTypePicker> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (serverProviderLocation == null) {
       return SelectLocationPage(
         serverInstallationCubit: widget.serverInstallationCubit,
@@ -68,90 +68,87 @@ class SelectLocationPage extends StatelessWidget {
   final ServerInstallationCubit serverInstallationCubit;
 
   @override
-  Widget build(final BuildContext context) => FutureBuilder(
+  Widget build(BuildContext context) => FutureBuilder(
     future: serverInstallationCubit.fetchAvailableLocations(),
-    builder:
-        (final BuildContext context, final AsyncSnapshot<Object?> snapshot) {
-          if (snapshot.hasData) {
-            if ((snapshot.data! as List<ServerProviderLocation>).isEmpty) {
-              return Text(context.tr('initializing.no_locations_found'));
-            }
-            return ResponsiveLayoutWithInfobox(
-              topChild: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.tr('initializing.choose_location_type'),
-                    style: Theme.of(context).textTheme.headlineSmall,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    context.tr('initializing.choose_location_type_text'),
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
-                ],
+    builder: (BuildContext context, AsyncSnapshot<Object?> snapshot) {
+      if (snapshot.hasData) {
+        if ((snapshot.data! as List<ServerProviderLocation>).isEmpty) {
+          return Text(context.tr('initializing.no_locations_found'));
+        }
+        return ResponsiveLayoutWithInfobox(
+          topChild: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.tr('initializing.choose_location_type'),
+                style: Theme.of(context).textTheme.headlineSmall,
               ),
-              primaryColumn: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ...(snapshot.data! as List<ServerProviderLocation>).map(
-                    (final location) => Column(
-                      children: [
-                        SizedBox(
-                          width: double.infinity,
-                          child: Card(
-                            clipBehavior: Clip.antiAlias,
-                            child: InkResponse(
-                              highlightShape: BoxShape.rectangle,
-                              onTap: () {
-                                callback(location);
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      '${location.flag} ${location.title}',
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.titleMedium,
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      location.countryDisplayKey.tr(
-                                        context: context,
-                                      ),
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.bodyMedium,
-                                    ),
-                                    if (location.description != null)
-                                      const SizedBox(height: 4),
-                                    if (location.description != null)
-                                      Text(
-                                        location.description!,
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.bodyMedium,
-                                      ),
-                                  ],
+              const SizedBox(height: 16),
+              Text(
+                context.tr('initializing.choose_location_type_text'),
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+          primaryColumn: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ...(snapshot.data! as List<ServerProviderLocation>).map(
+                (location) => Column(
+                  children: [
+                    SizedBox(
+                      width: double.infinity,
+                      child: Card(
+                        clipBehavior: Clip.antiAlias,
+                        child: InkResponse(
+                          highlightShape: BoxShape.rectangle,
+                          onTap: () {
+                            callback(location);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${location.flag} ${location.title}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .titleMedium,
                                 ),
-                              ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  location.countryDisplayKey.tr(
+                                    context: context,
+                                  ),
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                                if (location.description != null)
+                                  const SizedBox(height: 4),
+                                if (location.description != null)
+                                  Text(
+                                    location.description!,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodyMedium,
+                                  ),
+                              ],
                             ),
                           ),
                         ),
-                        const SizedBox(height: 8),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 8),
+                  ],
+                ),
               ),
-            );
-          } else {
-            return const Center(child: CircularProgressIndicator.adaptive());
-          }
-        },
+            ],
+          ),
+        );
+      } else {
+        return const Center(child: CircularProgressIndicator.adaptive());
+      }
+    },
   );
 }
 
@@ -168,14 +165,14 @@ class SelectTypePage extends StatelessWidget {
   final VoidCallback backToLocationPickingCallback;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Future<List<ServerType>> serverTypes = serverInstallationCubit
         .fetchAvailableTypesByLocation(location);
     final Future<AdditionalPricing?> prices = serverInstallationCubit
         .fetchAvailableAdditionalPricing(location);
     return FutureBuilder(
       future: Future.wait([serverTypes, prices]),
-      builder: (final BuildContext context, final AsyncSnapshot<List<dynamic>> snapshot) {
+      builder: (BuildContext context, AsyncSnapshot<List<dynamic>> snapshot) {
         if (snapshot.hasData) {
           if ((snapshot.data![0] as List<ServerType>).isEmpty ||
               (snapshot.data![1] as AdditionalPricing?) == null) {
@@ -239,7 +236,7 @@ class SelectTypePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ...(snapshot.data![0] as List<ServerType>).map(
-                  (final type) => Column(
+                  (type) => Column(
                     children: [
                       SizedBox(
                         width: double.infinity,
@@ -256,18 +253,18 @@ class SelectTypePage extends StatelessWidget {
                                 children: [
                                   Text(
                                     type.title,
-                                    style: Theme.of(
-                                      context,
-                                    ).textTheme.titleMedium,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium,
                                   ),
                                   const SizedBox(height: 8),
                                   Row(
                                     children: [
                                       Icon(
                                         Icons.memory_outlined,
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onSurface,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
@@ -275,9 +272,9 @@ class SelectTypePage extends StatelessWidget {
                                           'server.core_count',
                                           type.cores,
                                         ),
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.bodyMedium,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium,
                                       ),
                                     ],
                                   ),
@@ -286,9 +283,9 @@ class SelectTypePage extends StatelessWidget {
                                     children: [
                                       Icon(
                                         Icons.memory_outlined,
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onSurface,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
@@ -296,9 +293,9 @@ class SelectTypePage extends StatelessWidget {
                                           'initializing.choose_server_type_ram',
                                           args: [type.ram.toString()],
                                         ),
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.bodyMedium,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium,
                                       ),
                                     ],
                                   ),
@@ -307,9 +304,9 @@ class SelectTypePage extends StatelessWidget {
                                     children: [
                                       Icon(
                                         Icons.sd_card_outlined,
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onSurface,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
@@ -317,9 +314,9 @@ class SelectTypePage extends StatelessWidget {
                                           'initializing.choose_server_type_storage',
                                           args: [type.disk.gibibyte.toString()],
                                         ),
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.bodyMedium,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyMedium,
                                       ),
                                     ],
                                   ),
@@ -330,9 +327,9 @@ class SelectTypePage extends StatelessWidget {
                                     children: [
                                       Icon(
                                         Icons.payments_outlined,
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.onSurface,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurface,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
@@ -342,9 +339,9 @@ class SelectTypePage extends StatelessWidget {
                                             '${UiHelpers.formatWithPrecision(type.price.value + storagePrice + publicIpPrice)} ${type.price.currency.shortcode}',
                                           ],
                                         ),
-                                        style: Theme.of(
-                                          context,
-                                        ).textTheme.bodyLarge,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge,
                                       ),
                                     ],
                                   ),

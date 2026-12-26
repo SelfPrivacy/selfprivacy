@@ -22,7 +22,7 @@ class UsersPage extends StatelessWidget {
   const UsersPage({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bool isReady =
         context.watch<AppReadinessCubit>().state is ServerConfigured;
     Widget child;
@@ -36,7 +36,7 @@ class UsersPage extends StatelessWidget {
       );
     } else {
       child = BlocBuilder<UsersBloc, UsersState>(
-        builder: (final BuildContext context, final UsersState state) {
+        builder: (BuildContext context, UsersState state) {
           final OutdatedServerCheckerState outdatedServerCheckerState = context
               .watch<OutdatedServerCheckerBloc>()
               .state;
@@ -45,7 +45,7 @@ class UsersPage extends StatelessWidget {
           final isLoading =
               users.isEmpty &&
               (state is UsersRefreshing || state is UsersInitial);
-          final fakeUsers = List.generate(7, (final int index) => User.fake());
+          final fakeUsers = List.generate(7, (int index) => User.fake());
           if (state is UsersError) {
             return const _UsersNotLoaded();
           }
@@ -99,20 +99,17 @@ class UsersPage extends StatelessWidget {
                   child: ListView.builder(
                     itemCount: isLoading ? fakeUsers.length : users.length,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemBuilder:
-                        (final BuildContext context, final int index) =>
-                            Skeletonizer(
-                              enabled: isLoading,
-                              enableSwitchAnimation: true,
-                              child: UserListItem(
-                                user: isLoading
-                                    ? fakeUsers[index]
-                                    : users[index],
-                                isPrimaryUser: isLoading
-                                    ? index == 0
-                                    : users[index].type == UserType.primary,
-                              ),
-                            ),
+                    itemBuilder: (BuildContext context, int index) =>
+                        Skeletonizer(
+                          enabled: isLoading,
+                          enableSwitchAnimation: true,
+                          child: UserListItem(
+                            user: isLoading ? fakeUsers[index] : users[index],
+                            isPrimaryUser: isLoading
+                                ? index == 0
+                                : users[index].type == UserType.primary,
+                          ),
+                        ),
                   ),
                 ),
               ],
@@ -135,7 +132,7 @@ class _UsersNotLoaded extends StatelessWidget {
   const _UsersNotLoaded();
 
   @override
-  Widget build(final BuildContext context) => RefreshIndicator(
+  Widget build(BuildContext context) => RefreshIndicator(
     onRefresh: () async {
       await context.read<UsersBloc>().refresh();
     },
@@ -168,7 +165,7 @@ class _NoUsers extends StatelessWidget {
   const _NoUsers();
 
   @override
-  Widget build(final BuildContext context) => Container(
+  Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 16),
     child: Center(
       child: Column(

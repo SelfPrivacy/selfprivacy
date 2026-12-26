@@ -55,7 +55,7 @@ void main() {
       draft.add(submitted);
       final held = Completer<OperationResult<void>>();
       var calls = 0;
-      final applying = draft.apply((final changes) {
+      final applying = draft.apply((changes) {
         calls++;
         expect(changes, [submitted]);
         expect(changes.clear, throwsUnsupportedError);

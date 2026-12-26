@@ -32,8 +32,8 @@ class SegmentedButtons extends StatelessWidget {
   final List<String> titles;
 
   @override
-  Widget build(final BuildContext context) => LayoutBuilder(
-    builder: (final context, final constraints) => ToggleButtons(
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => ToggleButtons(
       constraints: BoxConstraints(
         minWidth: (constraints.maxWidth - 8) / titles.length,
         minHeight: 40 + Theme.of(context).visualDensity.vertical * 4,
@@ -69,7 +69,7 @@ class _ButtonSegment extends StatelessWidget {
   final String title;
 
   @override
-  Widget build(final BuildContext context) => Stack(
+  Widget build(BuildContext context) => Stack(
     alignment: Alignment.centerLeft,
     children: [
       AnimatedOpacity(

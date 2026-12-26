@@ -12,7 +12,7 @@ class ProviderLogo extends StatelessWidget {
   final double size;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final (background, logo) = switch (provider) {
       ServerProviderType.hetzner => (

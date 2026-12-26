@@ -8,10 +8,10 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class DnsRecordsRepository {
   DnsRecordsRepository({
-    required final ServerApi api,
-    required final ServerDomain domain,
-    required final DnsProvider? provider,
-    required final bool Function() canContinue,
+    required ServerApi api,
+    required ServerDomain domain,
+    required DnsProvider? provider,
+    required bool Function() canContinue,
   }) : _api = api,
        _domain = domain,
        _provider = provider,
@@ -54,17 +54,17 @@ class DnsRecordsRepository {
     }
     final records = required
         .where(
-          (final record) =>
+          (record) =>
               record.type != 'AAAA' ||
               !(record.content?.trim().startsWith('fe80::') ?? false),
         )
         .toList();
-    if (!records.any((final record) => record.type == 'AAAA')) {
+    if (!records.any((record) => record.type == 'AAAA')) {
       records.addAll(
         records
-            .where((final record) => record.type == 'A')
+            .where((record) => record.type == 'A')
             .map(
-              (final record) =>
+              (record) =>
                   DnsRecord(name: record.name, type: 'AAAA', content: null),
             )
             .toList(),
@@ -80,7 +80,7 @@ class DnsRecordsRepository {
       return GenericResult(success: false, data: []);
     }
     final created = await _provider.createDomainRecords(
-      records: records.where((final record) => record.content != null).toList(),
+      records: records.where((record) => record.content != null).toList(),
       domain: _domain,
     );
     OperationExecution.current?.recordCompletion(succeeded: created.success);
@@ -89,7 +89,7 @@ class DnsRecordsRepository {
   }
 
   Future<GenericResult<List<DesiredDnsRecord>>> _validate(
-    final List<DnsRecord> pendingDnsRecords,
+    List<DnsRecord> pendingDnsRecords,
   ) async {
     final result = await _provider!.getDnsRecords(domain: _domain);
     _requireCurrent();
@@ -117,7 +117,7 @@ class DnsRecordsRepository {
             pendingDnsRecord.name == 'selector._domainkey';
         final expected = isDkim ? content.replaceAll(whitespace, '') : content;
         final foundMatch = providerDnsRecords.any(
-          (final record) =>
+          (record) =>
               record.name == pendingDnsRecord.name &&
               record.type == pendingDnsRecord.type &&
               (isDkim
@@ -144,7 +144,7 @@ class DnsRecordsRepository {
     }
     // If providerDnsRecords contains a link-local ipv6 record, return an error
     if (providerDnsRecords.any(
-      (final r) =>
+      (r) =>
           r.type == 'AAAA' && (r.content?.trim().startsWith('fe80::') ?? false),
     )) {
       return GenericResult(

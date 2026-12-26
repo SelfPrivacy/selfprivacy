@@ -19,17 +19,14 @@ import 'package:selfprivacy/utils/extensions/string_extensions.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
 
 class ApiAdapter {
-  ApiAdapter({
-    final bool isWithToken = true,
-    final String? token,
-    this.clientFactory,
-  }) : _api = HetznerApi(
-         isWithToken: isWithToken,
-         token: token ?? '',
-         clientFactory: clientFactory,
-       );
+  ApiAdapter({bool isWithToken = true, String? token, this.clientFactory})
+    : _api = HetznerApi(
+        isWithToken: isWithToken,
+        token: token ?? '',
+        clientFactory: clientFactory,
+      );
 
-  HetznerApi api({final bool getInitialized = true}) => getInitialized
+  HetznerApi api({bool getInitialized = true}) => getInitialized
       ? _api
       : HetznerApi(isWithToken: false, clientFactory: clientFactory);
 
@@ -38,11 +35,11 @@ class ApiAdapter {
 }
 
 class HetznerServerProvider extends ServerProvider {
-  HetznerServerProvider({final RestApiClientFactory? clientFactory})
+  HetznerServerProvider({RestApiClientFactory? clientFactory})
     : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
   HetznerServerProvider.load({
-    required final String token,
-    final RestApiClientFactory? clientFactory,
+    required String token,
+    RestApiClientFactory? clientFactory,
   }) : _adapter = ApiAdapter(
          isWithToken: true,
          token: token,
@@ -62,10 +59,10 @@ class HetznerServerProvider extends ServerProvider {
   @override
   ProviderCredentialDetails getCredentialDetails() => ProviderCredentialDetails(
     resources: _adapter.api().getServers().then(
-      (final result) => GenericResult(
+      (result) => GenericResult(
         success: result.success,
         code: result.code,
-        data: result.data.map((final server) => server.name).toList(),
+        data: result.data.map((server) => server.name).toList(),
       ),
     ),
   );
@@ -110,9 +107,7 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<ServerType?>> getServerType(
-    final String providerId,
-  ) async {
+  Future<GenericResult<ServerType?>> getServerType(String providerId) async {
     ServerType? serverType;
     HetznerServerInfo? server;
     final result = await _adapter.api().getServers();
@@ -175,7 +170,7 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<ProvisioningResult> provisionServer(
-    final ProvisioningRequest request,
+    ProvisioningRequest request,
   ) async {
     final resources = <ProvisionedResource>[];
     final volumeResult = await _adapter.api().createVolume(
@@ -292,7 +287,7 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<void>> deleteProvisionedResource(
-    final ProvisionedResource resource,
+    ProvisionedResource resource,
   ) async {
     final id = int.tryParse(resource.id ?? '');
     if (resource.provider != type || id == null || id <= 0) {
@@ -305,7 +300,7 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<void>> deleteServer(final String providerId) async {
+  Future<GenericResult<void>> deleteServer(String providerId) async {
     final id = int.tryParse(providerId);
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: null);
@@ -314,7 +309,7 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<bool>> tryInitApiByToken(final String token) {
+  Future<GenericResult<bool>> tryInitApiByToken(String token) {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(token);
   }
@@ -355,7 +350,7 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<List<ServerType>>> getServerTypes({
-    required final ServerProviderLocation location,
+    required ServerProviderLocation location,
   }) async {
     final List<ServerType> types = [];
     final result = await _adapter.api().getAvailableServerTypes();
@@ -374,7 +369,7 @@ class HetznerServerProvider extends ServerProvider {
         continue;
       }
       final locationEntry = rawType.locations
-          .where((final l) => l.name == location.identifier)
+          .where((l) => l.name == location.identifier)
           .firstOrNull;
       if (locationEntry == null ||
           !locationEntry.available ||
@@ -398,12 +393,12 @@ class HetznerServerProvider extends ServerProvider {
       }
     }
 
-    types.sort((final a, final b) => a.price.value.compareTo(b.price.value));
+    types.sort((a, b) => a.price.value.compareTo(b.price.value));
     return GenericResult(success: true, data: types);
   }
 
   @override
-  Future<GenericResult<DateTime?>> powerOn(final String providerId) async {
+  Future<GenericResult<DateTime?>> powerOn(String providerId) async {
     DateTime? timestamp;
     final result = await _adapter.api().powerOn(int.parse(providerId));
     if (!result.success) {
@@ -421,7 +416,7 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<DateTime?>> restart(final String providerId) async {
+  Future<GenericResult<DateTime?>> restart(String providerId) async {
     DateTime? timestamp;
     final result = await _adapter.api().restart(int.parse(providerId));
     if (!result.success) {
@@ -440,7 +435,7 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<AdditionalPricing?>> getAdditionalPricing(
-    final String location,
+    String location,
   ) async {
     final result = await _adapter.api().getPricing(region: location);
 
@@ -467,7 +462,7 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<List<ServerProviderVolume>>> getVolumes({
-    final String? status,
+    String? status,
   }) async {
     final List<ServerProviderVolume> volumes = [];
 
@@ -514,8 +509,8 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<ResourceCreationResult<ServerProviderVolume>> createVolume(
-    final int gb,
-    final String location,
+    int gb,
+    String location,
   ) async {
     ServerProviderVolume? volume;
 
@@ -561,9 +556,7 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<void>> deleteVolume(
-    final ServerProviderVolume volume,
-  ) async {
+  Future<GenericResult<void>> deleteVolume(ServerProviderVolume volume) async {
     final id = int.tryParse(volume.id ?? '');
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: null);
@@ -573,8 +566,8 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<bool>> resizeVolume(
-    final ServerProviderVolume volume,
-    final DiskSize size,
+    ServerProviderVolume volume,
+    DiskSize size,
   ) async {
     final id = int.tryParse(volume.id ?? '');
     if (id == null || id <= 0) {
@@ -595,8 +588,8 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<bool>> attachVolume(
-    final ServerProviderVolume volume,
-    final String providerId,
+    ServerProviderVolume volume,
+    String providerId,
   ) async {
     final id = int.tryParse(volume.id ?? '');
     if (id == null || id <= 0) {
@@ -616,9 +609,7 @@ class HetznerServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<bool>> detachVolume(
-    final ServerProviderVolume volume,
-  ) async {
+  Future<GenericResult<bool>> detachVolume(ServerProviderVolume volume) async {
     final id = int.tryParse(volume.id ?? '');
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: false);
@@ -628,8 +619,8 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<List<ServerMetadataEntity>>> getMetadata(
-    final String providerId,
-    final String location,
+    String providerId,
+    String location,
   ) async {
     List<ServerMetadataEntity> metadata = [];
     final resultServers = await _adapter.api().getServers();
@@ -667,13 +658,13 @@ class HetznerServerProvider extends ServerProvider {
       final Price pricePerGb = resultPricePerGb.data!.perVolumeGb;
       final Price pricePerIp = resultPricePerGb.data!.perPublicIpv4;
       final HetznerServerInfo server = servers.firstWhere(
-        (final server) => server.id.toString() == providerId,
+        (server) => server.id.toString() == providerId,
       );
       final HetznerVolume volume = volumes.firstWhere(
-        (final volume) => server.volumes.contains(volume.id),
+        (volume) => server.volumes.contains(volume.id),
       );
       final HetznerPriceInfo serverPrice = server.serverType.prices.firstWhere(
-        (final price) => price.location == server.location.name,
+        (price) => price.location == server.location.name,
       );
 
       metadata = [
@@ -724,19 +715,19 @@ class HetznerServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<ServerMetrics?>> getMetrics(
-    final String providerId,
-    final DateTime start,
-    final DateTime end,
+    String providerId,
+    DateTime start,
+    DateTime end,
   ) async {
     ServerMetrics? metrics;
 
     List<TimeSeriesData> serializeTimeNetworkSeries(
-      final Map<String, dynamic> json,
-      final String type,
+      Map<String, dynamic> json,
+      String type,
     ) {
       final List list = json['time_series'][type]['values'];
       return list
-          .map((final el) => TimeSeriesData(el[0], double.parse(el[1])))
+          .map((el) => TimeSeriesData(el[0], double.parse(el[1])))
           .toList();
     }
 
@@ -767,13 +758,13 @@ class HetznerServerProvider extends ServerProvider {
     }
 
     List<TimeSeriesData> serializeTimeCpuSeries(
-      final Map<String, dynamic> json,
-      final String type,
+      Map<String, dynamic> json,
+      String type,
     ) {
       final List list = json['time_series'][type]['values'];
       return list
           .map(
-            (final el) =>
+            (el) =>
                 TimeSeriesData(el[0], double.parse(el[1]) / cachedCoreAmount!),
           )
           .toList();

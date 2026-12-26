@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/organisms/modals/backups/create_backups_modal.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
+
 import '../../../../catalog_case.dart';
 import '../../../../fixtures.dart';
 
@@ -11,18 +12,17 @@ import '../../../../preparation.dart';
   type: CreateBackupsModal,
   path: '[Organisms]/modals/backups',
 )
-Widget createBackupsModalSelected(final BuildContext context) => CatalogCase(
+Widget createBackupsModalSelected(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Selected'),
   id: 'CreateBackupsModal/Selected',
   variant: 'Selected',
   host: PreviewHost.sheet,
   width: 560,
   height: 650,
-  builder: (final context, final fixtures, final controller, final update) =>
-      CreateBackupsModal(
-        services: [demoService()],
-        scrollController: controller,
-      ),
+  builder: (context, fixtures, controller, update) => CreateBackupsModal(
+    services: [demoService()],
+    scrollController: controller,
+  ),
 );
 
 @UseCase(
@@ -30,14 +30,14 @@ Widget createBackupsModalSelected(final BuildContext context) => CatalogCase(
   type: CreateBackupsModal,
   path: '[Organisms]/modals/backups',
 )
-Widget createBackupsModalEmpty(final BuildContext context) => CatalogCase(
+Widget createBackupsModalEmpty(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Empty'),
   id: 'CreateBackupsModal/Empty',
   variant: 'Empty',
   host: PreviewHost.sheet,
   width: 560,
   height: 650,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       CreateBackupsModal(services: const [], scrollController: controller),
 );
 
@@ -46,18 +46,17 @@ Widget createBackupsModalEmpty(final BuildContext context) => CatalogCase(
   type: CreateBackupsModal,
   path: '[Organisms]/modals/backups',
 )
-Widget createBackupsModalBusy(final BuildContext context) => CatalogCase(
+Widget createBackupsModalBusy(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Busy'),
   id: 'CreateBackupsModal/Busy',
   variant: 'Busy',
   host: PreviewHost.sheet,
   width: 560,
   height: 650,
-  builder: (final context, final fixtures, final controller, final update) =>
-      CreateBackupsModal(
-        services: [demoService()],
-        scrollController: controller,
-      ),
+  builder: (context, fixtures, controller, update) => CreateBackupsModal(
+    services: [demoService()],
+    scrollController: controller,
+  ),
 );
 
 @UseCase(
@@ -65,7 +64,7 @@ Widget createBackupsModalBusy(final BuildContext context) => CatalogCase(
   type: CreateBackupsModal,
   path: '[Organisms]/modals/backups',
 )
-Widget createBackupsModalUnselected(final BuildContext context) => CatalogCase(
+Widget createBackupsModalUnselected(BuildContext context) => CatalogCase(
   key: const ValueKey('CreateBackupsModal/Unselected'),
   id: 'CreateBackupsModal/Unselected',
   variant: 'Unselected',
@@ -73,9 +72,8 @@ Widget createBackupsModalUnselected(final BuildContext context) => CatalogCase(
   host: PreviewHost.sheet,
   width: 560,
   height: 650,
-  builder: (final context, final fixtures, final controller, final update) =>
-      CreateBackupsModal(
-        services: [demoService()],
-        scrollController: controller,
-      ),
+  builder: (context, fixtures, controller, update) => CreateBackupsModal(
+    services: [demoService()],
+    scrollController: controller,
+  ),
 );

@@ -15,17 +15,17 @@ import '../../../helpers/fixtures/json_fixture.dart';
 
 void main() {
   final metricsReads = <String, Future<Object> Function(ServerApi)>{
-    'overall': (final api) => api.getServerMetrics(
+    'overall': (api) => api.getServerMetrics(
       step: 60,
       start: DateTime.utc(2026),
       end: DateTime.utc(2026, 1, 2),
     ),
-    'memory': (final api) => api.getMemoryMetrics(
+    'memory': (api) => api.getMemoryMetrics(
       step: 60,
       start: DateTime.utc(2026),
       end: DateTime.utc(2026, 1, 2),
     ),
-    'disk': (final api) => api.getDiskMetrics(
+    'disk': (api) => api.getDiskMetrics(
       step: 60,
       start: DateTime.utc(2026),
       end: DateTime.utc(2026, 1, 2),
@@ -36,8 +36,7 @@ void main() {
       final api = ServerApi(
         transport: transportWithLink(
           Link.function(
-            (_, [final forward]) =>
-                Stream.error(const GraphQLDispatchDeferred()),
+            (_, [forward]) => Stream.error(const GraphQLDispatchDeferred()),
           ),
         ),
       );
@@ -49,26 +48,26 @@ void main() {
   }
 
   final reads = <String, Future<Object?> Function(ServerApi)>{
-    'GetApiVersion': (final api) => api.fetchApiVersion(),
-    'AllUsers': (final api) => api.getAllUsers(),
-    'AllGroups': (final api) => api.getAllGroups(),
-    'GetApiJobs': (final api) => api.getServerJobs(),
-    'GetApiJob': (final api) => api.getServerJob('job-1'),
-    'GetApiTokens': (final api) => api.getApiTokens(),
-    'RecoveryKey': (final api) => api.getRecoveryTokenStatus(),
-    'SystemSettings': (final api) => api.getSystemSettings(),
-    'BackupConfiguration': (final api) => api.getBackupsConfiguration(),
-    'AllBackupSnapshots': (final api) => api.getBackups(),
-    'GetServerDiskVolumes': (final api) => api.getServerDiskVolumes(),
-    'AllServices': (final api) => api.getAllServices(),
+    'GetApiVersion': (api) => api.fetchApiVersion(),
+    'AllUsers': (api) => api.getAllUsers(),
+    'AllGroups': (api) => api.getAllGroups(),
+    'GetApiJobs': (api) => api.getServerJobs(),
+    'GetApiJob': (api) => api.getServerJob('job-1'),
+    'GetApiTokens': (api) => api.getApiTokens(),
+    'RecoveryKey': (api) => api.getRecoveryTokenStatus(),
+    'SystemSettings': (api) => api.getSystemSettings(),
+    'BackupConfiguration': (api) => api.getBackupsConfiguration(),
+    'AllBackupSnapshots': (api) => api.getBackups(),
+    'GetServerDiskVolumes': (api) => api.getServerDiskVolumes(),
+    'AllServices': (api) => api.getAllServices(),
   };
-  Map<String, dynamic> fixture(final String operation) =>
+  Map<String, dynamic> fixture(String operation) =>
       loadJsonFixture('graphql/domain_reads.json')[operation]
           as Map<String, dynamic>;
 
-  ServerApi apiReturning(final Response response) => ServerApi(
+  ServerApi apiReturning(Response response) => ServerApi(
     transport: transportWithLink(
-      Link.function((final request, [final forward]) => Stream.value(response)),
+      Link.function((request, [forward]) => Stream.value(response)),
     ),
   );
 
@@ -77,7 +76,7 @@ void main() {
     final jobs = data['jobs'] as Map<String, dynamic>;
     final api = ServerApi(
       transport: transportWithLink(
-        Link.function((final request, [final forward]) {
+        Link.function((request, [forward]) {
           expect(request.variables, {'jobId': 'job-1'});
           return Stream.value(Response(response: const {}, data: data));
         }),
@@ -86,9 +85,8 @@ void main() {
     expect((await api.getServerJob('job-1'))?.progress, 25);
     jobs['getJob'] = null;
     expect(
-      await apiReturning(
-        Response(response: const {}, data: data),
-      ).getServerJob('job-1'),
+      await apiReturning(Response(response: const {}, data: data))
+          .getServerJob('job-1'),
       isNull,
     );
     await expectLater(
@@ -103,9 +101,8 @@ void main() {
     );
     jobs.remove('getJob');
     await expectLater(
-      apiReturning(
-        Response(response: const {}, data: data),
-      ).getServerJob('job-1'),
+      apiReturning(Response(response: const {}, data: data))
+          .getServerJob('job-1'),
       throwsA(isA<MissingServerApiData>()),
     );
   });
@@ -136,7 +133,7 @@ void main() {
           entry.value(api),
           throwsA(
             isA<OperationException>().having(
-              (final error) => error.graphqlErrors.single.message,
+              (error) => error.graphqlErrors.single.message,
               'original message',
               'Access denied',
             ),
@@ -146,7 +143,7 @@ void main() {
 
       test('rejects missing required fields', () async {
         final data = fixture(entry.key);
-        data.remove(data.keys.firstWhere((final key) => key != '__typename'));
+        data.remove(data.keys.firstWhere((key) => key != '__typename'));
         await expectLater(
           entry.value(apiReturning(Response(response: const {}, data: data))),
           throwsA(anything),
@@ -157,16 +154,14 @@ void main() {
         final error = StateError('transport failed');
         final api = ServerApi(
           transport: transportWithLink(
-            Link.function(
-              (final request, [final forward]) => Stream.error(error),
-            ),
+            Link.function((request, [forward]) => Stream.error(error)),
           ),
         );
         await expectLater(
           entry.value(api),
           throwsA(
             isA<OperationException>().having(
-              (final exception) => exception.linkException?.originalException,
+              (exception) => exception.linkException?.originalException,
               'original error',
               same(error),
             ),
@@ -180,7 +175,7 @@ void main() {
     final api = ServerApi(
       transport: transportWithLink(
         Link.function(
-          (final request, [final forward]) => Stream.value(
+          (request, [forward]) => Stream.value(
             Response(
               response: const {},
               data: fixture(
@@ -196,7 +191,7 @@ void main() {
       ),
     );
     expect(await api.fetchApiVersion(), '3.9.0');
-    expect((await api.getAllUsers()).map((final user) => user.login), [
+    expect((await api.getAllUsers()).map((user) => user.login), [
       'alice',
       'bob',
       'root',
@@ -231,7 +226,7 @@ void main() {
       final users = await apiReturning(
         Response(response: const {}, data: fixture('AllUsers')),
       ).getAllUsers();
-      expect(users.map((final user) => user.type), [
+      expect(users.map((user) => user.type), [
         UserType.primary,
         UserType.normal,
         UserType.root,
@@ -260,7 +255,7 @@ void main() {
       final devices = await apiReturning(
         Response(response: const {}, data: fixture('GetApiTokens')),
       ).getApiTokens();
-      expect(devices.map((final device) => device.isCaller), [true, false]);
+      expect(devices.map((device) => device.isCaller), [true, false]);
       expect(devices.first.date, DateTime.utc(2026, 9, 1, 10));
       expect(devices.last.name, 'Phone');
     },
@@ -272,7 +267,7 @@ void main() {
       final volumes = await apiReturning(
         Response(response: const {}, data: fixture('GetServerDiskVolumes')),
       ).getServerDiskVolumes();
-      expect(volumes.map((final volume) => volume.root), [false, true]);
+      expect(volumes.map((volume) => volume.root), [false, true]);
       expect(volumes.first.serial, 'fixture-disk');
       expect(volumes.last.model, isNull);
       expect(volumes.last.serial, isNull);
@@ -313,13 +308,11 @@ void main() {
       expect(mail.status, ServiceStatus.active);
       expect(mail.configuration, isEmpty);
       expect(
-        mail.dnsRecords.map((final record) => record.type),
+        mail.dnsRecords.map((record) => record.type),
         containsAll(['A', 'MX', 'TXT']),
       );
       expect(
-        mail.dnsRecords
-            .firstWhere((final record) => record.type == 'MX')
-            .content,
+        mail.dnsRecords.firstWhere((record) => record.type == 'MX').content,
         'mail.example.org',
       );
       expect(services.last.isSystemService, isTrue);
@@ -331,7 +324,7 @@ void main() {
     'maps captured empty jobs and snapshots with disabled autobackups',
     () async {
       final captured = loadJsonFixture('graphql/empty_backup_and_jobs.json');
-      ServerApi apiFor(final String operation) => apiReturning(
+      ServerApi apiFor(String operation) => apiReturning(
         Response(
           response: const {},
           data: captured[operation] as Map<String, dynamic>,
@@ -339,9 +332,8 @@ void main() {
       );
       expect(await apiFor('GetApiJobs').getServerJobs(), isEmpty);
       expect(await apiFor('AllBackupSnapshots').getBackups(), isEmpty);
-      final config = await apiFor(
-        'BackupConfiguration',
-      ).getBackupsConfiguration();
+      final config = await apiFor('BackupConfiguration')
+          .getBackupsConfiguration();
       expect(config.isInitialized, isTrue);
       expect(config.autobackupPeriod, isNull);
       expect(config.autobackupQuotas.last, -1);
@@ -394,7 +386,7 @@ void main() {
     final api = ServerApi(
       transport: transportWithLink(
         Link.function(
-          (final request, [final forward]) => Stream.value(
+          (request, [forward]) => Stream.value(
             Response(
               response: const {},
               data: fixture('SystemSettings'),
@@ -421,7 +413,7 @@ void main() {
       source: QueryResultSource.network,
       options: QueryOptions<Object>(
         document: gql('query Test { field }'),
-        parserFn: (final data) => data,
+        parserFn: (data) => data,
       ),
     );
     expect(
@@ -437,12 +429,12 @@ void main() {
       addTearDown(responses.close);
       final api = ServerApi(
         transport: transportWithLink(
-          Link.function((final request, [final forward]) => responses.stream),
+          Link.function((request, [forward]) => responses.stream),
         ),
       );
       final events = <Object>[];
       final received = Completer<void>();
-      final subscription = api.getServerJobsStream().listen((final jobs) {
+      final subscription = api.getServerJobsStream().listen((jobs) {
         events.add(jobs);
         if (events.length == 4) {
           received.complete();
@@ -483,7 +475,7 @@ void main() {
       source: QueryResultSource.network,
       options: QueryOptions<Object>(
         document: gql('query Test { field }'),
-        parserFn: (final data) => data,
+        parserFn: (data) => data,
       ),
       exception: error,
     );

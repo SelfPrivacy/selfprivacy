@@ -9,9 +9,9 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
   ApiAdapter({
-    final bool isWithToken = true,
-    final String? token,
-    final String? tokenId,
+    bool isWithToken = true,
+    String? token,
+    String? tokenId,
     this.clientFactory,
   }) : _api = PorkbunApi(
          isWithToken: isWithToken,
@@ -20,7 +20,7 @@ class ApiAdapter {
          clientFactory: clientFactory,
        );
 
-  PorkbunApi api({final bool getInitialized = true}) => getInitialized
+  PorkbunApi api({bool getInitialized = true}) => getInitialized
       ? _api
       : PorkbunApi(isWithToken: false, clientFactory: clientFactory);
 
@@ -29,13 +29,13 @@ class ApiAdapter {
 }
 
 class PorkbunDnsProvider extends DnsProvider {
-  PorkbunDnsProvider({final RestApiClientFactory? clientFactory})
+  PorkbunDnsProvider({RestApiClientFactory? clientFactory})
     : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
   PorkbunDnsProvider.load({
-    required final bool isAuthorized,
-    final String? token,
-    final String? tokenId,
-    final RestApiClientFactory? clientFactory,
+    required bool isAuthorized,
+    String? token,
+    String? tokenId,
+    RestApiClientFactory? clientFactory,
   }) : _adapter = ApiAdapter(
          isWithToken: isAuthorized,
          token: token,
@@ -45,7 +45,7 @@ class PorkbunDnsProvider extends DnsProvider {
 
   final ApiAdapter _adapter;
 
-  String _recordName(final PorkbunDnsRecord record, final ServerDomain domain) {
+  String _recordName(PorkbunDnsRecord record, ServerDomain domain) {
     final name = record.name.toLowerCase().replaceFirst(RegExp(r'\.$'), '');
     final zone = domain.domainName.toLowerCase();
     if (name == zone) {
@@ -67,7 +67,7 @@ class PorkbunDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<bool>> tryInitApiByToken(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) async {
     if (credential.tokenId == null) {
       return GenericResult(
@@ -83,12 +83,12 @@ class PorkbunDnsProvider extends DnsProvider {
   @override
   ProviderCredentialDetails getCredentialDetails() => ProviderCredentialDetails(
     resources: _adapter.api().getDomains().then(
-      (final result) => GenericResult(
+      (result) => GenericResult(
         success: result.success,
         code: result.code,
         data: result.data
-            .where((final domain) => domain.apiAccess == 1)
-            .map((final domain) => domain.domain)
+            .where((domain) => domain.apiAccess == 1)
+            .map((domain) => domain.domain)
             .toList(),
       ),
     ),
@@ -108,7 +108,7 @@ class PorkbunDnsProvider extends DnsProvider {
     }
 
     domains = result.data
-        .map<ServerDomain>((final el) => el.toServerDomain())
+        .map<ServerDomain>((el) => el.toServerDomain())
         .toList();
 
     return GenericResult(success: true, data: domains);
@@ -116,12 +116,12 @@ class PorkbunDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> createDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   }) async {
     final List<PorkbunDnsRecord> porkbunRecords = records
         .map<PorkbunDnsRecord>(
-          (final e) => PorkbunDnsRecord.fromDnsRecord(e, domain.domainName),
+          (e) => PorkbunDnsRecord.fromDnsRecord(e, domain.domainName),
         )
         .toList();
 
@@ -130,12 +130,12 @@ class PorkbunDnsProvider extends DnsProvider {
     );
     if (existingResult.success && existingResult.data.isNotEmpty) {
       final Set<String?> newARecordNames = porkbunRecords
-          .where((final r) => r.type == 'A' || r.type == 'AAAA')
-          .map((final r) => r.name.toLowerCase())
+          .where((r) => r.type == 'A' || r.type == 'AAAA')
+          .map((r) => r.name.toLowerCase())
           .toSet();
       final List<PorkbunDnsRecord> conflictsToRemove = existingResult.data
           .where(
-            (final existing) =>
+            (existing) =>
                 (existing.type == 'ALIAS' || existing.type == 'CNAME') &&
                 newARecordNames.contains(_recordName(existing, domain)),
           )
@@ -159,8 +159,8 @@ class PorkbunDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> removeDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   }) async {
     final result = await _adapter.api().getDnsRecords(
       domainName: domain.domainName,
@@ -176,15 +176,14 @@ class PorkbunDnsProvider extends DnsProvider {
 
     final List<PorkbunDnsRecord> selfprivacyRecords = records
         .map(
-          (final record) =>
-              PorkbunDnsRecord.fromDnsRecord(record, domain.domainName),
+          (record) => PorkbunDnsRecord.fromDnsRecord(record, domain.domainName),
         )
         .toList();
 
     final List<PorkbunDnsRecord> porkbunRecords = result.data
       ..removeWhere(
-        (final porkbunRecord) => !selfprivacyRecords.any(
-          (final selfprivacyRecord) =>
+        (porkbunRecord) => !selfprivacyRecords.any(
+          (selfprivacyRecord) =>
               selfprivacyRecord.type == porkbunRecord.type &&
               selfprivacyRecord.name.toLowerCase() ==
                   _recordName(porkbunRecord, domain),
@@ -199,9 +198,9 @@ class PorkbunDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> updateDnsRecords({
-    required final List<DnsRecord> newRecords,
-    required final ServerDomain domain,
-    final List<DnsRecord>? oldRecords,
+    required List<DnsRecord> newRecords,
+    required ServerDomain domain,
+    List<DnsRecord>? oldRecords,
   }) async {
     final result = await _adapter.api().getDnsRecords(
       domainName: domain.domainName,
@@ -217,15 +216,13 @@ class PorkbunDnsProvider extends DnsProvider {
 
     final List<PorkbunDnsRecord> newSelfprivacyRecords = newRecords
         .map(
-          (final record) =>
-              PorkbunDnsRecord.fromDnsRecord(record, domain.domainName),
+          (record) => PorkbunDnsRecord.fromDnsRecord(record, domain.domainName),
         )
         .toList();
 
     final List<PorkbunDnsRecord>? oldSelfprivacyRecords = oldRecords
         ?.map(
-          (final record) =>
-              PorkbunDnsRecord.fromDnsRecord(record, domain.domainName),
+          (record) => PorkbunDnsRecord.fromDnsRecord(record, domain.domainName),
         )
         .toList();
 
@@ -235,8 +232,8 @@ class PorkbunDnsProvider extends DnsProvider {
     // entries carry the API-assigned IDs required by removeRecords.
     final List<PorkbunDnsRecord> recordsToDelete = porkbunRecords
         .where(
-          (final existing) => newSelfprivacyRecords.any(
-            (final newRecord) =>
+          (existing) => newSelfprivacyRecords.any(
+            (newRecord) =>
                 newRecord.type == existing.type &&
                 newRecord.name.toLowerCase() == _recordName(existing, domain),
           ),
@@ -246,15 +243,15 @@ class PorkbunDnsProvider extends DnsProvider {
     if (oldSelfprivacyRecords != null) {
       recordsToDelete.addAll(
         porkbunRecords.where(
-          (final existing) =>
+          (existing) =>
               oldSelfprivacyRecords.any(
-                (final oldRecord) =>
+                (oldRecord) =>
                     oldRecord.type == existing.type &&
                     oldRecord.name.toLowerCase() ==
                         _recordName(existing, domain),
               ) &&
               !newSelfprivacyRecords.any(
-                (final newRecord) =>
+                (newRecord) =>
                     newRecord.type == existing.type &&
                     newRecord.name.toLowerCase() ==
                         _recordName(existing, domain),
@@ -281,11 +278,11 @@ class PorkbunDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<List<DnsRecord>>> getDnsRecords({
-    required final ServerDomain domain,
+    required ServerDomain domain,
   }) {
     final List<DnsRecord> records = [];
     return _adapter.api().getDnsRecords(domainName: domain.domainName).then((
-      final result,
+      result,
     ) {
       if (result.data.isEmpty || !result.success) {
         return GenericResult(
@@ -313,9 +310,7 @@ class PorkbunDnsProvider extends DnsProvider {
   }
 
   @override
-  Future<GenericResult<bool>> validateDomainAccess(
-    final String domainName,
-  ) async {
+  Future<GenericResult<bool>> validateDomainAccess(String domainName) async {
     final result = await _adapter.api().getDnsRecords(domainName: domainName);
     if (!result.success &&
         ((result.message?.startsWith('DOMAIN_IS_NOT_OPTED_IN') ?? false) ||
@@ -331,8 +326,8 @@ class PorkbunDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> setDnsRecord(
-    final DnsRecord record,
-    final ServerDomain domain,
+    DnsRecord record,
+    ServerDomain domain,
   ) => _adapter.api().createMultipleDnsRecords(
     domainName: domain.domainName,
     records: [PorkbunDnsRecord.fromDnsRecord(record, domain.domainName)],

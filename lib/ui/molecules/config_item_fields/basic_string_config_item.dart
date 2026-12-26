@@ -44,7 +44,7 @@ class _BasicStringConfigItemState extends State<BasicStringConfigItem> {
     });
   }
 
-  bool _validateInput(final String value) {
+  bool _validateInput(String value) {
     if (value == '') {
       return false;
     }
@@ -63,7 +63,7 @@ class _BasicStringConfigItemState extends State<BasicStringConfigItem> {
   }
 
   @override
-  Widget build(final BuildContext context) => Column(
+  Widget build(BuildContext context) => Column(
     children: [
       TextField(
         controller: _controller,

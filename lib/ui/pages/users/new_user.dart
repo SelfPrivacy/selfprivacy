@@ -31,12 +31,12 @@ class NewUserPage extends StatelessWidget {
   final User? user;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final users = context.watch<UsersBloc>().state;
     final editing = user == null
         ? null
         : users.users
-              .where((final candidate) => candidate.login == user!.login)
+              .where((candidate) => candidate.login == user!.login)
               .firstOrNull;
     if (user != null && editing == null) {
       return BrandHeroScreen(
@@ -68,7 +68,7 @@ class _UserEditorState extends State<_UserEditor> {
     _users = context.read<UsersBloc>();
     _userForm = UserForm(
       initialUser: widget.user,
-      isLoginRegistered: (final login) => _users.state.isLoginRegistered(login),
+      isLoginRegistered: (login) => _users.state.isLoginRegistered(login),
       onSubmit: _submit,
     );
   }
@@ -80,7 +80,7 @@ class _UserEditorState extends State<_UserEditor> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final domainName = context.watch<AppReadinessCubit>().state.domain;
     final user = widget.user;
     return BrandHeroScreen(
@@ -96,16 +96,16 @@ class _UserEditorState extends State<_UserEditor> {
           userForm: _userForm,
           domainName: domainName,
           groupsSelector: GroupsSelector(
-            groupsControl:
-                _userForm.form.control(UserForm.groupsControlName)
-                    as FormControl<List<String>>,
+            groupsControl: _userForm.form.control(
+              UserForm.groupsControlName,
+            ) as FormControl<List<String>>,
           ),
         ),
       ],
     );
   }
 
-  Future<void> _submit(final User user) async {
+  Future<void> _submit(User user) async {
     final ServerMutationResult<User>? result;
     try {
       result = await _users.saveUser(user, create: widget.user == null);
@@ -159,20 +159,16 @@ class _GroupsSelectorState extends State<GroupsSelector> {
     ...explicitGroups,
   ];
 
-  String getPrimaryGroupFromSelection(final List<String> groups) =>
+  String getPrimaryGroupFromSelection(List<String> groups) =>
       groups.contains('sp.admins')
       ? 'sp.admins'
       : groups.contains('sp.full_users')
       ? 'sp.full_users'
       : '';
 
-  List<String> getExplicitGroupsFromSelection(final List<String> groups) =>
-      groups
-          .where(
-            (final String group) =>
-                group != 'sp.full_users' && group != 'sp.admins',
-          )
-          .toList();
+  List<String> getExplicitGroupsFromSelection(List<String> groups) => groups
+      .where((String group) => group != 'sp.full_users' && group != 'sp.admins')
+      .toList();
 
   @override
   void initState() {
@@ -186,7 +182,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
       widget.groupsControl.updateValue(getSelectedGroups());
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final groupsState = context.watch<GroupsBloc>().state;
     final serviceGroups = groupsState.serviceGroups;
     final unrecognizedGroups = groupsState.unrecognizedGroups;
@@ -263,7 +259,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                     ),
                   ),
                 ),
-              ...serviceGroups.entries.map((final serviceEntry) {
+              ...serviceGroups.entries.map((serviceEntry) {
                 final service = context
                     .watch<ServicesBloc>()
                     .state
@@ -283,14 +279,14 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                             )
                           : Icon(
                               Icons.question_mark_outlined,
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.onSurfaceVariant,
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
                             ),
                       title: Text(service?.displayName ?? serviceEntry.key),
                     ),
                     ...serviceEntry.value.entries.map(
-                      (final permissionEntry) => CheckboxListTile.adaptive(
+                      (permissionEntry) => CheckboxListTile.adaptive(
                         value: explicitGroups.contains(permissionEntry.value),
                         title: Text(
                           UiHelpers.permissionTitle(
@@ -299,7 +295,7 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                             serviceEntry.key,
                           ),
                         ),
-                        onChanged: (final bool? value) {
+                        onChanged: (bool? value) {
                           setState(() {
                             if (value ?? true) {
                               explicitGroups.add(permissionEntry.value);
@@ -323,10 +319,10 @@ class _GroupsSelectorState extends State<GroupsSelector> {
                   title: Text(context.tr('users.other_groups')),
                 ),
               ...unrecognizedGroups.map(
-                (final String group) => CheckboxListTile.adaptive(
+                (String group) => CheckboxListTile.adaptive(
                   value: explicitGroups.contains(group),
                   title: Text(group),
-                  onChanged: (final bool? value) {
+                  onChanged: (bool? value) {
                     setState(() {
                       if (value ?? true) {
                         explicitGroups.add(group);

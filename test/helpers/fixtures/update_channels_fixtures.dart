@@ -3,7 +3,7 @@ import 'package:selfprivacy/logic/models/update_channels.dart';
 
 import 'json_fixture.dart';
 
-UpdateChannels anUpdateChannels({final bool custom = false}) =>
+UpdateChannels anUpdateChannels({bool custom = false}) =>
     UpdateChannels.fromGraphQL(
       Query$GetUpdateChannels.fromJson(
         custom

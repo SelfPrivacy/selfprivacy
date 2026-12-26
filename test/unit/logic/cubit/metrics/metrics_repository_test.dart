@@ -62,12 +62,10 @@ void main() {
     final start = arguments[0] as DateTime;
     final end = arguments[1] as DateTime;
     expect(end.difference(start), const Duration(days: 30));
-    verify(
-      () => api.getMemoryMetrics(start: start, end: end, step: 21600),
-    ).called(1);
-    verify(
-      () => api.getDiskMetrics(start: start, end: end, step: 21600),
-    ).called(1);
+    verify(() => api.getMemoryMetrics(start: start, end: end, step: 21600))
+        .called(1);
+    verify(() => api.getDiskMetrics(start: start, end: end, step: 21600))
+        .called(1);
   });
 
   test('month requests 30 days from the legacy provider', () async {
@@ -125,12 +123,8 @@ void main() {
     expect(
       update.newState,
       isA<MetricsLoaded>()
-          .having(
-            (final state) => state.source,
-            'source',
-            MetricsDataSource.server,
-          )
-          .having((final state) => state.metrics, 'metrics', same(metrics)),
+          .having((state) => state.source, 'source', MetricsDataSource.server)
+          .having((state) => state.metrics, 'metrics', same(metrics)),
     );
     expect(update.nextCheckInSeconds, 300);
     verify(
@@ -158,7 +152,7 @@ void main() {
     expect(
       update.newState,
       isA<MetricsLoaded>().having(
-        (final state) => state.source,
+        (state) => state.source,
         'source',
         MetricsDataSource.legacy,
       ),

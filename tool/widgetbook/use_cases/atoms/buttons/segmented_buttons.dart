@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/buttons/segmented_buttons.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
+
 import '../../../catalog_case.dart';
 
 @UseCase(
@@ -8,7 +9,7 @@ import '../../../catalog_case.dart';
   type: SegmentedButtons,
   path: '[Atoms]/buttons',
 )
-Widget segmentedButtonsFirstSelected(final BuildContext context) {
+Widget segmentedButtonsFirstSelected(BuildContext context) {
   final selection = [true, false, false];
   return CatalogCase(
     key: const ValueKey('SegmentedButtons/First selected'),
@@ -17,19 +18,18 @@ Widget segmentedButtonsFirstSelected(final BuildContext context) {
     host: PreviewHost.content,
     width: 560,
     height: 140,
-    builder: (final context, final fixtures, final controller, final update) =>
-        SegmentedButtons(
-          isSelected: selection,
-          titles: const ['Month', 'Day', 'Hour'],
-          onPressed: (final index) => update(() {
-            selection[index] = !selection[index];
-          }),
-        ),
+    builder: (context, fixtures, controller, update) => SegmentedButtons(
+      isSelected: selection,
+      titles: const ['Month', 'Day', 'Hour'],
+      onPressed: (index) => update(() {
+        selection[index] = !selection[index];
+      }),
+    ),
   );
 }
 
 @UseCase(name: 'Last selected', type: SegmentedButtons, path: '[Atoms]/buttons')
-Widget segmentedButtonsLastSelected(final BuildContext context) {
+Widget segmentedButtonsLastSelected(BuildContext context) {
   final selection = [false, false, true];
   return CatalogCase(
     key: const ValueKey('SegmentedButtons/Last selected'),
@@ -38,14 +38,13 @@ Widget segmentedButtonsLastSelected(final BuildContext context) {
     host: PreviewHost.content,
     width: 560,
     height: 140,
-    builder: (final context, final fixtures, final controller, final update) =>
-        SegmentedButtons(
-          isSelected: selection,
-          titles: const ['Month', 'Day', 'Hour'],
-          onPressed: (final index) => update(() {
-            selection[index] = !selection[index];
-          }),
-        ),
+    builder: (context, fixtures, controller, update) => SegmentedButtons(
+      isSelected: selection,
+      titles: const ['Month', 'Day', 'Hour'],
+      onPressed: (index) => update(() {
+        selection[index] = !selection[index];
+      }),
+    ),
   );
 }
 
@@ -54,7 +53,7 @@ Widget segmentedButtonsLastSelected(final BuildContext context) {
   type: SegmentedButtons,
   path: '[Atoms]/buttons',
 )
-Widget segmentedButtonsMultipleSelected(final BuildContext context) {
+Widget segmentedButtonsMultipleSelected(BuildContext context) {
   final selection = [true, true, false];
   return CatalogCase(
     key: const ValueKey('SegmentedButtons/Multiple selected'),
@@ -63,19 +62,18 @@ Widget segmentedButtonsMultipleSelected(final BuildContext context) {
     host: PreviewHost.content,
     width: 560,
     height: 140,
-    builder: (final context, final fixtures, final controller, final update) =>
-        SegmentedButtons(
-          isSelected: selection,
-          titles: const ['Month', 'Day', 'Hour'],
-          onPressed: (final index) => update(() {
-            selection[index] = !selection[index];
-          }),
-        ),
+    builder: (context, fixtures, controller, update) => SegmentedButtons(
+      isSelected: selection,
+      titles: const ['Month', 'Day', 'Hour'],
+      onPressed: (index) => update(() {
+        selection[index] = !selection[index];
+      }),
+    ),
   );
 }
 
 @UseCase(name: 'Disabled', type: SegmentedButtons, path: '[Atoms]/buttons')
-Widget segmentedButtonsDisabled(final BuildContext context) {
+Widget segmentedButtonsDisabled(BuildContext context) {
   final selection = [true, false, false];
   return CatalogCase(
     key: const ValueKey('SegmentedButtons/Disabled'),
@@ -84,11 +82,10 @@ Widget segmentedButtonsDisabled(final BuildContext context) {
     host: PreviewHost.content,
     width: 560,
     height: 140,
-    builder: (final context, final fixtures, final controller, final update) =>
-        SegmentedButtons(
-          isSelected: selection,
-          titles: const ['Month', 'Day', 'Hour'],
-          onPressed: null,
-        ),
+    builder: (context, fixtures, controller, update) => SegmentedButtons(
+      isSelected: selection,
+      titles: const ['Month', 'Day', 'Hour'],
+      onPressed: null,
+    ),
   );
 }

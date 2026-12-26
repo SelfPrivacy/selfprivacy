@@ -23,16 +23,16 @@ import 'package:selfprivacy/logic/models/update_channels.dart';
 /// to establish which domains the server supports.
 class ServerStateCache {
   ServerStateCache({
-    required final ServerApi Function() api,
-    final DateTime Function()? now,
-    final CacheTimerFactory? createTimer,
-    final Map<String, Duration> staleAfterOverrides = const {},
+    required ServerApi Function() api,
+    DateTime Function()? now,
+    CacheTimerFactory? createTimer,
+    Map<String, Duration> staleAfterOverrides = const {},
   }) {
     DomainStore<T> domain<T extends Object>({
-      required final String name,
-      required final Future<T> Function() fetch,
-      final int refreshSeconds = 60,
-      final String requiredApiVersion = '>=2.3.0',
+      required String name,
+      required Future<T> Function() fetch,
+      int refreshSeconds = 60,
+      String requiredApiVersion = '>=2.3.0',
     }) {
       final store = DomainStore<T>(
         name: name,
@@ -122,7 +122,7 @@ class ServerStateCache {
       requiredApiVersion: '>=3.9.0',
     );
     stores = List.unmodifiable([apiVersion, ..._constraints.keys]);
-    final names = stores.map((final store) => store.name).toSet();
+    final names = stores.map((store) => store.name).toSet();
     final unknownOverrides = staleAfterOverrides.keys.toSet().difference(names);
     if (unknownOverrides.isNotEmpty) {
       throw ArgumentError.value(unknownOverrides, 'staleAfterOverrides');
@@ -154,7 +154,7 @@ class ServerStateCache {
   Version? _supportedVersion;
   bool _disposed = false;
 
-  void setVersion(final Version version) {
+  void setVersion(Version version) {
     apiVersion.push(version);
     _updateSupport();
   }

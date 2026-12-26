@@ -23,16 +23,13 @@ class _LayoutRouterPreviewState extends State<LayoutRouterPreview> {
   late final router = RootStackRouter.build(
     routes: [
       for (final name in [
-        ...rootDestinations.map(
-          (final destination) => destination.route.routeName,
-        ),
+        ...rootDestinations.map((destination) => destination.route.routeName),
         'ServerDetailsRoute',
       ])
         NamedRouteDef(
           name: name,
           path: '/$name',
-          builder: (final context, final data) =>
-              widget.builder(context, data.name),
+          builder: (context, data) => widget.builder(context, data.name),
         ),
     ],
   );
@@ -44,15 +41,15 @@ class _LayoutRouterPreviewState extends State<LayoutRouterPreview> {
   );
 
   @override
-  Widget build(final BuildContext context) => MaterialApp.router(
+  Widget build(BuildContext context) => MaterialApp.router(
     debugShowCheckedModeBanner: false,
     theme: Theme.of(context),
     locale: context.locale,
     supportedLocales: context.supportedLocales,
     localizationsDelegates: Localization.delegates(context),
     routerConfig: config,
-    builder: (final context, final child) => LayoutBuilder(
-      builder: (final context, final constraints) => MediaQuery(
+    builder: (context, child) => LayoutBuilder(
+      builder: (context, constraints) => MediaQuery(
         data: MediaQuery.of(context).copyWith(
           textScaler: MediaQuery.textScalerOf(this.context),
           size: constraints.biggest,

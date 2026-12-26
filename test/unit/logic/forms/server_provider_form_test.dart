@@ -10,9 +10,8 @@ void main() {
   group('ServerProviderForm', () {
     test('requires an API key', () {
       final form = ServerProviderForm(
-        validateCredential: (final _) async =>
-            const CredentialValidationValid(),
-        onSubmit: (final _) async {},
+        validateCredential: (_) async => const CredentialValidationValid(),
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -27,11 +26,11 @@ void main() {
     test('invalid submit touches the field without checking the key', () async {
       var validationCalls = 0;
       final form = ServerProviderForm(
-        validateCredential: (final _) async {
+        validateCredential: (_) async {
           validationCalls++;
           return const CredentialValidationValid();
         },
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -49,11 +48,11 @@ void main() {
       String? checked;
       String? submitted;
       final form = ServerProviderForm(
-        validateCredential: (final value) async {
+        validateCredential: (value) async {
           checked = value;
           return const CredentialValidationValid();
         },
-        onSubmit: (final value) async => submitted = value,
+        onSubmit: (value) async => submitted = value,
       );
       addTearDown(form.dispose);
       form.form.control(ServerProviderForm.apiKeyControlName).value =
@@ -71,11 +70,11 @@ void main() {
       var validationCalls = 0;
       var submitCalls = 0;
       final form = ServerProviderForm(
-        validateCredential: (final _) async {
+        validateCredential: (_) async {
           validationCalls++;
           return const CredentialValidationRejected();
         },
-        onSubmit: (final _) async => submitCalls++,
+        onSubmit: (_) async => submitCalls++,
       );
       addTearDown(form.dispose);
       form.form.control(ServerProviderForm.apiKeyControlName).value = 'key';
@@ -91,9 +90,9 @@ void main() {
 
     test('editing the key clears the remote failure', () async {
       final form = ServerProviderForm(
-        validateCredential: (final _) async =>
+        validateCredential: (_) async =>
             const CredentialValidationUnavailable(),
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
       form.form.control(ServerProviderForm.apiKeyControlName).value = 'key';
@@ -110,11 +109,11 @@ void main() {
       var validationCalls = 0;
       var submitCalls = 0;
       final form = ServerProviderForm(
-        validateCredential: (final _) {
+        validateCredential: (_) {
           validationCalls++;
           return validation.future;
         },
-        onSubmit: (final _) async => submitCalls++,
+        onSubmit: (_) async => submitCalls++,
       );
       addTearDown(form.dispose);
       form.form.control(ServerProviderForm.apiKeyControlName).value = 'key';
@@ -130,8 +129,8 @@ void main() {
 
     test('turns an exception into unavailable', () async {
       final form = ServerProviderForm(
-        validateCredential: (final _) => Future.error(StateError('failed')),
-        onSubmit: (final _) async {},
+        validateCredential: (_) => Future.error(StateError('failed')),
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
       form.form.control(ServerProviderForm.apiKeyControlName).value = 'key';
@@ -149,8 +148,8 @@ void main() {
       final validation = Completer<CredentialValidationResult>();
       var submitCalls = 0;
       final form = ServerProviderForm(
-        validateCredential: (final _) => validation.future,
-        onSubmit: (final _) async => submitCalls++,
+        validateCredential: (_) => validation.future,
+        onSubmit: (_) async => submitCalls++,
       );
       form.form.control(ServerProviderForm.apiKeyControlName).value = 'key';
 

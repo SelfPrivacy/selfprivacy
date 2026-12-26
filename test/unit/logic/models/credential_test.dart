@@ -67,13 +67,13 @@ void main() {
     });
     final stored = List<ServerProviderCredential>.generate(
       credentials.length,
-      (final index) => reopened.get(index) as ServerProviderCredential,
+      (index) => reopened.get(index) as ServerProviderCredential,
     );
 
     expect(
       stored[0].credentials,
       isA<BearerTokenCredential>().having(
-        (final credential) => credential.token,
+        (credential) => credential.token,
         'token',
         'bearer-token',
       ),

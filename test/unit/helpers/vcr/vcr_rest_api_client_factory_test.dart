@@ -22,9 +22,9 @@ class _ResponseAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-    final RequestOptions options,
-    final Stream<Uint8List>? requestStream,
-    final Future<void>? cancelFuture,
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
   ) async {
     fetchCount++;
     await requestStream?.drain<void>();
@@ -38,7 +38,7 @@ class _ResponseAdapter implements HttpClientAdapter {
   }
 
   @override
-  void close({final bool force = false}) {
+  void close({bool force = false}) {
     wasClosed = true;
   }
 }
@@ -65,7 +65,7 @@ void main() {
         cassette: cassette,
         mode: Mode.record,
         censorPolicy: _censorPolicy,
-        liveClientFactory: (final options) =>
+        liveClientFactory: (options) =>
             Dio(options)
               ..httpClientAdapter = _ResponseAdapter('{"stage":${stage++}}'),
       );
@@ -80,7 +80,7 @@ void main() {
         mode: Mode.replay,
         censorPolicy: _censorPolicy,
         replayStrategy: ReplayStrategy.sequential,
-        liveClientFactory: (final options) =>
+        liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = network,
       );
       for (final expected in [0, 1]) {
@@ -110,7 +110,7 @@ void main() {
         cassette: cassette,
         mode: Mode.record,
         censorPolicy: _censorPolicy,
-        liveClientFactory: (final options) =>
+        liveClientFactory: (options) =>
             Dio(options)
               ..httpClientAdapter = _ResponseAdapter('{"stage":${stage++}}'),
       );
@@ -152,7 +152,7 @@ void main() {
         cassette: cassette,
         mode: Mode.record,
         censorPolicy: _censorPolicy,
-        liveClientFactory: (final options) =>
+        liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = recordAdapter,
       );
       final recordClient = recordFactory(
@@ -168,9 +168,8 @@ void main() {
       expect(dioResponseCameFromRecording(liveResponse), isFalse);
       expect(recordAdapter.fetchCount, 1);
       expect(recordAdapter.wasClosed, isTrue);
-      final rawCassette = await File(
-        '${temporaryDirectory.path}/provider.json',
-      ).readAsString();
+      final rawCassette = await File('${temporaryDirectory.path}/provider.json')
+          .readAsString();
       expect(rawCassette, isNot(contains('request-secret')));
       expect(rawCassette, isNot(contains('response-secret')));
       expect(rawCassette, contains('safe-account-id'));
@@ -180,7 +179,7 @@ void main() {
         cassette: cassette,
         mode: Mode.replay,
         censorPolicy: _censorPolicy,
-        liveClientFactory: (final options) =>
+        liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = replayAdapter,
       );
       final replayClient = replayFactory(
@@ -205,7 +204,7 @@ void main() {
         cassette: cassette,
         mode: Mode.auto,
         censorPolicy: _censorPolicy,
-        liveClientFactory: (final options) =>
+        liveClientFactory: (options) =>
             Dio(options)..httpClientAdapter = autoAdapter,
       );
       final autoClient = autoFactory(
@@ -231,7 +230,7 @@ void main() {
       cassette: cassette,
       mode: Mode.bypass,
       censorPolicy: _censorPolicy,
-      liveClientFactory: (final options) =>
+      liveClientFactory: (options) =>
           Dio(options)..httpClientAdapter = liveAdapter,
     );
     final client = factory(BaseOptions(baseUrl: 'https://provider.example'));

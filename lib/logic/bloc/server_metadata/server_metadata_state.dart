@@ -1,7 +1,7 @@
 part of 'server_metadata_bloc.dart';
 
 sealed class ServerMetadataState extends Equatable {
-  ServerMetadataState({final List<ServerMetadataEntity> metadata = const []})
+  ServerMetadataState({List<ServerMetadataEntity> metadata = const []})
     : metadata = List.unmodifiable(metadata);
 
   final List<ServerMetadataEntity> metadata;

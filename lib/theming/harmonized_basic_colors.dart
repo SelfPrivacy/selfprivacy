@@ -1,7 +1,7 @@
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 
-List<Color> harmonizedBasicColors(final BuildContext context) => [
+List<Color> harmonizedBasicColors(BuildContext context) => [
   Colors.red.harmonizeWith(Theme.of(context).colorScheme.primary),
   Colors.green.harmonizeWith(Theme.of(context).colorScheme.primary),
   Colors.blue.harmonizeWith(Theme.of(context).colorScheme.primary),
@@ -23,7 +23,7 @@ List<Color> harmonizedBasicColors(final BuildContext context) => [
   Colors.grey.harmonizeWith(Theme.of(context).colorScheme.primary),
 ];
 
-List<Color> getGraphColors(final BuildContext context, final int length) {
+List<Color> getGraphColors(BuildContext context, int length) {
   final colors = [
     Theme.of(context).colorScheme.primary,
     Theme.of(context).colorScheme.tertiary,
@@ -33,9 +33,6 @@ List<Color> getGraphColors(final BuildContext context, final int length) {
   if (length <= colors.length) {
     return colors.sublist(0, length);
   } else {
-    return List.generate(
-      length,
-      (final index) => colors[index % colors.length],
-    );
+    return List.generate(length, (index) => colors[index % colors.length]);
   }
 }

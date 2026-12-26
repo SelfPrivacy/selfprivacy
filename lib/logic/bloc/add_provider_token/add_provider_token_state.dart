@@ -25,7 +25,7 @@ sealed class AddProviderTokenFormState extends AddProviderTokenState {
   };
 
   AddProviderTokenFormState withSubmission(
-    final AddProviderTokenSubmission submission,
+    AddProviderTokenSubmission submission,
   );
 }
 
@@ -38,9 +38,8 @@ final class HostingTokenFormState extends AddProviderTokenFormState {
   final ServerProviderType provider;
 
   @override
-  HostingTokenFormState withSubmission(
-    final AddProviderTokenSubmission submission,
-  ) => HostingTokenFormState(provider, submission);
+  HostingTokenFormState withSubmission(AddProviderTokenSubmission submission) =>
+      HostingTokenFormState(provider, submission);
 }
 
 final class DnsTokenFormState extends AddProviderTokenFormState {
@@ -52,9 +51,8 @@ final class DnsTokenFormState extends AddProviderTokenFormState {
   final DnsProviderType provider;
 
   @override
-  DnsTokenFormState withSubmission(
-    final AddProviderTokenSubmission submission,
-  ) => DnsTokenFormState(provider, submission);
+  DnsTokenFormState withSubmission(AddProviderTokenSubmission submission) =>
+      DnsTokenFormState(provider, submission);
 }
 
 final class BackupsTokenFormState extends AddProviderTokenFormState {
@@ -63,9 +61,8 @@ final class BackupsTokenFormState extends AddProviderTokenFormState {
   ]);
 
   @override
-  BackupsTokenFormState withSubmission(
-    final AddProviderTokenSubmission submission,
-  ) => BackupsTokenFormState(submission);
+  BackupsTokenFormState withSubmission(AddProviderTokenSubmission submission) =>
+      BackupsTokenFormState(submission);
 }
 
 sealed class AddProviderTokenSubmission {
@@ -87,7 +84,7 @@ final class AddProviderTokenRejected extends AddProviderTokenSubmission {
 }
 
 final class AddProviderTokenDuplicate extends AddProviderTokenSubmission {
-  AddProviderTokenDuplicate(final List<ProviderCredentialRef> references)
+  AddProviderTokenDuplicate(List<ProviderCredentialRef> references)
     : references = List.unmodifiable(references);
 
   final List<ProviderCredentialRef> references;
@@ -102,7 +99,7 @@ final class AddProviderTokenSaved extends AddProviderTokenSubmission {
 }
 
 sealed class HostingServerSelectionState extends AddProviderTokenSubmission {
-  HostingServerSelectionState(final List<ServerBasicInfoWithValidators> servers)
+  HostingServerSelectionState(List<ServerBasicInfoWithValidators> servers)
     : servers = List.unmodifiable(servers);
 
   final List<ServerBasicInfoWithValidators> servers;

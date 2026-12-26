@@ -17,9 +17,9 @@ void main() {
   );
 
   Service service({
-    required final String id,
-    required final bool isInstalled,
-    final bool isSystemService = false,
+    required String id,
+    required bool isInstalled,
+    bool isSystemService = false,
   }) => Service(
     id: id,
     displayName: id,
@@ -43,7 +43,7 @@ void main() {
     configuration: const [],
   );
 
-  testWidgets('shows only installed services', (final tester) async {
+  testWidgets('shows only installed services', (tester) async {
     await pumpForTest(
       tester,
       ServerStorageSection(

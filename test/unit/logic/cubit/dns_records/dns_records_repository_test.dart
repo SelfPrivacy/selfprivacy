@@ -93,23 +93,20 @@ void main() {
       DnsRecord(name: 'mail', type: 'MX', content: 'mail.example.com'),
     ];
     when(api.getDnsRecords).thenAnswer((_) async => records);
-    when(
-      () => provider.getDnsRecords(domain: domain),
-    ).thenAnswer((_) async => GenericResult(success: true, data: records));
+    when(() => provider.getDnsRecords(domain: domain))
+        .thenAnswer((_) async => GenericResult(success: true, data: records));
     final result = await repository.read();
     expect(result.success, isTrue);
     expect(
       result.data
-          .where(
-            (final record) => record.category == DnsRecordsCategory.services,
-          )
-          .map((final record) => record.type),
+          .where((record) => record.category == DnsRecordsCategory.services)
+          .map((record) => record.type),
       ['A', 'AAAA'],
     );
     expect(
       result.data
-          .where((final record) => record.category == DnsRecordsCategory.email)
-          .map((final record) => record.type),
+          .where((record) => record.category == DnsRecordsCategory.email)
+          .map((record) => record.type),
       ['MX'],
     );
   });
@@ -153,7 +150,7 @@ void main() {
                 repairing,
                 completion(
                   isA<GenericResult>().having(
-                    (final result) => result.success,
+                    (result) => result.success,
                     'success',
                     isFalse,
                   ),

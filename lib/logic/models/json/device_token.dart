@@ -6,7 +6,7 @@ part 'device_token.g.dart';
 class DeviceToken {
   DeviceToken({required this.device, required this.token});
 
-  factory DeviceToken.fromJson(final Map<String, dynamic> json) =>
+  factory DeviceToken.fromJson(Map<String, dynamic> json) =>
       _$DeviceTokenFromJson(json);
 
   final String device;

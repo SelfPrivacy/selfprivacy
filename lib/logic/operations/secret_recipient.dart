@@ -5,7 +5,7 @@ class SecretRecipient {
   final _cancellations = <bool Function()>{};
   bool _disposed = false;
 
-  Future<T> protect<T>(final Future<T> Function() action) async {
+  Future<T> protect<T>(Future<T> Function() action) async {
     var cancelledBeforeDispatch = false;
     void check() {
       if (_disposed) {
@@ -22,7 +22,7 @@ class SecretRecipient {
     return result;
   }
 
-  Future<T?> receive<T>(final OperationHandle<T> handle) async {
+  Future<T?> receive<T>(OperationHandle<T> handle) async {
     if (_disposed) {
       handle.cancel();
     }

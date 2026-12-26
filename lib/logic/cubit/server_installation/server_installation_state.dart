@@ -45,12 +45,9 @@ abstract class ServerInstallationState extends Equatable {
   bool get isDomainSelected => serverDomain != null;
   bool get isServerCreated => serverDetails != null;
 
-  bool get isFullyInitialized =>
-      _fulfillmentList.every((final el) => el ?? false);
+  bool get isFullyInitialized => _fulfillmentList.every((el) => el ?? false);
   ServerSetupProgress get progress =>
-      ServerSetupProgress.values[_fulfillmentList
-          .where((final el) => el!)
-          .length];
+      ServerSetupProgress.values[_fulfillmentList.where((el) => el!).length];
 
   int get progressBar {
     if (progress.index < 5) {
@@ -141,7 +138,7 @@ class ServerInstallationNotFinished extends ServerInstallationState {
   });
 
   ServerInstallationNotFinished.fromWizardData(
-    final ServerInstallationWizardData data,
+    ServerInstallationWizardData data,
   ) : this(
         providerApiToken: data.serverProviderKey,
         dnsApiCredential: data.dnsProviderCredential,
@@ -191,21 +188,21 @@ class ServerInstallationNotFinished extends ServerInstallationState {
   ];
 
   ServerInstallationNotFinished copyWith({
-    final String? providerApiToken,
-    final String? serverLocation,
-    final String? serverTypeIdentificator,
-    final DnsProviderCredential? dnsApiCredential,
-    final ServerDomain? serverDomain,
-    final ServerHostingDetails? serverDetails,
-    final ValueGetter<bool>? isServerStarted,
-    final ValueGetter<bool>? isCertificateVerified,
-    final ValueGetter<bool>? isServerRebooted,
-    final ValueGetter<bool>? isLoading,
-    final Map<String, DnsRecordStatus>? dnsMatches,
-    final CallbackDialogueBranching? installationDialoguePopUp,
-    final String? customSshKey,
-    final ValueGetter<bool>? isWaitingForCertificate,
-    final int? certificateAttempts,
+    String? providerApiToken,
+    String? serverLocation,
+    String? serverTypeIdentificator,
+    DnsProviderCredential? dnsApiCredential,
+    ServerDomain? serverDomain,
+    ServerHostingDetails? serverDetails,
+    ValueGetter<bool>? isServerStarted,
+    ValueGetter<bool>? isCertificateVerified,
+    ValueGetter<bool>? isServerRebooted,
+    ValueGetter<bool>? isLoading,
+    Map<String, DnsRecordStatus>? dnsMatches,
+    CallbackDialogueBranching? installationDialoguePopUp,
+    String? customSshKey,
+    ValueGetter<bool>? isWaitingForCertificate,
+    int? certificateAttempts,
   }) => ServerInstallationNotFinished(
     providerApiToken: providerApiToken ?? this.providerApiToken,
     serverLocation: serverLocation ?? this.serverLocation,
@@ -340,14 +337,14 @@ class ServerInstallationRecovery extends ServerInstallationState {
   ];
 
   ServerInstallationRecovery copyWith({
-    final String? providerApiToken,
-    final String? serverLocation,
-    final String? serverTypeIdentificator,
-    final DnsProviderCredential? dnsApiCredential,
-    final ServerDomain? serverDomain,
-    final ServerHostingDetails? serverDetails,
-    final RecoveryStep? currentStep,
-    final ServerRecoveryCapabilities? recoveryCapabilities,
+    String? providerApiToken,
+    String? serverLocation,
+    String? serverTypeIdentificator,
+    DnsProviderCredential? dnsApiCredential,
+    ServerDomain? serverDomain,
+    ServerHostingDetails? serverDetails,
+    RecoveryStep? currentStep,
+    ServerRecoveryCapabilities? recoveryCapabilities,
   }) => ServerInstallationRecovery(
     providerApiToken: providerApiToken ?? this.providerApiToken,
     serverLocation: serverLocation ?? this.serverLocation,

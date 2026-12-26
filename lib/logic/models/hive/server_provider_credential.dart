@@ -21,11 +21,11 @@ class ServerProviderCredential implements StoredProviderCredential {
   });
 
   factory ServerProviderCredential.create({
-    required final String? tokenId,
-    required final ProviderCredentials credentials,
-    required final ServerProviderType provider,
-    required final List<String> associatedServerUuids,
-    final List<int> legacyAssociatedServerIds = const [],
+    required String? tokenId,
+    required ProviderCredentials credentials,
+    required ServerProviderType provider,
+    required List<String> associatedServerUuids,
+    List<int> legacyAssociatedServerIds = const [],
   }) => ServerProviderCredential(
     uuid: const Uuid().v4(),
     tokenId: tokenId,

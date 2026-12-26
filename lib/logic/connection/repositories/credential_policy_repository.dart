@@ -11,7 +11,7 @@ class CredentialPolicyRepository {
   CredentialPolicyRepository({
     required this.commands,
     required this.reader,
-    required final ChangeDraft draft,
+    required ChangeDraft draft,
   }) : _draft = draft {
     if (!commands.owns(reader.store)) {
       throw ArgumentError(
@@ -26,10 +26,10 @@ class CredentialPolicyRepository {
 
   CachedValue<CredentialPolicy> get value => reader.value;
   Stream<CachedValue<CredentialPolicy>> get changes => reader.changes;
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
-  bool stageChange(final ChangeCredentialPolicyJob change) {
+  bool stageChange(ChangeCredentialPolicyJob change) {
     final snapshot = value;
     if (!commands.isAttached ||
         snapshot.support != DomainSupport.supported ||
@@ -51,21 +51,21 @@ class CredentialPolicyRepository {
       return;
     }
     _draft.removeWhere(
-      (final change) =>
+      (change) =>
           change is ChangeCredentialPolicyJob && change.policy == snapshot.data,
     );
   }
 
   Future<ServerMutationResult<CredentialPolicy>> setPolicy(
-    final CredentialPolicy policy,
+    CredentialPolicy policy,
   ) {
     if (policy == CredentialPolicy.unknown) {
       throw ArgumentError('Unknown credential policy cannot be submitted.');
     }
     return commands.mutate(
       domains: [reader.store],
-      send: (final api) => api.setCredentialPolicy(policy),
-      applyConfirmed: (final result) {
+      send: (api) => api.setCredentialPolicy(policy),
+      applyConfirmed: (result) {
         final returned = result.payload.value;
         if (returned == null) {
           return [];

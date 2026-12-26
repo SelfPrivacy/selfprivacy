@@ -36,7 +36,7 @@ void main() {
     await cubit.remove(oldest.id);
 
     expect(
-      cubit.state.operations.map((final operation) => operation.id),
+      cubit.state.operations.map((operation) => operation.id),
       contains(oldest.id),
     );
     expect(queue.history, hasLength(OperationQueue.completedHistoryLimit));
@@ -44,7 +44,7 @@ void main() {
     when(() => api.getServerJob('oldest-job')).thenAnswer((_) async => null);
     await cubit.remove(oldest.id);
     expect(
-      cubit.state.operations.map((final operation) => operation.id),
+      cubit.state.operations.map((operation) => operation.id),
       isNot(contains(oldest.id)),
     );
     expect(queue.history, hasLength(OperationQueue.completedHistoryLimit - 1));
@@ -73,7 +73,7 @@ void main() {
       };
       var reject = true;
       final removed = <String>[];
-      when(() => api.removeApiJob(any())).thenAnswer((final invocation) async {
+      when(() => api.removeApiJob(any())).thenAnswer((invocation) async {
         final uid = invocation.positionalArguments.single as String;
         if (uid == 'b' && reject) {
           return ServerMutationResult(
@@ -92,7 +92,7 @@ void main() {
         queue: queue,
         jobs: connection.jobs,
         id: handle.id,
-        readJob: (final uid) async => jobs[uid],
+        readJob: (uid) async => jobs[uid],
       );
       expect(await remove(), isFalse);
       expect(queue.history, hasLength(1));

@@ -51,7 +51,7 @@ class DigitalOceanDnsApi extends RestApiMap {
   @override
   String rootAddress = 'https://api.digitalocean.com/v2';
 
-  Future<GenericResult<bool>> isApiTokenValid(final String token) async {
+  Future<GenericResult<bool>> isApiTokenValid(String token) async {
     final client = await getClient();
     try {
       final response = await client.get<dynamic>(
@@ -59,7 +59,7 @@ class DigitalOceanDnsApi extends RestApiMap {
         queryParameters: {'per_page': 1},
         options: Options(
           followRedirects: false,
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Bearer $token'},
         ),
@@ -111,8 +111,8 @@ class DigitalOceanDnsApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> createMultipleDnsRecords({
-    required final String domainName,
-    required final List<DigitalOceanDnsRecord> records,
+    required String domainName,
+    required List<DigitalOceanDnsRecord> records,
   }) async {
     final List<Future> allCreateFutures = <Future>[];
 
@@ -136,8 +136,8 @@ class DigitalOceanDnsApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> removeSimilarRecords({
-    required final String domainName,
-    required final List<DigitalOceanDnsRecord> records,
+    required String domainName,
+    required List<DigitalOceanDnsRecord> records,
   }) async {
     final Dio client = await getClient();
     try {
@@ -158,7 +158,7 @@ class DigitalOceanDnsApi extends RestApiMap {
   }
 
   Future<GenericResult<List<DigitalOceanDnsRecord>>> getDnsRecords(
-    final String domainName,
+    String domainName,
   ) async {
     List<DigitalOceanDnsRecord> allRecords = [];
 
@@ -180,11 +180,11 @@ class DigitalOceanDnsApi extends RestApiMap {
   }
 
   Future<List<T>> _getAllPages<T>({
-    required final Dio client,
-    required final String path,
-    required final String resourceKey,
-    required final T Function(Map<String, dynamic>) parse,
-  }) => getAllPages((final page) async {
+    required Dio client,
+    required String path,
+    required String resourceKey,
+    required T Function(Map<String, dynamic>) parse,
+  }) => getAllPages((page) async {
     final response = await client.get<dynamic>(
       path,
       queryParameters: {'page': page, 'per_page': 200},
@@ -203,7 +203,7 @@ class DigitalOceanDnsApi extends RestApiMap {
     }
     return PaginatedPage(
       items: (data[resourceKey] as List<dynamic>)
-          .map((final item) => parse(item as Map<String, dynamic>))
+          .map((item) => parse(item as Map<String, dynamic>))
           .toList(),
       nextPage: nextPage,
     );

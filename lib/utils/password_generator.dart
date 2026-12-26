@@ -13,12 +13,12 @@ class StringGenerators {
   static const List<String> symbols = ['_'];
 
   static String getRandomString(
-    final int length, {
-    final bool hasLowercaseLetters = false,
-    final bool hasUppercaseLetters = false,
-    final bool hasNumbers = false,
-    final bool hasSymbols = false,
-    final bool isStrict = false,
+    int length, {
+    bool hasLowercaseLetters = false,
+    bool hasUppercaseLetters = false,
+    bool hasNumbers = false,
+    bool hasSymbols = false,
+    bool isStrict = false,
   }) {
     final List<String> chars = [
       if (hasLowercaseLetters) ...letters,
@@ -90,7 +90,7 @@ class StringGenerators {
     return res.join();
   }
 
-  static List<String> genString(final int length, final List<String> chars) => [
+  static List<String> genString(int length, List<String> chars) => [
     for (int i = 0; i < length; i++) chars[_rnd.nextInt(chars.length)],
   ];
 

@@ -54,7 +54,7 @@ void main() {
     late _ServerProvider provider;
     late _DnsProvider dns;
 
-    Future<void> prepare(final WidgetTester tester) async {
+    Future<void> prepare(WidgetTester tester) async {
       await cubit.close();
       provider = _ServerProvider();
       dns = _DnsProvider();
@@ -92,9 +92,7 @@ void main() {
       ProvisioningFailureKind.rejected,
       ProvisioningFailureKind.indeterminate,
     ]) {
-      testWidgets('$kind never saves details or changes DNS', (
-        final tester,
-      ) async {
+      testWidgets('$kind never saves details or changes DNS', (tester) async {
         await prepare(tester);
         when(() => provider.provisionServer(any())).thenAnswer(
           (_) async => ProvisioningFailed(
@@ -118,7 +116,7 @@ void main() {
     }
 
     testWidgets('retry taps share one new request and generate a fresh token', (
-      final tester,
+      tester,
     ) async {
       await prepare(tester);
       final response = Completer<ProvisioningResult>();
@@ -149,16 +147,16 @@ void main() {
         ),
       );
       await Future.wait([first, second]);
-      final requests = verify(
-        () => provider.provisionServer(captureAny()),
-      ).captured.cast<ProvisioningRequest>();
+      final requests = verify(() => provider.provisionServer(captureAny()))
+          .captured
+          .cast<ProvisioningRequest>();
       expect(requests, hasLength(2));
       expect(requests[0].serverApiToken, isNot(requests[1].serverApiToken));
       verifyNever(() => repository.saveServerDetails(any()));
     });
 
     testWidgets('confirmed provisioning saves once and continues DNS once', (
-      final tester,
+      tester,
     ) async {
       await prepare(tester);
       final details = aServerHostingDetails();
@@ -198,7 +196,7 @@ void main() {
     });
 
     testWidgets('close during persistence prevents the DNS continuation', (
-      final tester,
+      tester,
     ) async {
       await prepare(tester);
       final saved = Completer<void>();
@@ -208,9 +206,8 @@ void main() {
           resources: [],
         ),
       );
-      when(
-        () => repository.saveServerDetails(any()),
-      ).thenAnswer((_) => saved.future);
+      when(() => repository.saveServerDetails(any()))
+          .thenAnswer((_) => saved.future);
       final pending = cubit.createServerAndSetDnsRecords();
       await tester.pump(Duration.zero);
       verify(() => repository.saveServerDetails(any())).called(1);
@@ -222,12 +219,11 @@ void main() {
   });
 
   CallbackDialogueBranching failureDialog(
-    final ProvisioningFailureKind kind, {
-    final List<ProvisionedResource> resources = const [],
-    final Future<void> Function()? onStop,
-    final Future<GenericResult<CallbackDialogueBranching?>> Function()? onRetry,
-    final Future<GenericResult<void>> Function(ProvisionedResource)?
-    deleteResource,
+    ProvisioningFailureKind kind, {
+    List<ProvisionedResource> resources = const [],
+    Future<void> Function()? onStop,
+    Future<GenericResult<CallbackDialogueBranching?>> Function()? onRetry,
+    Future<GenericResult<void>> Function(ProvisionedResource)? deleteResource,
   }) => provisioningFailureDialog(
     failure: ProvisioningFailed(
       stage: ProvisioningStage.createServer,
@@ -241,8 +237,8 @@ void main() {
   );
 
   Future<void> pumpDialog(
-    final WidgetTester tester,
-    final CallbackDialogueBranching Function() createDialog,
+    WidgetTester tester,
+    CallbackDialogueBranching Function() createDialog,
   ) async {
     await pumpForTest(
       tester,
@@ -268,7 +264,7 @@ void main() {
   }
 
   testWidgets('a name conflict renders one stop action and invokes it', (
-    final tester,
+    tester,
   ) async {
     var stopped = false;
     await pumpDialog(
@@ -292,7 +288,7 @@ void main() {
   });
 
   testWidgets('a dismiss-only choice closes without invoking a callback', (
-    final tester,
+    tester,
   ) async {
     var retried = false;
     await pumpDialog(
@@ -321,7 +317,7 @@ void main() {
   });
 
   testWidgets('cleanup retry replaces the modal and preserves continuation', (
-    final tester,
+    tester,
   ) async {
     var attempts = 0;
     var continued = false;
@@ -346,7 +342,7 @@ void main() {
         onStop: () async {
           stopped = true;
         },
-        deleteResource: (final resource) async {
+        deleteResource: (resource) async {
           deleted.add(resource.id);
           return GenericResult(
             success:
@@ -362,7 +358,7 @@ void main() {
       ),
     );
     final retry = find.byWidgetPredicate(
-      (final widget) => widget is DialogActionButton && widget.isRed,
+      (widget) => widget is DialogActionButton && widget.isRed,
     );
     await tester.tap(retry);
     await tester.pumpAndSettle();
@@ -381,7 +377,7 @@ void main() {
   });
   testWidgets(
     'uncertain creation offers only stop and never cleans earlier resources',
-    (final tester) async {
+    (tester) async {
       var stopped = false;
       var retried = false;
       final deleted = <ProvisionedResource>[];
@@ -403,7 +399,7 @@ void main() {
             retried = true;
             return GenericResult(success: true, data: null);
           },
-          deleteResource: (final resource) async {
+          deleteResource: (resource) async {
             deleted.add(resource);
             return GenericResult(success: true, data: null);
           },
@@ -472,7 +468,7 @@ void main() {
             retries++;
             return GenericResult(success: true, data: null);
           },
-          deleteResource: (final resource) async {
+          deleteResource: (resource) async {
             deleted.add(resource);
             return GenericResult(success: true, data: null);
           },
@@ -515,7 +511,7 @@ void main() {
           retried = true;
           return GenericResult(success: true, data: null);
         },
-        deleteResource: (final resource) async {
+        deleteResource: (resource) async {
           deleted.add(resource.id);
           return GenericResult(success: true, data: null);
         },

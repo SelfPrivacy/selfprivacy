@@ -24,8 +24,8 @@ class ProviderTokenDetailsPage extends StatelessWidget
   final ProviderCredentialRef reference;
 
   @override
-  Widget wrappedRoute(final BuildContext context) => BlocProvider(
-    create: (final context) => TokenDetailsBloc(
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) => TokenDetailsBloc(
       reference: reference,
       resources: getIt<ResourcesModel>(),
       tokens: context.read<TokensBloc>(),
@@ -34,12 +34,12 @@ class ProviderTokenDetailsPage extends StatelessWidget
   );
 
   Future<void> _confirmRemoval(
-    final BuildContext context,
-    final TokenDetailsAvailable state,
+    BuildContext context,
+    TokenDetailsAvailable state,
   ) async {
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (final context) => RemoveProviderTokenDialog(
+      builder: (context) => RemoveProviderTokenDialog(
         providerName: state.providerName,
         maskedTokenId: state.maskedTokenId,
         onCancel: () => Navigator.of(context).pop(false),
@@ -52,8 +52,8 @@ class ProviderTokenDetailsPage extends StatelessWidget
   }
 
   List<String> _usageLabels(
-    final BuildContext context,
-    final ProviderCredentialUsage usage,
+    BuildContext context,
+    ProviderCredentialUsage usage,
   ) => [
     ...usage.servers,
     if (usage.installation) context.tr('tokens.used_for_installation'),
@@ -63,8 +63,8 @@ class ProviderTokenDetailsPage extends StatelessWidget
   ];
 
   List<String> _removalReasons(
-    final BuildContext context,
-    final ProviderCredentialUsage usage,
+    BuildContext context,
+    ProviderCredentialUsage usage,
   ) {
     final usageLabels = _usageLabels(context, usage);
     return [
@@ -77,22 +77,21 @@ class ProviderTokenDetailsPage extends StatelessWidget
     ];
   }
 
-  Widget _section(final String title, final List<Widget> children) =>
-      FilledCard(
-        child: Column(
-          children: [
-            ListTile(title: Text(title)),
-            const Divider(height: 0),
-            ...children,
-          ],
-        ),
-      );
+  Widget _section(String title, List<Widget> children) => FilledCard(
+    child: Column(
+      children: [
+        ListTile(title: Text(title)),
+        const Divider(height: 0),
+        ...children,
+      ],
+    ),
+  );
 
   Widget _providerSection(
-    final BuildContext context,
-    final String titleKey,
-    final TokenSection section, {
-    required final bool optional,
+    BuildContext context,
+    String titleKey,
+    TokenSection section, {
+    required bool optional,
   }) {
     if (section is TokenSectionHidden ||
         (optional && section is TokenSectionLoaded && section.values.isEmpty)) {
@@ -130,14 +129,14 @@ class ProviderTokenDetailsPage extends StatelessWidget
 
   @override
   Widget build(
-    final BuildContext context,
+    BuildContext context,
   ) => BlocConsumer<TokenDetailsBloc, TokenDetailsState>(
-    listenWhen: (final previous, final current) =>
+    listenWhen: (previous, current) =>
         current is TokenDetailsRemoved ||
         (current is TokenDetailsAvailable &&
             (previous is! TokenDetailsAvailable ||
                 previous.removal != current.removal)),
-    listener: (final context, final state) {
+    listener: (context, state) {
       switch (state) {
         case TokenDetailsRemoved():
           unawaited(Navigator.of(context).maybePop());
@@ -156,7 +155,7 @@ class ProviderTokenDetailsPage extends StatelessWidget
           break;
       }
     },
-    builder: (final context, final state) {
+    builder: (context, state) {
       if (state is! TokenDetailsAvailable) {
         return BrandHeroScreen(
           heroTitle: context.tr('tokens.token_details'),

@@ -18,12 +18,12 @@ export 'package:selfprivacy/logic/get_it/navigation.dart';
 final GetIt getIt = GetIt.instance;
 
 GraphQLTransport createGraphQLTransport({
-  required final GraphQLDomainProvider domainProvider,
-  final GraphQLTokenProvider? tokenProvider,
-  final GraphQLAuthFailureHandler? onAuthFailure,
-  final void Function(GraphQLTransportEvent)? onEvent,
-  final void Function()? beforeRequest,
-  final TlsPolicy tlsPolicy = TlsPolicy.strict,
+  required GraphQLDomainProvider domainProvider,
+  GraphQLTokenProvider? tokenProvider,
+  GraphQLAuthFailureHandler? onAuthFailure,
+  void Function(GraphQLTransportEvent)? onEvent,
+  void Function()? beforeRequest,
+  TlsPolicy tlsPolicy = TlsPolicy.strict,
 }) => GraphQLTransport(
   domainProvider: domainProvider,
   tokenProvider: tokenProvider,
@@ -54,7 +54,7 @@ Future<void> getItSetup() async {
     ..registerSingleton<ConsoleModel>(consoleModel)
     ..registerSingleton<ResourcesModel>(
       resourcesModel,
-      dispose: (final ResourcesModel model) => model.dispose(),
+      dispose: (ResourcesModel model) => model.dispose(),
     )
     ..registerSingleton<WizardDataModel>(wizardDataModel);
 
@@ -63,7 +63,7 @@ Future<void> getItSetup() async {
   final hub = ServerConnectionHub(
     resourcesModel: resourcesModel,
     activeServerUuid: settings.get(BNames.activeServerUuid) as String?,
-    persistSelection: (final uuid) => uuid == null
+    persistSelection: (uuid) => uuid == null
         ? settings.delete(BNames.activeServerUuid)
         : settings.put(BNames.activeServerUuid, uuid),
   );
@@ -71,7 +71,7 @@ Future<void> getItSetup() async {
     ..registerSingleton<ApiConfigModel>(apiConfigModel)
     ..registerSingleton<ServerConnectionHub>(
       hub,
-      dispose: (final hub) => hub.dispose(),
+      dispose: (hub) => hub.dispose(),
     );
 
   await getIt.allReady();

@@ -15,7 +15,7 @@ BackupConfiguration aBackupConfiguration() => BackupConfiguration.fromGraphQL(
   ).backup.configuration,
 );
 
-ServerJob aBackupJob({final String? uid, final JobStatusEnum? status}) {
+ServerJob aBackupJob({String? uid, JobStatusEnum? status}) {
   final data =
       loadJsonFixture('graphql/mutation_results.json')['StartBackup']
           as Map<String, dynamic>;
@@ -44,8 +44,8 @@ BackblazeBucket aBackblazeBucket() {
 }
 
 BackupsApplicationKey aBackupsApplicationKey({
-  final String? applicationKeyId,
-  final String? applicationKey,
+  String? applicationKeyId,
+  String? applicationKey,
 }) => BackupsApplicationKey(
   applicationKeyId: applicationKeyId ?? aBackupsCredential().keyId,
   applicationKey: applicationKey ?? aBackupsCredential().applicationKey,

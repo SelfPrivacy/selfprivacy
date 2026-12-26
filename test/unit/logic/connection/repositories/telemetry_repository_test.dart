@@ -34,7 +34,7 @@ void main() {
       isAttached: () => attached,
       api: ServerApi(
         transport: transportWithLink(
-          Link.function((final request, [final forward]) {
+          Link.function((request, [forward]) {
             final name = request.operation.document.definitions
                 .whereType<OperationDefinitionNode>()
                 .single
@@ -168,7 +168,7 @@ void main() {
         final result = await connection
             .submit<void>(
               OperationKind.applyChanges,
-              (final owner) => configurationOperation(owner).run([
+              (owner) => configurationOperation(owner).run([
                 ChangeTelemetrySettingsJob(settings: aTelemetryUpdate()),
               ], onProgress: (_) {}),
             )
@@ -224,7 +224,7 @@ void main() {
     final result = await connection
         .submit<void>(
           OperationKind.applyChanges,
-          (final owner) => configurationOperation(owner).run([
+          (owner) => configurationOperation(owner).run([
             ChangeTelemetrySettingsJob(settings: aTelemetryUpdate()),
           ], onProgress: (_) {}),
         )

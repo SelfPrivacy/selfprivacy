@@ -42,9 +42,8 @@ void main() {
         loadingMore: false,
       ),
     );
-    when(
-      () => serverLogsBloc.stream,
-    ).thenAnswer((_) => const Stream<ServerLogsState>.empty());
+    when(() => serverLogsBloc.stream)
+        .thenAnswer((_) => const Stream<ServerLogsState>.empty());
   });
 
   for (final pagination in [false, true]) {
@@ -99,7 +98,7 @@ void main() {
     );
   }
 
-  testWidgets('enables the all-units log-filter option', (final tester) async {
+  testWidgets('enables the all-units log-filter option', (tester) async {
     await pumpForTest(
       tester,
       BlocProvider<ServerLogsBloc>.value(

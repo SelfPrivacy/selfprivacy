@@ -46,18 +46,16 @@ void main() {
       ).storage.volumes.map(ServerDiskVolume.fromGraphQL).toList(),
     );
     when(() => provider.isAuthorized).thenReturn(true);
-    when(
-      () => provider.getVolumes(),
-    ).thenAnswer((_) async => GenericResult(success: true, data: []));
+    when(() => provider.getVolumes())
+        .thenAnswer((_) async => GenericResult(success: true, data: []));
   });
 
-  VolumesBloc createBloc({final bool withoutProvider = false}) =>
-      createVolumesBloc(
-        hub.active!,
-        providerChanges: const Stream.empty(),
-        serverProvider: () => withoutProvider ? null : provider,
-        showMessage: messages.add,
-      );
+  VolumesBloc createBloc({bool withoutProvider = false}) => createVolumesBloc(
+    hub.active!,
+    providerChanges: const Stream.empty(),
+    serverProvider: () => withoutProvider ? null : provider,
+    showMessage: messages.add,
+  );
 
   for (final unsupported in [false, true]) {
     test('initial volume read settles: unsupported=$unsupported', () async {
@@ -99,7 +97,7 @@ void main() {
     await pumpEventQueue();
     expect(
       (bloc.state as VolumesLoaded).diskStatus.diskVolumes.any(
-        (final volume) => volume.isResizable,
+        (volume) => volume.isResizable,
       ),
       isTrue,
     );
@@ -141,9 +139,8 @@ void main() {
     hub.active!.cache.setVersion(Version(3, 6, 0));
     hub.active!.cache.volumes.push(volumes);
     await pumpEventQueue();
-    when(
-      () => provider.resizeVolume(volume, size),
-    ).thenAnswer((_) async => GenericResult(success: false, data: false));
+    when(() => provider.resizeVolume(volume, size))
+        .thenAnswer((_) async => GenericResult(success: false, data: false));
     bloc.add(choice);
     await pumpEventQueue();
     verifyNever(() => provider.resizeVolume(volume, size));
@@ -153,9 +150,8 @@ void main() {
     final volume = aServerProviderVolume();
     const size = DiskSize(byte: 20000000000);
     final response = Completer<GenericResult<bool>>();
-    when(
-      () => provider.resizeVolume(volume, size),
-    ).thenAnswer((_) => response.future);
+    when(() => provider.resizeVolume(volume, size))
+        .thenAnswer((_) => response.future);
     final first = createBloc();
     await pumpEventQueue();
     first.add(
@@ -185,13 +181,12 @@ void main() {
 
   testWidgets(
     'unexpected provider failure settles resize without leaking its error',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       final providerVolume = aServerProviderVolume();
       const size = DiskSize(byte: 20000000000);
-      when(
-        () => provider.resizeVolume(providerVolume, size),
-      ).thenThrow(Exception('secret-sentinel'));
+      when(() => provider.resizeVolume(providerVolume, size))
+          .thenThrow(Exception('secret-sentinel'));
       final bloc = createBloc();
       await tester.pump();
       bloc.add(
@@ -215,14 +210,13 @@ void main() {
   );
 
   testWidgets('provider resize failure is not a successful operation', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     final providerVolume = aServerProviderVolume();
     const size = DiskSize(byte: 20000000000);
-    when(
-      () => provider.resizeVolume(providerVolume, size),
-    ).thenAnswer((_) async => GenericResult(success: false, data: false));
+    when(() => provider.resizeVolume(providerVolume, size))
+        .thenAnswer((_) async => GenericResult(success: false, data: false));
     final bloc = createBloc();
     await tester.pump();
     bloc.add(
@@ -249,15 +243,14 @@ void main() {
 
   for (final outcome in ServerMutationOutcome.values) {
     testWidgets('resize workflow continues only after $outcome', (
-      final tester,
+      tester,
     ) async {
       await pumpForTest(tester, const SizedBox.shrink());
       final providerVolume = aServerProviderVolume();
       final volume = DiskVolume(name: 'sdb', providerVolume: providerVolume);
       const size = DiskSize(byte: 20000000000);
-      when(
-        () => provider.resizeVolume(providerVolume, size),
-      ).thenAnswer((_) async => GenericResult(success: true, data: true));
+      when(() => provider.resizeVolume(providerVolume, size))
+          .thenAnswer((_) async => GenericResult(success: true, data: true));
       when(() => api.resizeVolume('sdb')).thenAnswer(
         (_) async => ServerMutationResult(
           outcome: outcome,
@@ -294,7 +287,7 @@ void main() {
       verify(() => api.resizeVolume('sdb')).called(1);
       expect(hub.active!.operations.history, hasLength(1));
       final steps = hub.active!.operations.history.single.steps;
-      expect(steps.map((final step) => step.id), [
+      expect(steps.map((step) => step.id), [
         'provider',
         'providerWait',
         'filesystem',
@@ -304,7 +297,7 @@ void main() {
         ],
       ]);
       expect(
-        steps.firstWhere((final step) => step.id == 'filesystem').status,
+        steps.firstWhere((step) => step.id == 'filesystem').status,
         switch (outcome) {
           ServerMutationOutcome.confirmed => OperationStatus.succeeded,
           ServerMutationOutcome.rejected => OperationStatus.rejected,
@@ -323,18 +316,17 @@ void main() {
 
   testWidgets(
     'reset during provider wait prevents filesystem resize and reboot',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(pumpEventQueue);
       final providerVolume = aServerProviderVolume();
       const size = DiskSize(byte: 20000000000);
-      when(
-        () => provider.resizeVolume(providerVolume, size),
-      ).thenAnswer((_) async => GenericResult(success: true, data: true));
+      when(() => provider.resizeVolume(providerVolume, size))
+          .thenAnswer((_) async => GenericResult(success: true, data: true));
       final stages = <VolumeResizeStage>[];
       final operation = hub.active!.submit(
         OperationKind.resizeVolume,
-        (final connection) =>
+        (connection) =>
             ResizeVolumeOperation(
               volumes: connection.volumes,
               provider: provider,

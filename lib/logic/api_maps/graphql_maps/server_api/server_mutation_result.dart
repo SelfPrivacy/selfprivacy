@@ -1,6 +1,6 @@
 enum ServerMutationOutcome { confirmed, rejected, indeterminate }
 
-String? nonEmptySecret(final String? value) =>
+String? nonEmptySecret(String? value) =>
     value == null || value.trim().isEmpty ? null : value;
 
 extension SecretMutationResult on ServerMutationResult<String> {
@@ -50,7 +50,7 @@ class ServerMutationResult<T> {
     required this.payload,
     this.code,
     this.message,
-    final Iterable<ServerMutationDiagnostic> diagnostics = const [],
+    Iterable<ServerMutationDiagnostic> diagnostics = const [],
   }) : diagnostics = List.unmodifiable(diagnostics);
 
   final ServerMutationOutcome outcome;

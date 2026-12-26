@@ -12,22 +12,20 @@ const String requiredServerVersion = '>=3.9.2';
 
 class OutdatedServerCheckerBloc
     extends Bloc<OutdatedServerCheckerEvent, OutdatedServerCheckerState> {
-  OutdatedServerCheckerBloc({
-    required final Stream<CachedValue<Version>?> versions,
-  }) : super(OutdatedServerCheckerInitial()) {
-    on<_ServerApiVersionObserved>((final event, final emit) {
+  OutdatedServerCheckerBloc({required Stream<CachedValue<Version>?> versions})
+    : super(OutdatedServerCheckerInitial()) {
+    on<_ServerApiVersionObserved>((event, emit) {
       final currentVersion = event.observation?.data;
       if (currentVersion == null) {
         emit(OutdatedServerCheckerInitial());
-      } else if (VersionConstraint.parse(
-        requiredServerVersion,
-      ).allows(currentVersion)) {
+      } else if (VersionConstraint.parse(requiredServerVersion)
+          .allows(currentVersion)) {
         emit(OutdatedServerCheckerUpToDate(currentVersion));
       } else {
         emit(OutdatedServerCheckerOutdated(currentVersion));
       }
     });
-    _subscription = versions.listen((final observation) {
+    _subscription = versions.listen((observation) {
       add(_ServerApiVersionObserved(observation));
     });
   }

@@ -11,26 +11,21 @@ class _UsersApi extends GraphQLApiMap with UsersApi {
 
 class _MockGraphQLTransport extends Mock implements GraphQLTransport {}
 
-GraphQLClient _clientReturning(final Map<String, dynamic> data) =>
-    GraphQLClient(
-      cache: GraphQLCache(),
-      link: Link.function(
-        (final Request request, [final NextLink? forward]) =>
-            Stream.value(Response(data: data, response: const {})),
-      ),
-    );
+GraphQLClient _clientReturning(Map<String, dynamic> data) => GraphQLClient(
+  cache: GraphQLCache(),
+  link: Link.function(
+    (Request request, [NextLink? forward]) =>
+        Stream.value(Response(data: data, response: const {})),
+  ),
+);
 
 void main() {
   test('delegates subscription client creation to the transport', () async {
     final transport = _MockGraphQLTransport();
     final client = _clientReturning(const {});
-    Future<Duration?> onConnectionLost(
-      final int? code,
-      final String? reason,
-    ) async => null;
-    when(
-      () => transport.subscriptionClient(onConnectionLost: onConnectionLost),
-    ).thenReturn(client);
+    Future<Duration?> onConnectionLost(int? code, String? reason) async => null;
+    when(() => transport.subscriptionClient(onConnectionLost: onConnectionLost))
+        .thenReturn(client);
 
     final api = _UsersApi(transport);
 

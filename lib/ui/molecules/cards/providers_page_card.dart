@@ -21,7 +21,7 @@ class ProvidersPageCard extends StatelessWidget {
   final String subtitle;
 
   @override
-  Widget build(final BuildContext context) => Card(
+  Widget build(BuildContext context) => Card(
     clipBehavior: Clip.antiAlias,
     child: InkResponse(
       highlightShape: BoxShape.rectangle,

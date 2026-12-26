@@ -13,8 +13,8 @@ class DiskVolume {
   });
 
   DiskVolume.fromServerAndDiskVolume(
-    final ServerDiskVolume volume,
-    final ServerProviderVolume? providerVolume,
+    ServerDiskVolume volume,
+    ServerProviderVolume? providerVolume,
   ) : this(
         name: volume.name,
         sizeTotal: DiskSize(
@@ -57,13 +57,13 @@ class DiskVolume {
       percentage < 0.8 && sizeTotal.gibibyte - sizeUsed.gibibyte > 2.0;
 
   DiskVolume copyWith({
-    final DiskSize? sizeUsed,
-    final DiskSize? sizeTotal,
-    final String? name,
-    final bool? root,
-    final bool? isResizable,
-    final ServerDiskVolume? serverDiskVolume,
-    final ServerProviderVolume? providerVolume,
+    DiskSize? sizeUsed,
+    DiskSize? sizeTotal,
+    String? name,
+    bool? root,
+    bool? isResizable,
+    ServerDiskVolume? serverDiskVolume,
+    ServerProviderVolume? providerVolume,
   }) => DiskVolume(
     sizeUsed: sizeUsed ?? this.sizeUsed,
     sizeTotal: sizeTotal ?? this.sizeTotal,
@@ -80,10 +80,10 @@ class DiskStatus {
   }
 
   DiskStatus.fromVolumes(
-    final List<ServerDiskVolume> serverVolumes,
-    final List<ServerProviderVolume> providerVolumes,
+    List<ServerDiskVolume> serverVolumes,
+    List<ServerProviderVolume> providerVolumes,
   ) {
-    diskVolumes = serverVolumes.map((final ServerDiskVolume volume) {
+    diskVolumes = serverVolumes.map((ServerDiskVolume volume) {
       ServerProviderVolume? providerVolume;
 
       for (final ServerProviderVolume iterableProviderVolume
@@ -113,7 +113,7 @@ class DiskStatus {
     }).toList();
   }
 
-  bool get isDiskOkay => diskVolumes.every((final volume) => volume.isDiskOkay);
+  bool get isDiskOkay => diskVolumes.every((volume) => volume.isDiskOkay);
 
   List<DiskVolume> diskVolumes = [];
 }

@@ -8,19 +8,17 @@ import 'package:selfprivacy/ui/forms/recovery_domain_form_view.dart';
 
 import '../../helpers/widget_harness.dart';
 
-FilledButton _submitButton(final WidgetTester tester) =>
+FilledButton _submitButton(WidgetTester tester) =>
     tester.widget(find.widgetWithText(FilledButton, 'Continue'));
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
 
   group('RecoveryDomainFormView', () {
-    testWidgets('shows the required error after submission', (
-      final tester,
-    ) async {
+    testWidgets('shows the required error after submission', (tester) async {
       final form = RecoveryDomainForm(
-        validateDomain: (final _) async => true,
-        onSubmit: (final _) async {},
+        validateDomain: (_) async => true,
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -34,10 +32,10 @@ void main() {
       expect(find.text('Required'), findsOneWidget);
     });
 
-    testWidgets('shows the server-not-found error', (final tester) async {
+    testWidgets('shows the server-not-found error', (tester) async {
       final form = RecoveryDomainForm(
-        validateDomain: (final _) async => false,
-        onSubmit: (final _) async {},
+        validateDomain: (_) async => false,
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -58,11 +56,11 @@ void main() {
       );
     });
 
-    testWidgets('disables controls during submission', (final tester) async {
+    testWidgets('disables controls during submission', (tester) async {
       final completer = Completer<void>();
       final form = RecoveryDomainForm(
-        validateDomain: (final _) async => true,
-        onSubmit: (final _) => completer.future,
+        validateDomain: (_) async => true,
+        onSubmit: (_) => completer.future,
       );
       addTearDown(form.dispose);
 

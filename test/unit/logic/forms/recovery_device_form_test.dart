@@ -4,7 +4,7 @@ import 'package:bip39_mnemonic/bip39_mnemonic.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfprivacy/logic/forms/recovery_device_form.dart';
 
-String _validMnemonic(final int entropyBytes) =>
+String _validMnemonic(int entropyBytes) =>
     Mnemonic(List<int>.filled(entropyBytes, 0), Language.english).sentence;
 
 void main() {
@@ -12,7 +12,7 @@ void main() {
     test('requires a token', () async {
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.oldToken,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -29,7 +29,7 @@ void main() {
       final submitted = <String>[];
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.oldToken,
-        onSubmit: (final token) async => submitted.add(token),
+        onSubmit: (token) async => submitted.add(token),
       );
       addTearDown(form.dispose);
       form.form.control(RecoveryDeviceForm.tokenControlName).value = ' \t\n ';
@@ -44,7 +44,7 @@ void main() {
       final submitted = <String>[];
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.recoveryKey,
-        onSubmit: (final token) async => submitted.add(token),
+        onSubmit: (token) async => submitted.add(token),
       );
       addTearDown(form.dispose);
       final phrase = _validMnemonic(24);
@@ -61,7 +61,7 @@ void main() {
       final submitted = <String>[];
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.newDeviceKey,
-        onSubmit: (final token) async => submitted.add(token),
+        onSubmit: (token) async => submitted.add(token),
       );
       addTearDown(form.dispose);
       final phrase = _validMnemonic(16);
@@ -76,7 +76,7 @@ void main() {
     test('rejects a mnemonic with an unexpected word count', () {
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.recoveryKey,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -96,7 +96,7 @@ void main() {
     test('rejects a mnemonic with an invalid checksum', () {
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.newDeviceKey,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -116,7 +116,7 @@ void main() {
     test('rejects an unknown mnemonic word', () {
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.newDeviceKey,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
       final words = _validMnemonic(16).split(' ');
@@ -136,7 +136,7 @@ void main() {
         final completer = Completer<void>();
         final form = RecoveryDeviceForm(
           tokenType: RecoveryDeviceTokenType.oldToken,
-          onSubmit: (final token) {
+          onSubmit: (token) {
             submitted.add(token);
             return completer.future;
           },

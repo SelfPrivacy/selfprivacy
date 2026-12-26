@@ -4,8 +4,7 @@ import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
 class ChangeDraft {
-  ChangeDraft({required final bool Function() isAttached})
-    : _isAttached = isAttached;
+  ChangeDraft({required bool Function() isAttached}) : _isAttached = isAttached;
 
   final bool Function() _isAttached;
   final _changes = StreamController<List<JobDraft>>.broadcast(sync: true);
@@ -17,13 +16,13 @@ class ChangeDraft {
   Stream<List<JobDraft>> get changes => _changes.stream;
   bool get _active => !_disposed && _isAttached();
 
-  bool add(final JobDraft change) {
+  bool add(JobDraft change) {
     if (!_active) {
       return false;
     }
     if (change is ReplaceableJobDraft) {
       _emit([
-        ..._value.where((final existing) => !change.replaces(existing)),
+        ..._value.where((existing) => !change.replaces(existing)),
         change,
       ]);
     } else {
@@ -35,14 +34,13 @@ class ChangeDraft {
     return true;
   }
 
-  void remove(final String id) =>
-      removeWhere((final change) => change.id == id);
+  void remove(String id) => removeWhere((change) => change.id == id);
 
-  bool removeWhere(final bool Function(JobDraft) matches) {
+  bool removeWhere(bool Function(JobDraft) matches) {
     if (!_active) {
       return false;
     }
-    final retained = _value.where((final change) => !matches(change)).toList();
+    final retained = _value.where((change) => !matches(change)).toList();
     if (retained.length == _value.length) {
       return false;
     }
@@ -51,7 +49,7 @@ class ChangeDraft {
   }
 
   Future<OperationResult<void>?> apply(
-    final Future<OperationResult<void>> Function(List<JobDraft>) submit,
+    Future<OperationResult<void>> Function(List<JobDraft>) submit,
   ) async {
     if (!_active || _submitting || _value.isEmpty) {
       return null;
@@ -74,7 +72,7 @@ class ChangeDraft {
     }
   }
 
-  void _emit(final Iterable<JobDraft> changes) {
+  void _emit(Iterable<JobDraft> changes) {
     _value = List.unmodifiable(changes);
     _changes.add(_value);
   }

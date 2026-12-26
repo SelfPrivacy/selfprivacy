@@ -50,10 +50,10 @@ import 'package:selfprivacy/ui/pages/users/users.dart';
 part 'router.gr.dart';
 
 Widget fadeThroughTransition(
-  final BuildContext context,
-  final Animation<double> animation,
-  final Animation<double> secondaryAnimation,
-  final Widget child,
+  BuildContext context,
+  Animation<double> animation,
+  Animation<double> secondaryAnimation,
+  Widget child,
 ) => SharedAxisTransition(
   key: UniqueKey(),
   animation: animation,
@@ -67,20 +67,20 @@ Widget fadeThroughTransition(
   replaceInRouteName: 'Page|Screen,Route',
 )
 class RootRouter extends RootStackRouter {
-  RootRouter(final GlobalKey<NavigatorState> navigatorKey)
+  RootRouter(GlobalKey<NavigatorState> navigatorKey)
     : super(navigatorKey: navigatorKey);
 
   @override
   RouteType get defaultRouteType => const RouteType.material();
 
-  DeepLink buildDeepLink(final PlatformDeepLink link) {
+  DeepLink buildDeepLink(PlatformDeepLink link) {
     final shell = link.matches.lastOrNull;
     final children = shell?.children;
     if (!link.initial ||
         shell?.name != MainShellRoute.name ||
         children == null ||
         children.isEmpty ||
-        children.any((final child) => child.name == RootRoute.name)) {
+        children.any((child) => child.name == RootRoute.name)) {
       return link;
     }
 
@@ -168,7 +168,7 @@ class RootRouter extends RootStackRouter {
 }
 
 // Function to map route names to route titles
-String getRouteTitle(final String routeName) {
+String getRouteTitle(String routeName) {
   switch (routeName) {
     case 'MainShellRoute':
     case 'RootRoute':

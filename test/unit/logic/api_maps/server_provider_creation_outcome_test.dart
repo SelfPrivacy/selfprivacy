@@ -15,10 +15,7 @@ enum _Provider { hetzner, digitalOcean }
 
 enum _Resource { server, volume }
 
-Map<String, dynamic> _creationResponse(
-  final _Provider provider,
-  final _Resource resource,
-) {
+Map<String, dynamic> _creationResponse(_Provider provider, _Resource resource) {
   final folder = provider == _Provider.hetzner ? 'hetzner' : 'digital_ocean';
   final collection = resource == _Resource.volume
       ? 'volumes'
@@ -39,9 +36,9 @@ Map<String, dynamic> _creationResponse(
 }
 
 Future<ResourceCreationResult<Object>> _create(
-  final _Provider provider,
-  final _Resource resource,
-  final Dio Function(BaseOptions) clientFactory,
+  _Provider provider,
+  _Resource resource,
+  Dio Function(BaseOptions) clientFactory,
 ) {
   if (provider == _Provider.hetzner) {
     final api = HetznerApi(
@@ -106,11 +103,11 @@ void main() {
           status = 201;
         });
 
-        Dio clientFactory(final BaseOptions options) =>
+        Dio clientFactory(BaseOptions options) =>
             Dio(options)
               ..interceptors.add(
                 InterceptorsWrapper(
-                  onRequest: (final request, final handler) {
+                  onRequest: (request, handler) {
                     requests.add(request);
                     if (status == null) {
                       handler.reject(
@@ -142,7 +139,7 @@ void main() {
               );
 
         Future<ResourceCreationResult<Object>> create(
-          final WidgetTester tester,
+          WidgetTester tester,
         ) async {
           final pending = _create(provider, resource, clientFactory);
           await tester.pump(Duration.zero);
@@ -165,7 +162,7 @@ void main() {
         }
 
         testWidgets('preserves a confirmed creation and its usable payload', (
-          final tester,
+          tester,
         ) async {
           final result = await create(tester);
           expect(result.outcome, ResourceCreationOutcome.confirmed);
@@ -185,7 +182,7 @@ void main() {
         });
 
         testWidgets('preserves confirmation when the response has no ID', (
-          final tester,
+          tester,
         ) async {
           (response.values.single as Map<String, dynamic>).remove('id');
           final result = await create(tester);
@@ -197,7 +194,7 @@ void main() {
             resource != _Resource.server) {
           testWidgets(
             'preserves confirmation and ID after payload decoding fails',
-            (final tester) async {
+            (tester) async {
               final payload = response.values.single as Map<String, dynamic>;
               if (provider == _Provider.digitalOcean) {
                 payload['size_gigabytes'] = 'invalid-size';
@@ -229,7 +226,7 @@ void main() {
         ]) {
           testWidgets(
             'classifies ${scenario.status ?? 'a lost response'} without retry',
-            (final tester) async {
+            (tester) async {
               status = scenario.status;
               response = {};
               final result = await create(tester);

@@ -31,7 +31,7 @@ class Service extends Equatable {
     this.sourcePage,
   });
 
-  Service.fromGraphQL(final Query$AllServices$services$allServices service)
+  Service.fromGraphQL(Query$AllServices$services$allServices service)
     : this(
         id: service.id,
         displayName: service.displayName,
@@ -75,7 +75,7 @@ class Service extends Equatable {
         return 'video.login_info'.tr();
       case 'nextcloud':
         if (configuration.any(
-          (final configItem) =>
+          (configItem) =>
               configItem is BoolServiceConfigItem &&
               configItem.id == 'enableSso' &&
               configItem.value,
@@ -87,7 +87,7 @@ class Service extends Equatable {
         return 'social_network.login_info'.tr();
       case 'gitea':
         if (configuration.any(
-          (final configItem) =>
+          (configItem) =>
               configItem is BoolServiceConfigItem &&
               configItem.id == 'enableSso' &&
               configItem.value,
@@ -102,8 +102,7 @@ class Service extends Equatable {
   static Service empty = const Service(
     id: 'empty',
     displayName: 'Empty service',
-    description:
-        "Couldn't load the service. You shouldn't be able to see this. If you see this, please report it to SelfPrivacy support.",
+    description: "Couldn't load the service. You shouldn't be able to see this. If you see this, please report it to SelfPrivacy support.",
     isEnabled: false,
     isRequired: false,
     isMovable: false,
@@ -171,7 +170,7 @@ class LicenseType extends Equatable {
   });
 
   LicenseType.fromGraphQL(
-    final Query$AllServices$services$allServices$license license,
+    Query$AllServices$services$allServices$license license,
   ) : this(
         free: license.free,
         redistributable: license.redistributable,
@@ -209,7 +208,7 @@ enum ServiceStatus {
   inactive,
   off;
 
-  factory ServiceStatus.fromGraphQL(final Enum$ServiceStatusEnum graphQL) {
+  factory ServiceStatus.fromGraphQL(Enum$ServiceStatusEnum graphQL) {
     switch (graphQL) {
       case Enum$ServiceStatusEnum.ACTIVATING:
         return activating;
@@ -238,7 +237,7 @@ enum SupportLevel {
   community,
   unknown;
 
-  factory SupportLevel.fromGraphQL(final Enum$SupportLevelEnum graphQL) {
+  factory SupportLevel.fromGraphQL(Enum$SupportLevelEnum graphQL) {
     switch (graphQL) {
       case Enum$SupportLevelEnum.NORMAL:
         return normal;
@@ -264,9 +263,9 @@ sealed class ServiceConfigItem extends Equatable {
   });
 
   factory ServiceConfigItem.fromGraphQL(
-    final Query$AllServices$services$allServices$configuration configItem,
+    Query$AllServices$services$allServices$configuration configItem,
   ) => configItem.when<ServiceConfigItem>(
-    boolConfigItem: (final boolConfigItem) => BoolServiceConfigItem(
+    boolConfigItem: (boolConfigItem) => BoolServiceConfigItem(
       id: boolConfigItem.fieldId,
       description: boolConfigItem.description,
       widget: boolConfigItem.widget,
@@ -274,7 +273,7 @@ sealed class ServiceConfigItem extends Equatable {
       value: boolConfigItem.boolValue,
       defaultValue: boolConfigItem.defaultBoolValue,
     ),
-    enumConfigItem: (final enumConfigItem) => EnumServiceConfigItem(
+    enumConfigItem: (enumConfigItem) => EnumServiceConfigItem(
       id: enumConfigItem.fieldId,
       description: enumConfigItem.description,
       widget: enumConfigItem.widget,
@@ -283,7 +282,7 @@ sealed class ServiceConfigItem extends Equatable {
       defaultValue: enumConfigItem.defaultStringValue,
       options: enumConfigItem.options,
     ),
-    stringConfigItem: (final stringConfigItem) => StringServiceConfigItem(
+    stringConfigItem: (stringConfigItem) => StringServiceConfigItem(
       id: stringConfigItem.fieldId,
       description: stringConfigItem.description,
       widget: stringConfigItem.widget,

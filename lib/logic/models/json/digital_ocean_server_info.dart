@@ -23,7 +23,7 @@ class DigitalOceanVolume {
 
   final DigitalOceanLocation? region;
 
-  static DigitalOceanVolume fromJson(final Map<String, dynamic> json) =>
+  static DigitalOceanVolume fromJson(Map<String, dynamic> json) =>
       _$DigitalOceanVolumeFromJson(json);
 }
 
@@ -34,7 +34,7 @@ class DigitalOceanLocation {
   final String slug;
   final String name;
 
-  static DigitalOceanLocation fromJson(final Map<String, dynamic> json) =>
+  static DigitalOceanLocation fromJson(Map<String, dynamic> json) =>
       _$DigitalOceanLocationFromJson(json);
 
   static const _unitedStates = (name: 'united_states', flag: '🇺🇸');
@@ -85,6 +85,6 @@ class DigitalOceanServerType {
   @JsonKey(name: 'price_monthly')
   final double priceMonthly;
 
-  static DigitalOceanServerType fromJson(final Map<String, dynamic> json) =>
+  static DigitalOceanServerType fromJson(Map<String, dynamic> json) =>
       _$DigitalOceanServerTypeFromJson(json);
 }

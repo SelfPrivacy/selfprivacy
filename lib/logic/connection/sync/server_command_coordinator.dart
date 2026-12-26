@@ -33,10 +33,10 @@ class _Command {
 /// Dispose this coordinator before disposing or replacing its stores.
 class ServerCommandCoordinator {
   ServerCommandCoordinator({
-    required final bool Function() isAttached,
-    required final ServerApi Function() api,
-    required final Iterable<DomainStore<Object>> stores,
-    final DomainStore<Version>? apiVersion,
+    required bool Function() isAttached,
+    required ServerApi Function() api,
+    required Iterable<DomainStore<Object>> stores,
+    DomainStore<Version>? apiVersion,
   }) : _isAttached = isAttached,
        _api = api,
        _apiVersion = apiVersion,
@@ -53,28 +53,28 @@ class ServerCommandCoordinator {
 
   Stream<void> get changes => _changes.stream;
 
-  bool isReserved(final DomainStore<Object> store) => _commands.any(
-    (final command) => command.running && command.domains.contains(store),
+  bool isReserved(DomainStore<Object> store) => _commands.any(
+    (command) => command.running && command.domains.contains(store),
   );
 
   bool get _attached =>
       !_disposed &&
       _isAttached() &&
-      _stores.every((final store) => !store.isDisposed);
+      _stores.every((store) => !store.isDisposed);
 
   bool get isAttached => _attached;
 
-  bool owns(final DomainStore<Object> store) => _stores.contains(store);
+  bool owns(DomainStore<Object> store) => _stores.contains(store);
 
   Future<ServerMutationResult<T>> mutate<T>({
-    required final Iterable<DomainStore<Object>> domains,
-    required final Future<ServerMutationResult<T>> Function(ServerApi) send,
-    final Iterable<DomainStore<Object>> Function(ServerMutationResult<T>)?
+    required Iterable<DomainStore<Object>> domains,
+    required Future<ServerMutationResult<T>> Function(ServerApi) send,
+    Iterable<DomainStore<Object>> Function(ServerMutationResult<T>)?
     applyConfirmed,
   }) async {
     final result = await _mutate(
       domains: domains,
-      send: (final api) {
+      send: (api) {
         GraphQLDispatchGuard.current?.check();
         return send(api);
       },
@@ -85,9 +85,9 @@ class ServerCommandCoordinator {
   }
 
   Future<ServerMutationResult<T>> _mutate<T>({
-    required final Iterable<DomainStore<Object>> domains,
-    required final Future<ServerMutationResult<T>> Function(ServerApi) send,
-    final Iterable<DomainStore<Object>> Function(ServerMutationResult<T>)?
+    required Iterable<DomainStore<Object>> domains,
+    required Future<ServerMutationResult<T>> Function(ServerApi) send,
+    Iterable<DomainStore<Object>> Function(ServerMutationResult<T>)?
     applyConfirmed,
   }) async {
     if (isAttached && _apiVersion != null && _apiVersion.value.data == null) {
@@ -99,7 +99,7 @@ class ServerCommandCoordinator {
     }
     if (!isAttached ||
         affected.any(
-          (final store) => store.value.support != DomainSupport.supported,
+          (store) => store.value.support != DomainSupport.supported,
         )) {
       return ServerMutationResult<T>(
         outcome: ServerMutationOutcome.indeterminate,
@@ -131,11 +131,9 @@ class ServerCommandCoordinator {
   /// cover. Uncovered domains remain due for reconciliation. Rejected and
   /// indeterminate results never reach this callback.
   Future<CommandCompletion<T>> submit<T>({
-    required final Iterable<DomainStore<Object>> domains,
-    required final Future<ServerMutationResult<T>> Function(ServerApi api) send,
-    final Iterable<DomainStore<Object>> Function(
-      ServerMutationResult<T> result,
-    )?
+    required Iterable<DomainStore<Object>> domains,
+    required Future<ServerMutationResult<T>> Function(ServerApi api) send,
+    Iterable<DomainStore<Object>> Function(ServerMutationResult<T> result)?
     applyConfirmed,
   }) {
     final affected = Set<DomainStore<Object>>.unmodifiable(domains);
@@ -203,13 +201,11 @@ class ServerCommandCoordinator {
   }
 
   Future<void> _run<T>(
-    final _Command command,
-    final Future<ServerMutationResult<T>> Function(ServerApi api) send,
-    final Iterable<DomainStore<Object>> Function(
-      ServerMutationResult<T> result,
-    )?
+    _Command command,
+    Future<ServerMutationResult<T>> Function(ServerApi api) send,
+    Iterable<DomainStore<Object>> Function(ServerMutationResult<T> result)?
     applyConfirmed,
-    final Completer<CommandCompletion<T>> completion,
+    Completer<CommandCompletion<T>> completion,
   ) async {
     ServerMutationResult<T>? result;
     var application = CommandApplication.notApplied;

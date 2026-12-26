@@ -33,7 +33,7 @@ class _MockServicesBloc extends Mock implements ServicesBloc {}
 class _MockAppReadinessCubit extends Mock implements AppReadinessCubit {}
 
 class _TestRouter extends RootStackRouter {
-  _TestRouter(final GlobalKey<NavigatorState> navigatorKey)
+  _TestRouter(GlobalKey<NavigatorState> navigatorKey)
     : super(navigatorKey: navigatorKey);
 
   @override
@@ -58,30 +58,25 @@ void main() {
     appReadinessCubit = _MockAppReadinessCubit();
     getIt.registerSingleton<NavigationService>(_Navigation());
 
-    when(
-      () => usersBloc.state,
-    ).thenReturn(UsersLoaded(users: [User.fake(login: 'alice')]));
-    when(
-      () => usersBloc.stream,
-    ).thenAnswer((_) => const Stream<UsersState>.empty());
+    when(() => usersBloc.state)
+        .thenReturn(UsersLoaded(users: [User.fake(login: 'alice')]));
+    when(() => usersBloc.stream)
+        .thenAnswer((_) => const Stream<UsersState>.empty());
     when(() => groupsBloc.state).thenReturn(GroupsInitial());
-    when(
-      () => groupsBloc.stream,
-    ).thenAnswer((_) => const Stream<GroupsState>.empty());
+    when(() => groupsBloc.stream)
+        .thenAnswer((_) => const Stream<GroupsState>.empty());
     when(() => servicesBloc.state).thenReturn(ServicesInitial());
-    when(
-      () => servicesBloc.stream,
-    ).thenAnswer((_) => const Stream<ServicesState>.empty());
+    when(() => servicesBloc.stream)
+        .thenAnswer((_) => const Stream<ServicesState>.empty());
     when(() => appReadinessCubit.state).thenReturn(NoServer());
-    when(
-      () => appReadinessCubit.stream,
-    ).thenAnswer((_) => const Stream<AppReadinessState>.empty());
+    when(() => appReadinessCubit.stream)
+        .thenAnswer((_) => const Stream<AppReadinessState>.empty());
   });
 
   tearDown(getIt.reset);
 
   testWidgets('editing a user pops the form after a successful update', (
-    final tester,
+    tester,
   ) async {
     final user = User.fake(
       login: 'alice',
@@ -115,7 +110,7 @@ void main() {
   });
 
   testWidgets('group selection keeps explicit groups when primary changes', (
-    final tester,
+    tester,
   ) async {
     final groupsControl = FormControl<List<String>>(
       value: ['sp.admins', 'service.group'],
@@ -147,7 +142,7 @@ void main() {
   ]) {
     testWidgets(
       'unknown groups appear once and remain selectable with ${serviceGroups.length} service groups',
-      (final tester) async {
+      (tester) async {
         when(() => groupsBloc.state).thenReturn(
           GroupsLoaded(
             groups: [
@@ -212,7 +207,7 @@ void main() {
   }
 
   testWidgets('login validation uses the current user snapshot', (
-    final tester,
+    tester,
   ) async {
     final router = _TestRouter(GlobalKey<NavigatorState>());
     await _pumpRouter(
@@ -227,9 +222,8 @@ void main() {
     final form = tester
         .widget<UserFormView>(find.byType(UserFormView))
         .userForm;
-    when(
-      () => usersBloc.state,
-    ).thenReturn(UsersLoaded(users: [User.fake(login: 'bob')]));
+    when(() => usersBloc.state)
+        .thenReturn(UsersLoaded(users: [User.fake(login: 'bob')]));
     final login = form.form.control(UserForm.loginControlName)
       ..updateValue('bob');
     expect(login.hasError(UserForm.errLoginTaken), isTrue);
@@ -237,7 +231,7 @@ void main() {
 
   testWidgets(
     'form drafts survive data refresh and are discarded with the route',
-    (final tester) async {
+    (tester) async {
       final updates = StreamController<UsersState>.broadcast(sync: true);
       when(() => usersBloc.stream).thenAnswer((_) => updates.stream);
       final router = _TestRouter(GlobalKey<NavigatorState>());
@@ -256,7 +250,7 @@ void main() {
       original.form
           .control(UserForm.loginControlName)
           .updateValue('draft-user');
-      void publish(final UsersState state) {
+      void publish(UsersState state) {
         when(() => usersBloc.state).thenReturn(state);
         updates.add(state);
       }
@@ -305,13 +299,13 @@ void main() {
 }
 
 Future<void> _pumpRouter(
-  final WidgetTester tester, {
-  required final RootStackRouter router,
-  required final List<PageRouteInfo> routes,
-  required final UsersBloc usersBloc,
-  required final GroupsBloc groupsBloc,
-  required final ServicesBloc servicesBloc,
-  required final AppReadinessCubit appReadinessCubit,
+  WidgetTester tester, {
+  required RootStackRouter router,
+  required List<PageRouteInfo> routes,
+  required UsersBloc usersBloc,
+  required GroupsBloc groupsBloc,
+  required ServicesBloc servicesBloc,
+  required AppReadinessCubit appReadinessCubit,
 }) async {
   await tester.runAsync(() async {
     await tester.pumpWidget(
@@ -329,12 +323,12 @@ Future<void> _pumpRouter(
             BlocProvider<AppReadinessCubit>.value(value: appReadinessCubit),
           ],
           child: Builder(
-            builder: (final context) => MaterialApp.router(
+            builder: (context) => MaterialApp.router(
               localizationsDelegates: Localization.delegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,
               routerConfig: router.config(
-                deepLinkBuilder: (final _) => DeepLink(routes),
+                deepLinkBuilder: (_) => DeepLink(routes),
               ),
             ),
           ),

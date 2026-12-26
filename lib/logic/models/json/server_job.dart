@@ -21,10 +21,10 @@ class ServerJob extends Equatable {
     this.finishedAt,
   });
 
-  factory ServerJob.fromJson(final Map<String, dynamic> json) =>
+  factory ServerJob.fromJson(Map<String, dynamic> json) =>
       _$ServerJobFromJson(json);
 
-  ServerJob.fromGraphQL(final Fragment$basicApiJobsFields serverJob)
+  ServerJob.fromGraphQL(Fragment$basicApiJobsFields serverJob)
     : this(
         createdAt: serverJob.createdAt,
         description: serverJob.description,
@@ -80,7 +80,7 @@ enum JobStatusEnum {
   @JsonValue('ERROR')
   error;
 
-  factory JobStatusEnum.fromString(final String status) {
+  factory JobStatusEnum.fromString(String status) {
     switch (status) {
       case 'CREATED':
         return created;

@@ -14,12 +14,11 @@ class RecoveryKeyStatus extends Equatable {
     this.usesLeft,
   });
 
-  factory RecoveryKeyStatus.fromJson(final Map<String, dynamic> json) =>
+  factory RecoveryKeyStatus.fromJson(Map<String, dynamic> json) =>
       _$RecoveryKeyStatusFromJson(json);
 
-  RecoveryKeyStatus.fromGraphQL(
-    final Query$RecoveryKey$api$recoveryKey recoveryKey,
-  ) : this(
+  RecoveryKeyStatus.fromGraphQL(Query$RecoveryKey$api$recoveryKey recoveryKey)
+    : this(
         exists: recoveryKey.exists,
         date: recoveryKey.creationDate,
         expiration: recoveryKey.expirationDate,

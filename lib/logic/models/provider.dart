@@ -11,7 +11,7 @@ class ProviderModel extends Equatable {
   final StateType state;
   final ProviderType type;
 
-  ProviderModel updateState(final StateType newState) =>
+  ProviderModel updateState(StateType newState) =>
       ProviderModel(state: newState, type: type);
 
   @override

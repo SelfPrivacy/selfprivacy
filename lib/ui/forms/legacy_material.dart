@@ -12,9 +12,9 @@ export 'package:flutter/material.dart'
         TextField;
 
 Widget reactiveForm({
-  required final FormGroup formGroup,
-  required final Widget child,
-  final Key? key,
+  required FormGroup formGroup,
+  required Widget child,
+  Key? key,
 }) => legacy.Material(
   key: key,
   type: legacy.MaterialType.transparency,

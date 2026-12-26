@@ -12,10 +12,10 @@ class ApiToken extends Equatable {
     required this.isCaller,
   });
 
-  factory ApiToken.fromJson(final Map<String, dynamic> json) =>
+  factory ApiToken.fromJson(Map<String, dynamic> json) =>
       _$ApiTokenFromJson(json);
 
-  ApiToken.fromGraphQL(final Query$GetApiTokens$api$devices device)
+  ApiToken.fromGraphQL(Query$GetApiTokens$api$devices device)
     : this(
         name: device.name,
         date: device.creationDate,

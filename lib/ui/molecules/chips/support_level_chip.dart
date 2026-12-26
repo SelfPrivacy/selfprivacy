@@ -13,7 +13,7 @@ class SupportLevelChip extends StatelessWidget {
   final bool dense;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final baseTextTheme = dense
         ? Theme.of(context).textTheme.labelSmall
         : Theme.of(context).textTheme.labelLarge;
@@ -28,7 +28,7 @@ class SupportLevelChip extends StatelessWidget {
           onPressed: () async {
             await showDialog(
               context: context,
-              builder: (final BuildContext context) => _SupportLevelDialog(
+              builder: (BuildContext context) => _SupportLevelDialog(
                 icon: Icons.check_circle_outline_outlined,
                 title: context.tr('service_page.support_levels.normal'),
                 description: context.tr(
@@ -56,7 +56,7 @@ class SupportLevelChip extends StatelessWidget {
           onPressed: () async {
             await showDialog(
               context: context,
-              builder: (final BuildContext context) => _SupportLevelDialog(
+              builder: (BuildContext context) => _SupportLevelDialog(
                 icon: Icons.science_outlined,
                 title: context.tr('service_page.support_levels.experimental'),
                 description: context.tr(
@@ -84,7 +84,7 @@ class SupportLevelChip extends StatelessWidget {
           onPressed: () async {
             await showDialog(
               context: context,
-              builder: (final BuildContext context) => _SupportLevelDialog(
+              builder: (BuildContext context) => _SupportLevelDialog(
                 icon: Icons.wb_twilight_outlined,
                 title: context.tr('service_page.support_levels.deprecated'),
                 description: context.tr(
@@ -112,7 +112,7 @@ class SupportLevelChip extends StatelessWidget {
           onPressed: () async {
             await showDialog(
               context: context,
-              builder: (final BuildContext context) => _SupportLevelDialog(
+              builder: (BuildContext context) => _SupportLevelDialog(
                 icon: Icons.people_alt_outlined,
                 title: context.tr('service_page.support_levels.community'),
                 description: context.tr(
@@ -140,7 +140,7 @@ class SupportLevelChip extends StatelessWidget {
           onPressed: () async {
             await showDialog(
               context: context,
-              builder: (final BuildContext context) => _SupportLevelDialog(
+              builder: (BuildContext context) => _SupportLevelDialog(
                 icon: Icons.question_mark_outlined,
                 title: context.tr('service_page.support_levels.unknown'),
                 description: context.tr(
@@ -162,7 +162,7 @@ class SystemServiceChip extends StatelessWidget {
   final bool dense;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final baseTextTheme = dense
         ? Theme.of(context).textTheme.labelSmall
         : Theme.of(context).textTheme.labelLarge;
@@ -176,7 +176,7 @@ class SystemServiceChip extends StatelessWidget {
       onPressed: () async {
         await showDialog(
           context: context,
-          builder: (final BuildContext context) => _SupportLevelDialog(
+          builder: (BuildContext context) => _SupportLevelDialog(
             icon: Icons.miscellaneous_services_outlined,
             title: context.tr('service_page.support_levels.system'),
             description: context.tr(
@@ -203,7 +203,7 @@ class _SupportLevelDialog extends StatelessWidget {
   final String description;
 
   @override
-  Widget build(final BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => AlertDialog(
     title: Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [

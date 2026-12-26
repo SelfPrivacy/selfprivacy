@@ -48,18 +48,14 @@ class UserForm {
     ),
   });
 
-  Map<String, Object?>? _isReservedLogin(
-    final AbstractControl<dynamic> control,
-  ) {
+  Map<String, Object?>? _isReservedLogin(AbstractControl<dynamic> control) {
     final value = control.value as String? ?? '';
     return _reservedLogins.contains(value.toLowerCase())
         ? {errReservedLogin: true}
         : null;
   }
 
-  Map<String, Object?>? _isLoginRegistered(
-    final AbstractControl<dynamic> control,
-  ) {
+  Map<String, Object?>? _isLoginRegistered(AbstractControl<dynamic> control) {
     final value = control.value as String? ?? '';
     return isLoginRegistered(value) ? {errLoginTaken: true} : null;
   }
@@ -102,5 +98,5 @@ class UserForm {
     _isSubmitting.dispose();
   }
 
-  String? _emptyToNull(final String value) => value.isEmpty ? null : value;
+  String? _emptyToNull(String value) => value.isEmpty ? null : value;
 }

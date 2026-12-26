@@ -3,7 +3,7 @@ import 'package:bip39_mnemonic/bip39_mnemonic.dart';
 final referenceTime = DateTime.utc(2026, 1, 15, 12);
 DateTime fixedNow() => referenceTime;
 final demoMnemonic = Mnemonic(
-  List<int>.generate(16, (final index) => index),
+  List<int>.generate(16, (index) => index),
   Language.english,
 ).sentence;
 final demoBackupKey = List<String>.filled(

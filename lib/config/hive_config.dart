@@ -235,7 +235,7 @@ class HiveConfig {
   }
 
   static Future<void> migrateFrom4To5() async {
-    ServerHostingDetails migrateDetails(final ServerHostingDetails details) {
+    ServerHostingDetails migrateDetails(ServerHostingDetails details) {
       final volume = details.volume;
       final String? id =
           volume.id ??
@@ -278,9 +278,9 @@ class HiveConfig {
         ),
     ]);
     final wizard = await Hive.openBox(BNames.wizardDataBox);
-    final draft =
-        wizard.get(BNames.serverInstallationWizardData)
-            as ServerInstallationWizardData?;
+    final draft = wizard.get(
+      BNames.serverInstallationWizardData,
+    ) as ServerInstallationWizardData?;
     if (draft?.serverDetails case final details?) {
       await wizard.put(
         BNames.serverInstallationWizardData,
@@ -302,25 +302,22 @@ class HiveConfig {
     }
     final buckets = Map<String, BackblazeBucket>.from(
       resources.get(
-            BNames.backblazeBuckets,
-            defaultValue: <String, BackblazeBucket>{},
-          )
-          as Map,
+        BNames.backblazeBuckets,
+        defaultValue: <String, BackblazeBucket>{},
+      ) as Map,
     )..putIfAbsent(servers.first.uuid, () => legacy);
     await resources.put(BNames.backblazeBuckets, buckets);
     await resources.flush();
   }
 
-  static Future<void> migrateFrom2To3(
-    final Box<dynamic> localSettingsBox,
-  ) async {
+  static Future<void> migrateFrom2To3(Box<dynamic> localSettingsBox) async {
     final Box<dynamic> resourcesBox = Hive.box(BNames.resourcesBox);
     final servers = List<Server>.from(
       resourcesBox.get(BNames.servers, defaultValue: <Server>[])
           as List<dynamic>,
     );
     final legacyServerUuids = <int, String>{};
-    final migratedServers = servers.map((final server) {
+    final migratedServers = servers.map((server) {
       final serverUuid = server.uuid.isEmpty ? const Uuid().v4() : server.uuid;
       final hostingDetails = server.hostingDetails;
       final legacyProviderId =
@@ -360,12 +357,11 @@ class HiveConfig {
 
     final serverCredentials = List<ServerProviderCredential>.from(
       resourcesBox.get(
-            BNames.serverProviderTokens,
-            defaultValue: <ServerProviderCredential>[],
-          )
-          as List<dynamic>,
+        BNames.serverProviderTokens,
+        defaultValue: <ServerProviderCredential>[],
+      ) as List<dynamic>,
     );
-    final migratedServerCredentials = serverCredentials.map((final credential) {
+    final migratedServerCredentials = serverCredentials.map((credential) {
       final associatedServerUuids = <String>{
         ...credential.associatedServerUuids,
         for (final legacyId in credential.legacyAssociatedServerIds)
@@ -391,14 +387,13 @@ class HiveConfig {
 
     final dnsCredentials = List<DnsProviderCredential>.from(
       resourcesBox.get(
-            BNames.dnsProviderTokens,
-            defaultValue: <DnsProviderCredential>[],
-          )
-          as List<dynamic>,
+        BNames.dnsProviderTokens,
+        defaultValue: <DnsProviderCredential>[],
+      ) as List<dynamic>,
     );
     await resourcesBox.put(
       BNames.dnsProviderTokens,
-      dnsCredentials.map((final credential) {
+      dnsCredentials.map((credential) {
         if (credential.uuid.isNotEmpty) {
           return credential;
         }
@@ -417,14 +412,13 @@ class HiveConfig {
 
     final backupsCredentials = List<BackupsCredential>.from(
       resourcesBox.get(
-            BNames.backupsProviderTokens,
-            defaultValue: <BackupsCredential>[],
-          )
-          as List<dynamic>,
+        BNames.backupsProviderTokens,
+        defaultValue: <BackupsCredential>[],
+      ) as List<dynamic>,
     );
     await resourcesBox.put(
       BNames.backupsProviderTokens,
-      backupsCredentials.map((final credential) {
+      backupsCredentials.map((credential) {
         if (credential.uuid.isNotEmpty) {
           return credential;
         }

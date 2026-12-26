@@ -44,37 +44,37 @@ import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/resolve_provider.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 
-UsersBloc createUsersBloc(final ServerConnection connection) => UsersBloc(
+UsersBloc createUsersBloc(ServerConnection connection) => UsersBloc(
   users: observeConnection(
     connection: connection,
-    read: (final owner) => owner.users.value,
-    changes: (final owner) => owner.users.changes,
+    read: (owner) => owner.users.value,
+    changes: (owner) => owner.users.changes,
   ),
   refresh: () async {
     await connection.users.refresh(force: true);
   },
-  save: (final user, {required final create}) => connection.run(
+  save: (user, {required create}) => connection.run(
     OperationKind.manageUsers,
-    (final owner) =>
+    (owner) =>
         create ? owner.users.createUser(user) : owner.users.updateUser(user),
   ),
 );
 
 DevicesBloc createDevicesBloc(
-  final ServerConnection connection, {
-  required final void Function(String) showMessage,
+  ServerConnection connection, {
+  required void Function(String) showMessage,
 }) => DevicesBloc(
   devices: observeConnection(
     connection: connection,
-    read: (final connection) => connection.devices.value,
-    changes: (final connection) => connection.devices.changes,
+    read: (connection) => connection.devices.value,
+    changes: (connection) => connection.devices.changes,
   ),
   refresh: () async {
     await connection.devices.refresh(force: true);
   },
-  revoke: (final name) => connection.run<CommandCompletion<void>?>(
+  revoke: (name) => connection.run<CommandCompletion<void>?>(
     OperationKind.manageDevices,
-    (final owner) async {
+    (owner) async {
       final completion = await owner.devices.revoke(name);
       if (completion?.result case final result?) {
         OperationExecution.current?.record(result);
@@ -82,15 +82,15 @@ DevicesBloc createDevicesBloc(
       return completion;
     },
   ),
-  generateKey: (final recipient) => recipient.receive(
+  generateKey: (recipient) => recipient.receive(
     connection.submit(
       OperationKind.generateDeviceKey,
-      (final owner) =>
+      (owner) =>
           recipient.protect(() => owner.devices.createAuthorizationKey()),
     ),
   ),
   showMessage: showMessage,
-  rotationChanges: Stream<RotationStatus>.multi((final output) {
+  rotationChanges: Stream<RotationStatus>.multi((output) {
     output.addSync(connection.rotation.status);
     final subscription = connection.changes.listen(
       (_) => output.addSync(connection.rotation.status),
@@ -102,12 +102,12 @@ DevicesBloc createDevicesBloc(
   rotateToken: connection.rotateToken,
 );
 
-RecoveryKeyBloc createRecoveryKeyBloc(final ServerConnection connection) =>
+RecoveryKeyBloc createRecoveryKeyBloc(ServerConnection connection) =>
     RecoveryKeyBloc(
       status: observeConnection(
         connection: connection,
-        read: (final connection) => connection.recoveryKey.value,
-        changes: (final connection) => connection.recoveryKey.changes,
+        read: (connection) => connection.recoveryKey.value,
+        changes: (connection) => connection.recoveryKey.changes,
       ),
       refresh: () async {
         final owner = connection;
@@ -115,47 +115,46 @@ RecoveryKeyBloc createRecoveryKeyBloc(final ServerConnection connection) =>
           await owner.recoveryKey.refresh(force: true);
         }
       },
-      generate: (final recipient, final expirationDate, final numberOfUses) =>
-          recipient.receive(
-            connection.submit(
-              OperationKind.generateRecoveryKey,
-              (final owner) => recipient.protect(
-                () => owner.recoveryKey.generate(
-                  expirationDate: expirationDate,
-                  numberOfUses: numberOfUses,
-                ),
-              ),
+      generate: (recipient, expirationDate, numberOfUses) => recipient.receive(
+        connection.submit(
+          OperationKind.generateRecoveryKey,
+          (owner) => recipient.protect(
+            () => owner.recoveryKey.generate(
+              expirationDate: expirationDate,
+              numberOfUses: numberOfUses,
             ),
           ),
+        ),
+      ),
     );
 
 ResetPasswordBloc createResetPasswordBloc(
-  final ServerConnection connection,
-  final User user,
+  ServerConnection connection,
+  User user,
 ) => ResetPasswordBloc(
   versions: observeConnection(
     connection: connection,
-    read: (final connection) => connection.cache.apiVersion.value,
-    changes: (final connection) => connection.cache.apiVersion.stream,
+    read: (connection) => connection.cache.apiVersion.value,
+    changes: (connection) => connection.cache.apiVersion.stream,
   ),
-  generate: (final recipient) => recipient.receive(
+  generate: (recipient) => recipient.receive(
     connection.submit(
       OperationKind.generatePasswordResetLink,
-      (final owner) =>
+      (owner) =>
           recipient.protect(() => owner.users.generatePasswordResetLink(user)),
     ),
   ),
 );
 
 MetricsCubit createMetricsCubit(
-  final ServerConnection connection, {
-  required final ResourcesModel resources,
-  final ServerProvider? Function()? serverProvider,
+  ServerConnection connection, {
+  required ResourcesModel resources,
+  ServerProvider? Function()? serverProvider,
 }) => MetricsCubit(
   access: observeReadAccess(connection),
-  loadMetrics: (final period) => connection.read((final connection) async {
+  loadMetrics: (period) => connection.read((connection) async {
     final server = resources.servers
-        .where((final server) => server.uuid == connection.serverId)
+        .where((server) => server.uuid == connection.serverId)
         .firstOrNull;
     final provider = serverProvider != null
         ? serverProvider()
@@ -171,54 +170,53 @@ MetricsCubit createMetricsCubit(
   }),
 );
 
-ServerLogsBloc createServerLogsBloc(final ServerConnection connection) =>
+ServerLogsBloc createServerLogsBloc(ServerConnection connection) =>
     ServerLogsBloc(
       access: observeReadAccess(connection),
-      fetch:
-          ({required final limit, final downCursor, final slice, final unit}) =>
-              connection.read((final connection) async {
-                await connection.refresh(connection.cache.apiVersion);
-                final version = connection.cache.apiVersion.value.data;
-                const supported = '>=3.3.0';
-                if (version == null) {
-                  throw Exception('basis.network_error'.tr());
-                }
-                if (!VersionConstraint.parse(supported).allows(version)) {
-                  throw Exception(
-                    'basis.feature_unsupported_on_api_version'.tr(
-                      namedArgs: {
-                        'versionConstraint': supported,
-                        'currentVersion': version.toString(),
-                      },
-                    ),
-                  );
-                }
-                return connection.api.getServerLogs(
-                  limit: limit,
-                  downCursor: downCursor,
-                  slice: slice,
-                  unit: unit,
-                );
-              }),
+      fetch: ({required limit, downCursor, slice, unit}) =>
+          connection.read((connection) async {
+            await connection.refresh(connection.cache.apiVersion);
+            final version = connection.cache.apiVersion.value.data;
+            const supported = '>=3.3.0';
+            if (version == null) {
+              throw Exception('basis.network_error'.tr());
+            }
+            if (!VersionConstraint.parse(supported).allows(version)) {
+              throw Exception(
+                'basis.feature_unsupported_on_api_version'.tr(
+                  namedArgs: {
+                    'versionConstraint': supported,
+                    'currentVersion': version.toString(),
+                  },
+                ),
+              );
+            }
+            return connection.api.getServerLogs(
+              limit: limit,
+              downCursor: downCursor,
+              slice: slice,
+              unit: unit,
+            );
+          }),
       entries: connection.logs,
     );
 
 JobsCubit createJobsCubit(
-  final ServerConnection connection, {
-  required final ResourcesModel resources,
-  required final DnsProvider? Function() dnsProvider,
-  required final void Function(String) showMessage,
+  ServerConnection connection, {
+  required ResourcesModel resources,
+  required DnsProvider? Function() dnsProvider,
+  required void Function(String) showMessage,
 }) {
   Future<OperationResult<void>> admitOperation(
-    final OperationKind kind,
-    final Future<void> Function(ApplyChangesOperation) action,
+    OperationKind kind,
+    Future<void> Function(ApplyChangesOperation) action,
   ) {
     if (connection.operations.hasPendingConfiguration) {
       return Future.value(const OperationResult<void>(OperationStatus.notSent));
     }
-    return connection.submit<void>(kind, (final owner) {
+    return connection.submit<void>(kind, (owner) {
       final server = resources.servers
-          .where((final server) => server.uuid == owner.serverId)
+          .where((server) => server.uuid == owner.serverId)
           .firstOrNull;
       if (server == null) {
         throw const OperationNotSent();
@@ -250,7 +248,7 @@ JobsCubit createJobsCubit(
 
   return JobsCubit(
     draft: connection.changeDraft,
-    stageChange: (final change) => switch (change) {
+    stageChange: (change) => switch (change) {
       ServerSettingsJob() => connection.settings.stageChange(change),
       ChangeTelemetrySettingsJob() => connection.telemetry.stageChange(change),
       ChangeUpdateChannelJob() => connection.updateChannels.stageChange(change),
@@ -259,13 +257,13 @@ JobsCubit createJobsCubit(
       ),
       _ => connection.changeDraft.add(change),
     },
-    applyDraft: (final onProgress) async {
+    applyDraft: (onProgress) async {
       reconcileDraft();
       try {
         return await connection.changeDraft.apply(
-          (final changes) => admitOperation(
+          (changes) => admitOperation(
             OperationKind.applyChanges,
-            (final operation) => operation.run(changes, onProgress: onProgress),
+            (operation) => operation.run(changes, onProgress: onProgress),
           ),
         );
       } finally {
@@ -278,21 +276,21 @@ JobsCubit createJobsCubit(
 }
 
 BackupsBloc createBackupsBloc(
-  final ServerConnection connection, {
-  required final ResourcesModel resources,
-  required final void Function(String) showMessage,
-  final BackupsProvider Function(BackupsCredential)? createProvider,
+  ServerConnection connection, {
+  required ResourcesModel resources,
+  required void Function(String) showMessage,
+  BackupsProvider Function(BackupsCredential)? createProvider,
 }) => BackupsBloc(
   backups: observeConnection(
     connection: connection,
-    read: (final owner) => owner.backups.snapshot,
-    changes: (final owner) => owner.backups.changes,
+    read: (owner) => owner.backups.snapshot,
+    changes: (owner) => owner.backups.changes,
   ),
-  admitOperation: (final kind, final action, final credential) async {
+  admitOperation: (kind, action, credential) async {
     ProviderCredentialReservation? reservation;
     if (credential != null) {
       final server = resources.servers
-          .where((final server) => server.uuid == connection.serverId)
+          .where((server) => server.uuid == connection.serverId)
           .firstOrNull;
       if (server == null) {
         return const OperationResult<void>(OperationStatus.notSent);
@@ -309,14 +307,14 @@ BackupsBloc createBackupsBloc(
       if ((kind == OperationKind.initializeBackups ||
               kind == OperationKind.removeBackups) &&
           connection.operations.pending.any(
-            (final operation) =>
+            (operation) =>
                 operation.kind == OperationKind.initializeBackups ||
                 operation.kind == OperationKind.removeBackups,
           )) {
         return const OperationResult<void>(OperationStatus.notSent);
       }
       return await connection
-          .submit<void>(kind, (final owner) => action(owner.backups))
+          .submit<void>(kind, (owner) => action(owner.backups))
           .result;
     } finally {
       await reservation?.release();
@@ -326,10 +324,10 @@ BackupsBloc createBackupsBloc(
       ? resources.backblazeBucketFor(connection.serverId) ??
             connection.backups.pendingBucket
       : null,
-  removeBucket: (final bucket) async {
+  removeBucket: (bucket) async {
     final removed = await resources.removeBackblazeBucket(
       connection.serverId,
-      canRemove: (final current) =>
+      canRemove: (current) =>
           connection.isAttached &&
           identical(current ?? connection.backups.pendingBucket, bucket),
     );
@@ -337,13 +335,13 @@ BackupsBloc createBackupsBloc(
       connection.backups.pendingBucket = null;
     }
   },
-  initialize: (final repository, final credential) async {
+  initialize: (repository, credential) async {
     final owner = connection;
     if (!owner.isAttached || !identical(owner.backups, repository)) {
       throw const OperationNotSent();
     }
     final server = resources.servers
-        .where((final server) => server.uuid == owner.serverId)
+        .where((server) => server.uuid == owner.serverId)
         .firstOrNull;
     if (server == null) {
       throw const OperationNotSent();
@@ -387,14 +385,14 @@ BackupsBloc createBackupsBloc(
         provider: provider,
         bucketName: name.length > 49 ? name.substring(0, 49) : name,
         existingBucket: previous,
-        saveBucket: (final bucket) async {
+        saveBucket: (bucket) async {
           if (stored == null) {
             repository.pendingBucket = bucket;
           }
           final saved = await resources.setBackblazeBucket(
             owner.serverId,
             bucket,
-            canSave: (final current) =>
+            canSave: (current) =>
                 owner.isAttached && identical(current, stored),
           );
           if (!saved) {
@@ -411,15 +409,15 @@ BackupsBloc createBackupsBloc(
 );
 
 VolumesBloc createVolumesBloc(
-  final ServerConnection connection, {
-  required final Stream<void> providerChanges,
-  required final ServerProvider? Function() serverProvider,
-  required final void Function(String) showMessage,
+  ServerConnection connection, {
+  required Stream<void> providerChanges,
+  required ServerProvider? Function() serverProvider,
+  required void Function(String) showMessage,
 }) => VolumesBloc(
   volumes: observeConnection(
     connection: connection,
-    read: (final owner) => owner.volumes.value,
-    changes: (final owner) => owner.volumes.changes,
+    read: (owner) => owner.volumes.value,
+    changes: (owner) => owner.volumes.changes,
   ),
   providerChanges: providerChanges,
   loadProviderVolumes: () async {
@@ -436,7 +434,7 @@ VolumesBloc createVolumesBloc(
     }
     return result.data;
   },
-  loadPrice: (final location) async {
+  loadPrice: (location) async {
     if (!connection.isAttached) {
       throw const GraphQLDispatchDeferred();
     }
@@ -453,9 +451,9 @@ VolumesBloc createVolumesBloc(
     }
     return result.data!.perVolumeGb;
   },
-  resize: (final volume, final size, final onProgress) {
+  resize: (volume, size, onProgress) {
     if (connection.operations.pending.any(
-      (final operation) => operation.kind == OperationKind.resizeVolume,
+      (operation) => operation.kind == OperationKind.resizeVolume,
     )) {
       return Future.value(
         const OperationResult<ServerMutationResult<void>?>(
@@ -465,7 +463,7 @@ VolumesBloc createVolumesBloc(
     }
     return connection.submit<ServerMutationResult<void>?>(
       OperationKind.resizeVolume,
-      (final owner) {
+      (owner) {
         final provider = serverProvider();
         final providerVolume = volume.providerVolume;
         if (provider == null ||
@@ -489,16 +487,16 @@ VolumesBloc createVolumesBloc(
 );
 
 DnsRecordsCubit createDnsRecordsCubit(
-  final ServerConnection connection, {
-  required final ResourcesModel resources,
-  required final DnsProvider? Function() dnsProvider,
+  ServerConnection connection, {
+  required ResourcesModel resources,
+  required DnsProvider? Function() dnsProvider,
 }) {
   DnsRecordsRepository? repository(
-    final ServerConnection owner, {
-    required final bool admitted,
+    ServerConnection owner, {
+    required bool admitted,
   }) {
     final server = resources.servers
-        .where((final server) => server.uuid == owner.serverId)
+        .where((server) => server.uuid == owner.serverId)
         .firstOrNull;
     if (server == null) {
       return null;
@@ -514,13 +512,13 @@ DnsRecordsCubit createDnsRecordsCubit(
   return DnsRecordsCubit(
     access: observeReadAccess(connection),
     read: () => connection.read(
-      (final owner) async =>
+      (owner) async =>
           await repository(owner, admitted: false)?.read() ??
           GenericResult(success: false, data: []),
     ),
     repair: () => connection.run<GenericResult<List<DesiredDnsRecord>>?>(
       OperationKind.applyChanges,
-      (final owner) {
+      (owner) {
         final bound = repository(owner, admitted: true);
         if (bound == null) {
           throw const OperationNotSent();
@@ -532,66 +530,65 @@ DnsRecordsCubit createDnsRecordsCubit(
 }
 
 ServicesBloc createServicesBloc(
-  final ServerConnection connection, {
-  required final void Function(String) showMessage,
+  ServerConnection connection, {
+  required void Function(String) showMessage,
 }) => ServicesBloc(
   services: observeConnection(
     connection: connection,
-    read: (final connection) => connection.services.value,
-    changes: (final connection) => connection.services.changes,
+    read: (connection) => connection.services.value,
+    changes: (connection) => connection.services.changes,
   ),
   refresh: () async {
     await connection.services.refresh(force: true);
   },
-  restart: (final id) => connection.run(
+  restart: (id) => connection.run(
     OperationKind.manageServices,
-    (final owner) => owner.services.restart(id),
+    (owner) => owner.services.restart(id),
   ),
-  move: (final destinations) => connection.run(
+  move: (destinations) => connection.run(
     OperationKind.moveServices,
-    (final owner) => moveServices(owner.services, destinations),
+    (owner) => moveServices(owner.services, destinations),
   ),
   showMessage: showMessage,
 );
 
 ServerJobsBloc createServerJobsBloc(
-  final ServerConnection connection, {
-  required final void Function(String, {SnackBarBehavior? behavior})
-  showMessage,
+  ServerConnection connection, {
+  required void Function(String, {SnackBarBehavior? behavior}) showMessage,
 }) => ServerJobsBloc(
   jobs: observeConnection(
     connection: connection,
-    read: (final connection) => connection.jobs.snapshot,
-    changes: (final connection) => connection.jobs.changes,
+    read: (connection) => connection.jobs.snapshot,
+    changes: (connection) => connection.jobs.changes,
   ),
-  removeJob: (final uid) => connection.run(
+  removeJob: (uid) => connection.run(
     OperationKind.manageJobs,
-    (final owner) => owner.jobs.removeJob(uid),
+    (owner) => owner.jobs.removeJob(uid),
   ),
   removeFinished: () => connection.run(
     OperationKind.manageJobs,
-    (final owner) => owner.jobs.removeAllFinished(),
+    (owner) => owner.jobs.removeAllFinished(),
   ),
-  migrate: (final destinations) => connection.run(
+  migrate: (destinations) => connection.run(
     OperationKind.migrateVolumes,
-    (final owner) => owner.jobs.migrateToBinds(destinations),
+    (owner) => owner.jobs.migrateToBinds(destinations),
   ),
   showMessage: showMessage,
 );
 
 OperationsCubit createOperationsCubit(
-  final ServerConnection connection, {
-  required final void Function(String) showMessage,
+  ServerConnection connection, {
+  required void Function(String) showMessage,
 }) => OperationsCubit(
   queue: connection.operations,
-  remove: (final id) async =>
+  remove: (id) async =>
       await connection.run(
         OperationKind.manageJobs,
-        (final owner) => removeOperationHistory(
+        (owner) => removeOperationHistory(
           queue: owner.operations,
           jobs: owner.jobs,
           id: id,
-          readJob: (final uid) => owner.api.getServerJob(uid),
+          readJob: (uid) => owner.api.getServerJob(uid),
         ),
       ) ??
       false,

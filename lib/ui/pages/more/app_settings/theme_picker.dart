@@ -4,7 +4,7 @@ class _ThemePicker extends StatelessWidget {
   const _ThemePicker({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final appController = InheritedAppController.of(context);
 
     return Column(
@@ -18,7 +18,7 @@ class _ThemePicker extends StatelessWidget {
             context.tr('application_settings.system_theme_mode_description'),
           ),
           value: appController.systemThemeModeActive,
-          onChanged: (final newValue) =>
+          onChanged: (newValue) =>
               appController.setSystemThemeModeFlag(useSystem: newValue),
         ),
         SwitchListTile.adaptive(
@@ -29,7 +29,7 @@ class _ThemePicker extends StatelessWidget {
           value: appController.darkThemeModeActive,
           onChanged: appController.systemThemeModeActive
               ? null
-              : (final newValue) =>
+              : (newValue) =>
                     appController.setDarkThemeModeFlag(useDark: newValue),
         ),
       ],

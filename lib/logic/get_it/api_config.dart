@@ -9,10 +9,10 @@ class ApiConfigModel {
   String? _localeCode;
 
   String get localeCode => _localeCode ?? localeCodeFallback;
-  Future<void> setLocaleCode(final String value) async => _localeCode = value;
+  Future<void> setLocaleCode(String value) async => _localeCode = value;
   Future<void> resetLocaleCode() async => _localeCode = null;
 
-  Future<void> setBackblazeBucket(final BackblazeBucket value) async {
+  Future<void> setBackblazeBucket(BackblazeBucket value) async {
     await _box.put(BNames.backblazeBucket, value);
   }
 }

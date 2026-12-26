@@ -24,14 +24,14 @@ class BackblazeFormView extends StatelessWidget {
   final VoidCallback? onChanged;
 
   @override
-  Widget build(final BuildContext context) => legacy.reactiveForm(
+  Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: backblazeForm.form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ReactiveTextField<String>(
           readOnly: checkState is CredentialCheckRunning,
-          onChanged: (final _) => onChanged?.call(),
+          onChanged: (_) => onChanged?.call(),
           formControlName: BackblazeForm.keyIdControlName,
           autofocus: true,
           scrollPadding: const EdgeInsets.only(bottom: 70),
@@ -40,14 +40,14 @@ class BackblazeFormView extends StatelessWidget {
             labelText: 'Key ID',
           ),
           validationMessages: {
-            ValidationMessage.required: (final _) =>
+            ValidationMessage.required: (_) =>
                 context.tr('validations.required'),
           },
         ),
         const Gap(16),
         ReactiveTextField<String>(
           readOnly: checkState is CredentialCheckRunning,
-          onChanged: (final _) => onChanged?.call(),
+          onChanged: (_) => onChanged?.call(),
           formControlName: BackblazeForm.applicationKeyControlName,
           scrollPadding: const EdgeInsets.only(bottom: 70),
           decoration: const legacy.InputDecoration(
@@ -55,7 +55,7 @@ class BackblazeFormView extends StatelessWidget {
             labelText: 'Master Application Key',
           ),
           validationMessages: {
-            ValidationMessage.required: (final _) =>
+            ValidationMessage.required: (_) =>
                 context.tr('validations.required'),
           },
         ),
@@ -68,7 +68,7 @@ class BackblazeFormView extends StatelessWidget {
         ],
         const Gap(16),
         ReactiveFormConsumer(
-          builder: (final context, final form, final _) => BrandButton.filled(
+          builder: (context, form, _) => BrandButton.filled(
             onPressed: form.valid && checkState is! CredentialCheckRunning
                 ? backblazeForm.submit
                 : null,

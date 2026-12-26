@@ -8,8 +8,8 @@ import 'package:selfprivacy/logic/connection/sync/sync_scheduler.dart';
 class DomainReader<T extends Object> {
   DomainReader({
     required this.store,
-    required final DomainStore<Version> apiVersion,
-    required final SyncScheduler dispatcher,
+    required DomainStore<Version> apiVersion,
+    required SyncScheduler dispatcher,
   }) : _apiVersion = apiVersion,
        _dispatcher = dispatcher;
 
@@ -24,7 +24,7 @@ class DomainReader<T extends Object> {
         : store.value.copyWith(lastError: () => error);
   }
 
-  Stream<CachedValue<T>> get changes => Stream.multi((final output) {
+  Stream<CachedValue<T>> get changes => Stream.multi((output) {
     var previous = (store.value, _apiVersion.value.lastError);
     void publish() {
       final current = (store.value, _apiVersion.value.lastError);
@@ -42,6 +42,6 @@ class DomainReader<T extends Object> {
     };
   });
 
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       _dispatcher.refresh(store, force: force);
 }

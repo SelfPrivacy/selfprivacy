@@ -34,10 +34,10 @@ class _CreationClient {
 
   bool get _hetzner => provider == ServerProviderType.hetzner;
 
-  Dio call(final BaseOptions options) => Dio(options)
+  Dio call(BaseOptions options) => Dio(options)
     ..interceptors.add(
       InterceptorsWrapper(
-        onRequest: (final request, final handler) {
+        onRequest: (request, handler) {
           requests.add(request);
           final serverPath = _hetzner ? '/servers' : '/droplets';
           final stage = switch ((request.method, request.path)) {
@@ -138,8 +138,8 @@ void main() {
   });
 
   Future<ProvisioningFailed> provision(
-    final _CreationClient client,
-    final WidgetTester tester,
+    _CreationClient client,
+    WidgetTester tester,
   ) async {
     final pending = client.instance.provisionServer(aProvisioningRequest());
     await tester.pump(Duration.zero);
@@ -148,12 +148,12 @@ void main() {
     }
     final result = await pending;
     expect(result, isA<ProvisioningFailed>());
-    expect(client.requests.where((final r) => r.method == 'DELETE'), isEmpty);
+    expect(client.requests.where((r) => r.method == 'DELETE'), isEmpty);
     return result as ProvisioningFailed;
   }
 
   testWidgets('Hetzner rejected server retains the confirmed volume', (
-    final tester,
+    tester,
   ) async {
     final client = _CreationClient(
       ServerProviderType.hetzner,
@@ -164,14 +164,12 @@ void main() {
     expect(result.kind, ProvisioningFailureKind.rejected);
     expect(result.stage, ProvisioningStage.createServer);
     expect(result.code, 422);
-    expect(result.resources.map((final r) => (r.kind, r.id)), [
+    expect(result.resources.map((r) => (r.kind, r.id)), [
       (ProvisionedResourceKind.volume, '41'),
     ]);
   });
 
-  testWidgets('Hetzner name conflict never deletes resources', (
-    final tester,
-  ) async {
+  testWidgets('Hetzner name conflict never deletes resources', (tester) async {
     final result = await provision(
       _CreationClient(
         ServerProviderType.hetzner,
@@ -188,7 +186,7 @@ void main() {
   for (final missingId in [false, true]) {
     testWidgets(
       'Hetzner unreadable server preserves IDs (missing: $missingId)',
-      (final tester) async {
+      (tester) async {
         final result = await provision(
           _CreationClient(
             ServerProviderType.hetzner,
@@ -199,7 +197,7 @@ void main() {
           tester,
         );
         expect(result.kind, ProvisioningFailureKind.unreadable);
-        expect(result.resources.map((final r) => (r.kind, r.id)), [
+        expect(result.resources.map((r) => (r.kind, r.id)), [
           (ProvisionedResourceKind.volume, '41'),
           (ProvisionedResourceKind.server, missingId ? null : '7'),
         ]);
@@ -207,9 +205,7 @@ void main() {
     );
   }
 
-  testWidgets('DigitalOcean failed discovery creates nothing', (
-    final tester,
-  ) async {
+  testWidgets('DigitalOcean failed discovery creates nothing', (tester) async {
     final client = _CreationClient(
       ServerProviderType.digitalOcean,
       ProvisioningStage.discoverServers,
@@ -218,11 +214,11 @@ void main() {
     final result = await provision(client, tester);
     expect(result.kind, ProvisioningFailureKind.unavailable);
     expect(result.resources, isEmpty);
-    expect(client.requests.map((final r) => r.method), ['GET']);
+    expect(client.requests.map((r) => r.method), ['GET']);
   });
 
   testWidgets('DigitalOcean unreadable volume retains both created IDs', (
-    final tester,
+    tester,
   ) async {
     final result = await provision(
       _CreationClient(
@@ -233,7 +229,7 @@ void main() {
       tester,
     );
     expect(result.kind, ProvisioningFailureKind.unreadable);
-    expect(result.resources.map((final r) => (r.kind, r.id)), [
+    expect(result.resources.map((r) => (r.kind, r.id)), [
       (ProvisionedResourceKind.server, '7'),
       (ProvisionedResourceKind.volume, '7724db7c-e098-11e5-b522-000f53304e51'),
     ]);
@@ -241,7 +237,7 @@ void main() {
 
   testWidgets(
     'DigitalOcean attach failure retains exact IDs without rediscovery',
-    (final tester) async {
+    (tester) async {
       final client = _CreationClient(
         ServerProviderType.digitalOcean,
         ProvisioningStage.attachVolume,
@@ -249,14 +245,12 @@ void main() {
       final result = await provision(client, tester);
       expect(result.stage, ProvisioningStage.attachVolume);
       expect(result.kind, ProvisioningFailureKind.actionFailed);
-      expect(result.resources.map((final r) => r.id), [
+      expect(result.resources.map((r) => r.id), [
         '7',
         '7724db7c-e098-11e5-b522-000f53304e51',
       ]);
       expect(
-        client.requests.where(
-          (final r) => r.path == '/volumes' && r.method == 'GET',
-        ),
+        client.requests.where((r) => r.path == '/volumes' && r.method == 'GET'),
         isEmpty,
       );
     },
@@ -271,7 +265,7 @@ void main() {
       ProvisioningStage.createVolume,
     ]) {
       testWidgets('$provider $stage without ID requires manual handling', (
-        final tester,
+        tester,
       ) async {
         final client = _CreationClient(provider, stage, missingId: true);
         final result = await provision(client, tester);
@@ -287,7 +281,7 @@ void main() {
       });
       for (final status in [null, 408, 500]) {
         testWidgets('$provider $stage ($status) stops at uncertain creation', (
-          final tester,
+          tester,
         ) async {
           final client = _CreationClient(provider, stage, status: status);
           final result = await provision(client, tester);
@@ -298,13 +292,10 @@ void main() {
               : ProvisioningStage.createServer;
           expect(result.resources, hasLength(stage == firstStage ? 0 : 1));
           expect(
-            client.requests.where((final r) => r.method == 'POST'),
+            client.requests.where((r) => r.method == 'POST'),
             hasLength(stage == firstStage ? 1 : 2),
           );
-          expect(
-            result.resources.every((final r) => r.provider == provider),
-            isTrue,
-          );
+          expect(result.resources.every((r) => r.provider == provider), isTrue);
         });
       }
     }

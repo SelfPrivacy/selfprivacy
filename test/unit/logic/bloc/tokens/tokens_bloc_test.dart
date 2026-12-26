@@ -23,7 +23,7 @@ import '../../../../helpers/fixtures/server_fixtures.dart';
 
 class _MockServerProvider extends Mock implements ServerProvider {}
 
-ServerBasicInfo _providerServer(final String providerId) => ServerBasicInfo(
+ServerBasicInfo _providerServer(String providerId) => ServerBasicInfo(
   providerId: providerId,
   name: 'server',
   reverseDns: 'server.example.org',
@@ -44,9 +44,8 @@ void main() {
     await Hive.openBox(BNames.resourcesBox);
     resourcesModel = ResourcesModel()..init();
     provider = _MockServerProvider();
-    when(
-      () => provider.tryInitApiByToken(any()),
-    ).thenAnswer((_) async => GenericResult(success: true, data: true));
+    when(() => provider.tryInitApiByToken(any()))
+        .thenAnswer((_) async => GenericResult(success: true, data: true));
     when(() => provider.getServers()).thenAnswer(
       (_) async => GenericResult(
         success: true,
@@ -68,11 +67,11 @@ void main() {
   });
 
   TokensBloc createBloc() => bloc = TokensBloc(
-    createServerProvider: (final ServerProviderSettings settings) {
+    createServerProvider: (ServerProviderSettings settings) {
       expect(
         settings.credentials,
         isA<BearerTokenCredential>().having(
-          (final credentials) => credentials.token,
+          (credentials) => credentials.token,
           'token',
           'provider-token',
         ),
@@ -81,40 +80,37 @@ void main() {
     },
   );
 
-  Future<TokensChecked> waitForChecked(final TokensBloc tokensBloc) =>
-      tokensBloc.stream
-          .where((final state) => state is TokensChecked)
-          .cast<TokensChecked>()
-          .first;
+  Future<TokensChecked> waitForChecked(TokensBloc tokensBloc) => tokensBloc
+      .stream
+      .where((state) => state is TokensChecked)
+      .cast<TokensChecked>()
+      .first;
 
   test(
     'publishes the new key while an earlier provider check is pending',
     () async {
       final providerResponse = Completer<GenericResult<bool>>();
-      when(
-        () => provider.tryInitApiByToken(any()),
-      ).thenAnswer((_) => providerResponse.future);
+      when(() => provider.tryInitApiByToken(any()))
+          .thenAnswer((_) => providerResponse.future);
       await resourcesModel.addServerProviderToken(
         aServerProviderCredential(uuid: 'first', token: 'first-fixture'),
       );
       final tokensBloc = bloc = TokensBloc(
         createServerProvider: (_) => provider,
       );
-      await tokensBloc.stream.firstWhere(
-        (final state) => state is TokensInitial,
-      );
+      await tokensBloc.stream.firstWhere((state) => state is TokensInitial);
       final refreshed = tokensBloc.stream.firstWhere(
-        (final state) => state is TokensInitial,
+        (state) => state is TokensInitial,
       );
       try {
         await resourcesModel.saveProviderCredential(
           aServerProviderCredential(uuid: 'second', token: 'second-fixture'),
         );
         final state = await refreshed.timeout(const Duration(seconds: 2));
-        expect(
-          state.serverProviderCredentials.map((final key) => key.data.uuid),
-          ['first', 'second'],
-        );
+        expect(state.serverProviderCredentials.map((key) => key.data.uuid), [
+          'first',
+          'second',
+        ]);
       } finally {
         providerResponse.complete(GenericResult(success: true, data: true));
       }
@@ -208,9 +204,8 @@ void main() {
     'publishes a completed check while another provider is pending',
     () async {
       final slowResponse = Completer<GenericResult<bool>>();
-      when(
-        () => provider.tryInitApiByToken('slow-fixture'),
-      ).thenAnswer((_) => slowResponse.future);
+      when(() => provider.tryInitApiByToken('slow-fixture'))
+          .thenAnswer((_) => slowResponse.future);
       for (final (uuid, token) in [
         ('slow', 'slow-fixture'),
         ('fast', 'fast-fixture'),
@@ -226,7 +221,7 @@ void main() {
       try {
         final progress = await tokensBloc.stream
             .firstWhere(
-              (final state) =>
+              (state) =>
                   state.serverProviderCredentials.lastOrNull?.status ==
                   TokenStatus.valid,
             )
@@ -242,12 +237,11 @@ void main() {
   );
 
   testWidgets('a stalled token check becomes unavailable after 30 seconds', (
-    final tester,
+    tester,
   ) async {
     final response = Completer<GenericResult<bool>>();
-    when(
-      () => provider.tryInitApiByToken('provider-token'),
-    ).thenAnswer((_) => response.future);
+    when(() => provider.tryInitApiByToken('provider-token'))
+        .thenAnswer((_) => response.future);
     await tester.runAsync(
       () => resourcesModel.addServerProviderToken(
         aServerProviderCredential(token: 'provider-token'),
@@ -292,7 +286,7 @@ void main() {
       });
 
       final refreshing = tokensBloc.stream.firstWhere(
-        (final state) => state is TokensInitial,
+        (state) => state is TokensInitial,
       );
       tokensBloc.add(const RevalidateTokens());
       await olderStarted.future;
@@ -302,9 +296,8 @@ void main() {
           TokenStatus.valid,
         );
 
-        when(
-          () => provider.tryInitApiByToken('provider-token'),
-        ).thenAnswer((_) async => GenericResult(success: true, data: false));
+        when(() => provider.tryInitApiByToken('provider-token'))
+            .thenAnswer((_) async => GenericResult(success: true, data: false));
         final current = waitForChecked(tokensBloc);
         tokensBloc.add(const RevalidateTokens());
         expect(
@@ -408,13 +401,13 @@ void main() {
       ),
     );
     final tokensBloc = bloc = TokensBloc(
-      createDnsProvider: (final settings) =>
+      createDnsProvider: (settings) =>
           DnsProviderFactory.createDnsProviderInterface(
             settings,
-            clientFactory: (final options) => Dio(options)
+            clientFactory: (options) => Dio(options)
               ..interceptors.add(
                 InterceptorsWrapper(
-                  onRequest: (final request, final handler) {
+                  onRequest: (request, handler) {
                     final data = switch (request.path) {
                       '/ping' => {
                         'status': 'SUCCESS',

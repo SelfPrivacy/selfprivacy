@@ -14,9 +14,9 @@ class StatusCard extends StatelessWidget {
   });
 
   factory StatusCard.stale({
-    required final BuildContext context,
-    required final VoidCallback onRefresh,
-    final bool refreshing = false,
+    required BuildContext context,
+    required VoidCallback onRefresh,
+    bool refreshing = false,
   }) => StatusCard(
     icon: Icons.history_outlined,
     title: context.tr('data_status.stale_title'),
@@ -27,10 +27,10 @@ class StatusCard extends StatelessWidget {
   );
 
   factory StatusCard.loadError({
-    required final BuildContext context,
-    required final String title,
-    required final VoidCallback onRetry,
-    final bool retrying = false,
+    required BuildContext context,
+    required String title,
+    required VoidCallback onRetry,
+    bool retrying = false,
   }) => StatusCard(
     icon: Icons.cloud_off_outlined,
     title: title,
@@ -49,7 +49,7 @@ class StatusCard extends StatelessWidget {
   final bool isError;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = isError
         ? theme.colorScheme.onErrorContainer

@@ -26,8 +26,8 @@ part 'tokens_state.dart';
 
 class TokensBloc extends Bloc<TokensEvent, TokensState> {
   TokensBloc({
-    final ServerProvider Function(ServerProviderSettings)? createServerProvider,
-    final DnsProvider Function(DnsProviderSettings)? createDnsProvider,
+    ServerProvider Function(ServerProviderSettings)? createServerProvider,
+    DnsProvider Function(DnsProviderSettings)? createDnsProvider,
   }) : _resources = getIt<ResourcesModel>(),
        _createServerProvider =
            createServerProvider ??
@@ -37,7 +37,7 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
        super(const TokensInitial()) {
     on<RevalidateTokens>(_validateTokens, transformer: restartable());
 
-    _resourcesModelSubscription = _resources.statusStream.listen((final event) {
+    _resourcesModelSubscription = _resources.statusStream.listen((event) {
       if (event is! ChangedProviderCredentialUsage) {
         add(const RevalidateTokens());
       }
@@ -52,8 +52,8 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   _resourcesModelSubscription;
 
   Future<void> _validateTokens(
-    final RevalidateTokens event,
-    final Emitter<TokensState> emit,
+    RevalidateTokens event,
+    Emitter<TokensState> emit,
   ) async {
     final servers = List<Server>.of(_resources.servers);
     final serverIds = {
@@ -63,23 +63,23 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
     final hostingKeys = _resources.serverProviderCredentials;
     final hosting = _withPreviousStatuses(
       hostingKeys.map(
-        (final key) => _snapshotHostingCredential(
+        (key) => _snapshotHostingCredential(
           key,
           hostingServerUuids(key, servers, hostingKeys),
         ),
       ),
       state.serverProviderCredentials,
-      (final credential) => credential.uuid,
+      (credential) => credential.uuid,
     );
     final dns = _withPreviousStatuses(
       _resources.dnsProviderCredentials.map(_snapshotDnsCredential),
       state.dnsProviderCredentials,
-      (final credential) => credential.uuid,
+      (credential) => credential.uuid,
     );
     final backups = _withPreviousStatuses(
       _resources.backupsCredentials,
       state.backupsCredentials,
-      (final credential) => credential.uuid,
+      (credential) => credential.uuid,
     );
 
     void publishChecking() => emit(
@@ -92,16 +92,15 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
     );
 
     Future<void> check<T>(
-      final List<TokenStatusWrapper<T>> entries,
-      final int index,
-      final Future<TokenStatus> Function(T) validate,
+      List<TokenStatusWrapper<T>> entries,
+      int index,
+      Future<TokenStatus> Function(T) validate,
     ) async {
       final current = entries[index];
       TokenStatus status;
       try {
-        status = await validate(
-          current.data,
-        ).timeout(const Duration(seconds: 30));
+        status = await validate(current.data)
+            .timeout(const Duration(seconds: 30));
       } catch (_) {
         status = TokenStatus.unavailable;
       }
@@ -117,8 +116,7 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
         check(
           hosting,
           index,
-          (final credential) =>
-              _validateServerProviderToken(credential, serverIds),
+          (credential) => _validateServerProviderToken(credential, serverIds),
         ),
       for (var index = 0; index < dns.length; index++)
         check(dns, index, _validateDnsProviderToken),
@@ -138,9 +136,9 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   }
 
   List<TokenStatusWrapper<T>> _withPreviousStatuses<T>(
-    final Iterable<T> credentials,
-    final List<TokenStatusWrapper<T>> previous,
-    final String Function(T) uuid,
+    Iterable<T> credentials,
+    List<TokenStatusWrapper<T>> previous,
+    String Function(T) uuid,
   ) {
     final statuses = {
       for (final entry in previous) uuid(entry.data): entry.status,
@@ -155,8 +153,8 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   }
 
   ServerProviderCredential _snapshotHostingCredential(
-    final ServerProviderCredential credential,
-    final List<String> serverUuids,
+    ServerProviderCredential credential,
+    List<String> serverUuids,
   ) => ServerProviderCredential(
     uuid: credential.uuid,
     tokenId: credential.tokenId,
@@ -170,7 +168,7 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   );
 
   DnsProviderCredential _snapshotDnsCredential(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) => DnsProviderCredential(
     uuid: credential.uuid,
     token: credential.token,
@@ -182,10 +180,10 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
     secondaryToken: credential.secondaryToken,
   );
 
-  TokenStatus _authenticationStatus(final GenericResult<bool> result) =>
+  TokenStatus _authenticationStatus(GenericResult<bool> result) =>
       _validationStatus(CredentialValidationResult.fromAuthentication(result));
 
-  TokenStatus _validationStatus(final CredentialValidationResult result) =>
+  TokenStatus _validationStatus(CredentialValidationResult result) =>
       switch (result) {
         CredentialValidationValid() => TokenStatus.valid,
         CredentialValidationRejected() => TokenStatus.invalid,
@@ -194,9 +192,9 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
       };
 
   TokenStatus _resourceAccess<T>(
-    final GenericResult<List<T>> result,
-    final Iterable<String?> associatedIds,
-    final String Function(T) resourceId,
+    GenericResult<List<T>> result,
+    Iterable<String?> associatedIds,
+    String Function(T) resourceId,
   ) {
     if (!result.success) {
       return _validationStatus(
@@ -210,8 +208,8 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
   }
 
   Future<TokenStatus> _validateServerProviderToken(
-    final ServerProviderCredential credential,
-    final Map<String, String?> serverIds,
+    ServerProviderCredential credential,
+    Map<String, String?> serverIds,
   ) async {
     final bearerToken = credential.bearerToken;
     if (bearerToken == null || bearerToken.isEmpty) {
@@ -234,13 +232,13 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
 
     return _resourceAccess(
       await serverProvider.getServers(),
-      credential.associatedServerUuids.map((final uuid) => serverIds[uuid]),
-      (final server) => server.providerId,
+      credential.associatedServerUuids.map((uuid) => serverIds[uuid]),
+      (server) => server.providerId,
     );
   }
 
   Future<TokenStatus> _validateDnsProviderToken(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) async {
     if (credential.token.isEmpty ||
         (credential.provider.requiredCredentials.requiresTokenId &&
@@ -270,18 +268,18 @@ class TokensBloc extends Bloc<TokensEvent, TokensState> {
       return _resourceAccess(
         await dnsProvider.getCredentialDetails().resources,
         credential.associatedDomainNames,
-        (final domain) => domain,
+        (domain) => domain,
       );
     }
     return _resourceAccess(
       await dnsProvider.domainList(),
       credential.associatedDomainNames,
-      (final domain) => domain.domainName,
+      (domain) => domain.domainName,
     );
   }
 
   Future<TokenStatus> _validateBackupsToken(
-    final BackupsCredential credential,
+    BackupsCredential credential,
   ) async {
     if (credential.keyId.isEmpty || credential.applicationKey.isEmpty) {
       return TokenStatus.invalid;

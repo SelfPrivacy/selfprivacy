@@ -29,8 +29,8 @@ class _Router extends Mock implements StackRouter {
 
   @override
   Future<T?> push<T extends Object?>(
-    final PageRouteInfo route, {
-    final OnNavigationFailure? onFailure,
+    PageRouteInfo route, {
+    OnNavigationFailure? onFailure,
   }) async {
     pushed.add(route);
     return null;
@@ -40,11 +40,11 @@ class _Router extends Mock implements StackRouter {
 class _Api extends Mock implements ServerApi {}
 
 Future<void> _pumpSettings(
-  final WidgetTester tester, {
-  required final ServerSettingsState state,
-  final ValueChanged<ServerSettingsEvent>? onEvent,
-  final VoidCallback? onRefresh,
-  final StackRouter? router,
+  WidgetTester tester, {
+  required ServerSettingsState state,
+  ValueChanged<ServerSettingsEvent>? onEvent,
+  VoidCallback? onRefresh,
+  StackRouter? router,
 }) async {
   final fixtures = CatalogFixtures('Empty', (_) {});
   addTearDown(fixtures.dispose);
@@ -68,7 +68,7 @@ void main() {
   setUpAll(setUpWidgetTestHarness);
 
   testWidgets('credential policy has an independently loaded settings row', (
-    final tester,
+    tester,
   ) async {
     await _pumpSettings(
       tester,
@@ -92,7 +92,7 @@ void main() {
   });
 
   testWidgets('settings show a server time zone outside the bundled list', (
-    final tester,
+    tester,
   ) async {
     await tester.binding.setSurfaceSize(const Size(1280, 1000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -138,7 +138,7 @@ void main() {
   for (final bothStale in [true, false]) {
     testWidgets(
       'one cached-data notice for the whole settings screen: both stale=$bothStale',
-      (final tester) async {
+      (tester) async {
         var refreshes = 0;
         await _pumpSettings(
           tester,
@@ -182,7 +182,7 @@ void main() {
   }
 
   testWidgets('auto upgrade off disables reboot without clearing its value', (
-    final tester,
+    tester,
   ) async {
     final events = <ServerSettingsEvent>[];
     await _pumpSettings(
@@ -211,7 +211,7 @@ void main() {
   });
 
   testWidgets('applying card opens the operation without a nested button', (
-    final tester,
+    tester,
   ) async {
     await _pumpSettings(
       tester,
@@ -233,7 +233,7 @@ void main() {
   });
 
   testWidgets('failed initial settings do not pretend switches are off', (
-    final tester,
+    tester,
   ) async {
     final router = _Router();
     var refreshed = false;
@@ -265,7 +265,7 @@ void main() {
 
   testWidgets(
     'settings queue survives refresh and reflects removal from Jobs',
-    (final tester) async {
+    (tester) async {
       await tester.binding.setSurfaceSize(const Size(1280, 1000));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final connection = ServerConnection(

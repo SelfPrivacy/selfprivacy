@@ -37,9 +37,9 @@ void main() {
           vcrModeFromEnvironment(const <String, String>{'VCR_MODE': 'invalid'}),
       throwsA(
         isA<ArgumentError>()
-            .having((final error) => error.name, 'name', 'VCR_MODE')
+            .having((error) => error.name, 'name', 'VCR_MODE')
             .having(
-              (final error) => error.message,
+              (error) => error.message,
               'message',
               'Expected record, replay, auto, or bypass.',
             ),

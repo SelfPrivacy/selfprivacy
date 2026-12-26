@@ -13,9 +13,7 @@ void main() {
     final entries = await LicenseRegistry.licenses.toList();
     final licenses = {
       for (final entry in entries)
-        entry.packages.single: entry.paragraphs
-            .map((final p) => p.text)
-            .join('\n'),
+        entry.packages.single: entry.paragraphs.map((p) => p.text).join('\n'),
     };
     final text = licenses['Unicons Outline'];
     expect(text, contains('Apache License'));

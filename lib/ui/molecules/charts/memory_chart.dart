@@ -14,21 +14,17 @@ class MemoryChart extends GenericLineChart {
   final bool isSwap;
 
   @override
-  String screenReaderDescription(final BuildContext context) {
+  String screenReaderDescription(BuildContext context) {
     final lastData = data.first.last;
     final lastValue = lastData.value;
 
     final averageUsage =
-        data.first
-            .map((final e) => e.value)
-            .reduce((final a, final b) => a + b) /
+        data.first.map((e) => e.value).reduce((a, b) => a + b) /
         data.first.length;
     final maxUsage = data.first
-        .map((final e) => e.value)
-        .reduce((final a, final b) => a > b ? a : b);
-    final maxUsageTime = data.first
-        .firstWhere((final e) => e.value == maxUsage)
-        .time;
+        .map((e) => e.value)
+        .reduce((a, b) => a > b ? a : b);
+    final maxUsageTime = data.first.firstWhere((e) => e.value == maxUsage).time;
 
     final labelKey = isSwap
         ? 'resource_chart.swap_chart_screen_reader_explanation'

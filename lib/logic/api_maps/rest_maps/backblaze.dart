@@ -78,7 +78,7 @@ class BackblazeApi extends RestApiMap {
 
   String apiPrefix = '/b2api/v2';
 
-  static bool _canConfigureBackups(final Map<String, dynamic> allowed) {
+  static bool _canConfigureBackups(Map<String, dynamic> allowed) {
     final capabilities = allowed['capabilities'];
     return capabilities is List &&
         allowed['bucketId'] == null &&
@@ -117,16 +117,14 @@ class BackblazeApi extends RestApiMap {
     }
   }
 
-  Future<GenericResult<bool>> isApiTokenValid(
-    final String encodedApiKey,
-  ) async {
+  Future<GenericResult<bool>> isApiTokenValid(String encodedApiKey) async {
     final client = await getClient(sensitive: true);
     try {
       final response = await client.get<dynamic>(
         'b2_authorize_account',
         options: Options(
           followRedirects: false,
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Basic $encodedApiKey'},
         ),
@@ -169,7 +167,7 @@ class BackblazeApi extends RestApiMap {
   }
 
   Future<GenericResult<List<String>>> getBucketNames(
-    final BackblazeApiAuth auth,
+    BackblazeApiAuth auth,
   ) async {
     final endpoint = Uri.parse(auth.apiUrl);
     if (endpoint.scheme != 'https' ||
@@ -193,7 +191,7 @@ class BackblazeApi extends RestApiMap {
         success: true,
         data: buckets
             .cast<Map<String, dynamic>>()
-            .map((final bucket) => bucket['bucketName'] as String)
+            .map((bucket) => bucket['bucketName'] as String)
             .toList(),
       );
     } on DioException catch (error) {
@@ -208,7 +206,7 @@ class BackblazeApi extends RestApiMap {
   }
 
   // Create bucket
-  Future<GenericResult<String>> createBucket(final String bucketName) async {
+  Future<GenericResult<String>> createBucket(String bucketName) async {
     final BackblazeApiAuth auth = await getAuthorizationToken();
     if (!auth.canConfigureBackups) {
       return InsufficientPermissions(data: '');
@@ -245,7 +243,7 @@ class BackblazeApi extends RestApiMap {
 
   // Create a limited capability key with access to the given bucket
   Future<GenericResult<BackblazeApplicationKey>> createKey(
-    final String bucketId,
+    String bucketId,
   ) async {
     final BackblazeApiAuth auth = await getAuthorizationToken();
     final Dio client = await getClient(sensitive: true);
@@ -279,8 +277,8 @@ class BackblazeApi extends RestApiMap {
   }
 
   Future<GenericResult<BackblazeBucket?>> fetchBucket(
-    final BackupsCredential credentials,
-    final BackupConfiguration configuration,
+    BackupsCredential credentials,
+    BackupConfiguration configuration,
   ) async {
     BackblazeBucket? bucket;
     final BackblazeApiAuth auth = await getAuthorizationToken();

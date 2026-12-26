@@ -5,8 +5,8 @@ import 'package:selfprivacy/logic/operations/operation_execution.dart';
 import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
 Future<ServerMutationResult<BackupConfiguration>> removeBackups(
-  final BackupsRepository repository, {
-  required final Future<void> Function() removeBucket,
+  BackupsRepository repository, {
+  required Future<void> Function() removeBucket,
 }) async {
   final result = await repository.removeRepository();
   OperationExecution.current?.recordStep(

@@ -8,9 +8,8 @@ import 'package:selfprivacy/utils/secure_storage.dart';
 import '../../fakes/hive/in_memory_hive.dart';
 
 void main() {
-  Matcher throwsStorageError(final String code) => throwsA(
-    isA<PlatformException>().having((final e) => e.code, 'code', code),
-  );
+  Matcher throwsStorageError(String code) =>
+      throwsA(isA<PlatformException>().having((e) => e.code, 'code', code));
 
   setUp(() async {
     FlutterSecureStorage.setMockInitialValues({});

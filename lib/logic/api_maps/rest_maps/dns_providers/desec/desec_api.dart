@@ -51,14 +51,14 @@ class DesecApi extends RestApiMap {
   @override
   String rootAddress = 'https://desec.io/api/v1/domains/';
 
-  Future<GenericResult<bool>> isApiTokenValid(final String token) async {
+  Future<GenericResult<bool>> isApiTokenValid(String token) async {
     final client = await getClient();
     try {
       final response = await client.get<dynamic>(
         '',
         options: Options(
           followRedirects: false,
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Token $token'},
         ),
@@ -95,7 +95,7 @@ class DesecApi extends RestApiMap {
         client: client,
         path: '',
         parse: DesecDomain.fromJson,
-        onResponse: (final value) => response = value,
+        onResponse: (value) => response = value,
       );
     } catch (e) {
       final failedResponse = e is DioException ? e.response : response;
@@ -122,9 +122,8 @@ class DesecApi extends RestApiMap {
     try {
       final accountUrl = Uri.parse(rootAddress).resolve('../auth/account/');
       final response = await client.getUri<Map<String, dynamic>>(accountUrl);
-      if (response.data case {
-        'email': final String email,
-      } when email.isNotEmpty) {
+      if (response.data case {'email': final String email}
+          when email.isNotEmpty) {
         return GenericResult(success: true, data: [email]);
       }
       if (response.data case {'id': final String id} when id.isNotEmpty) {
@@ -143,17 +142,14 @@ class DesecApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> createMultipleDnsRecords({
-    required final String domainName,
-    required final List<DesecDnsRecord> records,
+    required String domainName,
+    required List<DesecDnsRecord> records,
   }) async {
     final String url = '/$domainName/rrsets/';
 
     final Dio client = await getClient();
     try {
-      await client.post(
-        url,
-        data: records.map((final rec) => rec.toJson()).toList(),
-      );
+      await client.post(url, data: records.map((rec) => rec.toJson()).toList());
       await Future.delayed(const Duration(seconds: 1));
     } catch (e) {
       return GenericResult(success: false, data: null, message: e.toString());
@@ -165,17 +161,14 @@ class DesecApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> putRecords({
-    required final String domainName,
-    required final List<DesecDnsRecord> records,
+    required String domainName,
+    required List<DesecDnsRecord> records,
   }) async {
     final String url = '/$domainName/rrsets/';
 
     final Dio client = await getClient();
     try {
-      await client.put(
-        url,
-        data: records.map((final rec) => rec.toJson()).toList(),
-      );
+      await client.put(url, data: records.map((rec) => rec.toJson()).toList());
       await Future.delayed(const Duration(seconds: 1));
     } catch (e) {
       return GenericResult(success: false, data: null, message: e.toString());
@@ -187,7 +180,7 @@ class DesecApi extends RestApiMap {
   }
 
   Future<GenericResult<List<DesecDnsRecord>>> getDnsRecords(
-    final String domainName,
+    String domainName,
   ) async {
     Response? response;
     List<DesecDnsRecord> allRecords = [];
@@ -200,7 +193,7 @@ class DesecApi extends RestApiMap {
         client: client,
         path: url,
         parse: DesecDnsRecord.fromJson,
-        onResponse: (final value) => response = value,
+        onResponse: (value) => response = value,
       );
     } catch (e) {
       return GenericResult(
@@ -217,10 +210,10 @@ class DesecApi extends RestApiMap {
   }
 
   Future<List<T>> _getAllPages<T>({
-    required final Dio client,
-    required final String path,
-    required final T Function(Map<String, dynamic>) parse,
-    final void Function(Response<dynamic>)? onResponse,
+    required Dio client,
+    required String path,
+    required T Function(Map<String, dynamic>) parse,
+    void Function(Response<dynamic>)? onResponse,
   }) async {
     final result = <T>[];
     final seen = <Uri>{};
@@ -240,7 +233,7 @@ class DesecApi extends RestApiMap {
       await Future<void>.delayed(const Duration(seconds: 1));
       result.addAll(
         (response.data as List<dynamic>).map(
-          (final item) => parse(item as Map<String, dynamic>),
+          (item) => parse(item as Map<String, dynamic>),
         ),
       );
       final link = nextPageLink(response.headers['link'] ?? const []);

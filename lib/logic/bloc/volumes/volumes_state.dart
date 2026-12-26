@@ -3,8 +3,8 @@ part of 'volumes_bloc.dart';
 sealed class VolumesState extends Equatable {
   VolumesState({
     required this.diskStatus,
-    required final serverVolumesHashCode,
-    final List<ServerProviderVolume> providerVolumes = const [],
+    required serverVolumesHashCode,
+    List<ServerProviderVolume> providerVolumes = const [],
   }) : providerVolumes = List.unmodifiable(providerVolumes),
        _serverVolumesHashCode = serverVolumesHashCode;
 
@@ -14,22 +14,22 @@ sealed class VolumesState extends Equatable {
   List<DiskVolume> get volumes => diskStatus.diskVolumes;
   final int? _serverVolumesHashCode;
 
-  DiskVolume getVolume(final String volumeName) => volumes.firstWhere(
-    (final volume) => volume.name == volumeName,
+  DiskVolume getVolume(String volumeName) => volumes.firstWhere(
+    (volume) => volume.name == volumeName,
     orElse: DiskVolume.new,
   );
 
   String? get location => volumes
-      .firstWhereOrNull((final volume) => volume.isResizable)
+      .firstWhereOrNull((volume) => volume.isResizable)
       ?.providerVolume
       ?.location;
 
   bool get isProviderVolumesLoaded => providerVolumes.isNotEmpty;
 
   VolumesState copyWith({
-    required final int? serverVolumesHashCode,
-    final DiskStatus? diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
+    required int? serverVolumesHashCode,
+    DiskStatus? diskStatus,
+    List<ServerProviderVolume>? providerVolumes,
   });
 }
 
@@ -42,9 +42,9 @@ class VolumesInitial extends VolumesState {
 
   @override
   VolumesInitial copyWith({
-    required final int? serverVolumesHashCode,
-    final DiskStatus? diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
+    required int? serverVolumesHashCode,
+    DiskStatus? diskStatus,
+    List<ServerProviderVolume>? providerVolumes,
   }) => VolumesInitial();
 }
 
@@ -59,9 +59,9 @@ class VolumesUnavailable extends VolumesState {
 
   @override
   VolumesUnavailable copyWith({
-    required final int? serverVolumesHashCode,
-    final DiskStatus? diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
+    required int? serverVolumesHashCode,
+    DiskStatus? diskStatus,
+    List<ServerProviderVolume>? providerVolumes,
   }) => VolumesUnavailable(
     isUnsupported: isUnsupported,
     providerVolumes: providerVolumes ?? this.providerVolumes,
@@ -71,8 +71,8 @@ class VolumesUnavailable extends VolumesState {
 class VolumesLoading extends VolumesState {
   VolumesLoading({
     super.serverVolumesHashCode,
-    final DiskStatus? diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
+    DiskStatus? diskStatus,
+    List<ServerProviderVolume>? providerVolumes,
   }) : super(
          diskStatus: diskStatus ?? DiskStatus(),
          providerVolumes: providerVolumes ?? const [],
@@ -83,9 +83,9 @@ class VolumesLoading extends VolumesState {
 
   @override
   VolumesLoading copyWith({
-    required final int? serverVolumesHashCode,
-    final DiskStatus? diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
+    required int? serverVolumesHashCode,
+    DiskStatus? diskStatus,
+    List<ServerProviderVolume>? providerVolumes,
   }) => VolumesLoading(
     diskStatus: diskStatus ?? this.diskStatus,
     providerVolumes: providerVolumes ?? this.providerVolumes,
@@ -97,7 +97,7 @@ class VolumesLoaded extends VolumesState {
   VolumesLoaded({
     required super.serverVolumesHashCode,
     required super.diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
+    List<ServerProviderVolume>? providerVolumes,
   }) : super(providerVolumes: providerVolumes ?? const []);
 
   @override
@@ -105,9 +105,9 @@ class VolumesLoaded extends VolumesState {
 
   @override
   VolumesLoaded copyWith({
-    final DiskStatus? diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
-    final int? serverVolumesHashCode,
+    DiskStatus? diskStatus,
+    List<ServerProviderVolume>? providerVolumes,
+    int? serverVolumesHashCode,
   }) => VolumesLoaded(
     diskStatus: diskStatus ?? this.diskStatus,
     providerVolumes: providerVolumes ?? this.providerVolumes,
@@ -119,7 +119,7 @@ class VolumesResizing extends VolumesState {
   VolumesResizing({
     required super.serverVolumesHashCode,
     required super.diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
+    List<ServerProviderVolume>? providerVolumes,
   }) : super(providerVolumes: providerVolumes ?? const []);
 
   @override
@@ -127,9 +127,9 @@ class VolumesResizing extends VolumesState {
 
   @override
   VolumesResizing copyWith({
-    final DiskStatus? diskStatus,
-    final List<ServerProviderVolume>? providerVolumes,
-    final int? serverVolumesHashCode,
+    DiskStatus? diskStatus,
+    List<ServerProviderVolume>? providerVolumes,
+    int? serverVolumesHashCode,
   }) => VolumesResizing(
     diskStatus: diskStatus ?? this.diskStatus,
     providerVolumes: providerVolumes ?? this.providerVolumes,

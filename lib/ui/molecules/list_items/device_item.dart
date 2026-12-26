@@ -24,7 +24,7 @@ class DeviceItem extends StatelessWidget {
   final VoidCallback? onCancelRotation;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     enabled: enabled && !pending,
     trailing: rotationStatus == RotationStatus.waiting
         ? TextButton(
@@ -64,108 +64,103 @@ class DeviceItem extends StatelessWidget {
         : () => _showConfirmationDialog(context, device),
   );
 
-  Future _showConfirmationDialog(
-    final BuildContext context,
-    final ApiToken device,
-  ) => showDialog(
-    useRootNavigator: false,
-    context: context,
-    builder: (final context) => AlertDialog(
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const Icon(Icons.link_off_outlined),
-          const SizedBox(height: 16),
-          Text(
-            context.tr('devices.revoke_device_alert.header'),
-            style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
+  Future _showConfirmationDialog(BuildContext context, ApiToken device) =>
+      showDialog(
+        useRootNavigator: false,
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Icon(Icons.link_off_outlined),
+              const SizedBox(height: 16),
+              Text(
+                context.tr('devices.revoke_device_alert.header'),
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
-        ],
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            context.tr(
-              'devices.revoke_device_alert.description',
-              args: [device.name],
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                context.tr(
+                  'devices.revoke_device_alert.description',
+                  args: [device.name],
+                ),
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text(context.tr('devices.revoke_device_alert.no')),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
             ),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-        ],
-      ),
-      actions: <Widget>[
-        TextButton(
-          child: Text(context.tr('devices.revoke_device_alert.no')),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        TextButton(
-          child: Text(
-            context.tr('devices.revoke_device_alert.yes'),
-            style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.error,
+            TextButton(
+              child: Text(
+                context.tr('devices.revoke_device_alert.yes'),
+                style: Theme.of(context).textTheme.labelLarge
+                    ?.copyWith(color: Theme.of(context).colorScheme.error),
+              ),
+              onPressed: () {
+                onRevoke?.call();
+                Navigator.of(context).pop();
+              },
             ),
-          ),
-          onPressed: () {
-            onRevoke?.call();
-            Navigator.of(context).pop();
-          },
+          ],
         ),
-      ],
-    ),
-  );
+      );
 
-  Future _showTokenRefreshDialog(
-    final BuildContext context,
-    final ApiToken device,
-  ) => showDialog(
-    useRootNavigator: false,
-    context: context,
-    builder: (final context) => AlertDialog(
-      title: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          const Icon(Icons.update_outlined),
-          const SizedBox(height: 16),
-          Text(
-            context.tr('devices.refresh_token_alert.header'),
-            style: Theme.of(context).textTheme.headlineSmall,
-            textAlign: TextAlign.center,
+  Future _showTokenRefreshDialog(BuildContext context, ApiToken device) =>
+      showDialog(
+        useRootNavigator: false,
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Icon(Icons.update_outlined),
+              const SizedBox(height: 16),
+              Text(
+                context.tr('devices.refresh_token_alert.header'),
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+            ],
           ),
-        ],
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            context.tr(
-              'devices.refresh_token_alert.description',
-              args: [device.name],
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                context.tr(
+                  'devices.refresh_token_alert.description',
+                  args: [device.name],
+                ),
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text(context.tr('devices.refresh_token_alert.no')),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
             ),
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-        ],
-      ),
-      actions: <Widget>[
-        TextButton(
-          child: Text(context.tr('devices.refresh_token_alert.no')),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
+            TextButton(
+              child: Text(context.tr('devices.refresh_token_alert.yes')),
+              onPressed: () {
+                onRotate?.call();
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
         ),
-        TextButton(
-          child: Text(context.tr('devices.refresh_token_alert.yes')),
-          onPressed: () {
-            onRotate?.call();
-            Navigator.of(context).pop();
-          },
-        ),
-      ],
-    ),
-  );
+      );
 }

@@ -23,22 +23,22 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider_fac
 class AddProviderTokenBloc
     extends Bloc<AddProviderTokenEvent, AddProviderTokenState> {
   AddProviderTokenBloc(
-    final ResourcesModel resources, {
-    final RestApiClientFactory? clientFactory,
+    ResourcesModel resources, {
+    RestApiClientFactory? clientFactory,
   }) : this._(resources, clientFactory: clientFactory);
 
   AddProviderTokenBloc.forServer(
-    final ResourcesModel resources, {
-    required final Server server,
-    final ServerProvider Function(ServerProviderSettings) createProvider =
+    ResourcesModel resources, {
+    required Server server,
+    ServerProvider Function(ServerProviderSettings) createProvider =
         ServerProviderFactory.createServerProviderInterface,
   }) : this._(resources, server: server, createProvider: createProvider);
 
   AddProviderTokenBloc._(
     this._resources, {
-    final Server? server,
-    final RestApiClientFactory? clientFactory,
-    final ServerProvider Function(ServerProviderSettings) createProvider =
+    Server? server,
+    RestApiClientFactory? clientFactory,
+    ServerProvider Function(ServerProviderSettings) createProvider =
         ServerProviderFactory.createServerProviderInterface,
   }) : _server = server,
        _clientFactory = clientFactory,
@@ -67,8 +67,8 @@ class AddProviderTokenBloc
   Future<void>? _link;
 
   void _selectHostingProvider(
-    final HostingProviderSelected event,
-    final Emitter<AddProviderTokenState> emit,
+    HostingProviderSelected event,
+    Emitter<AddProviderTokenState> emit,
   ) {
     if (state is AddProviderTokenPicking &&
         event.provider != ServerProviderType.unknown) {
@@ -77,8 +77,8 @@ class AddProviderTokenBloc
   }
 
   void _selectDnsProvider(
-    final DnsProviderSelected event,
-    final Emitter<AddProviderTokenState> emit,
+    DnsProviderSelected event,
+    Emitter<AddProviderTokenState> emit,
   ) {
     if (state is AddProviderTokenPicking &&
         event.provider != DnsProviderType.unknown) {
@@ -87,8 +87,8 @@ class AddProviderTokenBloc
   }
 
   void _selectBackupsProvider(
-    final BackupsProviderSelected event,
-    final Emitter<AddProviderTokenState> emit,
+    BackupsProviderSelected event,
+    Emitter<AddProviderTokenState> emit,
   ) {
     if (state is AddProviderTokenPicking &&
         event.provider == BackupsProviderType.backblaze) {
@@ -97,8 +97,8 @@ class AddProviderTokenBloc
   }
 
   void _editToken(
-    final ProviderTokenEdited event,
-    final Emitter<AddProviderTokenState> emit,
+    ProviderTokenEdited event,
+    Emitter<AddProviderTokenState> emit,
   ) {
     final current = state;
     if (current is AddProviderTokenFormState &&
@@ -108,8 +108,8 @@ class AddProviderTokenBloc
   }
 
   Future<void> _submitHostingToken(
-    final HostingTokenSubmitted event,
-    final Emitter<AddProviderTokenState> emit,
+    HostingTokenSubmitted event,
+    Emitter<AddProviderTokenState> emit,
   ) async {
     final current = state;
     if (current is! HostingTokenFormState ||
@@ -142,10 +142,10 @@ class AddProviderTokenBloc
   }
 
   Future<void> _prepareAttachment(
-    final HostingTokenFormState current,
-    final Server server,
-    final ServerProviderCredential candidate,
-    final Emitter<AddProviderTokenState> emit,
+    HostingTokenFormState current,
+    Server server,
+    ServerProviderCredential candidate,
+    Emitter<AddProviderTokenState> emit,
   ) async {
     const unavailable = AddProviderTokenRejected(
       CredentialValidationUnavailable(),
@@ -235,8 +235,8 @@ class AddProviderTokenBloc
   }
 
   Future<void> _attachHostingToken(
-    final HostingServerConfirmed event,
-    final Emitter<AddProviderTokenState> emit,
+    HostingServerConfirmed event,
+    Emitter<AddProviderTokenState> emit,
   ) async {
     final current = state;
     final server = _server;
@@ -251,7 +251,7 @@ class AddProviderTokenBloc
       return;
     }
     final selectedServer = selection.servers
-        .where((final server) => server.providerId == event.providerId)
+        .where((server) => server.providerId == event.providerId)
         .firstOrNull;
     if (selectedServer == null) {
       return;
@@ -277,8 +277,8 @@ class AddProviderTokenBloc
   }
 
   Future<void> _submitDnsToken(
-    final DnsTokenSubmitted event,
-    final Emitter<AddProviderTokenState> emit,
+    DnsTokenSubmitted event,
+    Emitter<AddProviderTokenState> emit,
   ) async {
     final current = state;
     final credential = event.credential;
@@ -296,8 +296,8 @@ class AddProviderTokenBloc
   }
 
   Future<void> _submitBackupsToken(
-    final BackupsTokenSubmitted event,
-    final Emitter<AddProviderTokenState> emit,
+    BackupsTokenSubmitted event,
+    Emitter<AddProviderTokenState> emit,
   ) async {
     final current = state;
     if (current is! BackupsTokenFormState) {
@@ -319,10 +319,10 @@ class AddProviderTokenBloc
   }
 
   Future<void> _saveToken(
-    final AddProviderTokenFormState current,
-    final Emitter<AddProviderTokenState> emit, {
-    required final StoredProviderCredential credential,
-    required final Future<CredentialValidationResult> Function() validate,
+    AddProviderTokenFormState current,
+    Emitter<AddProviderTokenState> emit, {
+    required StoredProviderCredential credential,
+    required Future<CredentialValidationResult> Function() validate,
   }) async {
     if (current.submission is AddProviderTokenSaved) {
       return;

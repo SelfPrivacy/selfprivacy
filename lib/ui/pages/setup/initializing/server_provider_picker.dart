@@ -31,7 +31,7 @@ class _ServerProviderPickerState extends State<ServerProviderPicker> {
   void initState() {
     super.initState();
     serverProviderForm = ServerProviderForm(
-      validateCredential: (final credential) =>
+      validateCredential: (credential) =>
           checkServerProviderCredential(selectedProvider, credential),
       onSubmit: widget.serverInstallationCubit.setServerProviderKey,
     );
@@ -43,14 +43,14 @@ class _ServerProviderPickerState extends State<ServerProviderPicker> {
     super.dispose();
   }
 
-  void setProvider(final ServerProviderType provider) {
+  void setProvider(ServerProviderType provider) {
     setState(() {
       selectedProvider = provider;
     });
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     switch (selectedProvider) {
       case ServerProviderType.unknown:
         return ProviderSelectionPage(
@@ -107,7 +107,7 @@ class ProviderInputDataPage extends StatelessWidget {
   final ServerProviderForm serverProviderForm;
 
   @override
-  Widget build(final BuildContext context) => ResponsiveLayoutWithInfobox(
+  Widget build(BuildContext context) => ResponsiveLayoutWithInfobox(
     topChild: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -159,7 +159,7 @@ class ProviderSelectionPage extends StatelessWidget {
   final ServerInstallationCubit serverInstallationCubit;
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: ResponsiveLayoutWithInfobox(
       topChild: Column(

@@ -28,7 +28,7 @@ class CloudflareZone {
   @JsonKey(includeIfNull: false)
   final CloudflareZoneAccount? account;
 
-  static CloudflareZone fromJson(final Map<String, dynamic> json) =>
+  static CloudflareZone fromJson(Map<String, dynamic> json) =>
       _$CloudflareZoneFromJson(json);
   ServerDomain toServerDomain() => _toServerDomain(this);
 }
@@ -37,7 +37,7 @@ class CloudflareZone {
 class CloudflareZoneAccount {
   const CloudflareZoneAccount({this.id, this.name});
 
-  factory CloudflareZoneAccount.fromJson(final Map<String, dynamic> json) =>
+  factory CloudflareZoneAccount.fromJson(Map<String, dynamic> json) =>
       _$CloudflareZoneAccountFromJson(json);
 
   final String? id;
@@ -61,8 +61,8 @@ class CloudflareDnsRecord {
   });
 
   factory CloudflareDnsRecord.fromDnsRecord(
-    final DnsRecord dnsRecord,
-    final String rootDomain,
+    DnsRecord dnsRecord,
+    String rootDomain,
   ) => _fromDnsRecord(dnsRecord, rootDomain);
 
   /// Record identifier
@@ -104,9 +104,8 @@ class CloudflareDnsRecord {
   /// Comments or notes about the DNS record. This field has no effect on DNS responses.
   final String comment;
 
-  static CloudflareDnsRecord fromJson(final Map<String, dynamic> json) =>
+  static CloudflareDnsRecord fromJson(Map<String, dynamic> json) =>
       _$CloudflareDnsRecordFromJson(json);
   Map<String, dynamic> toJson() => _$CloudflareDnsRecordToJson(this);
-  DnsRecord toDnsRecord(final String domainName) =>
-      _toDnsRecord(this, domainName);
+  DnsRecord toDnsRecord(String domainName) => _toDnsRecord(this, domainName);
 }

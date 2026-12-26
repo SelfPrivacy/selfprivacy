@@ -16,7 +16,7 @@ void main() {
     final operation = queue.submit(
       OperationKind.createBackups,
       () async => 'job-1',
-      describe: (final uid) =>
+      describe: (uid) =>
           OperationReport(OperationStatus.accepted, jobIds: {uid}),
     );
     var completed = false;
@@ -140,7 +140,7 @@ void main() {
       await pumpEventQueue();
       queue.detach();
       expect(await operation.completion, OperationStatus.unknown);
-      expect(queue.history.single.steps.map((final step) => step.status), [
+      expect(queue.history.single.steps.map((step) => step.status), [
         OperationStatus.succeeded,
         OperationStatus.unknown,
         OperationStatus.notSent,
@@ -164,7 +164,7 @@ void main() {
         sent = true;
         return 2;
       });
-      expect(queue.pending.map((final item) => item.status), [
+      expect(queue.pending.map((item) => item.status), [
         OperationStatus.running,
         OperationStatus.queued,
       ]);
@@ -247,11 +247,11 @@ void main() {
           );
           expect(record.jobIds, isEmpty);
           expect(
-            record.events.map((final event) => event.reason),
+            record.events.map((event) => event.reason),
             everyElement(isNull),
           );
           expect(
-            record.events.map((final event) => event.status),
+            record.events.map((event) => event.status),
             everyElement(
               isIn([
                 OperationStatus.queued,
@@ -278,7 +278,7 @@ void main() {
       await queue.submit(OperationKind.manageServices, () async => i).result;
     }
     expect(queue.history.length, 101);
-    expect(queue.history.any((final item) => item.id == running.id), isTrue);
+    expect(queue.history.any((item) => item.id == running.id), isTrue);
     active.complete();
     await running.result;
     expect(queue.history.length, 100);
@@ -291,7 +291,7 @@ void main() {
           .submit(
             OperationKind.createBackups,
             () async => 'job-1',
-            describe: (final uid) =>
+            describe: (uid) =>
                 OperationReport(OperationStatus.accepted, jobIds: {uid}),
           )
           .result;
@@ -312,18 +312,14 @@ void main() {
     queue.dispose();
     expect((await waiting.result).status, OperationStatus.notSent);
     expect((await running.result).status, OperationStatus.unknown);
-    final before = queue.history.singleWhere(
-      (final item) => item.id == running.id,
-    );
+    final before = queue.history.singleWhere((item) => item.id == running.id);
     active.complete(1);
     await Future<void>.delayed(Duration.zero);
-    final after = queue.history.singleWhere(
-      (final item) => item.id == running.id,
-    );
+    final after = queue.history.singleWhere((item) => item.id == running.id);
     expect(after.status, OperationStatus.unknown);
     expect(after.events, before.events);
     expect(
-      queue.history.singleWhere((final item) => item.id == waiting.id).status,
+      queue.history.singleWhere((item) => item.id == waiting.id).status,
       OperationStatus.notSent,
     );
   });

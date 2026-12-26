@@ -28,7 +28,7 @@ class _MockOutdatedServerCheckerBloc extends Mock
     implements OutdatedServerCheckerBloc {}
 
 class _TestRouter extends RootStackRouter {
-  _TestRouter(final GlobalKey<NavigatorState> navigatorKey)
+  _TestRouter(GlobalKey<NavigatorState> navigatorKey)
     : super(navigatorKey: navigatorKey);
 
   @override
@@ -54,34 +54,28 @@ void main() {
     appReadinessCubit = _MockAppReadinessCubit();
     outdatedServerCheckerBloc = _MockOutdatedServerCheckerBloc();
 
-    when(
-      () => usersBloc.stream,
-    ).thenAnswer((_) => const Stream<UsersState>.empty());
+    when(() => usersBloc.stream)
+        .thenAnswer((_) => const Stream<UsersState>.empty());
     when(() => usersBloc.refresh()).thenAnswer((_) async {});
     when(() => groupsBloc.state).thenReturn(GroupsInitial());
-    when(
-      () => groupsBloc.stream,
-    ).thenAnswer((_) => const Stream<GroupsState>.empty());
+    when(() => groupsBloc.stream)
+        .thenAnswer((_) => const Stream<GroupsState>.empty());
     when(() => servicesBloc.state).thenReturn(ServicesInitial());
-    when(
-      () => servicesBloc.stream,
-    ).thenAnswer((_) => const Stream<ServicesState>.empty());
+    when(() => servicesBloc.stream)
+        .thenAnswer((_) => const Stream<ServicesState>.empty());
     when(() => appReadinessCubit.state).thenReturn(ServerConfigured(aServer()));
-    when(
-      () => appReadinessCubit.stream,
-    ).thenAnswer((_) => const Stream<AppReadinessState>.empty());
-    when(
-      () => outdatedServerCheckerBloc.state,
-    ).thenReturn(OutdatedServerCheckerInitial());
-    when(
-      () => outdatedServerCheckerBloc.stream,
-    ).thenAnswer((_) => const Stream<OutdatedServerCheckerState>.empty());
+    when(() => appReadinessCubit.stream)
+        .thenAnswer((_) => const Stream<AppReadinessState>.empty());
+    when(() => outdatedServerCheckerBloc.state)
+        .thenReturn(OutdatedServerCheckerInitial());
+    when(() => outdatedServerCheckerBloc.stream)
+        .thenAnswer((_) => const Stream<OutdatedServerCheckerState>.empty());
   });
 
   Future<void> pumpRouter(
-    final WidgetTester tester,
-    final RootStackRouter router, {
-    final bool settle = true,
+    WidgetTester tester,
+    RootStackRouter router, {
+    bool settle = true,
   }) async {
     await tester.runAsync(() async {
       await tester.pumpWidget(
@@ -102,12 +96,12 @@ void main() {
               ),
             ],
             child: Builder(
-              builder: (final context) => MaterialApp.router(
+              builder: (context) => MaterialApp.router(
                 localizationsDelegates: Localization.delegates(context),
                 supportedLocales: context.supportedLocales,
                 locale: context.locale,
                 routerConfig: router.config(
-                  deepLinkBuilder: (final _) => const DeepLink([UsersRoute()]),
+                  deepLinkBuilder: (_) => const DeepLink([UsersRoute()]),
                 ),
               ),
             ),
@@ -124,9 +118,7 @@ void main() {
     }
   }
 
-  testWidgets('shows an empty state for a root-only user list', (
-    final tester,
-  ) async {
+  testWidgets('shows an empty state for a root-only user list', (tester) async {
     final rootUser = User.fake(login: 'root', type: UserType.root);
     when(() => usersBloc.state).thenReturn(UsersLoaded(users: [rootUser]));
     final router = _TestRouter(GlobalKey<NavigatorState>());
@@ -143,7 +135,7 @@ void main() {
     expect(router.stack.last.name, NewUserRoute.name);
   });
 
-  testWidgets('shows the fetch error and retries', (final tester) async {
+  testWidgets('shows the fetch error and retries', (tester) async {
     when(() => usersBloc.state).thenReturn(UsersError());
     final router = _TestRouter(GlobalKey<NavigatorState>());
 
@@ -158,7 +150,7 @@ void main() {
     verify(() => usersBloc.refresh()).called(1);
   });
 
-  testWidgets('shows a loaded user', (final tester) async {
+  testWidgets('shows a loaded user', (tester) async {
     final user = User.fake(login: 'alice');
     when(() => usersBloc.state).thenReturn(UsersLoaded(users: [user]));
     final router = _TestRouter(GlobalKey<NavigatorState>());
@@ -171,9 +163,7 @@ void main() {
   });
 
   for (final state in [UsersInitial(), UsersRefreshing(users: const [])]) {
-    testWidgets('${state.runtimeType} shows the loading list', (
-      final tester,
-    ) async {
+    testWidgets('${state.runtimeType} shows the loading list', (tester) async {
       when(() => usersBloc.state).thenReturn(state);
       final router = _TestRouter(GlobalKey<NavigatorState>());
 

@@ -4,17 +4,16 @@ import 'package:selfprivacy/logic/models/callback_dialogue_branching.dart';
 import 'package:selfprivacy/logic/models/provisioning_result.dart';
 
 CallbackDialogueBranching provisioningFailureDialog({
-  required final ProvisioningFailed failure,
-  required final Future<void> Function() onStop,
-  required final Future<GenericResult<CallbackDialogueBranching?>> Function()
-  onRetry,
-  required final Future<GenericResult<void>> Function(ProvisionedResource)
+  required ProvisioningFailed failure,
+  required Future<void> Function() onStop,
+  required Future<GenericResult<CallbackDialogueBranching?>> Function() onRetry,
+  required Future<GenericResult<void>> Function(ProvisionedResource)
   deleteResource,
 }) {
   Future<GenericResult<CallbackDialogueBranching?>>? pending;
 
   Future<GenericResult<CallbackDialogueBranching?>> run(
-    final Future<GenericResult<CallbackDialogueBranching?>> Function() action,
+    Future<GenericResult<CallbackDialogueBranching?>> Function() action,
   ) => pending ??= Future.sync(action).whenComplete(() => pending = null);
 
   Future<GenericResult<CallbackDialogueBranching?>> stop() async {
@@ -23,21 +22,17 @@ CallbackDialogueBranching provisioningFailureDialog({
   }
 
   CallbackDialogueChoice choice(
-    final String key,
-    final Future<GenericResult<CallbackDialogueBranching?>> Function() action,
+    String key,
+    Future<GenericResult<CallbackDialogueBranching?>> Function() action,
   ) => CallbackDialogueChoice(title: key.tr(), callback: () => run(action));
 
   final resources = [
-    ...failure.resources.where(
-      (final r) => r.kind == ProvisionedResourceKind.server,
-    ),
-    ...failure.resources.where(
-      (final r) => r.kind == ProvisionedResourceKind.volume,
-    ),
+    ...failure.resources.where((r) => r.kind == ProvisionedResourceKind.server),
+    ...failure.resources.where((r) => r.kind == ProvisionedResourceKind.volume),
   ];
 
   Future<GenericResult<CallbackDialogueBranching?>> cleanup({
-    required final bool retry,
+    required bool retry,
   }) async {
     for (final resource in resources) {
       final result = await deleteResource(resource);
@@ -73,7 +68,7 @@ CallbackDialogueBranching provisioningFailureDialog({
       choices: [choice('basis.cancel', stop)],
     );
   }
-  if (resources.any((final resource) => resource.id == null)) {
+  if (resources.any((resource) => resource.id == null)) {
     return CallbackDialogueBranching(
       title: 'modals.resource_created'.tr(),
       description: 'modals.resource_id_unreadable'.tr(),
@@ -87,7 +82,7 @@ CallbackDialogueBranching provisioningFailureDialog({
     return CallbackDialogueBranching(
       title: 'modals.resource_created'.tr(),
       description: 'modals.resource_response_unreadable'.tr(
-        args: [resources.map((final r) => r.id).join(', ')],
+        args: [resources.map((r) => r.id).join(', ')],
       ),
       choices: [
         choice('modals.leave_resource', stop),

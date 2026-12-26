@@ -19,7 +19,7 @@ class QuotaSelectionTile extends StatelessWidget {
   final void Function(double) callback;
 
   @override
-  Widget build(final BuildContext context) => ExpansionTile(
+  Widget build(BuildContext context) => ExpansionTile(
     title: Text(title),
     subtitle: Text(subtitle),
     trailing: Text(

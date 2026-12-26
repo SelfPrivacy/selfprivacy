@@ -16,7 +16,7 @@ class BrandHeader extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onBackButtonPressed;
 
   @override
-  Widget build(final BuildContext context) => AppBar(
+  Widget build(BuildContext context) => AppBar(
     centerTitle: true,
     title: Text(title),
     leading: hasBackButton

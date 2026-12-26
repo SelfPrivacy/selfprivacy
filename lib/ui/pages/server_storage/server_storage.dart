@@ -27,7 +27,7 @@ class ServerStoragePage extends StatefulWidget {
 
 class _ServerStoragePageState extends State<ServerStoragePage> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bool isReady =
         context.watch<AppReadinessCubit>().state is ServerConfigured;
 
@@ -63,7 +63,7 @@ class _ServerStoragePageState extends State<ServerStoragePage> {
       hasFlashButton: true,
       children: [
         ...diskStatus.diskVolumes.map(
-          (final volume) =>
+          (volume) =>
               DiskConsumptionOverview(volume: volume, diskStatus: diskStatus),
         ),
         const Gap(8),
@@ -93,7 +93,7 @@ class DiskConsumptionOverview extends StatelessWidget {
   final DiskStatus diskStatus;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final List<Service> services = context.watch<ServicesBloc>().state.services;
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -102,9 +102,7 @@ class DiskConsumptionOverview extends StatelessWidget {
           volume: volume,
           diskStatus: diskStatus,
           services: services
-              .where(
-                (final service) => service.storageUsage.volume == volume.name,
-              )
+              .where((service) => service.storageUsage.volume == volume.name)
               .toList(),
         ),
         const Gap(16),
@@ -128,7 +126,7 @@ class ServerStorageSection extends StatelessWidget {
   final List<Service> services;
 
   @override
-  Widget build(final BuildContext context) => Column(
+  Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
       Padding(
@@ -137,9 +135,9 @@ class ServerStorageSection extends StatelessWidget {
       ),
       const Gap(16),
       ...services
-          .where((final service) => service.isInstalled)
+          .where((service) => service.isInstalled)
           .map(
-            (final service) => ServerConsumptionListTile(
+            (service) => ServerConsumptionListTile(
               service: service,
               volume: volume,
               onTap: () async {
@@ -179,7 +177,7 @@ class ServerConsumptionListTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(final BuildContext context) => InkWell(
+  Widget build(BuildContext context) => InkWell(
     onTap: onTap,
     child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

@@ -30,7 +30,7 @@ class ProvidersPage extends StatefulWidget {
 
 class _ProvidersPageState extends State<ProvidersPage> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bool isReady =
         context.watch<AppReadinessCubit>().state is ServerConfigured;
     final BackupsState? backupsState = isReady
@@ -145,8 +145,8 @@ class _ProvidersPageState extends State<ProvidersPage> {
   }
 
   String _backupsCardSubtitle(
-    final BuildContext context,
-    final BackupsState? backupsState,
+    BuildContext context,
+    BackupsState? backupsState,
   ) {
     if (backupsState is BackupsUnavailable) {
       return (backupsState.isUnsupported

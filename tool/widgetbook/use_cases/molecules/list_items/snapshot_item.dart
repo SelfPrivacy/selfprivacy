@@ -1,39 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/list_items/snapshot_item.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
+
 import '../../../catalog_case.dart';
 import '../../../fixtures.dart';
 
 @UseCase(name: 'Default', type: SnapshotItem, path: '[Molecules]/list_items')
-Widget snapshotItemDefault(final BuildContext context) => CatalogCase(
+Widget snapshotItemDefault(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Default'),
   id: 'SnapshotItem/Default',
   variant: 'Default',
   host: PreviewHost.content,
   width: 560,
   height: 180,
-  builder: (final context, final fixtures, final controller, final update) =>
-      SnapshotItem(
-        backup: demoBackup(),
-        preventActions: false,
-        overrideColor: null,
-      ),
+  builder: (context, fixtures, controller, update) => SnapshotItem(
+    backup: demoBackup(),
+    preventActions: false,
+    overrideColor: null,
+  ),
 );
 
 @UseCase(name: 'Disabled', type: SnapshotItem, path: '[Molecules]/list_items')
-Widget snapshotItemDisabled(final BuildContext context) => CatalogCase(
+Widget snapshotItemDisabled(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Disabled'),
   id: 'SnapshotItem/Disabled',
   variant: 'Disabled',
   host: PreviewHost.content,
   width: 560,
   height: 180,
-  builder: (final context, final fixtures, final controller, final update) =>
-      SnapshotItem(
-        backup: demoBackup(),
-        preventActions: true,
-        overrideColor: null,
-      ),
+  builder: (context, fixtures, controller, update) => SnapshotItem(
+    backup: demoBackup(),
+    preventActions: true,
+    overrideColor: null,
+  ),
 );
 
 @UseCase(
@@ -41,19 +40,18 @@ Widget snapshotItemDisabled(final BuildContext context) => CatalogCase(
   type: SnapshotItem,
   path: '[Molecules]/list_items',
 )
-Widget snapshotItemMissingService(final BuildContext context) => CatalogCase(
+Widget snapshotItemMissingService(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Missing service'),
   id: 'SnapshotItem/Missing service',
   variant: 'Missing service',
   host: PreviewHost.content,
   width: 560,
   height: 180,
-  builder: (final context, final fixtures, final controller, final update) =>
-      SnapshotItem(
-        backup: demoBackup(),
-        preventActions: false,
-        overrideColor: null,
-      ),
+  builder: (context, fixtures, controller, update) => SnapshotItem(
+    backup: demoBackup(),
+    preventActions: false,
+    overrideColor: null,
+  ),
 );
 
 @UseCase(
@@ -61,17 +59,16 @@ Widget snapshotItemMissingService(final BuildContext context) => CatalogCase(
   type: SnapshotItem,
   path: '[Molecules]/list_items',
 )
-Widget snapshotItemCustomColor(final BuildContext context) => CatalogCase(
+Widget snapshotItemCustomColor(BuildContext context) => CatalogCase(
   key: const ValueKey('SnapshotItem/Custom color'),
   id: 'SnapshotItem/Custom color',
   variant: 'Custom color',
   host: PreviewHost.content,
   width: 560,
   height: 180,
-  builder: (final context, final fixtures, final controller, final update) =>
-      SnapshotItem(
-        backup: demoBackup(),
-        preventActions: false,
-        overrideColor: Theme.of(context).colorScheme.error,
-      ),
+  builder: (context, fixtures, controller, update) => SnapshotItem(
+    backup: demoBackup(),
+    preventActions: false,
+    overrideColor: Theme.of(context).colorScheme.error,
+  ),
 );

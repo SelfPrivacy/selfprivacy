@@ -8,41 +8,37 @@ import '../../fixtures/constants.dart';
 import '../../form_preview.dart';
 
 @UseCase(name: 'Empty', type: SshKeyFormView, path: '[Forms]')
-Widget sshKeyFormViewEmpty(final BuildContext context) => _example('Empty');
+Widget sshKeyFormViewEmpty(BuildContext context) => _example('Empty');
 
 @UseCase(name: 'Required', type: SshKeyFormView, path: '[Forms]')
-Widget sshKeyFormViewRequired(final BuildContext context) =>
-    _example('Required');
+Widget sshKeyFormViewRequired(BuildContext context) => _example('Required');
 
 @UseCase(name: 'Valid', type: SshKeyFormView, path: '[Forms]')
-Widget sshKeyFormViewValid(final BuildContext context) => _example('Valid');
+Widget sshKeyFormViewValid(BuildContext context) => _example('Valid');
 
 @UseCase(name: 'Invalid', type: SshKeyFormView, path: '[Forms]')
-Widget sshKeyFormViewInvalid(final BuildContext context) => _example('Invalid');
+Widget sshKeyFormViewInvalid(BuildContext context) => _example('Invalid');
 
 @UseCase(name: 'Duplicate', type: SshKeyFormView, path: '[Forms]')
-Widget sshKeyFormViewDuplicate(final BuildContext context) =>
-    _example('Duplicate');
+Widget sshKeyFormViewDuplicate(BuildContext context) => _example('Duplicate');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   key: ValueKey('SshKeyFormView/$variant'),
   id: 'SshKeyFormView/$variant',
   variant: variant,
   height: 900,
-  builder: (final context, final fixtures, final controller, final update) =>
-      FormPreview<SshKeyForm>(
-        create: (final scope) {
-          final form = SshKeyForm(
-            onSubmit: (_) => scope.submit(variant),
-            existingKeys: variant == 'Duplicate' ? [demoKey] : [],
-          );
-          scope.onDispose(form.form.dispose);
-          prepareForm(form.form, variant, {
-            'key': variant == 'Invalid' ? 'not an SSH key' : demoKey,
-          });
-          return form;
-        },
-        builder: (final context, final form) =>
-            SshKeyFormView(sshKeyForm: form),
-      ),
+  builder: (context, fixtures, controller, update) => FormPreview<SshKeyForm>(
+    create: (scope) {
+      final form = SshKeyForm(
+        onSubmit: (_) => scope.submit(variant),
+        existingKeys: variant == 'Duplicate' ? [demoKey] : [],
+      );
+      scope.onDispose(form.form.dispose);
+      prepareForm(form.form, variant, {
+        'key': variant == 'Invalid' ? 'not an SSH key' : demoKey,
+      });
+      return form;
+    },
+    builder: (context, form) => SshKeyFormView(sshKeyForm: form),
+  ),
 );

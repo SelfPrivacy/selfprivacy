@@ -18,7 +18,7 @@ class ServicesCatalogPage extends StatelessWidget {
   const ServicesCatalogPage({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final state = context.watch<ServicesBloc>().state;
 
     return BrandHeroScreen(
@@ -59,7 +59,7 @@ class ServicesCatalogPage extends StatelessWidget {
           )
         else
           ...state.availableServices.map(
-            (final service) => Padding(
+            (service) => Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: _ServicesCatalogPageCard(service: service),
             ),
@@ -75,7 +75,7 @@ class _ServicesCatalogPageCard extends StatelessWidget {
   final Service service;
 
   @override
-  Widget build(final BuildContext context) => Card(
+  Widget build(BuildContext context) => Card(
     clipBehavior: Clip.antiAlias,
     child: InkResponse(
       highlightShape: BoxShape.rectangle,

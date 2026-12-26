@@ -107,7 +107,7 @@ class WidthPlatformBreakpoint extends Breakpoint {
   final Set<TargetPlatform>? platform;
 
   @override
-  bool isActive(final BuildContext context) {
+  bool isActive(BuildContext context) {
     final TargetPlatform host = Theme.of(context).platform;
     final bool isRightPlatform = platform?.contains(host) ?? true;
 
@@ -145,5 +145,5 @@ abstract class Breakpoint {
 
   /// A method that returns true based on conditions related to the context of
   /// the screen such as MediaQuery.of(context).size.width.
-  bool isActive(final BuildContext context);
+  bool isActive(BuildContext context);
 }

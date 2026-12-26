@@ -21,21 +21,17 @@ class _MockSupportSystemCubit extends Mock implements SupportSystemCubit {}
 void main() {
   setUpAll(setUpWidgetTestHarness);
 
-  testWidgets('shows an error when recovery is unavailable', (
-    final tester,
-  ) async {
+  testWidgets('shows an error when recovery is unavailable', (tester) async {
     final cubit = _MockServerInstallationCubit();
     final supportSystemCubit = _MockSupportSystemCubit();
     final states = StreamController<ServerInstallationState>.broadcast();
     addTearDown(states.close);
     when(() => cubit.state).thenReturn(const ServerInstallationEmpty());
-    when(() => cubit.stream).thenAnswer((final _) => states.stream);
-    when(
-      () => supportSystemCubit.stream,
-    ).thenAnswer((final _) => const Stream<SupportSystemState>.empty());
-    when(
-      () => supportSystemCubit.state,
-    ).thenReturn(const SupportSystemState('about'));
+    when(() => cubit.stream).thenAnswer((_) => states.stream);
+    when(() => supportSystemCubit.stream)
+        .thenAnswer((_) => const Stream<SupportSystemState>.empty());
+    when(() => supportSystemCubit.state)
+        .thenReturn(const SupportSystemState('about'));
 
     final router = RootRouter(GlobalKey<NavigatorState>());
     await tester.runAsync(() async {
@@ -52,12 +48,12 @@ void main() {
               BlocProvider<SupportSystemCubit>.value(value: supportSystemCubit),
             ],
             child: Builder(
-              builder: (final context) => MaterialApp.router(
+              builder: (context) => MaterialApp.router(
                 localizationsDelegates: Localization.delegates(context),
                 supportedLocales: context.supportedLocales,
                 locale: context.locale,
                 routerConfig: router.config(
-                  deepLinkBuilder: (final _) =>
+                  deepLinkBuilder: (_) =>
                       const DeepLink([RecoveryRoutingRoute()]),
                 ),
               ),

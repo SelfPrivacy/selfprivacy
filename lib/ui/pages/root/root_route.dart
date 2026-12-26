@@ -18,7 +18,7 @@ class RootPage extends StatefulWidget implements AutoRouteWrapper {
   State<RootPage> createState() => _RootPageState();
 
   @override
-  Widget wrappedRoute(final BuildContext context) => this;
+  Widget wrappedRoute(BuildContext context) => this;
 }
 
 class _RootPageState extends State<RootPage> with TickerProviderStateMixin {
@@ -37,9 +37,9 @@ class _RootPageState extends State<RootPage> with TickerProviderStateMixin {
   }
 
   @override
-  Widget build(final BuildContext context) => StreamBuilder<void>(
+  Widget build(BuildContext context) => StreamBuilder<void>(
     stream: _hub.changes,
-    builder: (final context, _) {
+    builder: (context, _) {
       final connection = _hub.active;
       if (!_initialized || !identical(connection, _connection)) {
         _initialSection = _initialized ? _section : null;
@@ -49,7 +49,7 @@ class _RootPageState extends State<RootPage> with TickerProviderStateMixin {
       final navigation = _ServerNavigation(
         key: ObjectKey(connection),
         initialSection: _initialSection,
-        onSectionChanged: (final section) => _section = section,
+        onSectionChanged: (section) => _section = section,
       );
       return connection == null
           ? navigation
@@ -81,8 +81,8 @@ class _ServerNavigationState extends State<_ServerNavigation> {
   late bool _restored = widget.initialSection == null;
 
   @override
-  Widget build(final BuildContext context) => AutoRouter(
-    builder: (final context, final child) {
+  Widget build(BuildContext context) => AutoRouter(
+    builder: (context, child) {
       final router = context.router;
       if (!_restored) {
         if (!_restoring && router.hasEntries) {
@@ -104,7 +104,7 @@ class _ServerNavigationState extends State<_ServerNavigation> {
         return const SizedBox.shrink();
       }
       final currentDestinationIndex = rootDestinations.indexWhere(
-        (final destination) =>
+        (destination) =>
             context.router.isRouteActive(destination.route.routeName),
       );
       if (currentDestinationIndex != -1) {

@@ -6,7 +6,7 @@ sealed class CredentialValidationResult {
   const CredentialValidationResult();
 
   factory CredentialValidationResult.fromAuthentication(
-    final GenericResult<bool> result,
+    GenericResult<bool> result,
   ) {
     if (result is InsufficientPermissions<bool> ||
         result.code == HttpStatus.forbidden) {
@@ -34,8 +34,8 @@ sealed class CredentialValidationFailure extends CredentialValidationResult {
   const CredentialValidationFailure({this.providerMessage});
 
   factory CredentialValidationFailure.fromResourceStatus(
-    final int? code, {
-    final String? message,
+    int? code, {
+    String? message,
   }) => switch (code) {
     HttpStatus.unauthorized || HttpStatus.forbidden =>
       CredentialValidationNoAccess(providerMessage: message),

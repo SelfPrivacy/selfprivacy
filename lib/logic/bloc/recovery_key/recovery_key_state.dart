@@ -1,7 +1,7 @@
 part of 'recovery_key_bloc.dart';
 
 sealed class RecoveryKeyState extends Equatable {
-  const RecoveryKeyState({final RecoveryKeyStatus? keyStatus})
+  const RecoveryKeyState({RecoveryKeyStatus? keyStatus})
     : _status =
           keyStatus ?? const RecoveryKeyStatus(exists: false, valid: false);
 

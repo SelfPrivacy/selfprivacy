@@ -15,7 +15,7 @@ class QrModal extends StatelessWidget {
   final ScrollController scrollController;
 
   @override
-  Widget build(final BuildContext context) => ListView(
+  Widget build(BuildContext context) => ListView(
     padding: const EdgeInsets.all(16),
     controller: scrollController,
     children: [

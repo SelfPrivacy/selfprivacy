@@ -14,7 +14,7 @@ class DnsStateCard extends StatelessWidget {
   final GestureTapCallback fixCallback;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     String description = '';
     String subtitle = '';
     Icon icon = const Icon(Icons.check_circle_outline, size: 24);

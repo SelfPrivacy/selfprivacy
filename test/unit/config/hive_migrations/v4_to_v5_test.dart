@@ -10,7 +10,7 @@ import '../../../helpers/fixtures/server_fixtures.dart';
 
 class _V4VolumeAdapter extends ServerProviderVolumeAdapter {
   @override
-  void write(final BinaryWriter writer, final ServerProviderVolume volume) {
+  void write(BinaryWriter writer, ServerProviderVolume volume) {
     writer
       ..writeByte(8)
       ..writeByte(1)
@@ -160,9 +160,9 @@ void main() {
       expect(server.hostingDetails.volume.linuxDevice, '/dev/disk/by-id/data');
     }
     final reopenedWizard = await Hive.openBox(BNames.wizardDataBox);
-    final draft =
-        reopenedWizard.get(BNames.serverInstallationWizardData)
-            as ServerInstallationWizardData;
+    final draft = reopenedWizard.get(
+      BNames.serverInstallationWizardData,
+    ) as ServerInstallationWizardData;
     expect(draft.serverDetails!.volume.id, 'volume-uuid');
     expect(draft.isCertificateVerified, isTrue);
     final reopenedSettings = await Hive.openBox(BNames.appSettingsBox);

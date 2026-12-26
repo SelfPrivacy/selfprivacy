@@ -40,7 +40,7 @@ class _ServicesPageState extends State<ServicesPage> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isReady =
         context.watch<AppReadinessCubit>().state is ServerConfigured;
 
@@ -51,7 +51,7 @@ class _ServicesPageState extends State<ServicesPage> {
     final services = !isReady
         ? <Service>[]
         : context.watch<ServicesBloc>().state.installedServices.sorted(
-            (final a, final b) => a.status.index.compareTo(b.status.index),
+            (a, b) => a.status.index.compareTo(b.status.index),
           );
 
     final systemServices = !isReady
@@ -59,7 +59,7 @@ class _ServicesPageState extends State<ServicesPage> {
         : context.watch<ServicesBloc>().state.systemServices;
 
     final isLoading = isReady && services.isEmpty && systemServices.isEmpty;
-    final fakeServices = List.generate(7, (final int index) => Service.empty);
+    final fakeServices = List.generate(7, (int index) => Service.empty);
 
     void toggleSystemServices() {
       setState(() {
@@ -67,7 +67,7 @@ class _ServicesPageState extends State<ServicesPage> {
       });
 
       if (_showSystemServices) {
-        WidgetsBinding.instance.addPostFrameCallback((final _) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
           Future.delayed(const Duration(milliseconds: 300), () {
             unawaited(
               _scrollController.animateTo(
@@ -135,7 +135,7 @@ class _ServicesPageState extends State<ServicesPage> {
                   const Gap(16),
                   if (isLoading)
                     ...fakeServices.map(
-                      (final service) => Skeletonizer(
+                      (service) => Skeletonizer(
                         enabled: isLoading,
                         enableSwitchAnimation: true,
                         child: Padding(
@@ -145,7 +145,7 @@ class _ServicesPageState extends State<ServicesPage> {
                       ),
                     ),
                   ...services.map(
-                    (final service) => Skeletonizer(
+                    (service) => Skeletonizer(
                       enabled: isLoading,
                       enableSwitchAnimation: true,
                       child: Padding(
@@ -160,17 +160,16 @@ class _ServicesPageState extends State<ServicesPage> {
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 400),
                       reverseDuration: const Duration(milliseconds: 300),
-                      transitionBuilder:
-                          (
-                            final Widget child,
-                            final Animation<double> animation,
-                          ) => FadeTransition(opacity: animation, child: child),
+                      transitionBuilder: (
+                        Widget child,
+                        Animation<double> animation,
+                      ) => FadeTransition(opacity: animation, child: child),
                       child: _showSystemServices
                           ? Column(
                               key: const ValueKey('systemServicesVisible'),
                               children: systemServices
                                   .map(
-                                    (final service) => Padding(
+                                    (service) => Padding(
                                       padding: const EdgeInsets.only(
                                         bottom: 16,
                                       ),

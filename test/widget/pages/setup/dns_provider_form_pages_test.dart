@@ -28,19 +28,16 @@ void main() {
   setUp(() {
     serverInstallationCubit = MockServerInstallationCubit();
     supportSystemCubit = MockSupportSystemCubit();
-    when(
-      () => serverInstallationCubit.stream,
-    ).thenAnswer((_) => const Stream<ServerInstallationState>.empty());
-    when(
-      () => supportSystemCubit.state,
-    ).thenReturn(const SupportSystemState('about'));
-    when(
-      () => supportSystemCubit.stream,
-    ).thenAnswer((_) => const Stream<SupportSystemState>.empty());
+    when(() => serverInstallationCubit.stream)
+        .thenAnswer((_) => const Stream<ServerInstallationState>.empty());
+    when(() => supportSystemCubit.state)
+        .thenReturn(const SupportSystemState('about'));
+    when(() => supportSystemCubit.stream)
+        .thenAnswer((_) => const Stream<SupportSystemState>.empty());
   });
 
   testWidgets('setup provider input owns and disposes the DNS form', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(
       tester,
@@ -59,9 +56,7 @@ void main() {
     await pumpForTest(tester, const SizedBox());
   });
 
-  testWidgets('recovery page owns and renders the DNS form', (
-    final tester,
-  ) async {
+  testWidgets('recovery page owns and renders the DNS form', (tester) async {
     when(() => serverInstallationCubit.state).thenReturn(
       ServerInstallationRecovery(
         currentStep: RecoveryStep.dnsProviderToken,
@@ -87,9 +82,9 @@ void main() {
 }
 
 Future<void> _pumpRecoveryPage(
-  final WidgetTester tester, {
-  required final ServerInstallationCubit serverInstallationCubit,
-  required final SupportSystemCubit supportSystemCubit,
+  WidgetTester tester, {
+  required ServerInstallationCubit serverInstallationCubit,
+  required SupportSystemCubit supportSystemCubit,
 }) async {
   final router = _createRouter();
   await tester.runAsync(() async {
@@ -108,12 +103,12 @@ Future<void> _pumpRecoveryPage(
             BlocProvider<SupportSystemCubit>.value(value: supportSystemCubit),
           ],
           child: Builder(
-            builder: (final context) => MaterialApp.router(
+            builder: (context) => MaterialApp.router(
               localizationsDelegates: Localization.delegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,
               routerConfig: router.config(
-                deepLinkBuilder: (final _) =>
+                deepLinkBuilder: (_) =>
                     const DeepLink([RecoveryRoutingRoute()]),
               ),
             ),

@@ -26,15 +26,13 @@ void main() {
   });
   setUp(rootBundle.clear);
 
-  testWidgets('markdown reloads when its filename changes', (
-    final tester,
-  ) async {
+  testWidgets('markdown reloads when its filename changes', (tester) async {
     final filename = ValueNotifier('test-first');
     addTearDown(filename.dispose);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final messenger = tester.binding.defaultBinaryMessenger
-      ..setMockMessageHandler('flutter/assets', (final message) async {
+      ..setMockMessageHandler('flutter/assets', (message) async {
         final path = utf8.decode(message!.buffer.asUint8List());
         if (path.startsWith('assets/markdown/test-')) {
           return ByteData.sublistView(
@@ -57,13 +55,12 @@ void main() {
       CatalogCase(
         id: 'Markdown/Update',
         variant: 'Default',
-        builder:
-            (final context, final fixtures, final controller, final update) =>
-                ValueListenableBuilder<String>(
-                  valueListenable: filename,
-                  builder: (final context, final value, final child) =>
-                      BrandMarkdown(fileName: value),
-                ),
+        builder: (context, fixtures, controller, update) =>
+            ValueListenableBuilder<String>(
+              valueListenable: filename,
+              builder: (context, value, child) =>
+                  BrandMarkdown(fileName: value),
+            ),
       ),
     );
     expect(find.text('First article'), findsOneWidget);
@@ -75,13 +72,13 @@ void main() {
   });
 
   testWidgets('markdown falls back to English when translation is absent', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final requested = <String>[];
     final messenger = tester.binding.defaultBinaryMessenger
-      ..setMockMessageHandler('flutter/assets', (final message) async {
+      ..setMockMessageHandler('flutter/assets', (message) async {
         final path = utf8.decode(message!.buffer.asUint8List());
         if (path.startsWith('assets/markdown/test-')) {
           requested.add(path);
@@ -103,9 +100,8 @@ void main() {
       CatalogCase(
         id: 'Markdown/Fallback',
         variant: 'Default',
-        builder:
-            (final context, final fixtures, final controller, final update) =>
-                const BrandMarkdown(fileName: 'test-fallback'),
+        builder: (context, fixtures, controller, update) =>
+            const BrandMarkdown(fileName: 'test-fallback'),
       ),
       locale: const Locale('ru'),
     );
@@ -119,7 +115,7 @@ void main() {
   });
 
   testWidgets('jobs FAB animates state changes and opens the jobs sheet', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -132,11 +128,10 @@ void main() {
         variant: 'Empty',
         host: PreviewHost.screen,
         height: 800,
-        builder:
-            (final context, final fixtures, final controller, final update) {
-              when(() => fixtures.jobs.stream).thenAnswer((_) => states.stream);
-              return const Center(child: BrandFab());
-            },
+        builder: (context, fixtures, controller, update) {
+          when(() => fixtures.jobs.stream).thenAnswer((_) => states.stream);
+          return const Center(child: BrandFab());
+        },
       ),
     );
     expect(find.byIcon(BrandIcons.flashOutline), findsOneWidget);

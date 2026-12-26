@@ -48,7 +48,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
         _selectedId == _previousPendingId &&
         data != null &&
         (data.currentChannel.id == _selectedId ||
-            data.channels.any((final channel) => channel.id == _selectedId))) {
+            data.channels.any((channel) => channel.id == _selectedId))) {
       _edited = false;
     }
     _previousPendingId = pendingId;
@@ -58,7 +58,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
     }
   }
 
-  UpdateChannel? _selection(final ServerSettingsState state) {
+  UpdateChannel? _selection(ServerSettingsState state) {
     final snapshot = state.channels;
     if (!state.canEditChannels) {
       return null;
@@ -74,7 +74,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
       return data.currentChannel;
     }
     return data.channels
-        .where((final channel) => channel.id == _selectedId)
+        .where((channel) => channel.id == _selectedId)
         .firstOrNull;
   }
 
@@ -90,7 +90,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
       final confirmed = await showDialog<bool>(
         context: context,
         useRootNavigator: false,
-        builder: (final dialogContext) => AlertDialog(
+        builder: (dialogContext) => AlertDialog(
           constraints: const BoxConstraints(maxWidth: 560),
           title: Text(
             dialogContext.tr(
@@ -130,7 +130,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bloc = context.watch<ServerSettingsBloc>();
     final state = bloc.state;
     final snapshot = state.channels;
@@ -139,9 +139,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
     final error = snapshot.lastError != null;
     final noAlternatives =
         data != null &&
-        !data.channels.any(
-          (final channel) => channel.id != data.currentChannel.id,
-        );
+        !data.channels.any((channel) => channel.id != data.currentChannel.id);
     final scrollBehavior = ScrollConfiguration.of(context);
     return RefreshIndicator(
       onRefresh: bloc.refresh,
@@ -178,7 +176,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
                       child: Column(
                         children: List.generate(
                           2,
-                          (final index) => const Padding(
+                          (index) => const Padding(
                             padding: EdgeInsets.only(bottom: 12),
                             child: RadioSelectionCard(
                               isSelected: false,
@@ -212,7 +210,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
                   if (data != null &&
                       _selectedId != data.currentChannel.id &&
                       !data.channels.any(
-                        (final channel) => channel.id == _selectedId,
+                        (channel) => channel.id == _selectedId,
                       ))
                     StatusCard(
                       icon: Icons.warning_amber_outlined,
@@ -221,8 +219,7 @@ class _SelectUpdateChannelPageState extends State<SelectUpdateChannelPage> {
                   for (final channel in [
                     if (data != null &&
                         !data.channels.any(
-                          (final channel) =>
-                              channel.id == data.currentChannel.id,
+                          (channel) => channel.id == data.currentChannel.id,
                         ))
                       data.currentChannel,
                     ...?data?.channels,

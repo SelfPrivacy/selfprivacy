@@ -25,11 +25,10 @@ part 'token_details_state.dart';
 
 class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   TokenDetailsBloc({
-    required final ProviderCredentialRef reference,
-    required final ResourcesModel resources,
-    required final TokensBloc tokens,
-    final ProviderCredentialDetails Function(ProviderCredentialRef)?
-    loadDetails,
+    required ProviderCredentialRef reference,
+    required ResourcesModel resources,
+    required TokensBloc tokens,
+    ProviderCredentialDetails Function(ProviderCredentialRef)? loadDetails,
   }) : _reference = reference,
        _resources = resources,
        _tokens = tokens,
@@ -39,10 +38,10 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
     on<TokenRemovalConfirmed>(_remove, transformer: droppable());
     on<_TokenDetailsChanged>(_refreshLocal);
     _resourceChanges = _resources.statusStream.listen(
-      (final _) => add(const _TokenDetailsChanged()),
+      (_) => add(const _TokenDetailsChanged()),
     );
     _tokenChanges = _tokens.stream.listen(
-      (final _) => add(const _TokenDetailsChanged()),
+      (_) => add(const _TokenDetailsChanged()),
     );
     add(const TokenDetailsRequested());
   }
@@ -55,8 +54,8 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   late final StreamSubscription<TokensState> _tokenChanges;
 
   Future<void> _load(
-    final TokenDetailsRequested event,
-    final Emitter<TokenDetailsState> emit,
+    TokenDetailsRequested event,
+    Emitter<TokenDetailsState> emit,
   ) async {
     if (state is TokenDetailsRemoved) {
       return;
@@ -114,8 +113,8 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
     );
 
     Future<void> publish(
-      final Future<GenericResult<List<String>>> request, {
-      required final bool account,
+      Future<GenericResult<List<String>>> request, {
+      required bool account,
     }) async {
       final section = await _readSection(request);
       final latest = state;
@@ -140,7 +139,7 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   }
 
   ProviderCredentialDetails? _loadServerProviderCredentialDetails(
-    final ServerProviderCredential credential,
+    ServerProviderCredential credential,
   ) {
     final token = credential.bearerToken;
     if (credential.provider == ServerProviderType.unknown ||
@@ -157,7 +156,7 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   }
 
   ProviderCredentialDetails? _loadDnsProviderCredentialDetails(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) {
     if (credential.provider == DnsProviderType.unknown ||
         credential.token.isEmpty ||
@@ -179,7 +178,7 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   }
 
   ProviderCredentialDetails? _loadBackupsProviderCredentialDetails(
-    final BackupsCredential credential,
+    BackupsCredential credential,
   ) {
     if (credential.provider != BackupsProviderType.backblaze ||
         credential.keyId.isEmpty ||
@@ -197,7 +196,7 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   }
 
   Future<TokenSection> _readSection(
-    final Future<GenericResult<List<String>>> request,
+    Future<GenericResult<List<String>>> request,
   ) async {
     try {
       final result = await request.timeout(const Duration(seconds: 30));
@@ -215,8 +214,8 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   }
 
   void _refreshLocal(
-    final _TokenDetailsChanged event,
-    final Emitter<TokenDetailsState> emit,
+    _TokenDetailsChanged event,
+    Emitter<TokenDetailsState> emit,
   ) {
     final current = state;
     if (current is! TokenDetailsAvailable) {
@@ -236,8 +235,8 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
   }
 
   Future<void> _remove(
-    final TokenRemovalConfirmed event,
-    final Emitter<TokenDetailsState> emit,
+    TokenRemovalConfirmed event,
+    Emitter<TokenDetailsState> emit,
   ) async {
     final current = state;
     if (current is! TokenDetailsAvailable) {
@@ -269,17 +268,17 @@ class TokenDetailsBloc extends Bloc<TokenDetailsEvent, TokenDetailsState> {
     final status = switch (_reference.kind) {
       ProviderCredentialKind.hosting =>
         tokens.serverProviderCredentials
-            .where((final token) => token.data.uuid == uuid)
+            .where((token) => token.data.uuid == uuid)
             .firstOrNull
             ?.status,
       ProviderCredentialKind.dns =>
         tokens.dnsProviderCredentials
-            .where((final token) => token.data.uuid == uuid)
+            .where((token) => token.data.uuid == uuid)
             .firstOrNull
             ?.status,
       ProviderCredentialKind.backups =>
         tokens.backupsCredentials
-            .where((final token) => token.data.uuid == uuid)
+            .where((token) => token.data.uuid == uuid)
             .firstOrNull
             ?.status,
     };

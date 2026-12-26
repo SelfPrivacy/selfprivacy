@@ -15,10 +15,10 @@ import '../../../fakes/hive/in_memory_hive.dart';
 ///
 /// [rootBundle] caches by key, so the cache is dropped before and after to keep
 /// the mock from leaking into tests that want the real certificates.
-void _mockAssets(final String? Function(String asset) resolve) {
+void _mockAssets(String? Function(String asset) resolve) {
   rootBundle.clear();
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-      .setMockMessageHandler('flutter/assets', (final ByteData? message) async {
+      .setMockMessageHandler('flutter/assets', (ByteData? message) async {
         final String? content = resolve(
           utf8.decode(
             message!.buffer.asUint8List(
@@ -45,7 +45,7 @@ Future<HttpServer> _startServerSignedByTestRoot() async {
     0,
     context,
   );
-  server.listen((final HttpRequest request) async {
+  server.listen((HttpRequest request) async {
     request.response.write('ok');
     await request.response.close();
   });
@@ -110,14 +110,14 @@ void main() {
   });
 
   test('a staging root that will not load leaves the app usable', () async {
-    _mockAssets((final _) => null);
+    _mockAssets((_) => null);
 
     await tls.loadStagingRoots();
     await settings.setStagingAcme(enabled: true);
 
     expect(() => tls.httpClientFor(host: 'api.example.org'), returnsNormally);
     expect(logs, hasLength(4));
-    expect(logs.every((final log) => log.isError), isTrue);
+    expect(logs.every((log) => log.isError), isTrue);
     expect(
       logs.first.content,
       startsWith('Failed to load staging ACME root: assets/certs/'),
@@ -125,22 +125,22 @@ void main() {
   });
 
   test('a corrupt staging root is skipped rather than fatal', () async {
-    _mockAssets((final _) => '-----BEGIN CERTIFICATE-----\nnot base64\n');
+    _mockAssets((_) => '-----BEGIN CERTIFICATE-----\nnot base64\n');
 
     await tls.loadStagingRoots();
     await settings.setStagingAcme(enabled: true);
 
     expect(() => tls.httpClientFor(host: 'api.example.org'), returnsNormally);
     expect(logs, hasLength(4));
-    expect(logs.every((final log) => log.isError), isTrue);
+    expect(logs.every((log) => log.isError), isTrue);
     expect(
-      logs.map((final log) => log.content),
+      logs.map((log) => log.content),
       everyElement('Failed to trust a staging ACME root.'),
     );
   });
 
   test('loading twice does not accumulate roots', () async {
-    _mockAssets((final _) => null);
+    _mockAssets((_) => null);
 
     await tls.loadStagingRoots();
     await tls.loadStagingRoots();
@@ -164,7 +164,7 @@ void main() {
       server = await _startServerSignedByTestRoot();
       url = Uri.parse('https://localhost:${server.port}/');
       _mockAssets(
-        (final asset) => asset.endsWith('x1.pem')
+        (asset) => asset.endsWith('x1.pem')
             ? File('test/helpers/certs/ca-cert.pem').readAsStringSync()
             : null,
       );

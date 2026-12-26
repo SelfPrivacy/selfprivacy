@@ -17,13 +17,13 @@ ProvisioningRequest aProvisioningRequest() => ProvisioningRequest(
 );
 
 ServerProviderVolume aServerProviderVolume({
-  final String? id = '1',
-  final int? legacyId,
-  final String? legacyUuid,
-  final String name = '',
-  final int sizeByte = 0,
-  final String serverId = '1',
-  final String linuxDevice = '',
+  String? id = '1',
+  int? legacyId,
+  String? legacyUuid,
+  String name = '',
+  int sizeByte = 0,
+  String serverId = '1',
+  String linuxDevice = '',
 }) => ServerProviderVolume(
   id: id,
   legacyId: legacyId,
@@ -35,14 +35,14 @@ ServerProviderVolume aServerProviderVolume({
 );
 
 ServerHostingDetails aServerHostingDetails({
-  final String? providerId = '1',
-  final String ip4 = '203.0.113.10',
-  final String apiToken = 'api-token',
-  final ServerProviderType provider = ServerProviderType.hetzner,
-  final DateTime? createTime,
-  final DateTime? startTime,
-  final DateTime? apiTokenRotatedAt,
-  final ServerProviderVolume? volume,
+  String? providerId = '1',
+  String ip4 = '203.0.113.10',
+  String apiToken = 'api-token',
+  ServerProviderType provider = ServerProviderType.hetzner,
+  DateTime? createTime,
+  DateTime? startTime,
+  DateTime? apiTokenRotatedAt,
+  ServerProviderVolume? volume,
 }) => ServerHostingDetails(
   providerId: providerId,
   ip4: ip4,
@@ -55,14 +55,14 @@ ServerHostingDetails aServerHostingDetails({
 );
 
 ServerDomain aServerDomain({
-  final String domainName = 'example.org',
-  final DnsProviderType provider = DnsProviderType.cloudflare,
+  String domainName = 'example.org',
+  DnsProviderType provider = DnsProviderType.cloudflare,
 }) => ServerDomain(domainName: domainName, provider: provider);
 
 Server aServer({
-  final String uuid = 'server-uuid',
-  final ServerHostingDetails? hostingDetails,
-  final ServerDomain? domain,
+  String uuid = 'server-uuid',
+  ServerHostingDetails? hostingDetails,
+  ServerDomain? domain,
 }) => Server(
   uuid: uuid,
   hostingDetails: hostingDetails ?? aServerHostingDetails(),

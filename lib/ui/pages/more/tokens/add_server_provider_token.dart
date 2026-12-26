@@ -26,14 +26,14 @@ class AddServerProviderTokenPage extends StatelessWidget
   final Server server;
 
   @override
-  Widget wrappedRoute(final BuildContext context) => BlocProvider(
-    create: (final context) =>
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) =>
         AddProviderTokenBloc.forServer(getIt<ResourcesModel>(), server: server),
     child: this,
   );
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       _AddServerProviderTokenView(serverDomain: server.domain.domainName);
 }
 
@@ -50,7 +50,7 @@ class _AddServerProviderTokenView extends StatefulWidget {
 class _AddServerProviderTokenViewState
     extends State<_AddServerProviderTokenView> {
   late final ServerProviderForm _form = ServerProviderForm(
-    onSubmit: (final token) async {
+    onSubmit: (token) async {
       context.read<AddProviderTokenBloc>().add(HostingTokenSubmitted(token));
     },
   );
@@ -61,34 +61,34 @@ class _AddServerProviderTokenViewState
     super.dispose();
   }
 
-  Widget _unknownProvider(final BuildContext context) => BrandHeroScreen(
+  Widget _unknownProvider(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('tokens.server_provider_unknown'),
     heroSubtitle: context.tr('tokens.server_provider_unknown_description'),
     hasBackButton: true,
     hasFlashButton: false,
     ignoreBreakpoints: true,
     onBackButtonPressed: () {
-      Navigator.of(context).popUntil((final route) => route.isFirst);
+      Navigator.of(context).popUntil((route) => route.isFirst);
     },
     children: [
       BrandButton.filled(
         title: context.tr('basis.close'),
         onPressed: () =>
-            Navigator.of(context).popUntil((final route) => route.isFirst),
+            Navigator.of(context).popUntil((route) => route.isFirst),
       ),
     ],
   );
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       BlocConsumer<AddProviderTokenBloc, AddProviderTokenState>(
-        listener: (final context, final state) {
+        listener: (context, state) {
           if (state is! HostingTokenFormState) {
             return;
           }
           switch (state.submission) {
             case AddProviderTokenSaved():
-              Navigator.of(context).popUntil((final route) => route.isFirst);
+              Navigator.of(context).popUntil((route) => route.isFirst);
             case AddProviderTokenSaveFailed() || HostingServerLinkFailed():
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text(context.tr('tokens.save_failed'))),
@@ -97,7 +97,7 @@ class _AddServerProviderTokenViewState
               break;
           }
         },
-        builder: (final context, final state) {
+        builder: (context, state) {
           if (state is! HostingTokenFormState ||
               state.provider == ServerProviderType.unknown) {
             return _unknownProvider(context);
@@ -107,9 +107,9 @@ class _AddServerProviderTokenViewState
             return HostingServerSelection(
               servers: submission.servers,
               linking: submission is HostingServerLinking,
-              onConfirm: (final server) => context
-                  .read<AddProviderTokenBloc>()
-                  .add(HostingServerConfirmed(server.providerId)),
+              onConfirm: (server) => context.read<AddProviderTokenBloc>().add(
+                HostingServerConfirmed(server.providerId),
+              ),
             );
           }
           return _TokenProviderInput(
@@ -136,7 +136,7 @@ class _TokenProviderInput extends StatelessWidget {
   final String serverDomain;
 
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr(
       'recovering.provider_connected',
       args: [provider.displayName],
@@ -149,7 +149,7 @@ class _TokenProviderInput extends StatelessWidget {
     hasFlashButton: false,
     hasSupportDrawer: true,
     onBackButtonPressed: () {
-      Navigator.of(context).popUntil((final route) => route.isFirst);
+      Navigator.of(context).popUntil((route) => route.isFirst);
     },
     children: [
       ServerProviderFormView(
@@ -170,7 +170,7 @@ class _TokenProviderInput extends StatelessWidget {
       ),
       const Gap(16),
       Builder(
-        builder: (final context) => BrandButton.text(
+        builder: (context) => BrandButton.text(
           title: context.tr('initializing.how'),
           onPressed: () => context.read<SupportSystemCubit>().showArticle(
             article: provider.supportArticle,

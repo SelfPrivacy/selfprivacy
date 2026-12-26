@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
@@ -6,15 +7,16 @@ import 'package:selfprivacy/config/brand_theme.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/localization.dart';
 import 'package:widgetbook/widgetbook.dart';
+
 import '../../test/helpers/preview_router.dart';
 import 'fixtures.dart';
 import 'preparation.dart';
 
-String textKnob(final BuildContext context, final String initial) =>
+String textKnob(BuildContext context, String initial) =>
     WidgetbookState.maybeOf(context) == null
     ? initial
     : context.knobs.string(label: 'Text', initialValue: initial);
-double numberKnob(final BuildContext context, final double initial) =>
+double numberKnob(BuildContext context, double initial) =>
     WidgetbookState.maybeOf(context) == null
     ? initial
     : context.knobs.double.slider(
@@ -26,7 +28,7 @@ double numberKnob(final BuildContext context, final double initial) =>
 
 class CatalogActions extends ValueNotifier<List<String>> {
   CatalogActions() : super([]);
-  void record(final String action) => value = [...value, action];
+  void record(String action) => value = [...value, action];
 }
 
 final catalogActions = CatalogActions();
@@ -34,15 +36,15 @@ final catalogActions = CatalogActions();
 class CatalogRouter extends PreviewRouter {
   @override
   Future<T?> push<T extends Object?>(
-    final PageRouteInfo route, {
-    final OnNavigationFailure? onFailure,
+    PageRouteInfo route, {
+    OnNavigationFailure? onFailure,
   }) async {
     catalogActions.record('Navigate: ${route.routeName}');
     return null;
   }
 
   @override
-  Future<bool> maybePop<T extends Object?>([final T? result]) async {
+  Future<bool> maybePop<T extends Object?>([T? result]) async {
     catalogActions.record('Back');
     return false;
   }
@@ -61,13 +63,12 @@ enum PreviewHost {
 
 const catalogContentKey = ValueKey('catalog-content');
 
-typedef CaseBuilder =
-    Widget Function(
-      BuildContext context,
-      CatalogFixtures fixtures,
-      ScrollController controller,
-      void Function(VoidCallback) update,
-    );
+typedef CaseBuilder = Widget Function(
+  BuildContext context,
+  CatalogFixtures fixtures,
+  ScrollController controller,
+  void Function(VoidCallback) update,
+);
 
 class CatalogCase extends StatefulWidget {
   const CatalogCase({
@@ -110,14 +111,14 @@ class _CatalogCaseState extends State<CatalogCase> {
     scope = 'widgetbook-${identityHashCode(this)}';
     getIt.pushNewScope(
       scopeName: scope,
-      init: (final locator) =>
+      init: (locator) =>
           locator.registerSingleton<NavigationService>(navigation),
     );
     fixtures = CatalogFixtures(widget.variant, catalogActions.record);
   }
 
   @override
-  void didUpdateWidget(final CatalogCase oldWidget) {
+  void didUpdateWidget(CatalogCase oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.id != widget.id) {
       fixtures.dispose();
@@ -134,7 +135,7 @@ class _CatalogCaseState extends State<CatalogCase> {
     super.dispose();
   }
 
-  Widget component(final BuildContext context) {
+  Widget component(BuildContext context) {
     final child = widget.builder(context, fixtures, controller, setState);
     return widget.prepare == null
         ? child
@@ -145,7 +146,7 @@ class _CatalogCaseState extends State<CatalogCase> {
           );
   }
 
-  void open(final BuildContext context) {
+  void open(BuildContext context) {
     switch (widget.host) {
       case PreviewHost.dialog:
         unawaited(showDialog<void>(context: context, builder: component));
@@ -154,7 +155,7 @@ class _CatalogCaseState extends State<CatalogCase> {
           showModalBottomSheet<void>(
             context: context,
             isScrollControlled: true,
-            builder: (final context) =>
+            builder: (context) =>
                 SizedBox(height: widget.height - 56, child: component(context)),
           ),
         );
@@ -170,7 +171,7 @@ class _CatalogCaseState extends State<CatalogCase> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final media = MediaQuery.of(context);
     return SizedBox(
@@ -192,8 +193,8 @@ class _CatalogCaseState extends State<CatalogCase> {
           locale: context.locale,
           supportedLocales: context.supportedLocales,
           localizationsDelegates: Localization.delegates(context),
-          builder: (final context, final child) => LayoutBuilder(
-            builder: (final context, final constraints) => MediaQuery(
+          builder: (context, child) => LayoutBuilder(
+            builder: (context, constraints) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
                 textScaler: media.textScaler,
                 size: constraints.biggest,
@@ -202,7 +203,7 @@ class _CatalogCaseState extends State<CatalogCase> {
             ),
           ),
           home: Builder(
-            builder: (final context) {
+            builder: (context) {
               final overlay = [
                 PreviewHost.dialog,
                 PreviewHost.sheet,
@@ -282,7 +283,7 @@ class _OpenPreviewState extends State<_OpenPreview> {
   }
 
   @override
-  Widget build(final BuildContext context) => Center(
+  Widget build(BuildContext context) => Center(
     child: OutlinedButton(
       onPressed: widget.open,
       child: const Text('Open preview'),

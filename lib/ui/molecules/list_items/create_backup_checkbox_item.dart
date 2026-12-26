@@ -20,7 +20,7 @@ class CreateBackupCheckboxItem extends StatelessWidget {
   final void Function(bool?) onChanged;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final List<Widget> descriptionWidgets = [];
     if (busy) {
       descriptionWidgets.add(Text(context.tr('backup.service_busy')));
@@ -39,9 +39,8 @@ class CreateBackupCheckboxItem extends StatelessWidget {
                     .displayName,
               },
             ),
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
+            style: Theme.of(context).textTheme.labelMedium
+                ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
           ),
         )
         ..add(Text(service.backupDescription));

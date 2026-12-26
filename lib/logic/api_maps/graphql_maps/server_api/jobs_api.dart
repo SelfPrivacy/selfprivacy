@@ -1,7 +1,7 @@
 part of 'server_api.dart';
 
 mixin JobsApi on GraphQLApiMap {
-  Future<ServerJob?> getServerJob(final String uid) async {
+  Future<ServerJob?> getServerJob(String uid) async {
     final client = await getClient();
     final response = await client.query$GetApiJob(
       Options$Query$GetApiJob(
@@ -19,9 +19,9 @@ mixin JobsApi on GraphQLApiMap {
 
   Future<List<ServerJob>> getServerJobs() async {
     final client = await getClient();
-    return requireServerApiData(
-      await client.query$GetApiJobs(),
-    ).jobs.getJobs.map(ServerJob.fromGraphQL).toList();
+    return requireServerApiData(await client.query$GetApiJobs()).jobs.getJobs
+        .map(ServerJob.fromGraphQL)
+        .toList();
   }
 
   // Backed by a manual StreamController so we get a deterministic onCancel
@@ -30,8 +30,8 @@ mixin JobsApi on GraphQLApiMap {
   // the server invalidates the old session), preventing the `finally` block
   // from ever running the WebSocketLink disposal.
   Stream<List<ServerJob>> getServerJobsStream({
-    final Future<Duration?>? Function(int?, String?)? onConnectionLost,
-    final void Function({required bool connected})? onConnectionState,
+    Future<Duration?>? Function(int?, String?)? onConnectionLost,
+    void Function({required bool connected})? onConnectionState,
   }) {
     late StreamController<List<ServerJob>> controller;
     GraphQLClient? client;
@@ -45,21 +45,21 @@ mixin JobsApi on GraphQLApiMap {
             onConnectionState: onConnectionState,
           );
           inner = client!.subscribe$JobUpdates().listen(
-            (final response) {
+            (response) {
               if (controller.isClosed) {
                 return;
               }
               try {
                 controller.add(
-                  requireServerApiData(
-                    response,
-                  ).jobUpdates.map(ServerJob.fromGraphQL).toList(),
+                  requireServerApiData(response).jobUpdates
+                      .map(ServerJob.fromGraphQL)
+                      .toList(),
                 );
               } catch (e, s) {
                 controller.addError(e, s);
               }
             },
-            onError: (final Object e, final StackTrace s) {
+            onError: (Object e, StackTrace s) {
               if (!controller.isClosed) {
                 controller.addError(e, s);
               }
@@ -94,7 +94,7 @@ mixin JobsApi on GraphQLApiMap {
     return controller.stream;
   }
 
-  Future<ServerMutationResult<void>> removeApiJob(final String uid) async {
+  Future<ServerMutationResult<void>> removeApiJob(String uid) async {
     final client = await getClient();
     final response = await client.mutate$RemoveJob(
       Options$Mutation$RemoveJob(
@@ -105,7 +105,7 @@ mixin JobsApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.jobs.removeJob,
+      select: (data) => data.jobs.removeJob,
     );
   }
 }

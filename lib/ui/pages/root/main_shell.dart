@@ -27,22 +27,22 @@ class _MainShellPageState extends State<MainShellPage> {
   bool _hasShownNavigation = false;
 
   @override
-  Widget build(final BuildContext context) => AutoRouter(
-    builder: (final context, final child) {
+  Widget build(BuildContext context) => AutoRouter(
+    builder: (context, child) {
       final shell = context.router;
       final hub = getIt<ServerConnectionHub>();
       return StreamBuilder<void>(
         stream: hub.changes,
-        builder: (final context, _) => ListenableBuilder(
+        builder: (context, _) => ListenableBuilder(
           listenable: Listenable.merge([shell.root, shell.navigationHistory]),
-          builder: (final context, _) {
+          builder: (context, _) {
             final server = shell.innerRouterOf<StackRouter>(RootRoute.name);
             final isServerPage = shell.current.name == RootRoute.name;
             final activeRouter = isServerPage ? server ?? shell : shell;
             final showBottomBar =
                 isServerPage &&
                 rootDestinations.any(
-                  (final destination) =>
+                  (destination) =>
                       destination.route.routeName == activeRouter.current.name,
                 );
             final serverContext = server?.navigatorKey.currentContext;
@@ -59,7 +59,7 @@ class _MainShellPageState extends State<MainShellPage> {
                         is ServerConfigured);
             if (!_hasShownNavigation && shell.hasEntries) {
               final hasServerRoute = shell.stack.any(
-                (final page) => page.name == RootRoute.name,
+                (page) => page.name == RootRoute.name,
               );
               _hasShownNavigation =
                   (!isServerPage || (server?.hasEntries ?? false)) &&

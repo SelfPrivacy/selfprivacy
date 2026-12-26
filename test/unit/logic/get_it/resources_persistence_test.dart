@@ -32,22 +32,21 @@ void main() {
     realBox = await Hive.openBox(BNames.resourcesBox);
     box = _Box();
     held = null;
-    when(
-      () => box.get(any(), defaultValue: any(named: 'defaultValue')),
-    ).thenAnswer(
-      (final call) => realBox.get(
-        call.positionalArguments.single,
-        defaultValue: call.namedArguments[#defaultValue],
-      ),
-    );
-    when(() => box.put(any(), any())).thenAnswer((final call) async {
+    when(() => box.get(any(), defaultValue: any(named: 'defaultValue')))
+        .thenAnswer(
+          (call) => realBox.get(
+            call.positionalArguments.single,
+            defaultValue: call.namedArguments[#defaultValue],
+          ),
+        );
+    when(() => box.put(any(), any())).thenAnswer((call) async {
       await held?.future;
       await realBox.put(
         call.positionalArguments[0],
         call.positionalArguments[1],
       );
     });
-    when(() => box.putAll(any())).thenAnswer((final call) async {
+    when(() => box.putAll(any())).thenAnswer((call) async {
       await realBox.putAll(
         call.positionalArguments.single as Map<dynamic, dynamic>,
       );
@@ -135,7 +134,7 @@ void main() {
       final savingBucket = resources.setBackblazeBucket(
         server.uuid,
         bucket.copyWith(bucketId: 'replacement'),
-        canSave: (final current) => attached && identical(current, bucket),
+        canSave: (current) => attached && identical(current, bucket),
       );
       await pumpEventQueue();
       attached = false;
@@ -353,7 +352,7 @@ void main() {
     addTearDown(hub.dispose);
     held = Completer<void>();
     final saved = resources.statusStream.firstWhere(
-      (final event) => event is ChangedServers,
+      (event) => event is ChangedServers,
     );
     final rotation = hub.active!.rotateToken();
     await pumpEventQueue();

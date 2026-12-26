@@ -25,7 +25,7 @@ void main() {
   setUpAll(setUpWidgetTestHarness);
 
   testWidgets('pull and refresh button reload DNS on a short page', (
-    final tester,
+    tester,
   ) async {
     tester.view.physicalSize = const Size(800, 1000);
     tester.view.devicePixelRatio = 1;
@@ -63,7 +63,7 @@ void main() {
   });
 
   testWidgets('Domains reports missing DKIM and clears after repair', (
-    final tester,
+    tester,
   ) async {
     final fixtures = CatalogFixtures('Empty', (_) {});
     addTearDown(fixtures.dispose);
@@ -80,9 +80,8 @@ void main() {
     var zone = [service];
     when(api.getDnsRecords).thenAnswer((_) async => [service, dkim]);
     when(() => provider.isAuthorized).thenReturn(true);
-    when(
-      () => provider.getDnsRecords(domain: domain),
-    ).thenAnswer((_) async => GenericResult(success: true, data: zone));
+    when(() => provider.getDnsRecords(domain: domain))
+        .thenAnswer((_) async => GenericResult(success: true, data: zone));
     when(
       () => provider.removeDomainRecords(
         records: any(named: 'records'),
@@ -97,7 +96,7 @@ void main() {
         records: any(named: 'records'),
         domain: domain,
       ),
-    ).thenAnswer((final call) async {
+    ).thenAnswer((call) async {
       zone = call.namedArguments[#records]! as List<DnsRecord>;
       return GenericResult(success: true, data: null);
     });
@@ -132,7 +131,7 @@ void main() {
 
     await tester.tap(find.text('Problems found'));
     await tester.pumpAndSettle();
-    expect(zone.where((final record) => record.name == dkim.name), [dkim]);
+    expect(zone.where((record) => record.name == dkim.name), [dkim]);
     expect(find.text('Records are OK'), findsOneWidget);
     expect(
       find.descendant(

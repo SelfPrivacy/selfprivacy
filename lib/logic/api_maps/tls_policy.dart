@@ -16,10 +16,8 @@ const List<String> _stagingRootAssets = [
 enum TlsPolicy { strict, allowUnverified }
 
 class TlsContext {
-  TlsContext(
-    this._developerSettings, {
-    final void Function(ConsoleLog)? consoleLog,
-  }) : _consoleLog = consoleLog;
+  TlsContext(this._developerSettings, {void Function(ConsoleLog)? consoleLog})
+    : _consoleLog = consoleLog;
 
   final void Function(ConsoleLog)? _consoleLog;
 
@@ -48,13 +46,13 @@ class TlsContext {
     }
   }
 
-  bool _isUnverified(final String host, final TlsPolicy policy) =>
+  bool _isUnverified(String host, TlsPolicy policy) =>
       policy == TlsPolicy.allowUnverified ||
       _developerSettings.unverifiedTlsHost == host;
 
   HttpClient httpClientFor({
-    required final String host,
-    final TlsPolicy policy = TlsPolicy.strict,
+    required String host,
+    TlsPolicy policy = TlsPolicy.strict,
   }) => _isUnverified(host, policy) ? _permissiveFor(host) : _verifyingClient();
 
   /// Wraps the shared [HttpClient] in the `http` package interface.
@@ -63,16 +61,15 @@ class TlsContext {
   /// the client it was given and that would force-close the [HttpClient] every
   /// other request in the app shares. Call [reset] to release it.
   Client clientFor({
-    required final String host,
-    final TlsPolicy policy = TlsPolicy.strict,
+    required String host,
+    TlsPolicy policy = TlsPolicy.strict,
   }) => _SharedClient(IOClient(httpClientFor(host: host, policy: policy)));
 
-  HttpClient _permissiveFor(final String host) => _permissive.putIfAbsent(
+  HttpClient _permissiveFor(String host) => _permissive.putIfAbsent(
     host,
     () => HttpClient()
-      ..badCertificateCallback =
-          (final X509Certificate cert, final String h, final int port) =>
-              h == host,
+      ..badCertificateCallback = (X509Certificate cert, String h, int port) =>
+          h == host,
   );
 
   HttpClient _verifyingClient() {
@@ -122,8 +119,7 @@ class _SharedClient extends BaseClient {
   final Client _inner;
 
   @override
-  Future<StreamedResponse> send(final BaseRequest request) =>
-      _inner.send(request);
+  Future<StreamedResponse> send(BaseRequest request) => _inner.send(request);
 
   @override
   void close() {}

@@ -31,7 +31,7 @@ void main() {
   });
 
   testWidgets('prepared forms open inside the Widgetbook shell', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -59,7 +59,7 @@ void main() {
 
   testWidgets(
     'credential rejection clears on edit and valid submission stays local',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await pumpCase(
@@ -82,7 +82,7 @@ void main() {
   );
 
   testWidgets('leaving a checking form cancels its pending preview work', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -113,7 +113,7 @@ void main() {
   });
 
   testWidgets('Porkbun credentials include both required fields', (
-    final tester,
+    tester,
   ) async {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -132,7 +132,7 @@ void main() {
 
   testWidgets(
     'recovery examples use valid mnemonics with the required word counts',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       for (final entry in {
@@ -155,7 +155,7 @@ void main() {
 
   testWidgets(
     'editing a user locks the login and group selection updates the real form',
-    (final tester) async {
+    (tester) async {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await pumpCase(tester, userFormViewEdit(_Context()) as CatalogCase);

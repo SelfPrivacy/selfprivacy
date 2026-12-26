@@ -10,15 +10,13 @@ part 'dns_records_state.dart';
 
 class DnsRecordsCubit extends Cubit<DnsRecordsState> {
   DnsRecordsCubit({
-    required final Stream<bool?> access,
-    required final Future<GenericResult<List<DesiredDnsRecord>>> Function()
-    read,
-    required final Future<GenericResult<List<DesiredDnsRecord>>?> Function()
-    repair,
+    required Stream<bool?> access,
+    required Future<GenericResult<List<DesiredDnsRecord>>> Function() read,
+    required Future<GenericResult<List<DesiredDnsRecord>>?> Function() repair,
   }) : _read = read,
        _repair = repair,
        super(DnsRecordsState()) {
-    _subscription = access.listen((final observation) {
+    _subscription = access.listen((observation) {
       _access = observation;
       _accessRevision++;
       if (observation == null) {
@@ -71,13 +69,12 @@ class DnsRecordsCubit extends Cubit<DnsRecordsState> {
     }
   }
 
-  void _publish(final GenericResult<List<DesiredDnsRecord>> result) {
+  void _publish(GenericResult<List<DesiredDnsRecord>> result) {
     emit(
       DnsRecordsState(
         dnsRecords: result.data,
         dnsState:
-            !result.success ||
-                result.data.any((final record) => !record.isSatisfied)
+            !result.success || result.data.any((record) => !record.isSatisfied)
             ? DnsRecordsStatus.error
             : result.data.isEmpty
             ? DnsRecordsStatus.uninitialized

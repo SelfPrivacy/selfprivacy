@@ -6,12 +6,11 @@ class Localization extends StatelessWidget {
 
   // EasyLocalization supplies delegates for the bundled Material and Cupertino
   // libraries. Standalone widgets look up their own localization types.
-  static List<LocalizationsDelegate<dynamic>> delegates(
-    final BuildContext context,
-  ) => [
-    ...context.localizationDelegates,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+  static List<LocalizationsDelegate<dynamic>> delegates(BuildContext context) =>
+      [
+        ...context.localizationDelegates,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// value for resetting locale in settings to system default
   static const systemLocale = Locale('system');
@@ -71,13 +70,13 @@ class Localization extends StatelessWidget {
     const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'): '中文',
   };
 
-  static String getLanguageName(final Locale locale) =>
+  static String getLanguageName(Locale locale) =>
       _languageNames[locale] ?? locale.languageCode;
 
   final Widget child;
 
   @override
-  Widget build(final BuildContext context) => EasyLocalization(
+  Widget build(BuildContext context) => EasyLocalization(
     supportedLocales: supportedLocales,
     path: 'assets/translations',
     fallbackLocale: const Locale('en'),

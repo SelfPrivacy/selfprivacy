@@ -39,7 +39,7 @@ class CatalogFixtures {
     when(() => servicesState.services).thenReturn(serviceList);
     when(() => servicesState.servicesThatCanBeBackedUp).thenReturn(serviceList);
     when(() => servicesState.getServiceById(any())).thenAnswer(
-      (final invocation) =>
+      (invocation) =>
           invocation.positionalArguments.first == 'nextcloud' &&
               variant != 'Missing service'
           ? demoService()
@@ -47,9 +47,8 @@ class CatalogFixtures {
     );
     when(() => servicesState.lockedServices).thenReturn([]);
     final backupsState = DemoBackupsState();
-    when(
-      () => backupsState.autobackupPeriod,
-    ).thenReturn(variant == 'Disabled' ? null : const Duration(days: 1));
+    when(() => backupsState.autobackupPeriod)
+        .thenReturn(variant == 'Disabled' ? null : const Duration(days: 1));
     when(() => backupsState.autobackupQuotas).thenReturn(
       AutobackupQuotas(
         last: variant == 'Unlimited' ? -1 : 5,
@@ -59,24 +58,20 @@ class CatalogFixtures {
         yearly: 3,
       ),
     );
-    when(
-      () => backupsState.encryptionKey,
-    ).thenReturn(variant == 'Missing key' ? null : demoBackupKey);
+    when(() => backupsState.encryptionKey)
+        .thenReturn(variant == 'Missing key' ? null : demoBackupKey);
     final serverJobsState = DemoServerJobsState();
-    when(
-      () => serverJobsState.busyServices,
-    ).thenReturn(variant == 'Busy' ? ['nextcloud'] : []);
+    when(() => serverJobsState.busyServices)
+        .thenReturn(variant == 'Busy' ? ['nextcloud'] : []);
     when(() => serverJobsState.serverJobList).thenReturn(switch (variant) {
       'Empty' => [],
       'Finished' => [demoJob(JobStatusEnum.finished)],
       _ => [demoJob(JobStatusEnum.running)],
     });
-    when(
-      () => serverJobsState.hasJobsBlockingRebuild,
-    ).thenReturn(variant == 'Blocked');
-    when(
-      () => serverJobsState.hasRemovableJobs,
-    ).thenReturn(variant == 'Finished' || variant == 'Failed');
+    when(() => serverJobsState.hasJobsBlockingRebuild)
+        .thenReturn(variant == 'Blocked');
+    when(() => serverJobsState.hasRemovableJobs)
+        .thenReturn(variant == 'Finished' || variant == 'Failed');
     bind(
       readiness,
       variant == 'Not configured' ? NoServer() : ServerConfigured(demoServer()),
@@ -148,9 +143,8 @@ class CatalogFixtures {
     );
     devices.record = record;
     tokens.record = record;
-    when(
-      () => resources.statusStream,
-    ).thenAnswer((_) => const Stream<ResourcesModelEvent>.empty());
+    when(() => resources.statusStream)
+        .thenAnswer((_) => const Stream<ResourcesModelEvent>.empty());
     when(() => resources.servers).thenReturn(
       variant == 'No token'
           ? []
@@ -183,7 +177,7 @@ class CatalogFixtures {
   final tokens = DemoTokens();
   final resources = DemoResources();
   final List<StreamController<dynamic>> _streams = [];
-  void bind<S>(final StateStreamable<S> mock, final S state) {
+  void bind<S>(StateStreamable<S> mock, S state) {
     final stream = StreamController<S>.broadcast();
     _streams.add(stream);
     when(() => mock.state).thenReturn(state);
@@ -191,7 +185,7 @@ class CatalogFixtures {
     (mock as ActionMock).record = record;
   }
 
-  Widget wrap(final Widget child) => MultiBlocProvider(
+  Widget wrap(Widget child) => MultiBlocProvider(
     providers: [
       BlocProvider<AppReadinessCubit>.value(value: readiness),
       BlocProvider<JobsCubit>.value(value: jobs),

@@ -37,12 +37,12 @@ class InitializeBackupsOperation {
   }
 
   Future<T> _step<T>(
-    final String id,
-    final String titleKey,
-    final Future<T> Function() action, {
-    final bool Function(T)? isSuccessful,
+    String id,
+    String titleKey,
+    Future<T> Function() action, {
+    bool Function(T)? isSuccessful,
   }) async {
-    void record(final OperationStatus status) => OperationExecution.current
+    void record(OperationStatus status) => OperationExecution.current
         ?.recordStep(OperationStep(id: id, titleKey: titleKey, status: status));
     record(OperationStatus.running);
     try {
@@ -115,7 +115,7 @@ class InitializeBackupsOperation {
       'storage',
       'operations.steps.create_backup_storage',
       () => provider.createStorage(bucketName),
-      isSuccessful: (final result) => result.success && result.data.isNotEmpty,
+      isSuccessful: (result) => result.success && result.data.isNotEmpty,
     );
     final created = storage.success && storage.data.isNotEmpty;
     OperationExecution.current?.recordCompletion(succeeded: created);
@@ -130,7 +130,7 @@ class InitializeBackupsOperation {
       'credentials',
       'operations.steps.create_backup_credentials',
       () => provider.createApplicationKey(storage.data),
-      isSuccessful: (final result) =>
+      isSuccessful: (result) =>
           result.success &&
           (result.data?.applicationKey.isNotEmpty ?? false) &&
           (result.data?.applicationKeyId.isNotEmpty ?? false),

@@ -15,19 +15,17 @@ import 'package:selfprivacy/ui/router/router.dart';
 class TokensPage extends StatelessWidget {
   const TokensPage({super.key});
 
-  Widget _addToken(
-    final BuildContext context,
-    final ProviderCredentialKind kind,
-  ) => ListTileOnSurfaceVariant(
-    title: context.tr('tokens.add_token'),
-    leadingIcon: Icons.add_circle_outline,
-    onTap: () => context.router.push(AddProviderTokenRoute(kind: kind)),
-  );
+  Widget _addToken(BuildContext context, ProviderCredentialKind kind) =>
+      ListTileOnSurfaceVariant(
+        title: context.tr('tokens.add_token'),
+        leadingIcon: Icons.add_circle_outline,
+        onTap: () => context.router.push(AddProviderTokenRoute(kind: kind)),
+      );
 
   Future<void> _openDetails(
-    final BuildContext context,
-    final ProviderCredentialKind kind,
-    final String uuid,
+    BuildContext context,
+    ProviderCredentialKind kind,
+    String uuid,
   ) async {
     await context.router.push<void>(
       ProviderTokenDetailsRoute(reference: (kind: kind, uuid: uuid)),
@@ -35,7 +33,7 @@ class TokensPage extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final TokensState state = context.watch<TokensBloc>().state;
     return BrandHeroScreen(
       heroTitle: context.tr('tokens.title'),
@@ -55,7 +53,7 @@ class TokensPage extends StatelessWidget {
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
-                children: state.serverProviderCredentials.map((final entry) {
+                children: state.serverProviderCredentials.map((entry) {
                   final credential = entry.data;
                   return ProviderTokenListItem(
                     providerName: credential.provider.displayName,
@@ -63,9 +61,9 @@ class TokensPage extends StatelessWidget {
                     status: entry.status,
                     associatedServers: credential.associatedServerUuids
                         .map(
-                          (final uuid) =>
+                          (uuid) =>
                               state.servers
-                                  .where((final server) => server.uuid == uuid)
+                                  .where((server) => server.uuid == uuid)
                                   .firstOrNull
                                   ?.domain
                                   .domainName ??
@@ -88,7 +86,7 @@ class TokensPage extends StatelessWidget {
                     Column(
                       children: state.serversWithoutProviderCredentials
                           .map(
-                            (final server) => ListTileOnSurfaceVariant(
+                            (server) => ListTileOnSurfaceVariant(
                               title: context.tr(
                                 'tokens.server_without_token',
                                 namedArgs: {
@@ -127,7 +125,7 @@ class TokensPage extends StatelessWidget {
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
-                children: state.dnsProviderCredentials.map((final entry) {
+                children: state.dnsProviderCredentials.map((entry) {
                   final credential = entry.data;
                   return ProviderTokenListItem(
                     providerName: credential.provider.displayName,
@@ -160,7 +158,7 @@ class TokensPage extends StatelessWidget {
                   leadingIcon: Icons.warning_amber_outlined,
                 ),
               Column(
-                children: state.backupsCredentials.map((final entry) {
+                children: state.backupsCredentials.map((entry) {
                   final credential = entry.data;
                   return ProviderTokenListItem(
                     providerName: credential.provider.name,

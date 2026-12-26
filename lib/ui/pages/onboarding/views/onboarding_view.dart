@@ -21,7 +21,7 @@ class OnboardingView extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(final BuildContext context) => Scaffold(
+  Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
       child: Align(
         child: ConstrainedBox(

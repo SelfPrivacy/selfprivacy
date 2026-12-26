@@ -29,7 +29,7 @@ void main() {
       );
       addTearDown(() => directory.delete(recursive: true));
       var created = false;
-      final transport = ScriptedDnsTransport((final request) async {
+      final transport = ScriptedDnsTransport((request) async {
         if (request.uri.path.endsWith('/verify')) {
           return DnsReply({
             'success': true,
@@ -75,7 +75,7 @@ void main() {
           },
           cassetteDirectory: directory.path,
           liveClientFactory: transport.call,
-          run: (final session) async {
+          run: (session) async {
             final result = await session.provider.setDnsRecord(
               const DnsRecord(
                 name: 'api.sp-vcr',
@@ -133,7 +133,7 @@ void main() {
     test(
       'credential failure reports a safe cause: network=$networkFailure',
       () async {
-        final transport = ScriptedDnsTransport((final request) async {
+        final transport = ScriptedDnsTransport((request) async {
           if (networkFailure) {
             throw DioException.connectionError(
               requestOptions: request,
@@ -166,96 +166,90 @@ void main() {
           );
           expect(diagnostic, isNot(contains('secret-sentinel')));
         }
-        expect(transport.requests.map((final request) => request.uri.path), [
+        expect(transport.requests.map((request) => request.uri.path), [
           '/v2/domains',
         ]);
         expect(
-          transport.requests.map((final request) => request.method),
+          transport.requests.map((request) => request.method),
           everyElement('GET'),
         );
       },
     );
   }
-  test(
-    'invalid requested recording fails instead of registering a skipped success',
-    () {
-      for (final mode in ['auto', 'record']) {
-        expect(
-          () => registerDnsProviderContract(
-            DnsProviderType.cloudflare,
-            environment: {'VCR_MODE': mode},
-          ),
-          throwsArgumentError,
-        );
-      }
-    },
-  );
-  test(
-    'scenario and cleanup failures are preserved without leaking diagnostic secrets',
-    () async {
-      var created = false;
-      final transport = ScriptedDnsTransport((final request) async {
-        if (request.uri.path.endsWith('/verify')) {
-          return const DnsReply({
-            'success': true,
-            'result': {'status': 'active'},
-          });
-        }
-        if (request.uri.path.endsWith('/zones')) {
-          final zones = loadJsonFixture('dns_providers/cloudflare/zones.json');
-          ((zones['result'] as List).single as Map)['name'] = 'example.org';
-          return DnsReply(zones);
-        }
-        if (request.method == 'GET') {
-          return DnsReply(
-            aWireListing(
-              DnsProviderType.cloudflare,
-              created ? [aWireRecord(DnsProviderType.cloudflare)] : [],
-            ),
-          );
-        }
-        if (request.method == 'DELETE') {
-          return const DnsReply({}, status: 503);
-        }
-        created = true;
-        return DnsReply({
+  test('invalid requested recording fails instead of registering a skipped success', () {
+    for (final mode in ['auto', 'record']) {
+      expect(
+        () => registerDnsProviderContract(
+          DnsProviderType.cloudflare,
+          environment: {'VCR_MODE': mode},
+        ),
+        throwsArgumentError,
+      );
+    }
+  });
+  test('scenario and cleanup failures are preserved without leaking diagnostic secrets', () async {
+    var created = false;
+    final transport = ScriptedDnsTransport((request) async {
+      if (request.uri.path.endsWith('/verify')) {
+        return const DnsReply({
           'success': true,
-          'result': aWireRecord(DnsProviderType.cloudflare),
+          'result': {'status': 'active'},
         });
-      });
-      try {
-        await withDnsTestSession(
-          providerType: DnsProviderType.cloudflare,
-          environment: {
-            'VCR_MODE': 'bypass',
-            'CLOUDFLARE_API_TOKEN': 'credential-sentinel',
-            'CLOUDFLARE_TEST_DOMAIN': 'example.org',
-          },
-          liveClientFactory: transport.call,
-          run: (final session) async {
-            final result = await session.provider.setDnsRecord(
-              const DnsRecord(
-                type: 'A',
-                name: 'api.sp-vcr',
-                content: '192.0.2.10',
-              ),
-              session.domain,
-            );
-            expect(result.success, isTrue);
-            throw StateError('diagnostic-secret-sentinel');
-          },
-        );
-        fail('The session must report both failures.');
-      } on DnsSessionFailure catch (error) {
-        expect(error.scenarioError, isA<StateError>());
-        expect(error.cleanupError, isNotNull);
-        expect(error.toString(), isNot(contains('credential-sentinel')));
-        expect(error.toString(), isNot(contains('diagnostic-secret-sentinel')));
       }
-      final lock = await DnsZoneLock.acquire('example.org');
-      await lock.close();
-    },
-  );
+      if (request.uri.path.endsWith('/zones')) {
+        final zones = loadJsonFixture('dns_providers/cloudflare/zones.json');
+        ((zones['result'] as List).single as Map)['name'] = 'example.org';
+        return DnsReply(zones);
+      }
+      if (request.method == 'GET') {
+        return DnsReply(
+          aWireListing(
+            DnsProviderType.cloudflare,
+            created ? [aWireRecord(DnsProviderType.cloudflare)] : [],
+          ),
+        );
+      }
+      if (request.method == 'DELETE') {
+        return const DnsReply({}, status: 503);
+      }
+      created = true;
+      return DnsReply({
+        'success': true,
+        'result': aWireRecord(DnsProviderType.cloudflare),
+      });
+    });
+    try {
+      await withDnsTestSession(
+        providerType: DnsProviderType.cloudflare,
+        environment: {
+          'VCR_MODE': 'bypass',
+          'CLOUDFLARE_API_TOKEN': 'credential-sentinel',
+          'CLOUDFLARE_TEST_DOMAIN': 'example.org',
+        },
+        liveClientFactory: transport.call,
+        run: (session) async {
+          final result = await session.provider.setDnsRecord(
+            const DnsRecord(
+              type: 'A',
+              name: 'api.sp-vcr',
+              content: '192.0.2.10',
+            ),
+            session.domain,
+          );
+          expect(result.success, isTrue);
+          throw StateError('diagnostic-secret-sentinel');
+        },
+      );
+      fail('The session must report both failures.');
+    } on DnsSessionFailure catch (error) {
+      expect(error.scenarioError, isA<StateError>());
+      expect(error.cleanupError, isNotNull);
+      expect(error.toString(), isNot(contains('credential-sentinel')));
+      expect(error.toString(), isNot(contains('diagnostic-secret-sentinel')));
+    }
+    final lock = await DnsZoneLock.acquire('example.org');
+    await lock.close();
+  });
   test('offline configuration ignores live credentials and domains', () {
     final config = DnsTestConfig.fromEnvironment(DnsProviderType.cloudflare, {
       'CLOUDFLARE_API_TOKEN': 'must-not-be-used',
@@ -306,38 +300,34 @@ void main() {
     await next.close();
   });
 
-  test(
-    'the operating system lock also blocks another Dart process',
-    () async {
-      final lock = await DnsZoneLock.acquire('example.org');
-      try {
-        final configFile = File('.dart_tool/package_config.json').absolute;
-        final packages =
-            (jsonDecode(await configFile.readAsString())
-                    as Map<String, dynamic>)['packages']
-                as List<dynamic>;
-        final flutter = packages.cast<Map<String, dynamic>>().singleWhere(
-          (final package) => package['name'] == 'flutter',
-        );
-        final root = Directory.fromUri(
-          configFile.uri.resolve(flutter['rootUri'] as String),
-        ).uri;
-        final dart = root
-            .resolve(
-              '../../bin/cache/dart-sdk/bin/${Platform.isWindows ? "dart.exe" : "dart"}',
-            )
-            .toFilePath();
-        final result = await Process.run(
-          dart,
-          ['test/helpers/dns/zone_lock_probe.dart', lock.path],
-          environment: {'PATH': '/nonexistent'},
-          includeParentEnvironment: false,
-        );
-        expect(result.exitCode, 23, reason: result.stderr.toString());
-      } finally {
-        await lock.close();
-      }
-    },
-    timeout: const Timeout(Duration(minutes: 1)),
-  );
+  test('the operating system lock also blocks another Dart process', () async {
+    final lock = await DnsZoneLock.acquire('example.org');
+    try {
+      final configFile = File('.dart_tool/package_config.json').absolute;
+      final packages =
+          (jsonDecode(await configFile.readAsString())
+                  as Map<String, dynamic>)['packages']
+              as List<dynamic>;
+      final flutter = packages.cast<Map<String, dynamic>>().singleWhere(
+        (package) => package['name'] == 'flutter',
+      );
+      final root = Directory.fromUri(
+        configFile.uri.resolve(flutter['rootUri'] as String),
+      ).uri;
+      final dart = root
+          .resolve(
+            '../../bin/cache/dart-sdk/bin/${Platform.isWindows ? "dart.exe" : "dart"}',
+          )
+          .toFilePath();
+      final result = await Process.run(
+        dart,
+        ['test/helpers/dns/zone_lock_probe.dart', lock.path],
+        environment: {'PATH': '/nonexistent'},
+        includeParentEnvironment: false,
+      );
+      expect(result.exitCode, 23, reason: result.stderr.toString());
+    } finally {
+      await lock.close();
+    }
+  }, timeout: const Timeout(Duration(minutes: 1)));
 }

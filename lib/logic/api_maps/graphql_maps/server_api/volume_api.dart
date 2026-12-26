@@ -3,14 +3,14 @@ part of 'server_api.dart';
 mixin VolumeApi on GraphQLApiMap {
   Future<List<ServerDiskVolume>> getServerDiskVolumes() async {
     final client = await getClient();
-    return requireServerApiData(
-      await client.query$GetServerDiskVolumes(),
-    ).storage.volumes.map(ServerDiskVolume.fromGraphQL).toList();
+    return requireServerApiData(await client.query$GetServerDiskVolumes())
+        .storage
+        .volumes
+        .map(ServerDiskVolume.fromGraphQL)
+        .toList();
   }
 
-  Future<ServerMutationResult<void>> mountVolume(
-    final String volumeName,
-  ) async {
+  Future<ServerMutationResult<void>> mountVolume(String volumeName) async {
     final client = await getClient();
     final response = await client.mutate$MountVolume(
       Options$Mutation$MountVolume(
@@ -22,13 +22,11 @@ mixin VolumeApi on GraphQLApiMap {
 
     return decodeServerMutation(
       response,
-      select: (final data) => data.storage.mountVolume,
+      select: (data) => data.storage.mountVolume,
     );
   }
 
-  Future<ServerMutationResult<void>> unmountVolume(
-    final String volumeName,
-  ) async {
+  Future<ServerMutationResult<void>> unmountVolume(String volumeName) async {
     final client = await getClient();
     final response = await client.mutate$UnmountVolume(
       Options$Mutation$UnmountVolume(
@@ -40,13 +38,11 @@ mixin VolumeApi on GraphQLApiMap {
 
     return decodeServerMutation(
       response,
-      select: (final data) => data.storage.unmountVolume,
+      select: (data) => data.storage.unmountVolume,
     );
   }
 
-  Future<ServerMutationResult<void>> resizeVolume(
-    final String volumeName,
-  ) async {
+  Future<ServerMutationResult<void>> resizeVolume(String volumeName) async {
     final client = await getClient();
     final response = await client.mutate$ResizeVolume(
       Options$Mutation$ResizeVolume(
@@ -58,13 +54,13 @@ mixin VolumeApi on GraphQLApiMap {
 
     return decodeServerMutation(
       response,
-      select: (final data) => data.storage.resizeVolume,
+      select: (data) => data.storage.resizeVolume,
     );
   }
 
   Future<ServerMutationResult<ServerJob>> migrateToBinds(
-    final Map<String, String> serviceToDisk,
-    final String fallbackDrive,
+    Map<String, String> serviceToDisk,
+    String fallbackDrive,
   ) async {
     final client = await getClient();
     final response = await client.mutate$MigrateToBinds(
@@ -85,8 +81,8 @@ mixin VolumeApi on GraphQLApiMap {
 
     return decodeServerMutation(
       response,
-      select: (final data) => data.storage.migrateToBinds,
-      decodePayload: (final mutation) =>
+      select: (data) => data.storage.migrateToBinds,
+      decodePayload: (mutation) =>
           mutation.job == null ? null : ServerJob.fromGraphQL(mutation.job!),
     );
   }

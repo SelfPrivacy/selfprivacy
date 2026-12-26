@@ -19,7 +19,7 @@ abstract class GenericLineChart extends StatelessWidget {
 
   bool get showRightTitle => false;
 
-  static List<FlSpot> getSpots(final List<TimeSeriesData> data) {
+  static List<FlSpot> getSpots(List<TimeSeriesData> data) {
     var i = 0;
     final List<FlSpot> res = [];
 
@@ -32,11 +32,11 @@ abstract class GenericLineChart extends StatelessWidget {
   }
 
   static bool checkToShowTitle(
-    final double minValue,
-    final double maxValue,
-    final SideTitles sideTitles,
-    final double appliedInterval,
-    final double value,
+    double minValue,
+    double maxValue,
+    SideTitles sideTitles,
+    double appliedInterval,
+    double value,
   ) {
     if (value < 0) {
       return false;
@@ -50,14 +50,14 @@ abstract class GenericLineChart extends StatelessWidget {
   }
 
   /// Now needs explicit override
-  String screenReaderDescription(final BuildContext context);
+  String screenReaderDescription(BuildContext context);
 
   LineTooltipItem generateTooltipItem({
-    required final bool timeShown,
-    required final DateTime date,
-    required final double value,
-    required final LineBarSpot spot,
-    required final BuildContext context,
+    required bool timeShown,
+    required DateTime date,
+    required double value,
+    required LineBarSpot spot,
+    required BuildContext context,
   }) => LineTooltipItem(
     '${value.toStringAsFixed(2)}% at ${DateFormat('HH:mm dd.MM.yyyy').format(date)}',
     TextStyle(
@@ -68,13 +68,9 @@ abstract class GenericLineChart extends StatelessWidget {
 
   double getMaxY() => 100;
 
-  String getRightTitle(final double value) => '';
+  String getRightTitle(double value) => '';
 
-  String bottomTitle(
-    final int value,
-    final List<TimeSeriesData> data,
-    final Period period,
-  ) {
+  String bottomTitle(int value, List<TimeSeriesData> data, Period period) {
     final hhmm = DateFormat('HH:mm');
     final day = DateFormat('MMMd');
     String res;
@@ -96,7 +92,7 @@ abstract class GenericLineChart extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final colors = getGraphColors(context, data.length);
     return Semantics(
       label: screenReaderDescription(context),
@@ -105,10 +101,10 @@ abstract class GenericLineChart extends StatelessWidget {
           lineTouchData: LineTouchData(
             enabled: true,
             touchTooltipData: LineTouchTooltipData(
-              getTooltipColor: (final LineBarSpot _) =>
+              getTooltipColor: (LineBarSpot _) =>
                   Theme.of(context).colorScheme.surface,
               tooltipPadding: const EdgeInsets.all(8),
-              getTooltipItems: (final List<LineBarSpot> touchedBarSpots) {
+              getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
                 final List<LineTooltipItem> tooltipItems = [];
                 bool timeShown = false;
 
@@ -135,7 +131,7 @@ abstract class GenericLineChart extends StatelessWidget {
           ),
           lineBarsData: data
               .map<LineChartBarData>(
-                (final List<TimeSeriesData> dataSeries) => LineChartBarData(
+                (List<TimeSeriesData> dataSeries) => LineChartBarData(
                   spots: getSpots(dataSeries),
                   isCurved: false,
                   barWidth: 2,
@@ -166,7 +162,7 @@ abstract class GenericLineChart extends StatelessWidget {
               sideTitles: SideTitles(
                 interval: 40,
                 reservedSize: 30,
-                getTitlesWidget: (final value, final titleMeta) => Padding(
+                getTitlesWidget: (value, titleMeta) => Padding(
                   padding: const EdgeInsets.all(8),
                   child: ExcludeSemantics(
                     child: Text(
@@ -187,21 +183,20 @@ abstract class GenericLineChart extends StatelessWidget {
                 ? AxisTitles(
                     sideTitles: SideTitles(
                       reservedSize: 50,
-                      getTitlesWidget: (final value, final titleMeta) =>
-                          Padding(
-                            padding: const EdgeInsets.only(left: 5),
-                            child: ExcludeSemantics(
-                              child: Text(
-                                getRightTitle(value),
-                                style: Theme.of(context).textTheme.labelSmall
-                                    ?.copyWith(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.onSurfaceVariant,
-                                    ),
-                              ),
-                            ),
+                      getTitlesWidget: (value, titleMeta) => Padding(
+                        padding: const EdgeInsets.only(left: 5),
+                        child: ExcludeSemantics(
+                          child: Text(
+                            getRightTitle(value),
+                            style: Theme.of(context).textTheme.labelSmall
+                                ?.copyWith(
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant,
+                                ),
                           ),
+                        ),
+                      ),
                       interval: getMaxY() * 2 / 6.5,
                       showTitles: true,
                     ),
@@ -213,11 +208,11 @@ abstract class GenericLineChart extends StatelessWidget {
             drawVerticalLine: true,
             verticalInterval: 40,
             horizontalInterval: getMaxY() == 100 ? 25 : getMaxY() * 2 / 6.5,
-            getDrawingHorizontalLine: (final value) => FlLine(
+            getDrawingHorizontalLine: (value) => FlLine(
               color: Theme.of(context).colorScheme.outline.withAlpha(76),
               strokeWidth: 1,
             ),
-            getDrawingVerticalLine: (final value) => FlLine(
+            getDrawingVerticalLine: (value) => FlLine(
               color: Theme.of(context).colorScheme.outline.withAlpha(76),
               strokeWidth: 1,
             ),

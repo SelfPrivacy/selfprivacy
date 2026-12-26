@@ -54,138 +54,127 @@ class _DigitalOceanClientFactory {
     return response;
   }
 
-  Dio call(final BaseOptions options) => Dio(options)
+  Dio call(BaseOptions options) => Dio(options)
     ..interceptors.add(
       InterceptorsWrapper(
-        onRequest:
-            (
-              final RequestOptions request,
-              final RequestInterceptorHandler handler,
-            ) {
-              requests.add(request);
+        onRequest: (RequestOptions request, RequestInterceptorHandler handler) {
+          requests.add(request);
 
-              switch ((request.method, request.path)) {
-                case ('POST', '/droplets'):
-                  _created = true;
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 202,
-                      data: {
-                        'droplet': loadJsonFixtureItem(
-                          'server_providers/digital_ocean/droplets.json',
-                          'droplets',
-                        ),
-                      },
+          switch ((request.method, request.path)) {
+            case ('POST', '/droplets'):
+              _created = true;
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 202,
+                  data: {
+                    'droplet': loadJsonFixtureItem(
+                      'server_providers/digital_ocean/droplets.json',
+                      'droplets',
                     ),
-                  );
-                case ('POST', '/volumes'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 201,
-                      data: {'volume': _volume},
-                    ),
-                  );
-                case ('GET', '/volumes'):
-                  handler.resolve(
-                    _response(request, statusCode: 200, data: _volumesResponse),
-                  );
-                case ('GET', '/sizes'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 200,
-                      data:
-                          sizesResponse ??
-                          loadJsonFixture(
-                            'server_providers/digital_ocean/sizes.json',
-                          ),
-                    ),
-                  );
-                case ('GET', '/droplets'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 200,
-                      data:
-                          (provisioning && !_created
-                              ? {'droplets': <Object>[]}
-                              : dropletsResponse) ??
-                          loadJsonFixture(
-                            'server_providers/digital_ocean/droplets.json',
-                          ),
-                    ),
-                  );
-                case ('GET', '/regions'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 200,
-                      data: loadJsonFixture(
-                        'server_providers/digital_ocean/regions.json',
+                  },
+                ),
+              );
+            case ('POST', '/volumes'):
+              handler.resolve(
+                _response(request, statusCode: 201, data: {'volume': _volume}),
+              );
+            case ('GET', '/volumes'):
+              handler.resolve(
+                _response(request, statusCode: 200, data: _volumesResponse),
+              );
+            case ('GET', '/sizes'):
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 200,
+                  data:
+                      sizesResponse ??
+                      loadJsonFixture(
+                        'server_providers/digital_ocean/sizes.json',
                       ),
-                    ),
-                  );
-                case ('POST', '/droplets/7/actions'):
-                case ('POST', '/volumes/actions'):
-                case (
-                  'POST',
-                  '/volumes/7724db7c-e098-11e5-b522-000f53304e51/actions',
-                ):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 201,
-                      data: {
-                        'action': {'status': actionStatus},
-                      },
-                    ),
-                  );
-                case ('GET', '/monitoring/metrics/droplet/bandwidth'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 200,
-                      data: loadJsonFixture(
-                        'server_providers/digital_ocean/metrics_bandwidth_${request.queryParameters['direction']}.json',
+                ),
+              );
+            case ('GET', '/droplets'):
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 200,
+                  data:
+                      (provisioning && !_created
+                          ? {'droplets': <Object>[]}
+                          : dropletsResponse) ??
+                      loadJsonFixture(
+                        'server_providers/digital_ocean/droplets.json',
                       ),
-                    ),
-                  );
-                case ('GET', '/monitoring/metrics/droplet/cpu'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 200,
-                      data: loadJsonFixture(
-                        'server_providers/digital_ocean/metrics_cpu.json',
-                      ),
-                    ),
-                  );
-                case (
-                  'DELETE',
-                  '/volumes/7724db7c-e098-11e5-b522-000f53304e51',
-                ):
-                case ('DELETE', '/droplets/7'):
-                  handler.resolve(
-                    _response(request, statusCode: 204, data: const {}),
-                  );
-                default:
-                  handler.reject(
-                    DioException(
-                      requestOptions: request,
-                      error: StateError('Unexpected request: ${request.uri}'),
-                    ),
-                  );
-              }
-            },
+                ),
+              );
+            case ('GET', '/regions'):
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 200,
+                  data: loadJsonFixture(
+                    'server_providers/digital_ocean/regions.json',
+                  ),
+                ),
+              );
+            case ('POST', '/droplets/7/actions'):
+            case ('POST', '/volumes/actions'):
+            case (
+              'POST',
+              '/volumes/7724db7c-e098-11e5-b522-000f53304e51/actions',
+            ):
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 201,
+                  data: {
+                    'action': {'status': actionStatus},
+                  },
+                ),
+              );
+            case ('GET', '/monitoring/metrics/droplet/bandwidth'):
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 200,
+                  data: loadJsonFixture(
+                    'server_providers/digital_ocean/metrics_bandwidth_${request.queryParameters['direction']}.json',
+                  ),
+                ),
+              );
+            case ('GET', '/monitoring/metrics/droplet/cpu'):
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 200,
+                  data: loadJsonFixture(
+                    'server_providers/digital_ocean/metrics_cpu.json',
+                  ),
+                ),
+              );
+            case ('DELETE', '/volumes/7724db7c-e098-11e5-b522-000f53304e51'):
+            case ('DELETE', '/droplets/7'):
+              handler.resolve(
+                _response(request, statusCode: 204, data: const {}),
+              );
+            default:
+              handler.reject(
+                DioException(
+                  requestOptions: request,
+                  error: StateError('Unexpected request: ${request.uri}'),
+                ),
+              );
+          }
+        },
       ),
     );
 
   Response<dynamic> _response(
-    final RequestOptions request, {
-    required final int statusCode,
-    required final Object data,
+    RequestOptions request, {
+    required int statusCode,
+    required Object data,
   }) => Response<dynamic>(
     requestOptions: request,
     statusCode: statusCode,
@@ -193,7 +182,7 @@ class _DigitalOceanClientFactory {
   );
 }
 
-ServerProvider _provider(final _DigitalOceanClientFactory clients) =>
+ServerProvider _provider(_DigitalOceanClientFactory clients) =>
     ServerProviderFactory.createServerProviderInterface(
       ServerProviderSettings(
         provider: ServerProviderType.digitalOcean,
@@ -229,15 +218,15 @@ void main() {
       )..remove('region');
       response['droplets'] = [server];
       final clients = _DigitalOceanClientFactory(dropletsResponse: response);
-      final result =
-          await _provider(clients).provisionServer(aProvisioningRequest())
-              as ProvisioningFailed;
+      final result = await _provider(
+        clients,
+      ).provisionServer(aProvisioningRequest()) as ProvisioningFailed;
       expect(result.stage, ProvisioningStage.discoverServers);
       expect(result.kind, ProvisioningFailureKind.unavailable);
-      expect(clients.requests.map((final r) => r.method), ['GET']);
+      expect(clients.requests.map((r) => r.method), ['GET']);
     });
     testWidgets('completes with the created IDs and caller token', (
-      final tester,
+      tester,
     ) async {
       final response = loadJsonFixture(
         'server_providers/digital_ocean/droplets.json',
@@ -262,9 +251,8 @@ void main() {
         provisioning: true,
         dropletsResponse: response,
       );
-      final pending = _provider(
-        clients,
-      ).provisionServer(aProvisioningRequest());
+      final pending = _provider(clients)
+          .provisionServer(aProvisioningRequest());
       await tester.pump(Duration.zero);
       await tester.pump(const Duration(seconds: 6));
       await tester.pump(const Duration(seconds: 20));
@@ -273,11 +261,11 @@ void main() {
       expect(result.details.ip4, '135.181.45.111');
       expect(result.details.apiToken, 'installation-token');
       expect(result.details.volume.id, '7724db7c-e098-11e5-b522-000f53304e51');
-      expect(result.resources.map((final r) => r.id), [
+      expect(result.resources.map((r) => r.id), [
         '7',
         '7724db7c-e098-11e5-b522-000f53304e51',
       ]);
-      expect(clients.requests.map((final r) => (r.method, r.path)), [
+      expect(clients.requests.map((r) => (r.method, r.path)), [
         ('GET', '/droplets'),
         ('POST', '/droplets'),
         ('POST', '/volumes'),
@@ -287,15 +275,14 @@ void main() {
     });
 
     testWidgets('IPv4 timeout retains resources without cleanup', (
-      final tester,
+      tester,
     ) async {
       final clients = _DigitalOceanClientFactory(
         provisioning: true,
         dropletsResponse: {'droplets': <Object>[]},
       );
-      final pending = _provider(
-        clients,
-      ).provisionServer(aProvisioningRequest());
+      final pending = _provider(clients)
+          .provisionServer(aProvisioningRequest());
       await tester.pump(Duration.zero);
       await tester.pump(const Duration(seconds: 6));
       for (var i = 0; i < 10; i++) {
@@ -304,10 +291,7 @@ void main() {
       final result = await pending as ProvisioningFailed;
       expect(result.stage, ProvisioningStage.awaitIpv4);
       expect(result.resources, hasLength(2));
-      expect(
-        clients.requests.where((final r) => r.method == 'DELETE'),
-        isEmpty,
-      );
+      expect(clients.requests.where((r) => r.method == 'DELETE'), isEmpty);
     });
 
     test('name conflict returns without a create or delete', () async {
@@ -320,12 +304,12 @@ void main() {
       )..['name'] = 'example';
       response['droplets'] = [server];
       final clients = _DigitalOceanClientFactory(dropletsResponse: response);
-      final result =
-          await _provider(clients).provisionServer(aProvisioningRequest())
-              as ProvisioningFailed;
+      final result = await _provider(
+        clients,
+      ).provisionServer(aProvisioningRequest()) as ProvisioningFailed;
       expect(result.kind, ProvisioningFailureKind.nameConflict);
       expect(result.resources, isEmpty);
-      expect(clients.requests.map((final r) => r.method), ['GET']);
+      expect(clients.requests.map((r) => r.method), ['GET']);
     });
 
     test('deletes a recorded volume directly by UUID', () async {
@@ -338,7 +322,7 @@ void main() {
         ),
       );
       expect(result.success, isTrue);
-      expect(clients.requests.map((final r) => (r.method, r.path)), [
+      expect(clients.requests.map((r) => (r.method, r.path)), [
         ('DELETE', '/volumes/7724db7c-e098-11e5-b522-000f53304e51'),
       ]);
     });
@@ -355,11 +339,11 @@ void main() {
       expect(result.success, isTrue);
       expect(result.data!.id, '7724db7c-e098-11e5-b522-000f53304e51');
       expect(
-        clients.requests.map((final request) => (request.method, request.path)),
+        clients.requests.map((request) => (request.method, request.path)),
         [('POST', '/volumes')],
       );
     });
-    testWidgets('converts DigitalOcean GiB to bytes', (final tester) async {
+    testWidgets('converts DigitalOcean GiB to bytes', (tester) async {
       final clients = _DigitalOceanClientFactory();
       final provider = _provider(clients);
 
@@ -374,7 +358,7 @@ void main() {
       expect(result.data!.sizeByte, 10 * 1024 * 1024 * 1024);
 
       final createRequest = clients.requests.singleWhere(
-        (final request) => request.method == 'POST',
+        (request) => request.method == 'POST',
       );
       final requestData = createRequest.data as Map<String, dynamic>;
       expect(requestData['size_gigabytes'], 10);
@@ -382,7 +366,7 @@ void main() {
 
     testWidgets(
       'preserves creation details when the response volume is incomplete',
-      (final tester) async {
+      (tester) async {
         final incompleteVolume = Map<String, dynamic>.from(
           loadJsonFixtureItem(
             'server_providers/digital_ocean/volumes.json',
@@ -563,11 +547,11 @@ void main() {
     expect(powerOnResult.success, isTrue);
     expect(restartResult.success, isTrue);
     final actionRequests = clients.requests.where(
-      (final request) => request.path == '/droplets/7/actions',
+      (request) => request.path == '/droplets/7/actions',
     );
     expect(
       actionRequests.map(
-        (final request) => (request.data as Map<String, dynamic>)['type'],
+        (request) => (request.data as Map<String, dynamic>)['type'],
       ),
       ['power_on', 'reboot'],
     );
@@ -591,17 +575,17 @@ void main() {
     expect(attachResult.success, isTrue);
     expect(detachResult.success, isTrue);
     final actionRequests = clients.requests.where(
-      (final request) =>
+      (request) =>
           request.path.startsWith('/volumes/') &&
           request.path.endsWith('/actions'),
     );
-    expect(actionRequests.map((final request) => request.path), [
+    expect(actionRequests.map((request) => request.path), [
       '/volumes/7724db7c-e098-11e5-b522-000f53304e51/actions',
       '/volumes/7724db7c-e098-11e5-b522-000f53304e51/actions',
     ]);
     expect(
       actionRequests.map(
-        (final request) => (request.data as Map<String, dynamic>)['droplet_id'],
+        (request) => (request.data as Map<String, dynamic>)['droplet_id'],
       ),
       [7, 7],
     );
@@ -631,7 +615,7 @@ void main() {
         await provider.detachVolume(volume),
         await provider.resizeVolume(volume, DiskSize.fromGibibyte(20)),
       ];
-      expect(results.every((final result) => !result.success), isTrue);
+      expect(results.every((result) => !result.success), isTrue);
       expect(clients.requests, isEmpty);
     },
   );
@@ -685,11 +669,11 @@ void main() {
     expect(metrics.start, start);
     expect(metrics.end, end);
     expect(metrics.stepsInSecond, 15);
-    expect(metrics.cpu.map((final point) => point.secondsSinceEpoch), [
+    expect(metrics.cpu.map((point) => point.secondsSinceEpoch), [
       1634052360,
       1634052480,
     ]);
-    expect(metrics.cpu.map((final point) => point.value), [25, 40]);
+    expect(metrics.cpu.map((point) => point.value), [25, 40]);
     expect(
       metrics.bandwidthIn.first.value,
       closeTo(2075.0562612831696, 0.0000001),
@@ -699,10 +683,10 @@ void main() {
       closeTo(1037.5281306415848, 0.0000001),
     );
     final metricRequests = clients.requests.where(
-      (final request) => request.path.startsWith('/monitoring/metrics/'),
+      (request) => request.path.startsWith('/monitoring/metrics/'),
     );
     expect(
-      metricRequests.map((final request) => request.queryParameters['host_id']),
+      metricRequests.map((request) => request.queryParameters['host_id']),
       ['7', '7', '7'],
     );
   });
@@ -716,8 +700,8 @@ void main() {
       expect(result.success, isTrue);
       expect(
         clients.requests
-            .where((final request) => request.method == 'DELETE')
-            .map((final request) => request.path),
+            .where((request) => request.method == 'DELETE')
+            .map((request) => request.path),
         ['/droplets/7'],
       );
     },

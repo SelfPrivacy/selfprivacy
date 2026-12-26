@@ -15,7 +15,7 @@ class PermissionsCard extends StatelessWidget {
   final User user;
 
   @override
-  Widget build(final BuildContext context) => FilledCard(
+  Widget build(BuildContext context) => FilledCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -36,8 +36,7 @@ class PermissionsCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ...user.directmemberof?.map(
-                    (final String group) =>
-                        ExplicitPermissionTile(group: group),
+                    (String group) => ExplicitPermissionTile(group: group),
                   ) ??
                   [],
               ...user.directmemberof?.isEmpty ?? false
@@ -57,7 +56,7 @@ class ExplicitPermissionTile extends StatelessWidget {
   final String group;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (group == 'sp.full_users') {
       return ListTile(
         leading: Icon(

@@ -10,7 +10,7 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 class JobsReconciler {
   JobsReconciler({
     required this.store,
-    required final ServerCommandCoordinator commands,
+    required ServerCommandCoordinator commands,
   }) : _commands = commands,
        _readRevision = store.readRevision {
     if (!commands.owns(store)) {
@@ -50,7 +50,7 @@ class JobsReconciler {
       _commands.isAttached &&
       store.value.support == DomainSupport.supported;
 
-  void upsertConfirmed(final ServerJob job) {
+  void upsertConfirmed(ServerJob job) {
     _ensureUsable();
     _syncRead();
     _requiresRead = true;
@@ -60,8 +60,8 @@ class JobsReconciler {
       store.requestReconciliation();
     } else {
       store.patch(
-        (final jobs) => List.unmodifiable([
-          ...jobs.where((final existing) => existing.uid != job.uid),
+        (jobs) => List.unmodifiable([
+          ...jobs.where((existing) => existing.uid != job.uid),
           job,
         ]),
       );
@@ -69,22 +69,21 @@ class JobsReconciler {
     _changes.add(null);
   }
 
-  void removeConfirmed(final String uid) {
+  void removeConfirmed(String uid) {
     _ensureUsable();
     _syncRead();
     _requiresRead = true;
     _deleted.add(uid);
     _beforeLoad.remove(uid);
     store.patch(
-      (final jobs) =>
-          List.unmodifiable(jobs.where((final job) => job.uid != uid)),
+      (jobs) => List.unmodifiable(jobs.where((job) => job.uid != uid)),
     );
     _changes.add(null);
   }
 
   /// During a command, retain only the latest unversioned snapshot.
   /// Ambiguous snapshots cannot prove deletion or collection completeness.
-  void receiveSnapshot(final Iterable<ServerJob> jobs) {
+  void receiveSnapshot(Iterable<ServerJob> jobs) {
     if (!_usable) {
       return;
     }
@@ -110,7 +109,7 @@ class JobsReconciler {
     }
   }
 
-  void _applySnapshot(final List<ServerJob> snapshot) {
+  void _applySnapshot(List<ServerJob> snapshot) {
     if (!_requiresRead) {
       store.push(snapshot);
       return;

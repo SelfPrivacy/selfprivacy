@@ -23,7 +23,7 @@ class SnapshotItem extends StatelessWidget {
   final Color? overrideColor;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final service = context.read<ServicesBloc>().state.getServiceById(
       backup.serviceId,
     );
@@ -36,18 +36,16 @@ class SnapshotItem extends StatelessWidget {
                 useRootNavigator: false,
                 context: context,
                 isScrollControlled: true,
-                builder: (final BuildContext context) =>
-                    DraggableScrollableSheet(
-                      expand: false,
-                      maxChildSize: 0.9,
-                      minChildSize: 0.5,
-                      initialChildSize: 0.7,
-                      builder: (final context, final scrollController) =>
-                          SnapshotModal(
-                            snapshot: backup,
-                            scrollController: scrollController,
-                          ),
-                    ),
+                builder: (BuildContext context) => DraggableScrollableSheet(
+                  expand: false,
+                  maxChildSize: 0.9,
+                  minChildSize: 0.5,
+                  initialChildSize: 0.7,
+                  builder: (context, scrollController) => SnapshotModal(
+                    snapshot: backup,
+                    scrollController: scrollController,
+                  ),
+                ),
               );
             },
       onLongPress: preventActions

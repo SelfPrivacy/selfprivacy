@@ -20,7 +20,7 @@ class BasicBoolConfigItem extends StatefulWidget {
 
 class _BasicBoolConfigItemState extends State<BasicBoolConfigItem> {
   @override
-  Widget build(final BuildContext context) => Column(
+  Widget build(BuildContext context) => Column(
     children: [
       SwitchListTile.adaptive(
         title: Text(widget.configItem.description),
@@ -30,7 +30,7 @@ class _BasicBoolConfigItemState extends State<BasicBoolConfigItem> {
             ? Text(context.tr('service_page.modified'))
             : null,
         value: widget.newValue ?? widget.configItem.value,
-        onChanged: (final bool value) {
+        onChanged: (bool value) {
           widget.onChanged(value);
         },
       ),

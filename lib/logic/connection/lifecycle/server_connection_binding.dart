@@ -1,7 +1,7 @@
 import 'package:selfprivacy/logic/models/hive/server.dart';
 
 class ServerConnectionBinding {
-  ServerConnectionBinding(final Server server)
+  ServerConnectionBinding(Server server)
     : serverId = server.uuid,
       domain = server.domain.domainName,
       token = server.hostingDetails.apiToken;
@@ -10,7 +10,7 @@ class ServerConnectionBinding {
   final String domain;
   final String? token;
 
-  bool matches(final Server? server) =>
+  bool matches(Server? server) =>
       server != null &&
       server.uuid == serverId &&
       server.domain.domainName == domain &&

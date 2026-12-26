@@ -30,7 +30,7 @@ enum DnsProviderType implements ProviderIdentity {
   @HiveField(4)
   porkbun;
 
-  factory DnsProviderType.fromGraphQL(final Enum$DnsProvider provider) {
+  factory DnsProviderType.fromGraphQL(Enum$DnsProvider provider) {
     switch (provider) {
       case Enum$DnsProvider.CLOUDFLARE:
         return cloudflare;

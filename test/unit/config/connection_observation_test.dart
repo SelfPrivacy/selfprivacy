@@ -41,13 +41,10 @@ void main() {
     changes = StreamController<ResourcesModelEvent>.broadcast();
     final resources = _Resources();
     api = _Api();
-    when(
-      () => resources.servers,
-    ).thenAnswer((_) => [if (selected != null) selected!]);
+    when(() => resources.servers)
+        .thenAnswer((_) => [if (selected != null) selected!]);
     when(() => resources.statusStream).thenAnswer((_) => changes.stream);
-    when(() => resources.updateServerByUuid(any())).thenAnswer((
-      final call,
-    ) async {
+    when(() => resources.updateServerByUuid(any())).thenAnswer((call) async {
       selected = call.positionalArguments.single as Server;
       changes.add(const ChangedServers());
     });
@@ -68,8 +65,8 @@ void main() {
   void observe() {
     subscription = observeConnection(
       connection: hub.active!,
-      read: (final connection) => connection.cache.groups.value,
-      changes: (final connection) => connection.cache.groups.stream,
+      read: (connection) => connection.cache.groups.value,
+      changes: (connection) => connection.cache.groups.stream,
     ).listen(observed.add);
   }
 
@@ -91,7 +88,7 @@ void main() {
         hub.active!.services.store.push([service]);
         hub.active!.jobs.store.push([job]);
         when(api.fetchApiVersion).thenAnswer((_) async => '3.6.0');
-        Future<ServerMutationResult<T>> response<T>(final T value) async {
+        Future<ServerMutationResult<T>> response<T>(T value) async {
           mutations++;
           return ServerMutationResult(
             outcome: ServerMutationOutcome.confirmed,
@@ -99,28 +96,22 @@ void main() {
           );
         }
 
-        when(
-          () => api.restartService(any()),
-        ).thenAnswer((_) => response<void>(null));
-        when(
-          () => api.moveService(any(), any()),
-        ).thenAnswer((_) => response(job));
-        when(
-          () => api.removeApiJob(any()),
-        ).thenAnswer((_) => response<void>(null));
-        when(
-          () => api.migrateToBinds(any(), any()),
-        ).thenAnswer((_) => response(job));
-        when(
-          api.createDeviceToken,
-        ).thenAnswer((_) => response('device-secret'));
-        when(
-          () => api.generateRecoveryToken(null, null),
-        ).thenAnswer((_) => response('recovery-secret'));
+        when(() => api.restartService(any()))
+            .thenAnswer((_) => response<void>(null));
+        when(() => api.moveService(any(), any()))
+            .thenAnswer((_) => response(job));
+        when(() => api.removeApiJob(any()))
+            .thenAnswer((_) => response<void>(null));
+        when(() => api.migrateToBinds(any(), any()))
+            .thenAnswer((_) => response(job));
+        when(api.createDeviceToken)
+            .thenAnswer((_) => response('device-secret'));
+        when(() => api.generateRecoveryToken(null, null))
+            .thenAnswer((_) => response('recovery-secret'));
         final services = createServicesBloc(hub.active!, showMessage: (_) {});
         final jobs = createServerJobsBloc(
           hub.active!,
-          showMessage: (_, {final behavior}) {},
+          showMessage: (_, {behavior}) {},
         );
         final devices = createDevicesBloc(hub.active!, showMessage: (_) {});
         final recovery = createRecoveryKeyBloc(hub.active!);
@@ -163,7 +154,7 @@ void main() {
         final connection = hub.active!;
         final pending = Completer<ServerMutationResult<ServerJob>>();
         final calls = <String>[];
-        when(() => api.moveService(any(), any())).thenAnswer((final call) {
+        when(() => api.moveService(any(), any())).thenAnswer((call) {
           final id = call.positionalArguments.first as String;
           calls.add(id);
           return id == 'gitea'
@@ -220,7 +211,7 @@ void main() {
     connection.operations.pause();
     final jobs = createServerJobsBloc(
       connection,
-      showMessage: (_, {final behavior}) {},
+      showMessage: (_, {behavior}) {},
     );
     final history = OperationsCubit(
       queue: connection.operations,
@@ -263,7 +254,7 @@ void main() {
     await pumpEventQueue();
     expect(observed.last, isNull);
     expect(
-      observed.any((final event) => event?.data?.contains('old') ?? false),
+      observed.any((event) => event?.data?.contains('old') ?? false),
       isFalse,
     );
     selected = aServer();
@@ -272,8 +263,8 @@ void main() {
     expect(observed.last, isNull);
     final replacement = await observeConnection(
       connection: hub.active!,
-      read: (final connection) => connection.cache.groups.value,
-      changes: (final connection) => connection.cache.groups.stream,
+      read: (connection) => connection.cache.groups.value,
+      changes: (connection) => connection.cache.groups.stream,
     ).first;
     expect(replacement!.data, isNull);
   });
@@ -314,9 +305,7 @@ void main() {
           ),
         ),
       );
-      final generated = bloc.stream.firstWhere(
-        (final state) => state.isLinkValid,
-      );
+      final generated = bloc.stream.firstWhere((state) => state.isLinkValid);
       bloc.add(const RequestNewPassword());
       final link = (await generated).passwordResetLink;
       when(api.refreshDeviceApiToken).thenAnswer(

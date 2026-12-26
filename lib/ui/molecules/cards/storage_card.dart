@@ -17,7 +17,7 @@ class StorageCard extends StatelessWidget {
   final DiskStatus diskStatus;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final List<Widget> sections = [];
     for (final DiskVolume volume in diskStatus.diskVolumes) {
       sections

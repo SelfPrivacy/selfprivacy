@@ -6,12 +6,12 @@ import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 import 'package:selfprivacy/logic/models/hive/server_provider_credential.dart';
 
 ServerProviderCredential aServerProviderCredential({
-  final String uuid = 'server-credential-uuid',
-  final String token = 'srv-token',
-  final ServerProviderType provider = ServerProviderType.hetzner,
-  final String? tokenId,
-  final List<String> associatedServerUuids = const [],
-  final List<int> legacyAssociatedServerIds = const [],
+  String uuid = 'server-credential-uuid',
+  String token = 'srv-token',
+  ServerProviderType provider = ServerProviderType.hetzner,
+  String? tokenId,
+  List<String> associatedServerUuids = const [],
+  List<int> legacyAssociatedServerIds = const [],
 }) => ServerProviderCredential(
   uuid: uuid,
   tokenId: tokenId,
@@ -22,11 +22,11 @@ ServerProviderCredential aServerProviderCredential({
 );
 
 DnsProviderCredential aDnsProviderCredential({
-  final String uuid = 'dns-credential-uuid',
-  final String token = 'dns-token',
-  final DnsProviderType provider = DnsProviderType.cloudflare,
-  final String? tokenId,
-  final List<String> associatedDomainNames = const [],
+  String uuid = 'dns-credential-uuid',
+  String token = 'dns-token',
+  DnsProviderType provider = DnsProviderType.cloudflare,
+  String? tokenId,
+  List<String> associatedDomainNames = const [],
 }) => DnsProviderCredential(
   uuid: uuid,
   token: token,
@@ -36,10 +36,10 @@ DnsProviderCredential aDnsProviderCredential({
 );
 
 BackupsCredential aBackupsCredential({
-  final String uuid = 'backups-credential-uuid',
-  final String keyId = 'key-id',
-  final String applicationKey = 'application-key',
-  final BackupsProviderType provider = BackupsProviderType.backblaze,
+  String uuid = 'backups-credential-uuid',
+  String keyId = 'key-id',
+  String applicationKey = 'application-key',
+  BackupsProviderType provider = BackupsProviderType.backblaze,
 }) => BackupsCredential(
   uuid: uuid,
   keyId: keyId,

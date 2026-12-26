@@ -10,35 +10,32 @@ import '../../catalog_case.dart';
 import '../../form_preview.dart';
 
 @UseCase(name: 'Empty', type: BackblazeFormView, path: '[Forms]')
-Widget backblazeFormViewEmpty(final BuildContext context) => _example('Empty');
+Widget backblazeFormViewEmpty(BuildContext context) => _example('Empty');
 
 @UseCase(name: 'Required', type: BackblazeFormView, path: '[Forms]')
-Widget backblazeFormViewRequired(final BuildContext context) =>
-    _example('Required');
+Widget backblazeFormViewRequired(BuildContext context) => _example('Required');
 
 @UseCase(name: 'Ready', type: BackblazeFormView, path: '[Forms]')
-Widget backblazeFormViewReady(final BuildContext context) => _example('Ready');
+Widget backblazeFormViewReady(BuildContext context) => _example('Ready');
 
 @UseCase(name: 'Checking', type: BackblazeFormView, path: '[Forms]')
-Widget backblazeFormViewChecking(final BuildContext context) =>
-    _example('Checking');
+Widget backblazeFormViewChecking(BuildContext context) => _example('Checking');
 
 @UseCase(name: 'Rejected', type: BackblazeFormView, path: '[Forms]')
-Widget backblazeFormViewRejected(final BuildContext context) =>
-    _example('Rejected');
+Widget backblazeFormViewRejected(BuildContext context) => _example('Rejected');
 
 @UseCase(name: 'Unavailable', type: BackblazeFormView, path: '[Forms]')
-Widget backblazeFormViewUnavailable(final BuildContext context) =>
+Widget backblazeFormViewUnavailable(BuildContext context) =>
     _example('Unavailable');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   key: ValueKey('BackblazeFormView/$variant'),
   id: 'BackblazeFormView/$variant',
   variant: variant,
   height: 900,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       FormPreview<BackblazeForm>(
-        create: (final scope) {
+        create: (scope) {
           final form = BackblazeForm(onSubmit: (_) => scope.submit(variant));
           scope.onDispose(form.dispose);
           prepareForm(form.form, variant, {
@@ -47,7 +44,7 @@ CatalogCase _example(final String variant) => CatalogCase(
           });
           return form;
         },
-        builder: (final context, final form) => BackblazeFormView(
+        builder: (context, form) => BackblazeFormView(
           backblazeForm: form,
           checkState: switch (variant) {
             'Checking' => const CredentialCheckRunning(),

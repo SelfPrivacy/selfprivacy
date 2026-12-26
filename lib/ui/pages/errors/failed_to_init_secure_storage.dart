@@ -12,7 +12,7 @@ class FailedToInitSecureStorageScreen extends StatelessWidget {
   final PlatformException e;
 
   @override
-  Widget build(final BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => MaterialApp(
     home: BrandHeroScreen(
       heroIcon: Icons.error_outline,
       heroTitle: 'Failed to initialize secure storage',

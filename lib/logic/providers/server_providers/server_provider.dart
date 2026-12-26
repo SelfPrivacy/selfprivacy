@@ -36,22 +36,22 @@ abstract class ServerProvider {
   /// Returns actual [ServerType] of the
   /// requested server entry assigned
   /// to the authorized user.
-  Future<GenericResult<ServerType?>> getServerType(final String providerId);
+  Future<GenericResult<ServerType?>> getServerType(String providerId);
 
-  Future<ProvisioningResult> provisionServer(final ProvisioningRequest request);
+  Future<ProvisioningResult> provisionServer(ProvisioningRequest request);
 
   Future<GenericResult<void>> deleteProvisionedResource(
-    final ProvisionedResource resource,
+    ProvisionedResource resource,
   );
 
   /// Deletes the server with this provider ID, preserving attached volumes.
-  Future<GenericResult<void>> deleteServer(final String providerId);
+  Future<GenericResult<void>> deleteServer(String providerId);
 
   /// Tries to access an account linked to the provided token.
   ///
   /// To generate a token for your account follow instructions of your
   /// server provider respectfully.
-  Future<GenericResult<bool>> tryInitApiByToken(final String token);
+  Future<GenericResult<bool>> tryInitApiByToken(String token);
 
   /// Returns all available server locations
   /// of the authorized user's server provider.
@@ -62,75 +62,75 @@ abstract class ServerProvider {
   /// within the requested provider location,
   /// accessed from [getAvailableLocations].
   Future<GenericResult<List<ServerType>>> getServerTypes({
-    required final ServerProviderLocation location,
+    required ServerProviderLocation location,
   });
 
   /// Tries to power on the requested accessible machine.
   ///
   /// If success, returns [DateTime] of when the server
   /// answered the request.
-  Future<GenericResult<DateTime?>> powerOn(final String providerId);
+  Future<GenericResult<DateTime?>> powerOn(String providerId);
 
   /// Tries to restart the requested accessible machine.
   ///
   /// If success, returns [DateTime] of when the server
   /// answered the request.
-  Future<GenericResult<DateTime?>> restart(final String providerId);
+  Future<GenericResult<DateTime?>> restart(String providerId);
 
   /// Returns [Price] information map of all additional resources, excluding
   /// main server type pricing
   Future<GenericResult<AdditionalPricing?>> getAdditionalPricing(
-    final String location,
+    String location,
   );
 
   /// Returns [ServerProviderVolume] of all available volumes
   /// assigned to the authorized user and attached to active machine.
   Future<GenericResult<List<ServerProviderVolume>>> getVolumes({
-    final String? status,
+    String? status,
   });
 
   /// Tries to create an empty unattached [ServerProviderVolume].
   ///
   /// If success, returns this volume information.
   Future<ResourceCreationResult<ServerProviderVolume>> createVolume(
-    final int gb,
-    final String location,
+    int gb,
+    String location,
   );
 
   /// Tries to delete the requested accessible [ServerProviderVolume].
-  Future<GenericResult<void>> deleteVolume(final ServerProviderVolume volume);
+  Future<GenericResult<void>> deleteVolume(ServerProviderVolume volume);
 
   /// Tries to resize the requested accessible [ServerProviderVolume]
   /// to the provided size **(not by!)**, must be greater than current size.
   Future<GenericResult<bool>> resizeVolume(
-    final ServerProviderVolume volume,
-    final DiskSize size,
+    ServerProviderVolume volume,
+    DiskSize size,
   );
 
   /// Tries to attach the requested accessible [ServerProviderVolume]
   /// to an accessible machine by the provided identificator.
   Future<GenericResult<bool>> attachVolume(
-    final ServerProviderVolume volume,
-    final String providerId,
+    ServerProviderVolume volume,
+    String providerId,
   );
 
   /// Tries to attach the requested accessible [ServerProviderVolume]
   /// from any machine.
-  Future<GenericResult<bool>> detachVolume(final ServerProviderVolume volume);
+  Future<GenericResult<bool>> detachVolume(ServerProviderVolume volume);
 
   /// Returns metadata of an accessible machine by the provided identificator
   /// to show on ServerDetailsScreen.
   Future<GenericResult<List<ServerMetadataEntity>>> getMetadata(
-    final String providerId,
-    final String location,
+    String providerId,
+    String location,
   );
 
   /// Returns information about cpu and bandwidth load within the provided
   /// time period of the requested accessible machine.
   Future<GenericResult<ServerMetrics?>> getMetrics(
-    final String providerId,
-    final DateTime start,
-    final DateTime end,
+    String providerId,
+    DateTime start,
+    DateTime end,
   );
 
   GenericResult<bool> get success => GenericResult(success: true, data: true);

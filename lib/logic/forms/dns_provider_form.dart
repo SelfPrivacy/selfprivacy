@@ -24,7 +24,7 @@ class DnsProviderForm {
     if (validateCredential == null) {
       return;
     }
-    _valueSubscription = form.valueChanges.listen((final _) {
+    _valueSubscription = form.valueChanges.listen((_) {
       final failedCredentials = _failedCredentials;
       if (_credentialCheckState.value is CredentialCheckFailed &&
           failedCredentials != null &&
@@ -93,7 +93,7 @@ class DnsProviderForm {
     secondaryToken: _optionalValue(secondaryTokenControlName),
   );
 
-  String? _optionalValue(final String controlName) => form.contains(controlName)
+  String? _optionalValue(String controlName) => form.contains(controlName)
       ? form.control(controlName).value as String
       : null;
 
@@ -119,9 +119,8 @@ class DnsProviderForm {
     form.markAsDisabled();
 
     try {
-      final result = await validate(
-        submittedCredential,
-      ).timeout(validationTimeout);
+      final result = await validate(submittedCredential)
+          .timeout(validationTimeout);
       if (_isDisposed) {
         return;
       }
@@ -145,7 +144,7 @@ class DnsProviderForm {
     }
   }
 
-  void _handleUnexpectedFailure(final DnsProviderCredentials credentials) {
+  void _handleUnexpectedFailure(DnsProviderCredentials credentials) {
     if (_isDisposed) {
       return;
     }

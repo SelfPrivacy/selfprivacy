@@ -24,12 +24,12 @@ void main() {
   });
 
   Future<void> show(
-    final WidgetTester tester, {
-    final UpdateChannels? data,
-    final Object? error,
-    final Freshness freshness = Freshness.fresh,
-    final bool refreshing = false,
-    final String? pendingChannelId,
+    WidgetTester tester, {
+    UpdateChannels? data,
+    Object? error,
+    Freshness freshness = Freshness.fresh,
+    bool refreshing = false,
+    String? pendingChannelId,
   }) => pumpForTest(
     tester,
     SettingsPageScope(
@@ -50,7 +50,7 @@ void main() {
             ),
         ],
       ),
-      onEvent: (final event) =>
+      onEvent: (event) =>
           submitted.add((event as UpdateChannelSelected).channel),
       onRefresh: () => refreshes++,
       child: const SelectUpdateChannelPage(),
@@ -58,7 +58,7 @@ void main() {
   );
 
   testWidgets('error card retries loading and disables retries in flight', (
-    final tester,
+    tester,
   ) async {
     await show(tester, error: StateError('offline'));
     expect(find.text('Tap here to try again.'), findsOneWidget);
@@ -72,7 +72,7 @@ void main() {
   });
 
   testWidgets('current channel starts selected and cannot create a draft', (
-    final tester,
+    tester,
   ) async {
     await show(tester, data: channels);
     expect(
@@ -87,7 +87,7 @@ void main() {
   });
 
   testWidgets('channel action has a 24 pixel gap after choices', (
-    final tester,
+    tester,
   ) async {
     await show(
       tester,
@@ -104,7 +104,7 @@ void main() {
   });
 
   testWidgets('cached data can be refreshed by clicking its card', (
-    final tester,
+    tester,
   ) async {
     await show(tester, data: channels, freshness: Freshness.stale);
     expect(find.byIcon(Icons.chevron_right), findsNothing);
@@ -121,9 +121,7 @@ void main() {
     expect(find.text('Stable channel'), findsOneWidget);
   });
 
-  testWidgets('only queued choices are marked not applied', (
-    final tester,
-  ) async {
+  testWidgets('only queued choices are marked not applied', (tester) async {
     final data = UpdateChannels(
       currentChannel: channels.currentChannel,
       channels: [channels.currentChannel, testUpdateChannel],
@@ -139,13 +137,13 @@ void main() {
     expect(
       tester
           .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-          .map((final card) => card.isSelected),
+          .map((card) => card.isSelected),
       [true, false],
     );
   });
 
   testWidgets('a pristine selection follows the refreshed current channel', (
-    final tester,
+    tester,
   ) async {
     final stable = channels.currentChannel;
     final choices = [stable, testUpdateChannel];
@@ -163,7 +161,7 @@ void main() {
     expect(
       tester
           .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-          .map((final card) => card.isSelected),
+          .map((card) => card.isSelected),
       [false, true],
     );
     expect(
@@ -182,7 +180,7 @@ void main() {
     expect(
       tester
           .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-          .map((final card) => card.isSelected),
+          .map((card) => card.isSelected),
       [true, false],
     );
     await tester.tap(find.text('Queue change'));
@@ -191,14 +189,14 @@ void main() {
 
   testWidgets(
     'custom channel starts selected and requires confirmation to leave',
-    (final tester) async {
+    (tester) async {
       channels = anUpdateChannels(custom: true);
       await show(tester, data: channels);
       expect(find.byType(RadioSelectionCard), findsNWidgets(2));
       expect(
         tester
             .widgetList<RadioSelectionCard>(find.byType(RadioSelectionCard))
-            .where((final card) => card.isSelected)
+            .where((card) => card.isSelected)
             .single
             .title,
         'Custom update source',
@@ -234,7 +232,7 @@ void main() {
   );
 
   testWidgets('cached choices remain usable after a failed read', (
-    final tester,
+    tester,
   ) async {
     final current = channels.currentChannel;
     await show(
@@ -257,7 +255,7 @@ void main() {
   });
 
   testWidgets('a removed selection cannot be queued after refresh', (
-    final tester,
+    tester,
   ) async {
     final current = channels.currentChannel;
     await show(
@@ -276,7 +274,7 @@ void main() {
 
   testWidgets(
     'an open queued selection does not reset when the registry removes it',
-    (final tester) async {
+    (tester) async {
       final current = channels.currentChannel;
       await show(
         tester,
@@ -308,7 +306,7 @@ void main() {
   );
 
   testWidgets('empty and failed reads do not offer a usable change', (
-    final tester,
+    tester,
   ) async {
     await show(tester, error: StateError('offline'));
     expect(find.text('Could not load update channels.'), findsOneWidget);
@@ -335,7 +333,7 @@ void main() {
 
   for (final failed in [false, true]) {
     testWidgets('pull refresh works with short content: failed=$failed', (
-      final tester,
+      tester,
     ) async {
       await show(
         tester,

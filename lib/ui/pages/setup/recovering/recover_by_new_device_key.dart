@@ -12,7 +12,7 @@ class RecoverByNewDeviceKeyInstruction extends StatelessWidget {
   const RecoverByNewDeviceKeyInstruction({super.key});
 
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('recovering.recovery_main_header'),
     heroSubtitle: context.tr('recovering.method_device_description'),
     hasBackButton: true,
@@ -24,9 +24,9 @@ class RecoverByNewDeviceKeyInstruction extends StatelessWidget {
     children: [
       BrandButton.filled(
         child: Text(context.tr('recovering.new_device_key_button')),
-        onPressed: () => Navigator.of(
-          context,
-        ).push(materialRoute(const RecoverByNewDeviceKeyInput())),
+        onPressed: () =>
+            Navigator.of(context)
+                .push(materialRoute(const RecoverByNewDeviceKeyInput())),
       ),
     ],
   );
@@ -49,9 +49,10 @@ class _RecoverByNewDeviceKeyInputState
     super.initState();
     _form = RecoveryDeviceForm(
       tokenType: RecoveryDeviceTokenType.newDeviceKey,
-      onSubmit: (final token) => context
-          .read<ServerInstallationCubit>()
-          .tryToRecover(token, ServerRecoveryMethods.newDeviceKey),
+      onSubmit: (token) => context.read<ServerInstallationCubit>().tryToRecover(
+        token,
+        ServerRecoveryMethods.newDeviceKey,
+      ),
     );
   }
 
@@ -62,15 +63,14 @@ class _RecoverByNewDeviceKeyInputState
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       BlocListener<ServerInstallationCubit, ServerInstallationState>(
-        listener:
-            (final BuildContext context, final ServerInstallationState state) {
-              if (state is ServerInstallationRecovery &&
-                  state.currentStep != RecoveryStep.newDeviceKey) {
-                Navigator.of(context).pop();
-              }
-            },
+        listener: (BuildContext context, ServerInstallationState state) {
+          if (state is ServerInstallationRecovery &&
+              state.currentStep != RecoveryStep.newDeviceKey) {
+            Navigator.of(context).pop();
+          }
+        },
         child: BrandHeroScreen(
           heroTitle: context.tr('recovering.recovery_main_header'),
           heroSubtitle: context.tr(

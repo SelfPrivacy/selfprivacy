@@ -6,12 +6,10 @@ sealed class ServerSettingsState extends Equatable {
     this.channels = const CachedValue(),
     this.policy = const CachedValue(),
     this.telemetry = const CachedValue(),
-    final List<JobDraft> draft = const [],
+    List<JobDraft> draft = const [],
   }) : draft = List.unmodifiable(draft);
 
-  factory ServerSettingsState.fromConnection(
-    final ServerConnection connection,
-  ) {
+  factory ServerSettingsState.fromConnection(ServerConnection connection) {
     if (!connection.isAttached) {
       return ServerSettingsDetached();
     }
@@ -36,7 +34,7 @@ sealed class ServerSettingsState extends Equatable {
       telemetry,
     ];
     if (snapshots.any(
-      (final snapshot) =>
+      (snapshot) =>
           snapshot.support == DomainSupport.supported && snapshot.data != null,
     )) {
       return ServerSettingsReady(
@@ -48,7 +46,7 @@ sealed class ServerSettingsState extends Equatable {
       );
     }
     if (snapshots.any(
-      (final snapshot) =>
+      (snapshot) =>
           snapshot.support != DomainSupport.unsupported &&
           snapshot.lastError == null,
     )) {

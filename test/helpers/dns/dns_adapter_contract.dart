@@ -12,7 +12,7 @@ import '../fixtures/json_fixture.dart';
 import 'dns_wire_fixtures.dart';
 import 'scripted_dns_transport.dart';
 
-void registerDnsAdapterTests(final DnsProviderType type) {
+void registerDnsAdapterTests(DnsProviderType type) {
   late DnsProvider provider;
   late ScriptedDnsTransport transport;
   final domain = ServerDomain(domainName: 'example.org', provider: type);
@@ -41,7 +41,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
     failSecondPage = false;
     desecPageLinks = null;
     domainErrorCode = null;
-    transport = ScriptedDnsTransport((final request) async {
+    transport = ScriptedDnsTransport((request) async {
       final page =
           int.tryParse(request.uri.queryParameters['page'] ?? '') ??
           (request.uri.queryParameters['cursor'] == 'page-2' ? 2 : 1);
@@ -87,7 +87,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
           body['domains'] = first
               ? List.generate(
                   1000,
-                  (final i) => {...base, 'domain': 'zone$i.example'},
+                  (i) => {...base, 'domain': 'zone$i.example'},
                 )
               : [
                   {...base, 'domain': 'last.example'},
@@ -129,8 +129,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
               (data as Map)['links'] = page == 1
                   ? {
                       'pages': {
-                        'next':
-                            'https://api.digitalocean.com/v2/domains/example.org/records?page=2',
+                        'next': 'https://api.digitalocean.com/v2/domains/example.org/records?page=2',
                       },
                     }
                   : {};
@@ -230,7 +229,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
       expect(result.success, isTrue);
       expect(
         transport.requests.where(
-          (final request) => request.uri.path.contains('/dns/delete/'),
+          (request) => request.uri.path.contains('/dns/delete/'),
         ),
         isEmpty,
       );
@@ -241,10 +240,10 @@ void registerDnsAdapterTests(final DnsProviderType type) {
       expect(result.success, isTrue);
       expect(result.data, hasLength(1001));
       expect(result.data.last.domainName, 'last.example');
-      expect(
-        transport.requests.map((final r) => r.uri.queryParameters['start']),
-        ['0', '1000'],
-      );
+      expect(transport.requests.map((r) => r.uri.queryParameters['start']), [
+        '0',
+        '1000',
+      ]);
     });
     for (final code in ['DOMAIN_IS_NOT_OPTED_IN', 'API_ACCESS_DISABLED']) {
       test(
@@ -275,7 +274,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
         );
         expect(result.success, isTrue);
         final writes = transport.requests
-            .where((final r) => r.method == 'POST')
+            .where((r) => r.method == 'POST')
             .toList();
         expect(writes, hasLength(2));
         expect(writes.first.uri.path, '/api/json/v3/dns/delete/example.org/1');
@@ -331,20 +330,23 @@ void registerDnsAdapterTests(final DnsProviderType type) {
   }
 
   if (type == DnsProviderType.desec) {
-    test('pagination reads separate Link fields and relative targets', () async {
-      paginateRecords = true;
-      desecPageLinks = [
-        '<https://desec.io/api/v1/domains/example.org/rrsets/?cursor=>; rel=first',
-        '<?cursor=page-2>; type="application/json"; rel=next',
-      ];
-      final result = await provider.getDnsRecords(domain: domain);
-      expect(result.success, isTrue);
-      expect(result.data.map((final record) => record.name), [
-        'api.sp-vcr',
-        'cloud.sp-vcr',
-      ]);
-      expect(transport.requests.last.uri.queryParameters['cursor'], 'page-2');
-    });
+    test(
+      'pagination reads separate Link fields and relative targets',
+      () async {
+        paginateRecords = true;
+        desecPageLinks = [
+          '<https://desec.io/api/v1/domains/example.org/rrsets/?cursor=>; rel=first',
+          '<?cursor=page-2>; type="application/json"; rel=next',
+        ];
+        final result = await provider.getDnsRecords(domain: domain);
+        expect(result.success, isTrue);
+        expect(result.data.map((record) => record.name), [
+          'api.sp-vcr',
+          'cloud.sp-vcr',
+        ]);
+        expect(transport.requests.last.uri.queryParameters['cursor'], 'page-2');
+      },
+    );
 
     test(
       'a foreign next-page link fails before forwarding credentials',
@@ -365,10 +367,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
       paginateRecords = true;
       final result = await provider.getDnsRecords(domain: domain);
       expect(result.success, isTrue);
-      expect(result.data.map((final r) => r.name), [
-        'api.sp-vcr',
-        'cloud.sp-vcr',
-      ]);
+      expect(result.data.map((r) => r.name), ['api.sp-vcr', 'cloud.sp-vcr']);
     });
 
     test(
@@ -389,7 +388,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
       paginateDomains = true;
       final result = await provider.domainList();
       expect(result.success, isTrue);
-      expect(result.data.map((final d) => d.domainName), [
+      expect(result.data.map((d) => d.domainName), [
         'example.org',
         'second.example',
       ]);
@@ -399,7 +398,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
   test('reading records preserves nested owner names', () async {
     final result = await provider.getDnsRecords(domain: domain);
     expect(result.success, isTrue);
-    expect(result.data.map((final r) => r.name), ['api.sp-vcr', 'unrelated']);
+    expect(result.data.map((r) => r.name), ['api.sp-vcr', 'unrelated']);
   });
 
   test('MX records retain their priority on reads', () async {
@@ -459,7 +458,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
       );
       expect(result.success, isTrue);
       final writes = transport.requests
-          .where((final r) => r.method != 'GET')
+          .where((r) => r.method != 'GET')
           .toList();
       expect(writes, hasLength(1));
       if (type == DnsProviderType.desec) {
@@ -494,7 +493,7 @@ void registerDnsAdapterTests(final DnsProviderType type) {
       );
       expect(result.success, isTrue);
       final writes = transport.requests
-          .where((final r) => r.method != 'GET')
+          .where((r) => r.method != 'GET')
           .toList();
       expect(writes, hasLength(2));
       if (type != DnsProviderType.desec) {
@@ -524,13 +523,13 @@ void registerDnsAdapterTests(final DnsProviderType type) {
     }
     expect(
       transport.requests.where(
-        (final r) => r.method == 'POST' && !r.uri.path.contains('/dns/delete/'),
+        (r) => r.method == 'POST' && !r.uri.path.contains('/dns/delete/'),
       ),
       isEmpty,
     );
     expect(
       transport.requests.where(
-        (final r) =>
+        (r) =>
             r.method == 'PUT' &&
             (((r.data as List).first as Map)['records'] as List).isNotEmpty,
       ),
@@ -560,15 +559,12 @@ void registerDnsAdapterTests(final DnsProviderType type) {
     },
   );
 
-  test(
-    'domain discovery reports transport failure without uninitialized response access',
-    () async {
-      failDomains = true;
-      final result = await provider.domainList();
-      expect(result.success, isFalse);
-      expect(result.data, isEmpty);
-    },
-  );
+  test('domain discovery reports transport failure without uninitialized response access', () async {
+    failDomains = true;
+    final result = await provider.domainList();
+    expect(result.success, isFalse);
+    expect(result.data, isEmpty);
+  });
 
   test(
     'record creation preserves its existing provider failure contract',

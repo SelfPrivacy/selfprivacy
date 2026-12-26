@@ -15,7 +15,7 @@ class PorkbunApi extends RestApiMap {
     this.token = '',
     this.tokenId = '',
     this.isWithToken = true,
-    final RestApiClientFactory? clientFactory,
+    RestApiClientFactory? clientFactory,
   }) : assert(
          !isWithToken || (token.isNotEmpty && tokenId.isNotEmpty),
          'Porkbun API requires both token and tokenId to be set when isWithToken is true.',
@@ -26,7 +26,7 @@ class PorkbunApi extends RestApiMap {
   static final _requestStarts = Pool(1);
   static final _sinceLastRequest = Stopwatch();
   static final _requestLimiter = InterceptorsWrapper(
-    onRequest: (final request, final handler) async {
+    onRequest: (request, handler) async {
       await _requestStarts.withResource(() async {
         if (_sinceLastRequest.isRunning) {
           final remaining = _requestInterval - _sinceLastRequest.elapsed;
@@ -43,8 +43,8 @@ class PorkbunApi extends RestApiMap {
   );
 
   static RestApiClientFactory rateLimitedClientFactory(
-    final RestApiClientFactory createClient,
-  ) => (final options) {
+    RestApiClientFactory createClient,
+  ) => (options) {
     final client = createClient(options);
     if (!client.interceptors.contains(_requestLimiter)) {
       client.interceptors.add(_requestLimiter);
@@ -84,8 +84,8 @@ class PorkbunApi extends RestApiMap {
   String rootAddress = 'https://api.porkbun.com/api/json/v3';
 
   Future<GenericResult<bool>> isApiTokenValid(
-    final String token,
-    final String tokenId,
+    String token,
+    String tokenId,
   ) async {
     final client = await getClient();
     try {
@@ -93,7 +93,7 @@ class PorkbunApi extends RestApiMap {
         '/ping',
         options: Options(
           followRedirects: false,
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status == HttpStatus.ok ||
               status == HttpStatus.badRequest ||
               status == HttpStatus.unauthorized,
@@ -140,7 +140,7 @@ class PorkbunApi extends RestApiMap {
     Response? response;
     final Dio client = await getClient();
     try {
-      domains = await getAllPages((final page) async {
+      domains = await getAllPages((page) async {
         response = await client.get<dynamic>(
           '/domain/listAll',
           queryParameters: {'start': (page - 1) * 1000, 'includeLabels': false},
@@ -151,8 +151,7 @@ class PorkbunApi extends RestApiMap {
         return PaginatedPage(
           items: raw
               .map(
-                (final item) =>
-                    PorkbunDomain.fromJson(item as Map<String, dynamic>),
+                (item) => PorkbunDomain.fromJson(item as Map<String, dynamic>),
               )
               .toList(),
           nextPage: raw.length == 1000 ? page + 1 : null,
@@ -179,8 +178,8 @@ class PorkbunApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> createMultipleDnsRecords({
-    required final String domainName,
-    required final List<PorkbunDnsRecord> records,
+    required String domainName,
+    required List<PorkbunDnsRecord> records,
   }) async {
     final List<Future> allCreateFutures = <Future>[];
 
@@ -204,8 +203,8 @@ class PorkbunApi extends RestApiMap {
   }
 
   Future<GenericResult<void>> removeRecords({
-    required final String domainName,
-    required final List<PorkbunDnsRecord> records,
+    required String domainName,
+    required List<PorkbunDnsRecord> records,
   }) async {
     final List<Future> allDeleteFutures = <Future>[];
 
@@ -229,7 +228,7 @@ class PorkbunApi extends RestApiMap {
   }
 
   Future<GenericResult<List<PorkbunDnsRecord>>> getDnsRecords({
-    required final String domainName,
+    required String domainName,
   }) async {
     List<PorkbunDnsRecord> records = [];
 
@@ -238,7 +237,7 @@ class PorkbunApi extends RestApiMap {
       final Response response = await client.get(
         '/dns/retrieve/$domainName',
         options: Options(
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status != null &&
               (status == HttpStatus.ok || status == HttpStatus.badRequest),
         ),
@@ -261,7 +260,7 @@ class PorkbunApi extends RestApiMap {
       records = response.data['records']!
           .map<PorkbunDnsRecord>(
             // ignore: unnecessary_lambdas
-            (final e) => PorkbunDnsRecord.fromJson(e),
+            (e) => PorkbunDnsRecord.fromJson(e),
           )
           .toList();
 

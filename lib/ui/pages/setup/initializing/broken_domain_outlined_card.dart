@@ -16,7 +16,7 @@ class BrokenDomainOutlinedCard extends StatelessWidget {
   final DnsProvider dnsProvider;
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: FilledCard(
       error: true,

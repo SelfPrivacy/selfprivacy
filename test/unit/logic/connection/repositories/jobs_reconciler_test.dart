@@ -15,11 +15,7 @@ import '../../../../helpers/fixtures/json_fixture.dart';
 
 class _Api extends Mock implements ServerApi {}
 
-ServerJob job({
-  final String uid = 'job-1',
-  final int seconds = 0,
-  final int progress = 25,
-}) {
+ServerJob job({String uid = 'job-1', int seconds = 0, int progress = 25}) {
   final fixture = loadJsonFixture('graphql/domain_reads.json');
   final parsed = Query$GetApiJobs.fromJson(
     fixture['GetApiJobs'] as Map<String, dynamic>,
@@ -40,8 +36,8 @@ void main() {
   late List<ServerJob> nextRead;
   late bool failRead;
 
-  void testJobs(final String name, final WidgetTesterCallback body) {
-    testWidgets(name, (final tester) async {
+  void testJobs(String name, WidgetTesterCallback body) {
+    testWidgets(name, (tester) async {
       nextRead = [];
       failRead = false;
       store = DomainStore(
@@ -75,7 +71,7 @@ void main() {
   }
 
   testJobs('ordinary snapshots establish a complete immutable list', (
-    final tester,
+    tester,
   ) async {
     final jobs = [job()];
     reconciler.receiveSnapshot(jobs);
@@ -85,9 +81,7 @@ void main() {
     expect(() => store.value.data!.clear(), throwsUnsupportedError);
   });
 
-  testJobs('rejects a coordinator belonging to another store', (
-    final tester,
-  ) async {
+  testJobs('rejects a coordinator belonging to another store', (tester) async {
     final foreign = ServerCommandCoordinator(
       isAttached: () => true,
       api: _Api.new,
@@ -102,7 +96,7 @@ void main() {
 
   testJobs(
     'confirmed entities before first load remain an incomplete projection',
-    (final tester) async {
+    (tester) async {
       reconciler.upsertConfirmed(job());
       expect(store.value.data, isNull);
       expect(store.value.updatedAt, isNull);
@@ -122,7 +116,7 @@ void main() {
   );
 
   testJobs('confirmed removal cannot be undone by an unversioned snapshot', (
-    final tester,
+    tester,
   ) async {
     store.push([job()]);
     final updatedAt = store.value.updatedAt;
@@ -139,31 +133,24 @@ void main() {
 
   testJobs(
     'only independently newer records merge while effects are protected',
-    (final tester) async {
+    (tester) async {
       store.push([job(), job(uid: 'other')]);
       final updatedAt = store.value.updatedAt;
       reconciler
         ..upsertConfirmed(job(seconds: 10, progress: 50))
         ..receiveSnapshot([job(seconds: 10, progress: 0), job(uid: 'unknown')]);
       expect(
-        store.value.data!
-            .firstWhere((final item) => item.uid == 'job-1')
-            .progress,
+        store.value.data!.firstWhere((item) => item.uid == 'job-1').progress,
         50,
       );
+      expect(store.value.data!.map((item) => item.uid), contains('other'));
       expect(
-        store.value.data!.map((final item) => item.uid),
-        contains('other'),
-      );
-      expect(
-        store.value.data!.map((final item) => item.uid),
+        store.value.data!.map((item) => item.uid),
         isNot(contains('unknown')),
       );
       reconciler.receiveSnapshot([job(seconds: 11, progress: 75)]);
       expect(
-        store.value.data!
-            .firstWhere((final item) => item.uid == 'job-1')
-            .progress,
+        store.value.data!.firstWhere((item) => item.uid == 'job-1').progress,
         75,
       );
       expect(store.value.updatedAt, updatedAt);
@@ -176,13 +163,13 @@ void main() {
 
   testJobs(
     'conflicting snapshots coalesce and cannot erase a confirmed returned job',
-    (final tester) async {
+    (tester) async {
       store.push([job()]);
       final response = Completer<ServerMutationResult<ServerJob>>();
       final command = commands.submit<ServerJob>(
         domains: [store],
         send: (_) => response.future,
-        applyConfirmed: (final result) {
+        applyConfirmed: (result) {
           reconciler.upsertConfirmed(result.payload.value!);
           return [store];
         },
@@ -207,7 +194,7 @@ void main() {
   );
 
   testJobs('buffered snapshot is not deletion proof even after rejection', (
-    final tester,
+    tester,
   ) async {
     store.push([job()]);
     final response = Completer<ServerMutationResult<void>>();
@@ -229,7 +216,7 @@ void main() {
   });
 
   testJobs('a failed full read does not release deletion protection', (
-    final tester,
+    tester,
   ) async {
     store.push([job()]);
     reconciler.removeConfirmed('job-1');
@@ -241,7 +228,7 @@ void main() {
   });
 
   testJobs('deleting an incomplete confirmed entity removes its projection', (
-    final tester,
+    tester,
   ) async {
     reconciler
       ..upsertConfirmed(job())
@@ -252,7 +239,7 @@ void main() {
   });
 
   testJobs('detachment and disposal ignore late subscription inputs', (
-    final tester,
+    tester,
   ) async {
     store.push([job()]);
     commands.dispose();
@@ -267,7 +254,7 @@ void main() {
 
   testJobs(
     'projection changes are observable and disposal closes observation',
-    (final tester) async {
+    (tester) async {
       var events = 0;
       var closed = false;
       final subscription = reconciler.changes.listen(

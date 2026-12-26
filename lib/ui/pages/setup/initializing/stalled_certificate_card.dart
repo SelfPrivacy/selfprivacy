@@ -7,7 +7,7 @@ class StalledCertificateCard extends StatelessWidget {
   const StalledCertificateCard({super.key});
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     width: double.infinity,
     child: FilledCard(
       error: true,
@@ -49,7 +49,7 @@ class StalledCertificateCard extends StatelessWidget {
               child: TextButton(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (final _) => const AboutApplicationPage(),
+                    builder: (_) => const AboutApplicationPage(),
                   ),
                 ),
                 child: Text(

@@ -11,53 +11,52 @@ import '../../catalog_case.dart';
 import '../../preparation.dart';
 
 @UseCase(name: 'Disabled', type: TelemetryPage, path: '[Pages]')
-Widget telemetryDisabled(final BuildContext context) => _example('Disabled');
+Widget telemetryDisabled(BuildContext context) => _example('Disabled');
 
 @UseCase(name: 'Enabled', type: TelemetryPage, path: '[Pages]')
-Widget telemetryEnabled(final BuildContext context) => _example('Enabled');
+Widget telemetryEnabled(BuildContext context) => _example('Enabled');
 
 @UseCase(name: 'No headers', type: TelemetryPage, path: '[Pages]')
-Widget telemetryNoHeaders(final BuildContext context) => _example('No headers');
+Widget telemetryNoHeaders(BuildContext context) => _example('No headers');
 
 @UseCase(name: 'Memory tracing', type: TelemetryPage, path: '[Pages]')
-Widget telemetryMemoryTracing(final BuildContext context) =>
+Widget telemetryMemoryTracing(BuildContext context) =>
     _example('Memory tracing');
 
 @UseCase(name: 'Invalid endpoint', type: TelemetryPage, path: '[Pages]')
-Widget telemetryInvalidEndpoint(final BuildContext context) =>
+Widget telemetryInvalidEndpoint(BuildContext context) =>
     _example('Invalid endpoint');
 
 @UseCase(name: 'Header replacement', type: TelemetryPage, path: '[Pages]')
-Widget telemetryHeaderreplacement(final BuildContext context) =>
+Widget telemetryHeaderreplacement(BuildContext context) =>
     _example('Header replacement');
 
 @UseCase(name: 'Header removal', type: TelemetryPage, path: '[Pages]')
-Widget telemetryHeaderRemoval(final BuildContext context) =>
+Widget telemetryHeaderRemoval(BuildContext context) =>
     _example('Header removal');
 
 @UseCase(name: 'Queued', type: TelemetryPage, path: '[Pages]')
-Widget telemetryQueued(final BuildContext context) => _example('Queued');
+Widget telemetryQueued(BuildContext context) => _example('Queued');
 
 @UseCase(name: 'Applying', type: TelemetryPage, path: '[Pages]')
-Widget telemetryApplying(final BuildContext context) => _example('Applying');
+Widget telemetryApplying(BuildContext context) => _example('Applying');
 
 @UseCase(name: 'Loading', type: TelemetryPage, path: '[Pages]')
-Widget telemetryLoading(final BuildContext context) => _example('Loading');
+Widget telemetryLoading(BuildContext context) => _example('Loading');
 
 @UseCase(name: 'Error', type: TelemetryPage, path: '[Pages]')
-Widget telemetryError(final BuildContext context) => _example('Error');
+Widget telemetryError(BuildContext context) => _example('Error');
 
 @UseCase(name: 'Stale', type: TelemetryPage, path: '[Pages]')
-Widget telemetryStale(final BuildContext context) => _example('Stale');
+Widget telemetryStale(BuildContext context) => _example('Stale');
 
 @UseCase(name: 'Unsupported', type: TelemetryPage, path: '[Pages]')
-Widget telemetryUnsupported(final BuildContext context) =>
-    _example('Unsupported');
+Widget telemetryUnsupported(BuildContext context) => _example('Unsupported');
 
 @UseCase(name: 'Wide', type: TelemetryPage, path: '[Pages]')
-Widget telemetryWide(final BuildContext context) => _example('Wide');
+Widget telemetryWide(BuildContext context) => _example('Wide');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   id: 'TelemetryPage/$variant',
   variant: variant,
   width: variant == 'Wide' ? 640 : 360,
@@ -69,7 +68,7 @@ CatalogCase _example(final String variant) => CatalogCase(
     'Header removal' => PreviewAction.removeTelemetryHeader,
     _ => null,
   },
-  builder: (final context, final fixtures, final controller, final update) {
+  builder: (context, fixtures, controller, update) {
     final settings = aTelemetrySettings(
       enable: variant != 'Disabled',
       headerNames: variant == 'No headers'

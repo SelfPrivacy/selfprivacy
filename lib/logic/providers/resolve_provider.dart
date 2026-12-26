@@ -9,12 +9,12 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider.dar
 import 'package:selfprivacy/logic/providers/server_providers/server_provider_factory.dart';
 
 ServerProvider? resolveServerProvider(
-  final ResourcesModel resources,
-  final String serverUuid, {
-  final RestApiClientFactory? clientFactory,
+  ResourcesModel resources,
+  String serverUuid, {
+  RestApiClientFactory? clientFactory,
 }) {
   final server = resources.servers
-      .where((final server) => server.uuid == serverUuid)
+      .where((server) => server.uuid == serverUuid)
       .firstOrNull;
   if (server == null) {
     return null;
@@ -38,12 +38,12 @@ ServerProvider? resolveServerProvider(
 }
 
 DnsProvider? resolveDnsProvider(
-  final ResourcesModel resources,
-  final String serverUuid, {
-  final RestApiClientFactory? clientFactory,
+  ResourcesModel resources,
+  String serverUuid, {
+  RestApiClientFactory? clientFactory,
 }) {
   final server = resources.servers
-      .where((final server) => server.uuid == serverUuid)
+      .where((server) => server.uuid == serverUuid)
       .firstOrNull;
   if (server == null) {
     return null;

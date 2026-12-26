@@ -19,14 +19,14 @@ Future<HttpServer> _startSelfSignedServer() async {
     0,
     context,
   );
-  server.listen((final HttpRequest request) async {
+  server.listen((HttpRequest request) async {
     request.response.write('ok');
     await request.response.close();
   });
   return server;
 }
 
-Future<String> _get(final HttpClient client, final Uri url) async {
+Future<String> _get(HttpClient client, Uri url) async {
   final HttpClientRequest request = await client.getUrl(url);
   final HttpClientResponse response = await request.close();
   return response.transform(const SystemEncoding().decoder).join();
@@ -125,15 +125,12 @@ void main() {
     expect(await next.read(url), 'ok');
   });
 
-  test(
-    'an unverified client refuses certificates from a host it was not built for',
-    () async {
-      final HttpClient client = tls.httpClientFor(
-        host: 'someone.else',
-        policy: TlsPolicy.allowUnverified,
-      );
+  test('an unverified client refuses certificates from a host it was not built for', () async {
+    final HttpClient client = tls.httpClientFor(
+      host: 'someone.else',
+      policy: TlsPolicy.allowUnverified,
+    );
 
-      await expectLater(_get(client, url), throwsA(isA<HandshakeException>()));
-    },
-  );
+    await expectLater(_get(client, url), throwsA(isA<HandshakeException>()));
+  });
 }

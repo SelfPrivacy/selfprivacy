@@ -6,7 +6,7 @@ import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/operations_cubit.dart';
 import 'package:selfprivacy/ui/organisms/jobs/jobs_content.dart';
 
-Future<T?> showModalJobsSheet<T>({required final BuildContext context}) async {
+Future<T?> showModalJobsSheet<T>({required BuildContext context}) async {
   final operations = context.read<OperationsCubit>();
   if (operations.sheetOpen) {
     return null;
@@ -28,7 +28,7 @@ Future<T?> showModalJobsSheet<T>({required final BuildContext context}) async {
     ),
     modalBarrierColor: Theme.of(context).bottomSheetTheme.modalBarrierColor,
     isScrollControlled: true,
-    builder: (final BuildContext context) => MultiBlocProvider(
+    builder: (BuildContext context) => MultiBlocProvider(
       providers: [
         BlocProvider.value(value: operations),
         BlocProvider.value(value: jobs),
@@ -40,7 +40,7 @@ Future<T?> showModalJobsSheet<T>({required final BuildContext context}) async {
         maxChildSize: 0.9,
         minChildSize: 0.4,
         initialChildSize: 0.6,
-        builder: (final context, final scrollController) =>
+        builder: (context, scrollController) =>
             JobsContent(controller: scrollController),
       ),
     ),

@@ -18,7 +18,7 @@ class _MockServerInstallationCubit extends Mock
 
 class _MockSupportSystemCubit extends Mock implements SupportSystemCubit {}
 
-String _validMnemonic(final int entropyBytes) =>
+String _validMnemonic(int entropyBytes) =>
     Mnemonic(List<int>.filled(entropyBytes, 0), Language.english).sentence;
 
 void main() {
@@ -32,16 +32,13 @@ void main() {
   setUp(() {
     serverInstallationCubit = _MockServerInstallationCubit();
     supportSystemCubit = _MockSupportSystemCubit();
-    when(
-      () => serverInstallationCubit.stream,
-    ).thenAnswer((final _) => const Stream<ServerInstallationState>.empty());
-    when(
-      () => supportSystemCubit.stream,
-    ).thenAnswer((final _) => const Stream<SupportSystemState>.empty());
-    when(
-      () => supportSystemCubit.state,
-    ).thenReturn(const SupportSystemState('about'));
-    setRecoveryStep = (final step) {
+    when(() => serverInstallationCubit.stream)
+        .thenAnswer((_) => const Stream<ServerInstallationState>.empty());
+    when(() => supportSystemCubit.stream)
+        .thenAnswer((_) => const Stream<SupportSystemState>.empty());
+    when(() => supportSystemCubit.state)
+        .thenReturn(const SupportSystemState('about'));
+    setRecoveryStep = (step) {
       when(() => serverInstallationCubit.state).thenReturn(
         ServerInstallationRecovery(
           currentStep: step,
@@ -49,7 +46,7 @@ void main() {
         ),
       );
     };
-    pumpRecoveryPage = (final tester) async {
+    pumpRecoveryPage = (tester) async {
       final router = RootRouter(GlobalKey<NavigatorState>());
       await tester.runAsync(() async {
         await tester.pumpWidget(
@@ -69,12 +66,12 @@ void main() {
                 ),
               ],
               child: Builder(
-                builder: (final context) => MaterialApp.router(
+                builder: (context) => MaterialApp.router(
                   localizationsDelegates: Localization.delegates(context),
                   supportedLocales: context.supportedLocales,
                   locale: context.locale,
                   routerConfig: router.config(
-                    deepLinkBuilder: (final _) =>
+                    deepLinkBuilder: (_) =>
                         const DeepLink([RecoveryRoutingRoute()]),
                   ),
                 ),
@@ -89,7 +86,7 @@ void main() {
   });
 
   testWidgets('recovery-key input owns and renders the reactive form', (
-    final tester,
+    tester,
   ) async {
     setRecoveryStep(RecoveryStep.recoveryKey);
     final phrase = _validMnemonic(24);
@@ -98,7 +95,7 @@ void main() {
         any(),
         ServerRecoveryMethods.recoveryKey,
       ),
-    ).thenAnswer((final _) async {});
+    ).thenAnswer((_) async {});
 
     await pumpRecoveryPage(tester);
     await tester.enterText(
@@ -118,7 +115,7 @@ void main() {
   });
 
   testWidgets('old-token input owns and renders the reactive form', (
-    final tester,
+    tester,
   ) async {
     setRecoveryStep(RecoveryStep.oldToken);
     when(
@@ -126,7 +123,7 @@ void main() {
         any(),
         ServerRecoveryMethods.oldToken,
       ),
-    ).thenAnswer((final _) async {});
+    ).thenAnswer((_) async {});
 
     await pumpRecoveryPage(tester);
     await tester.enterText(
@@ -146,7 +143,7 @@ void main() {
   });
 
   testWidgets('new-device-key input owns and renders the reactive form', (
-    final tester,
+    tester,
   ) async {
     setRecoveryStep(RecoveryStep.newDeviceKey);
     final phrase = _validMnemonic(16);
@@ -155,7 +152,7 @@ void main() {
         any(),
         ServerRecoveryMethods.newDeviceKey,
       ),
-    ).thenAnswer((final _) async {});
+    ).thenAnswer((_) async {});
 
     await pumpRecoveryPage(tester);
     await tester.tap(find.text('I have the key'));

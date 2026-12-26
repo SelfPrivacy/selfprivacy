@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfprivacy/logic/forms/validators/ssh_validator.dart';
 
-String _syntheticRsaPublicKey(final int nBits) {
+String _syntheticRsaPublicKey(int nBits) {
   final n = (BigInt.one << (nBits - 1)) | BigInt.one;
   var nHex = n.toRadixString(16);
   if (nHex.length.isOdd) {

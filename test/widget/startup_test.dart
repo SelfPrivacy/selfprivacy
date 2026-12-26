@@ -5,16 +5,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets('Startup stops when secure storage is unavailable', (
-    final tester,
+    tester,
   ) async {
     SharedPreferences.setMockInitialValues({});
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('plugins.flutter.io/path_provider'),
-      (final call) async => '.',
+      (call) async => '.',
     );
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
-      (final call) async => throw PlatformException(
+      (call) async => throw PlatformException(
         code: 'unavailable',
         message: 'Keychain unavailable',
       ),

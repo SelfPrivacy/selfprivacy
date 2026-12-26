@@ -72,7 +72,7 @@ void main() {
         RefreshResult.applied,
       );
       final before = hub.active!.devices.value;
-      final name = tokens.firstWhere((final token) => !token.isCaller).name;
+      final name = tokens.firstWhere((token) => !token.isCaller).name;
       when(() => api.deleteApiToken(name)).thenAnswer(
         (_) async => ServerMutationResult(
           outcome: ServerMutationOutcome.confirmed,
@@ -80,11 +80,11 @@ void main() {
         ),
       );
       final changed = hub.active!.devices.changes.firstWhere(
-        (final value) => value.data?.length == 1,
+        (value) => value.data?.length == 1,
       );
       await hub.active!.run(
         OperationKind.manageDevices,
-        (final connection) => connection.devices.revoke(name),
+        (connection) => connection.devices.revoke(name),
       );
       expect((await changed).data!.single.isCaller, isTrue);
       expect(hub.active!.devices.value.updatedAt, before.updatedAt);
@@ -105,12 +105,12 @@ void main() {
       final read = Completer<List<ApiToken>>();
       when(api.getApiTokens).thenAnswer((_) => read.future);
       final reading = hub.active!.devices.refresh(force: true);
-      final name = tokens.firstWhere((final token) => !token.isCaller).name;
+      final name = tokens.firstWhere((token) => !token.isCaller).name;
       final mutation = Completer<ServerMutationResult<void>>();
       when(() => api.deleteApiToken(name)).thenAnswer((_) => mutation.future);
       final deleting = hub.active!.run(
         OperationKind.manageDevices,
-        (final connection) => connection.devices.revoke(name),
+        (connection) => connection.devices.revoke(name),
       );
       switch (change) {
         case 'server':
@@ -159,56 +159,53 @@ void main() {
     verifyNever(api.getApiTokens);
   });
 
-  test(
-    'bound requests keep their original credentials and ignore stale auth failures',
-    () async {
-      final tls = _Tls();
-      final version = Completer<http.Response>();
-      final requests = <http.Request>[];
-      final client = MockClient((final request) {
-        requests.add(request);
-        return version.future;
-      });
-      when(
-        () => tls.clientFor(
-          host: any(named: 'host'),
-          policy: any(named: 'policy'),
-        ),
-      ).thenReturn(client);
-      getIt
-        ..registerSingleton<TlsContext>(tls)
-        ..registerSingleton<ApiConfigModel>(ApiConfigModel())
-        ..registerSingleton<ConsoleModel>(ConsoleModel());
-      final bound = ServerConnectionHub(resourcesModel: resources);
-      addTearDown(bound.dispose);
-      final previous = bound.active!;
-      final reading = previous.devices.refresh(force: true);
-      await pumpEventQueue();
-      expect(requests.single.url.host, 'api.example.org');
-      expect(requests.single.headers['authorization'], 'Bearer api-token');
-      await resources.updateServerByUuid(
-        aServer(hostingDetails: aServerHostingDetails(apiToken: 'replacement')),
-      );
-      await pumpEventQueue();
-      expect(await reading, RefreshResult.disposed);
-      version.complete(
-        http.Response(
-          jsonEncode({
-            'errors': [
-              {
-                'message': 'Authentication failed',
-                'extensions': {'code': 'UNAUTHENTICATED'},
-              },
-            ],
-          }),
-          200,
-          headers: {'content-type': 'application/json'},
-        ),
-      );
-      await pumpEventQueue();
-      expect(previous.isAttached, isFalse);
-      expect(bound.active!.devices.value.data, isNull);
-      expect(requests, hasLength(1));
-    },
-  );
+  test('bound requests keep their original credentials and ignore stale auth failures', () async {
+    final tls = _Tls();
+    final version = Completer<http.Response>();
+    final requests = <http.Request>[];
+    final client = MockClient((request) {
+      requests.add(request);
+      return version.future;
+    });
+    when(
+      () => tls.clientFor(
+        host: any(named: 'host'),
+        policy: any(named: 'policy'),
+      ),
+    ).thenReturn(client);
+    getIt
+      ..registerSingleton<TlsContext>(tls)
+      ..registerSingleton<ApiConfigModel>(ApiConfigModel())
+      ..registerSingleton<ConsoleModel>(ConsoleModel());
+    final bound = ServerConnectionHub(resourcesModel: resources);
+    addTearDown(bound.dispose);
+    final previous = bound.active!;
+    final reading = previous.devices.refresh(force: true);
+    await pumpEventQueue();
+    expect(requests.single.url.host, 'api.example.org');
+    expect(requests.single.headers['authorization'], 'Bearer api-token');
+    await resources.updateServerByUuid(
+      aServer(hostingDetails: aServerHostingDetails(apiToken: 'replacement')),
+    );
+    await pumpEventQueue();
+    expect(await reading, RefreshResult.disposed);
+    version.complete(
+      http.Response(
+        jsonEncode({
+          'errors': [
+            {
+              'message': 'Authentication failed',
+              'extensions': {'code': 'UNAUTHENTICATED'},
+            },
+          ],
+        }),
+        200,
+        headers: {'content-type': 'application/json'},
+      ),
+    );
+    await pumpEventQueue();
+    expect(previous.isAttached, isFalse);
+    expect(bound.active!.devices.value.data, isNull);
+    expect(requests, hasLength(1));
+  });
 }

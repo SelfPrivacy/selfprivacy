@@ -23,7 +23,7 @@ void main() {
     test('API instances and direct clients share a two-second limit', () async {
       final starts = <Duration>[];
       final elapsed = Stopwatch()..start();
-      final transport = ScriptedDnsTransport((final request) async {
+      final transport = ScriptedDnsTransport((request) async {
         starts.add(elapsed.elapsed);
         if (request.method == 'GET') {
           return DnsReply(
@@ -75,7 +75,7 @@ void main() {
       'a failed write is not retried and does not block the next read',
       () async {
         final transport = ScriptedDnsTransport(
-          (final request) async => request.method == 'GET'
+          (request) async => request.method == 'GET'
               ? DnsReply(
                   loadJsonFixture('dns_providers/porkbun/test_domains.json'),
                 )
@@ -99,7 +99,7 @@ void main() {
         final read = api.getDomains();
         await failure;
         expect((await read).success, isTrue);
-        expect(transport.requests.map((final r) => r.method), ['POST', 'GET']);
+        expect(transport.requests.map((r) => r.method), ['POST', 'GET']);
       },
     );
   });

@@ -34,18 +34,18 @@ void main() {
   late List<Duration> timers;
   late ServerCommandCoordinator commands;
 
-  Response response(final String operation) => Response(
+  Response response(String operation) => Response(
     response: const {},
     data: fixtures[operation] as Map<String, dynamic>,
   );
 
-  void show({required final bool visible}) {
+  void show({required bool visible}) {
     foreground = visible;
     visibility.add(visible);
   }
 
-  void testScheduler(final String name, final WidgetTesterCallback body) {
-    testWidgets(name, (final tester) async {
+  void testScheduler(String name, WidgetTesterCallback body) {
+    testWidgets(name, (tester) async {
       foreground = true;
       calls = [];
       timers = [];
@@ -54,9 +54,8 @@ void main() {
       fixtures = loadJsonFixture('graphql/domain_reads.json');
       visibility = StreamController<bool>.broadcast(sync: true);
       final network = _Network();
-      when(
-        network.check,
-      ).thenAnswer((_) async => NetworkConnectivity.available);
+      when(network.check)
+          .thenAnswer((_) async => NetworkConnectivity.available);
       when(() => network.changes).thenAnswer((_) => const Stream.empty());
       reachability = Reachability(
         connectivity: network,
@@ -66,7 +65,7 @@ void main() {
         now: tester.binding.clock.now,
         api: () => ServerApi(
           transport: transportWithLink(
-            Link.function((final request, [final forward]) {
+            Link.function((request, [forward]) {
               final name = request.operation.document.definitions
                   .whereType<OperationDefinitionNode>()
                   .single
@@ -94,7 +93,7 @@ void main() {
         cache: cache,
         commands: commands,
         now: tester.binding.clock.now,
-        createTimer: (final delay, final callback) {
+        createTimer: (delay, callback) {
           timers.add(delay);
           return Timer(delay, callback);
         },
@@ -132,9 +131,7 @@ void main() {
     });
   }
 
-  testScheduler('suspension blocks dispatch until resumed', (
-    final tester,
-  ) async {
+  testScheduler('suspension blocks dispatch until resumed', (tester) async {
     await tester.pump();
     scheduler
       ..setReadAllowed(allowed: false)
@@ -148,7 +145,7 @@ void main() {
   });
 
   testScheduler('pool snapshots are immutable and slots stay stable', (
-    final tester,
+    tester,
   ) async {
     final snapshots = <List<SyncPoolActivity?>>[];
     final subscription = scheduler.poolStatusChanges.listen(snapshots.add);
@@ -173,10 +170,10 @@ void main() {
       full.whereType<SyncPoolActivity>(),
       hasLength(SyncScheduler.poolSize),
     );
-    expect(full.map((final slot) => slot?.startedAt), everyElement(startedAt));
+    expect(full.map((slot) => slot?.startedAt), everyElement(startedAt));
     expect(initial, everyElement(isNull));
     final slot = full.indexWhere(
-      (final activity) => activity?.domain == cache.serverJobs.name,
+      (activity) => activity?.domain == cache.serverJobs.name,
     );
     expect(slot, isNonNegative);
     scheduler.boost('users', interval: const Duration(seconds: 15));
@@ -200,7 +197,7 @@ void main() {
   });
 
   testScheduler('explicit requests coalesce and report their applied result', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -222,7 +219,7 @@ void main() {
   for (final background in [false, true]) {
     testScheduler(
       'explicit refresh is finite while ${background ? 'backgrounded' : 'unauthorized'}',
-      (final tester) async {
+      (tester) async {
         scheduler.start();
         await tester.pump();
         calls.clear();
@@ -247,7 +244,7 @@ void main() {
 
   testScheduler(
     'manual reads bootstrap support without passive synchronization',
-    (final tester) async {
+    (tester) async {
       await tester.pump();
       expect(calls, isEmpty);
       final requested = scheduler.refresh(cache.users);
@@ -260,7 +257,7 @@ void main() {
   );
 
   testScheduler('nonforced reads refresh due data before it becomes stale', (
-    final tester,
+    tester,
   ) async {
     await tester.pump();
     final initial = scheduler.refresh(cache.users);
@@ -280,7 +277,7 @@ void main() {
   });
 
   testScheduler('commands block dispatch and reconcile only after release', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -306,7 +303,7 @@ void main() {
 
   testScheduler(
     'confirmed complete payload discharges blocked reconciliation',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       calls.clear();
@@ -334,7 +331,7 @@ void main() {
   );
 
   testScheduler('queued refresh defers when a command takes its domain', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -359,7 +356,7 @@ void main() {
 
   testScheduler(
     'explicit failure reports failed and respects subsequent cooldown',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       calls.clear();
@@ -368,13 +365,13 @@ void main() {
       await tester.pump();
       expect(await refresh, RefreshResult.failed);
       await tester.pump(const Duration(seconds: 59));
-      expect(calls.where((final call) => call == 'AllUsers'), hasLength(1));
+      expect(calls.where((call) => call == 'AllUsers'), hasLength(1));
     },
   );
 
   testScheduler(
     'disposal completes both queued and in-flight refresh waiters',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       pending['AllUsers'] = Completer<Response>();
@@ -389,7 +386,7 @@ void main() {
 
   testScheduler(
     'repeated explicit refreshes yield to overdue background work',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       for (var i = 0; i < SyncScheduler.poolSize; i++) {
@@ -406,7 +403,7 @@ void main() {
     },
   );
 
-  testScheduler('failed reads release observable slots', (final tester) async {
+  testScheduler('failed reads release observable slots', (tester) async {
     failures.add('GetApiVersion');
     final snapshots = <List<SyncPoolActivity?>>[];
     final subscription = scheduler.poolStatusChanges.listen(snapshots.add);
@@ -423,7 +420,7 @@ void main() {
   });
 
   testScheduler('disposal closes observation without late slot updates', (
-    final tester,
+    tester,
   ) async {
     pending['GetApiVersion'] = Completer<Response>();
     var closed = false;
@@ -446,7 +443,7 @@ void main() {
   });
 
   testScheduler('construction is idle and startup discovers version first', (
-    final tester,
+    tester,
   ) async {
     expect(calls, isEmpty);
     pending['GetApiVersion'] = Completer<Response>();
@@ -463,7 +460,7 @@ void main() {
   });
 
   testScheduler('refreshes before staleness and honors each interval', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -477,11 +474,11 @@ void main() {
     expect(calls, contains('AllUsers'));
     expect(calls, isNot(contains('SystemSettings')));
     expect(calls, isNot(contains('BackupConfiguration')));
-    expect(timers.every((final delay) => delay > Duration.zero), isTrue);
+    expect(timers.every((delay) => delay > Duration.zero), isTrue);
   });
 
   testScheduler('three reads at most and page interests take the next slot', (
-    final tester,
+    tester,
   ) async {
     for (final name in [
       'GetApiJobs',
@@ -513,7 +510,7 @@ void main() {
 
   testScheduler(
     'failed reads wait their interval without blocking other domains',
-    (final tester) async {
+    (tester) async {
       failures.add('AllUsers');
       scheduler.start();
       await tester.pump();
@@ -523,14 +520,14 @@ void main() {
       expect(calls, isNot(contains('AllUsers')));
       failures.clear();
       await tester.pump(const Duration(seconds: 1));
-      expect(calls.where((final name) => name == 'AllUsers'), hasLength(1));
+      expect(calls.where((name) => name == 'AllUsers'), hasLength(1));
       expect(cache.users.value.data, isNotEmpty);
     },
   );
 
   testScheduler(
     'version failure retains known support but initial failure gates domains',
-    (final tester) async {
+    (tester) async {
       failures.add('GetApiVersion');
       scheduler.start();
       await tester.pump();
@@ -547,7 +544,7 @@ void main() {
   );
 
   testScheduler('unsupported domains never fetch even with page interests', (
-    final tester,
+    tester,
   ) async {
     final version = fixtures['GetApiVersion'] as Map<String, dynamic>;
     (version['api'] as Map<String, dynamic>)['version'] = '2.3.0';
@@ -562,7 +559,7 @@ void main() {
 
   testScheduler(
     'opening forces a fresh read and shortest active interest wins',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       calls.clear();
@@ -577,23 +574,21 @@ void main() {
       await tester.pump();
       expect(calls, ['AllUsers']);
       await tester.pump(const Duration(seconds: 10));
-      expect(calls.where((final name) => name == 'AllUsers'), hasLength(2));
+      expect(calls.where((name) => name == 'AllUsers'), hasLength(2));
       fast
         ..dispose()
         ..dispose();
       await tester.pump(const Duration(seconds: 29));
-      expect(calls.where((final name) => name == 'AllUsers'), hasLength(2));
+      expect(calls.where((name) => name == 'AllUsers'), hasLength(2));
       await tester.pump(const Duration(seconds: 1));
-      expect(calls.where((final name) => name == 'AllUsers'), hasLength(3));
+      expect(calls.where((name) => name == 'AllUsers'), hasLength(3));
       slow.dispose();
       await tester.pump(const Duration(seconds: 59));
-      expect(calls.where((final name) => name == 'AllUsers'), hasLength(3));
+      expect(calls.where((name) => name == 'AllUsers'), hasLength(3));
     },
   );
 
-  testScheduler('interests coalesce with an in-flight read', (
-    final tester,
-  ) async {
+  testScheduler('interests coalesce with an in-flight read', (tester) async {
     pending['AllUsers'] = Completer<Response>();
     scheduler.start();
     await tester.pump();
@@ -603,13 +598,13 @@ void main() {
     );
     pending.remove('AllUsers')!.complete(response('AllUsers'));
     await tester.pump();
-    expect(calls.where((final name) => name == 'AllUsers'), hasLength(1));
+    expect(calls.where((name) => name == 'AllUsers'), hasLength(1));
     interest.dispose();
   });
 
   testScheduler(
     'background gates initial work and disposed interests lose forced refresh',
-    (final tester) async {
+    (tester) async {
       show(visible: false);
       scheduler.start();
       await tester.pump(const Duration(minutes: 5));
@@ -627,7 +622,7 @@ void main() {
 
   testScheduler(
     'resume refreshes overdue domains and retained page interests',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       show(visible: false);
@@ -645,7 +640,7 @@ void main() {
   );
 
   testScheduler('unauthorized gates fetching until protected success', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -661,7 +656,7 @@ void main() {
     expect(calls, contains('AllUsers'));
   });
 
-  testScheduler('recovery clears failed-read cooldowns', (final tester) async {
+  testScheduler('recovery clears failed-read cooldowns', (tester) async {
     failures.add('AllUsers');
     scheduler.start();
     await tester.pump();
@@ -678,7 +673,7 @@ void main() {
 
   testScheduler(
     'jobs pushes postpone polling and invalidation refreshes promptly',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       calls.clear();
@@ -696,7 +691,7 @@ void main() {
 
   testScheduler(
     'disposing stops queued and late work without disposing inputs',
-    (final tester) async {
+    (tester) async {
       pending['GetApiVersion'] = Completer<Response>();
       scheduler.start();
       await tester.pump();
@@ -723,7 +718,7 @@ void main() {
 
   testScheduler(
     'queued callers finish when backgrounded while all permits are occupied',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       for (final entry in {
@@ -734,7 +729,7 @@ void main() {
         pending[entry.value] = Completer<Response>();
         unawaited(
           scheduler.refresh(
-            cache.stores.singleWhere((final store) => store.name == entry.key),
+            cache.stores.singleWhere((store) => store.name == entry.key),
           ),
         );
       }
@@ -752,7 +747,7 @@ void main() {
 
   testScheduler(
     'background command completion publishes without passive reads',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       calls.clear();
@@ -761,7 +756,7 @@ void main() {
         domains: [cache.users],
         send: (_) => response.future,
         applyConfirmed: (_) {
-          cache.users.patch((final users) => List.unmodifiable(users.skip(1)));
+          cache.users.patch((users) => List.unmodifiable(users.skip(1)));
           return [cache.users];
         },
       );
@@ -775,7 +770,7 @@ void main() {
       );
       expect((await command).application, CommandApplication.applied);
       await tester.pump();
-      expect(cache.users.value.data!.map((final user) => user.login), [
+      expect(cache.users.value.data!.map((user) => user.login), [
         'bob',
         'root',
       ]);
@@ -787,7 +782,7 @@ void main() {
   );
 
   testScheduler('an active explicit read can finish in the background', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -803,7 +798,7 @@ void main() {
   });
 
   testScheduler('explicit refresh joins an externally started read', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -819,7 +814,7 @@ void main() {
   });
 
   testScheduler('cache disposal resolves queued refreshes without dispatch', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -833,7 +828,7 @@ void main() {
 
   testScheduler(
     'coordinator disposal stops dispatch and finishes queued callers',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       calls.clear();
@@ -845,7 +840,7 @@ void main() {
     },
   );
 
-  testScheduler('rejects invalid interests', (final tester) async {
+  testScheduler('rejects invalid interests', (tester) async {
     final foreign = ServerCommandCoordinator(
       isAttached: () => true,
       api: _Api.new,
@@ -868,7 +863,7 @@ void main() {
 
   testScheduler(
     'backgrounding prevents queued reads after an active request finishes',
-    (final tester) async {
+    (tester) async {
       for (final name in [
         'GetApiJobs',
         'BackupConfiguration',
@@ -890,7 +885,7 @@ void main() {
 
   testScheduler(
     'page interest bypasses failure cooldown without losing cached data',
-    (final tester) async {
+    (tester) async {
       scheduler.start();
       await tester.pump();
       final users = cache.users.value.data;
@@ -912,7 +907,7 @@ void main() {
   );
 
   testScheduler('external refreshes coalesce with page interests', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -931,14 +926,14 @@ void main() {
   for (final background in [false, true]) {
     testScheduler(
       'superseded reads recheck ${background ? 'lifecycle' : 'authentication'} before replacement',
-      (final tester) async {
+      (tester) async {
         scheduler.start();
         await tester.pump();
         calls.clear();
         pending['AllUsers'] = Completer<Response>();
         scheduler.boost('users', interval: const Duration(seconds: 30));
         await tester.pump();
-        cache.users.patch((final users) => List.unmodifiable(users.skip(1)));
+        cache.users.patch((users) => List.unmodifiable(users.skip(1)));
         final patched = cache.users.value.data;
         if (background) {
           show(visible: false);
@@ -965,7 +960,7 @@ void main() {
 
   testScheduler(
     'cooldown starts at failure completion rather than request start',
-    (final tester) async {
+    (tester) async {
       pending['AllUsers'] = Completer<Response>();
       scheduler.start();
       await tester.pump();
@@ -981,7 +976,7 @@ void main() {
   );
 
   testScheduler('reselects work after a waiting page interest is released', (
-    final tester,
+    tester,
   ) async {
     scheduler.start();
     await tester.pump();
@@ -1013,7 +1008,7 @@ void main() {
   for (final dispose in [false, true]) {
     testScheduler(
       'waiting permit respects ${dispose ? 'disposal' : 'unauthorized state'}',
-      (final tester) async {
+      (tester) async {
         for (final name in [
           'GetApiJobs',
           'BackupConfiguration',

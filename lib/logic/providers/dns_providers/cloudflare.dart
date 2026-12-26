@@ -9,8 +9,8 @@ import 'package:selfprivacy/logic/providers/dns_providers/dns_provider.dart';
 
 class ApiAdapter {
   ApiAdapter({
-    final bool isWithToken = true,
-    final String? token,
+    bool isWithToken = true,
+    String? token,
     this.clientFactory,
     this.cachedDomain = '',
     this.cachedZoneId = '',
@@ -20,7 +20,7 @@ class ApiAdapter {
          clientFactory: clientFactory,
        );
 
-  CloudflareApi api({final bool getInitialized = true}) => getInitialized
+  CloudflareApi api({bool getInitialized = true}) => getInitialized
       ? _api
       : CloudflareApi(isWithToken: false, clientFactory: clientFactory);
 
@@ -31,12 +31,12 @@ class ApiAdapter {
 }
 
 class CloudflareDnsProvider extends DnsProvider {
-  CloudflareDnsProvider({final RestApiClientFactory? clientFactory})
+  CloudflareDnsProvider({RestApiClientFactory? clientFactory})
     : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
   CloudflareDnsProvider.load({
-    required final bool isAuthorized,
-    final String? token,
-    final RestApiClientFactory? clientFactory,
+    required bool isAuthorized,
+    String? token,
+    RestApiClientFactory? clientFactory,
   }) : _adapter = ApiAdapter(
          isWithToken: isAuthorized,
          token: token,
@@ -56,7 +56,7 @@ class CloudflareDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<bool>> tryInitApiByToken(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(credential.token);
@@ -67,23 +67,23 @@ class CloudflareDnsProvider extends DnsProvider {
     final zones = _adapter.api().getZones();
     return ProviderCredentialDetails(
       accounts: zones.then(
-        (final result) => GenericResult(
+        (result) => GenericResult(
           success: result.success,
           code: result.code,
           data: _zoneAccounts(result.data),
         ),
       ),
       resources: zones.then(
-        (final result) => GenericResult(
+        (result) => GenericResult(
           success: result.success,
           code: result.code,
-          data: result.data.map((final zone) => zone.name).toList(),
+          data: result.data.map((zone) => zone.name).toList(),
         ),
       ),
     );
   }
 
-  List<String> _zoneAccounts(final List<CloudflareZone> zones) {
+  List<String> _zoneAccounts(List<CloudflareZone> zones) {
     final accounts = <String, String>{};
     for (final zone in zones) {
       final id = zone.account?.id;
@@ -111,7 +111,7 @@ class CloudflareDnsProvider extends DnsProvider {
     }
 
     domains = result.data
-        .map<ServerDomain>((final el) => el.toServerDomain())
+        .map<ServerDomain>((el) => el.toServerDomain())
         .toList();
 
     return GenericResult(success: true, data: domains);
@@ -119,8 +119,8 @@ class CloudflareDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> createDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   }) async {
     final syncZoneIdResult = await syncZoneId(domain.domainName);
     if (!syncZoneIdResult.success) {
@@ -131,8 +131,7 @@ class CloudflareDnsProvider extends DnsProvider {
       zoneId: _adapter.cachedZoneId,
       records: records
           .map<CloudflareDnsRecord>(
-            (final rec) =>
-                CloudflareDnsRecord.fromDnsRecord(rec, domain.domainName),
+            (rec) => CloudflareDnsRecord.fromDnsRecord(rec, domain.domainName),
           )
           .toList(),
     );
@@ -140,8 +139,8 @@ class CloudflareDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> removeDomainRecords({
-    required final List<DnsRecord> records,
-    required final ServerDomain domain,
+    required List<DnsRecord> records,
+    required ServerDomain domain,
   }) async {
     final syncZoneIdResult = await syncZoneId(domain.domainName);
     if (!syncZoneIdResult.success) {
@@ -162,7 +161,7 @@ class CloudflareDnsProvider extends DnsProvider {
 
     final List<CloudflareDnsRecord> selfprivacyRecords = records
         .map(
-          (final record) =>
+          (record) =>
               CloudflareDnsRecord.fromDnsRecord(record, domain.domainName),
         )
         .toList();
@@ -170,8 +169,8 @@ class CloudflareDnsProvider extends DnsProvider {
     final List<CloudflareDnsRecord> cloudflareRecords = result.data
       /// Remove all records that do not match with SelfPrivacy
       ..removeWhere(
-        (final cloudflareRecord) => !selfprivacyRecords.any(
-          (final selfprivacyRecord) =>
+        (cloudflareRecord) => !selfprivacyRecords.any(
+          (selfprivacyRecord) =>
               selfprivacyRecord.type == cloudflareRecord.type &&
               selfprivacyRecord.name == cloudflareRecord.name,
         ),
@@ -185,7 +184,7 @@ class CloudflareDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<List<DnsRecord>>> getDnsRecords({
-    required final ServerDomain domain,
+    required ServerDomain domain,
   }) async {
     final syncZoneIdResult = await syncZoneId(domain.domainName);
     if (!syncZoneIdResult.success) {
@@ -219,8 +218,8 @@ class CloudflareDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> setDnsRecord(
-    final DnsRecord record,
-    final ServerDomain domain,
+    DnsRecord record,
+    ServerDomain domain,
   ) async {
     final syncZoneIdResult = await syncZoneId(domain.domainName);
     if (!syncZoneIdResult.success) {
@@ -235,9 +234,9 @@ class CloudflareDnsProvider extends DnsProvider {
 
   @override
   Future<GenericResult<void>> updateDnsRecords({
-    required final List<DnsRecord> newRecords,
-    required final ServerDomain domain,
-    final List<DnsRecord>? oldRecords,
+    required List<DnsRecord> newRecords,
+    required ServerDomain domain,
+    List<DnsRecord>? oldRecords,
   }) async {
     final syncZoneIdResult = await syncZoneId(domain.domainName);
     if (!syncZoneIdResult.success) {
@@ -258,14 +257,14 @@ class CloudflareDnsProvider extends DnsProvider {
 
     final List<CloudflareDnsRecord> newSelfprivacyRecords = newRecords
         .map(
-          (final record) =>
+          (record) =>
               CloudflareDnsRecord.fromDnsRecord(record, domain.domainName),
         )
         .toList();
 
     final List<CloudflareDnsRecord>? oldSelfprivacyRecords = oldRecords
         ?.map(
-          (final record) =>
+          (record) =>
               CloudflareDnsRecord.fromDnsRecord(record, domain.domainName),
         )
         .toList();
@@ -274,8 +273,8 @@ class CloudflareDnsProvider extends DnsProvider {
 
     final List<CloudflareDnsRecord> recordsToDelete = newSelfprivacyRecords
         .where(
-          (final newRecord) => cloudflareRecords.any(
-            (final oldRecord) =>
+          (newRecord) => cloudflareRecords.any(
+            (oldRecord) =>
                 newRecord.type == oldRecord.type &&
                 newRecord.name == oldRecord.name,
           ),
@@ -286,8 +285,8 @@ class CloudflareDnsProvider extends DnsProvider {
       recordsToDelete.addAll(
         oldSelfprivacyRecords
             .where(
-              (final oldRecord) => !newSelfprivacyRecords.any(
-                (final newRecord) =>
+              (oldRecord) => !newSelfprivacyRecords.any(
+                (newRecord) =>
                     newRecord.type == oldRecord.type &&
                     newRecord.name == oldRecord.name,
               ),
@@ -300,8 +299,8 @@ class CloudflareDnsProvider extends DnsProvider {
       final removed = await _adapter.api().removeSimilarRecords(
         records: cloudflareRecords
             .where(
-              (final record) => recordsToDelete.any(
-                (final recordToDelete) =>
+              (record) => recordsToDelete.any(
+                (recordToDelete) =>
                     recordToDelete.type == record.type &&
                     recordToDelete.name == record.name,
               ),
@@ -320,7 +319,7 @@ class CloudflareDnsProvider extends DnsProvider {
     );
   }
 
-  Future<GenericResult<void>> syncZoneId(final String domain) async {
+  Future<GenericResult<void>> syncZoneId(String domain) async {
     if (domain == _adapter.cachedDomain && _adapter.cachedZoneId.isNotEmpty) {
       return GenericResult(success: true, data: null);
     }
@@ -346,7 +345,7 @@ class CloudflareDnsProvider extends DnsProvider {
     return GenericResult(success: true, data: null);
   }
 
-  Future<GenericResult<String?>> getZoneId(final String domain) async {
+  Future<GenericResult<String?>> getZoneId(String domain) async {
     String? id;
     final result = await _adapter.api().getZones();
     if (result.data.isEmpty || !result.success) {

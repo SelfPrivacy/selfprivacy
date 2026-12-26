@@ -46,7 +46,7 @@ class _BrandFabState extends State<BrandFab>
   bool wasPrevStateIsEmpty = true;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     _colorTween = ColorTween(
       begin: Theme.of(context).colorScheme.onPrimaryContainer,
       end: Theme.of(context).colorScheme.primary,
@@ -54,7 +54,7 @@ class _BrandFabState extends State<BrandFab>
 
     final icon = AnimatedBuilder(
       animation: _colorTween,
-      builder: (final BuildContext context, final Widget? child) {
+      builder: (BuildContext context, Widget? child) {
         final double v = _animationController.value;
         return Transform.scale(
           scale: 1 + (v < 0.5 ? v : 1 - v) * 2,
@@ -68,7 +68,7 @@ class _BrandFabState extends State<BrandFab>
     Future<void> openJobs() => showModalJobsSheet(context: context);
 
     return BlocListener<JobsCubit, JobsState>(
-      listener: (final BuildContext context, final JobsState state) {
+      listener: (BuildContext context, JobsState state) {
         if (wasPrevStateIsEmpty && state is! JobsStateEmpty) {
           wasPrevStateIsEmpty = false;
           unawaited(_animationController.forward());

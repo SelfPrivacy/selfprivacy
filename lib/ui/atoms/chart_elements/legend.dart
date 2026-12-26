@@ -7,7 +7,7 @@ class Legend extends StatelessWidget {
   final String text;
   final Color color;
   @override
-  Widget build(final BuildContext context) => Row(
+  Widget build(BuildContext context) => Row(
     mainAxisAlignment: MainAxisAlignment.end,
     mainAxisSize: MainAxisSize.min,
     children: [

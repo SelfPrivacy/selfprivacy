@@ -21,12 +21,12 @@ enum RefreshResult {
 class DomainStore<T extends Object> {
   DomainStore({
     required this.name,
-    required final Future<T> Function() fetch,
+    required Future<T> Function() fetch,
     required this.refreshInterval,
-    final Duration? staleAfter,
-    final DomainSupport support = DomainSupport.unknown,
-    final DateTime Function()? now,
-    final CacheTimerFactory? createTimer,
+    Duration? staleAfter,
+    DomainSupport support = DomainSupport.unknown,
+    DateTime Function()? now,
+    CacheTimerFactory? createTimer,
   }) : staleAfter = staleAfter ?? refreshInterval * 2,
        _fetch = fetch,
        _now = now ?? DateTime.now,
@@ -81,8 +81,8 @@ class DomainStore<T extends Object> {
   /// If [acceptResult] returns false, discards the fetched data or error.
   /// Shared reads use the first caller's [acceptResult].
   Future<RefreshResult> refresh({
-    final bool force = false,
-    final bool Function()? acceptResult,
+    bool force = false,
+    bool Function()? acceptResult,
   }) {
     if (_disposed) {
       return Future.value(RefreshResult.disposed);
@@ -107,8 +107,8 @@ class DomainStore<T extends Object> {
   }
 
   Future<void> _runRefresh(
-    final Completer<RefreshResult> completion,
-    final bool Function()? acceptResult,
+    Completer<RefreshResult> completion,
+    bool Function()? acceptResult,
   ) async {
     final ticket = _revision;
     var result = RefreshResult.superseded;
@@ -169,7 +169,7 @@ class DomainStore<T extends Object> {
   /// Reducers must return immutable values without mutating their input.
   /// Returns false before first load. The repository must retain that effect
   /// in its entity projection until a complete snapshot is available.
-  bool patch(final T Function(T data) reduce) {
+  bool patch(T Function(T data) reduce) {
     _ensureOpen();
     _ensureSupported();
     final data = _value.data;
@@ -188,7 +188,7 @@ class DomainStore<T extends Object> {
 
   /// Accepts a complete domain update and supersedes pending fetch results.
   /// A push also satisfies any queued invalidation.
-  void push(final T data) {
+  void push(T data) {
     _ensureOpen();
     _ensureSupported();
     _revision++;
@@ -197,7 +197,7 @@ class DomainStore<T extends Object> {
 
   /// Changes query eligibility and supersedes work from the previous state.
   /// Retained data is stale until refreshed under supported API capabilities.
-  void setSupport(final DomainSupport support) {
+  void setSupport(DomainSupport support) {
     _ensureOpen();
     if (support == _value.support) {
       return;
@@ -215,7 +215,7 @@ class DomainStore<T extends Object> {
     );
   }
 
-  void _accept(final T data) {
+  void _accept(T data) {
     _expiryTimer?.cancel();
     _emit(
       _value.copyWith(
@@ -233,7 +233,7 @@ class DomainStore<T extends Object> {
     });
   }
 
-  void _emit(final CachedValue<T> next) {
+  void _emit(CachedValue<T> next) {
     if (identical(next.data, _value.data) &&
         next.updatedAt == _value.updatedAt &&
         next.freshness == _value.freshness &&

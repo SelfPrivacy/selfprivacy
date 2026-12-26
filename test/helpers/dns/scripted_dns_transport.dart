@@ -17,7 +17,7 @@ class ScriptedDnsTransport {
   final Future<DnsReply> Function(RequestOptions request) reply;
   final List<RequestOptions> requests = [];
 
-  Dio call(final BaseOptions options) =>
+  Dio call(BaseOptions options) =>
       Dio(options)..httpClientAdapter = _ScriptedAdapter(this);
 }
 
@@ -27,9 +27,9 @@ class _ScriptedAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-    final RequestOptions options,
-    final Stream<Uint8List>? requestStream,
-    final Future<void>? cancelFuture,
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
   ) async {
     await requestStream?.drain<void>();
     transport.requests.add(options);
@@ -45,5 +45,5 @@ class _ScriptedAdapter implements HttpClientAdapter {
   }
 
   @override
-  void close({final bool force = false}) {}
+  void close({bool force = false}) {}
 }

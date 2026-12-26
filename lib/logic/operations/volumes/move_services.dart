@@ -5,8 +5,8 @@ import 'package:selfprivacy/logic/operations/operation.dart';
 import 'package:selfprivacy/logic/operations/operation_execution.dart';
 
 Future<List<ServerMutationResult<ServerJob>>> moveServices(
-  final ServicesRepository repository,
-  final Map<String, String> destinations,
+  ServicesRepository repository,
+  Map<String, String> destinations,
 ) async {
   final submitted = Map<String, String>.unmodifiable(destinations);
   final results = <ServerMutationResult<ServerJob>>[];

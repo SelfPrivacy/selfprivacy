@@ -7,7 +7,7 @@ class SectionTitle extends StatelessWidget {
   final bool error;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     child: Text(
       title,

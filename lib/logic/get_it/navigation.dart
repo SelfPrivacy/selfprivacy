@@ -7,7 +7,7 @@ class NavigationService {
       GlobalKey<ScaffoldMessengerState>();
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  void showPopUpDialog(final AlertDialog dialog) {
+  void showPopUpDialog(AlertDialog dialog) {
     final BuildContext? context = navigatorKey.currentContext;
 
     if (context == null) {
@@ -17,10 +17,10 @@ class NavigationService {
       return;
     }
 
-    unawaited(showDialog(context: context, builder: (final _) => dialog));
+    unawaited(showDialog(context: context, builder: (_) => dialog));
   }
 
-  void showSnackBar(final String text, {final SnackBarBehavior? behavior}) {
+  void showSnackBar(String text, {SnackBarBehavior? behavior}) {
     final ScaffoldMessengerState state = scaffoldMessengerKey.currentState!;
     final SnackBar snack = SnackBar(
       content: Text(text),

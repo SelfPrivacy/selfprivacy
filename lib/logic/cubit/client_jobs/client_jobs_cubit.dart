@@ -12,24 +12,22 @@ export 'package:provider/provider.dart';
 
 part 'client_jobs_state.dart';
 
-typedef AdmitConfigurationOperation =
-    Future<OperationResult<void>> Function(
-      OperationKind kind,
-      Future<void> Function(ApplyChangesOperation) action,
-    );
+typedef AdmitConfigurationOperation = Future<OperationResult<void>> Function(
+  OperationKind kind,
+  Future<void> Function(ApplyChangesOperation) action,
+);
 
-typedef ApplyChangeDraft =
-    Future<OperationResult<void>?> Function(
-      void Function(ConfigurationProgress) onProgress,
-    );
+typedef ApplyChangeDraft = Future<OperationResult<void>?> Function(
+  void Function(ConfigurationProgress) onProgress,
+);
 
 class JobsCubit extends Cubit<JobsState> {
   JobsCubit({
-    required final ChangeDraft draft,
-    required final bool Function(JobDraft) stageChange,
-    required final ApplyChangeDraft applyDraft,
-    required final AdmitConfigurationOperation admitOperation,
-    required final void Function(String) showMessage,
+    required ChangeDraft draft,
+    required bool Function(JobDraft) stageChange,
+    required ApplyChangeDraft applyDraft,
+    required AdmitConfigurationOperation admitOperation,
+    required void Function(String) showMessage,
   }) : _draft = draft,
        _stageChange = stageChange,
        _applyDraft = applyDraft,
@@ -37,7 +35,7 @@ class JobsCubit extends Cubit<JobsState> {
        _showMessage = showMessage,
        super(_draftState(draft.value)) {
     _draftSubscription = draft.changes.listen(
-      (final changes) => emit(_draftState(changes)),
+      (changes) => emit(_draftState(changes)),
     );
   }
 
@@ -51,7 +49,7 @@ class JobsCubit extends Cubit<JobsState> {
 
   bool get _isActive => !isClosed;
 
-  void addJob(final JobDraft job) {
+  void addJob(JobDraft job) {
     if (!_isActive) {
       return;
     }
@@ -63,12 +61,12 @@ class JobsCubit extends Cubit<JobsState> {
     );
   }
 
-  void removeJob(final String id) => _draft.remove(id);
+  void removeJob(String id) => _draft.remove(id);
 
   Future<void> _perform(
-    final OperationKind kind,
-    final Future<void> Function(ApplyChangesOperation) action, {
-    required final void Function() onNotSent,
+    OperationKind kind,
+    Future<void> Function(ApplyChangesOperation) action, {
+    required void Function() onNotSent,
   }) async {
     _submitting = true;
     try {
@@ -92,7 +90,7 @@ class JobsCubit extends Cubit<JobsState> {
   Future<void> upgradeServer() => _single(UpgradeServerJob());
   Future<void> collectNixGarbage() => _single(CollectNixGarbageJob());
 
-  Future<void> _single(final JobDraft job) async {
+  Future<void> _single(JobDraft job) async {
     if (!_isActive || _submitting || state.draft.isNotEmpty) {
       return;
     }
@@ -104,7 +102,7 @@ class JobsCubit extends Cubit<JobsState> {
     };
     await _perform(
       kind,
-      (final operation) => operation.executeMaintenance(job),
+      (operation) => operation.executeMaintenance(job),
       onNotSent: () {},
     );
   }
@@ -114,7 +112,7 @@ class JobsCubit extends Cubit<JobsState> {
       return;
     }
     try {
-      final result = await _applyDraft((final progress) {
+      final result = await _applyDraft((progress) {
         if (_isActive &&
             progress.stage == ConfigurationStage.rebuild &&
             !progress.status.isPending &&

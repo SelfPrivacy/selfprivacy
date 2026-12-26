@@ -18,17 +18,15 @@ part 'devices_state.dart';
 
 class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
   DevicesBloc({
-    required final Stream<CachedValue<List<ApiToken>>?> devices,
-    required final Future<void> Function() refresh,
-    required final Future<CommandCompletion<void>?> Function(String) revoke,
-    required final Future<ServerMutationResult<String>?> Function(
-      SecretRecipient,
-    )
+    required Stream<CachedValue<List<ApiToken>>?> devices,
+    required Future<void> Function() refresh,
+    required Future<CommandCompletion<void>?> Function(String) revoke,
+    required Future<ServerMutationResult<String>?> Function(SecretRecipient)
     generateKey,
-    required final void Function(String) showMessage,
+    required void Function(String) showMessage,
     required this.rotationChanges,
     required this.cancelRotation,
-    required final Future<RotationOutcome> Function() rotateToken,
+    required Future<RotationOutcome> Function() rotateToken,
   }) : _rotateToken = rotateToken,
        _refresh = refresh,
        _revoke = revoke,
@@ -38,7 +36,7 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
     on<_DevicesObserved>(_observe, transformer: sequential());
     on<DeleteDevice>(_delete, transformer: droppable());
     on<RotateDeviceToken>(_rotate, transformer: droppable());
-    _subscription = devices.listen((final observation) {
+    _subscription = devices.listen((observation) {
       _latest = observation;
       add(_DevicesObserved(observation));
     });
@@ -56,10 +54,7 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
   late final StreamSubscription<CachedValue<List<ApiToken>>?> _subscription;
   CachedValue<List<ApiToken>>? _latest;
 
-  void _observe(
-    final _DevicesObserved event,
-    final Emitter<DevicesState> emit,
-  ) {
+  void _observe(_DevicesObserved event, Emitter<DevicesState> emit) {
     emit(
       event.observation == null
           ? DevicesInitial()
@@ -71,7 +66,7 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
 
   String? _pendingDeviceName;
 
-  DevicesState _fromSnapshot(final CachedValue<List<ApiToken>> snapshot) {
+  DevicesState _fromSnapshot(CachedValue<List<ApiToken>> snapshot) {
     final devices = snapshot.data;
     if (devices == null) {
       return snapshot.lastError == null &&
@@ -96,8 +91,8 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
   Future<void> refresh() => _refresh();
 
   Future<void> _rotate(
-    final RotateDeviceToken event,
-    final Emitter<DevicesState> emit,
+    RotateDeviceToken event,
+    Emitter<DevicesState> emit,
   ) async {
     if (!_isActive) {
       return;
@@ -117,14 +112,10 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
     _showMessage(message.tr());
   }
 
-  Future<void> _delete(
-    final DeleteDevice event,
-    final Emitter<DevicesState> emit,
-  ) async {
+  Future<void> _delete(DeleteDevice event, Emitter<DevicesState> emit) async {
     if (!_isActive ||
         !(_latest?.data?.any(
-              (final device) =>
-                  device.name == event.device.name && !device.isCaller,
+              (device) => device.name == event.device.name && !device.isCaller,
             ) ??
             false)) {
       return;
@@ -145,7 +136,7 @@ class DevicesBloc extends Bloc<DevicesEvent, DevicesState> {
     emit(_fromSnapshot(_latest!));
   }
 
-  Future<String?> getNewDeviceKey({final SecretRecipient? recipient}) async {
+  Future<String?> getNewDeviceKey({SecretRecipient? recipient}) async {
     if (!_isActive) {
       return null;
     }

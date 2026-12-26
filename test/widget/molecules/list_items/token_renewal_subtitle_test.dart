@@ -31,14 +31,14 @@ void main() {
     await box.close();
   });
 
-  Future<void> pumpSubtitle(final WidgetTester tester) =>
+  Future<void> pumpSubtitle(WidgetTester tester) =>
       pumpForTest(tester, TokenRenewalSubtitle(resourcesModel: resourcesModel));
 
-  Future<void> addServer(final WidgetTester tester, final Server server) async {
+  Future<void> addServer(WidgetTester tester, Server server) async {
     await tester.runAsync(() => resourcesModel.addServer(server));
   }
 
-  testWidgets('shows that there is no token to renew', (final tester) async {
+  testWidgets('shows that there is no token to renew', (tester) async {
     await pumpSubtitle(tester);
 
     expect(find.text('There is no token to renew yet.'), findsOneWidget);
@@ -46,7 +46,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('shows that an untracked token is due now', (final tester) async {
+  testWidgets('shows that an untracked token is due now', (tester) async {
     await addServer(tester, aServer());
     await pumpSubtitle(tester);
 
@@ -55,7 +55,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('shows the next renewal as relative time', (final tester) async {
+  testWidgets('shows the next renewal as relative time', (tester) async {
     await addServer(
       tester,
       aServer(
@@ -71,9 +71,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('shows an overdue renewal as relative time', (
-    final tester,
-  ) async {
+  testWidgets('shows an overdue renewal as relative time', (tester) async {
     await addServer(
       tester,
       aServer(
@@ -89,9 +87,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
-  testWidgets('updates after the stored server token changes', (
-    final tester,
-  ) async {
+  testWidgets('updates after the stored server token changes', (tester) async {
     final server = aServer(
       hostingDetails: aServerHostingDetails(
         apiTokenRotatedAt: DateTime.now().subtract(const Duration(days: 31)),

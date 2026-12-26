@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:selfprivacy/logic/forms/telemetry_form.dart';
+
 import '../../../helpers/fixtures/telemetry_fixtures.dart';
 
 void main() {

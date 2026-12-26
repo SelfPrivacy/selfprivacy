@@ -8,13 +8,11 @@ enum ConsoleLogSeverity { normal, warning }
 
 /// Base entity for console logs.
 sealed class ConsoleLog {
-  ConsoleLog({
-    final String? customTitle,
-    this.severity = ConsoleLogSeverity.normal,
-  }) : title =
-           customTitle ??
-           (severity == ConsoleLogSeverity.warning ? 'Error' : 'Log'),
-       time = DateTime.now();
+  ConsoleLog({String? customTitle, this.severity = ConsoleLogSeverity.normal})
+    : title =
+          customTitle ??
+          (severity == ConsoleLogSeverity.warning ? 'Error' : 'Log'),
+      time = DateTime.now();
 
   final DateTime time;
   final ConsoleLogSeverity severity;
@@ -79,7 +77,7 @@ class RestApiRequestConsoleLog extends ConsoleLog {
 
   Map<String, dynamic> get filteredHeaders => Map.fromEntries(
     headers?.entries.where(
-          (final entry) => !blacklistedHeaders.contains(entry.key),
+          (entry) => !blacklistedHeaders.contains(entry.key),
         ) ??
         const [],
   );

@@ -13,7 +13,7 @@ class _Hub extends Mock implements ServerConnectionHub {}
 void main() {
   setUpAll(setUpWidgetTestHarness);
 
-  testWidgets('names the problem and what to check', (final tester) async {
+  testWidgets('names the problem and what to check', (tester) async {
     await pumpForTest(tester, const StalledCertificateCard());
 
     expect(find.text('Still no security certificate'), findsOneWidget);
@@ -24,7 +24,7 @@ void main() {
     expect(find.byIcon(Icons.gpp_maybe_outlined), findsOneWidget);
   });
 
-  testWidgets('opens the support screen', (final tester) async {
+  testWidgets('opens the support screen', (tester) async {
     final hub = _Hub();
     when(() => hub.changes).thenAnswer((_) => const Stream.empty());
     getIt.registerSingleton<ServerConnectionHub>(hub);

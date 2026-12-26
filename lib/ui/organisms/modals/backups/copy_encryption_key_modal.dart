@@ -30,7 +30,7 @@ class _CopyEncryptionKeyModalState extends State<CopyEncryptionKeyModal> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final String? encryptionKey = context
         .watch<BackupsBloc>()
         .state

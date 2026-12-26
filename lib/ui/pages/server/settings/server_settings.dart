@@ -27,7 +27,7 @@ class ServerSettingsPage extends StatelessWidget {
   const ServerSettingsPage({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bloc = context.watch<ServerSettingsBloc>();
     final state = bloc.state;
     final data = state.settings.data;
@@ -38,18 +38,17 @@ class ServerSettingsPage extends StatelessWidget {
           state.policy,
           state.telemetry,
         ].where(
-          (final snapshot) =>
+          (snapshot) =>
               snapshot.support != DomainSupport.unsupported &&
               snapshot.data != null &&
               (snapshot.freshness == Freshness.stale ||
                   snapshot.lastError != null),
         );
-    Widget subtitle(final String text, {required final bool modified}) =>
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [Text(text), if (modified) const NotAppliedLabel()],
-        );
-    Widget settingsRow(final Widget child) => Skeletonizer(
+    Widget subtitle(String text, {required bool modified}) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [Text(text), if (modified) const NotAppliedLabel()],
+    );
+    Widget settingsRow(Widget child) => Skeletonizer(
       enabled:
           data == null &&
           state.settings.lastError == null &&
@@ -57,12 +56,12 @@ class ServerSettingsPage extends StatelessWidget {
       child: child,
     );
     Widget toggle({
-      required final String title,
-      required final String hint,
-      required final bool? value,
-      required final bool modified,
-      required final ValueChanged<bool> onChanged,
-      final bool enabled = true,
+      required String title,
+      required String hint,
+      required bool? value,
+      required bool modified,
+      required ValueChanged<bool> onChanged,
+      bool enabled = true,
     }) => settingsRow(
       value == null
           ? ListTile(
@@ -78,8 +77,7 @@ class ServerSettingsPage extends StatelessWidget {
               onChanged: state.canEditSettings && enabled ? onChanged : null,
             ),
     );
-    Widget section(final String key) =>
-        SectionTitle(title: key.tr(context: context));
+    Widget section(String key) => SectionTitle(title: key.tr(context: context));
     final scrollBehavior = ScrollConfiguration.of(context);
     return RefreshIndicator(
       onRefresh: bloc.refresh,
@@ -94,7 +92,7 @@ class ServerSettingsPage extends StatelessWidget {
           heroIcon: Icons.settings_outlined,
           heroTitle: context.tr('server.settings'),
           children: state is ServerSettingsDetached
-              ? [Text(context.tr('basis.no_data'))]
+              ? <Widget>[Text(context.tr('basis.no_data'))]
               : [
                   if (state is ServerSettingsApplying)
                     StatusCard(
@@ -109,7 +107,7 @@ class ServerSettingsPage extends StatelessWidget {
                       context: context,
                       onRefresh: bloc.refresh,
                       refreshing: staleSnapshots.any(
-                        (final snapshot) => snapshot.isRefreshing,
+                        (snapshot) => snapshot.isRefreshing,
                       ),
                     ),
                   _SettingsStatus(
@@ -152,7 +150,7 @@ class ServerSettingsPage extends StatelessWidget {
                     modified:
                         state.pending<ChangeAutoUpgradeSettingsJob>() != null &&
                         state.autoUpgrade != data?.autoUpgradeSettings.enable,
-                    onChanged: (final value) =>
+                    onChanged: (value) =>
                         bloc.add(AutoUpgradeChanged(enabled: value)),
                   ),
                   toggle(
@@ -164,7 +162,7 @@ class ServerSettingsPage extends StatelessWidget {
                         state.pending<ChangeAutoUpgradeSettingsJob>() != null &&
                         state.allowReboot !=
                             data?.autoUpgradeSettings.allowReboot,
-                    onChanged: (final value) =>
+                    onChanged: (value) =>
                         bloc.add(RebootAfterUpgradeChanged(enabled: value)),
                   ),
                   section('server.settings_sections.access'),
@@ -205,7 +203,7 @@ class ServerSettingsPage extends StatelessWidget {
                     hint: 'server.enable_ssh_hint',
                     value: state.sshEnabled,
                     modified: state.pending<ChangeSshSettingsJob>() != null,
-                    onChanged: (final value) =>
+                    onChanged: (value) =>
                         bloc.add(SshSettingChanged(enabled: value)),
                   ),
                   section('server.settings_sections.system'),
@@ -283,7 +281,7 @@ class _SettingsStatus extends StatelessWidget {
   final VoidCallback onRefresh;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (snapshot.support == DomainSupport.unsupported) {
       return StatusCard(
         icon: Icons.info_outline,

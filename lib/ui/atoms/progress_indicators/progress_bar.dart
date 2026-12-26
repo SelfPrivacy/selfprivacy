@@ -16,7 +16,7 @@ class ProgressBar extends StatefulWidget {
 
 class _ProgressBarState extends State<ProgressBar> {
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final double progress = 1 / widget.steps * (widget.activeIndex + 0.3);
 
     return Column(
@@ -29,7 +29,7 @@ class _ProgressBarState extends State<ProgressBar> {
             borderRadius: BorderRadius.circular(5),
           ),
           child: LayoutBuilder(
-            builder: (final _, final constraints) => AnimatedContainer(
+            builder: (_, constraints) => AnimatedContainer(
               width: constraints.maxWidth * progress,
               height: 5,
               decoration: BoxDecoration(

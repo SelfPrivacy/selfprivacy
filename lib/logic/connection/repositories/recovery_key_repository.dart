@@ -17,15 +17,14 @@ class RecoveryKeyRepository {
   CachedValue<RecoveryKeyStatus> get value => reader.value;
   Stream<CachedValue<RecoveryKeyStatus>> get changes => reader.changes;
 
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
   Future<ServerMutationResult<String>> generate({
-    final DateTime? expirationDate,
-    final int? numberOfUses,
+    DateTime? expirationDate,
+    int? numberOfUses,
   }) => commands.mutate(
     domains: [reader.store],
-    send: (final api) =>
-        api.generateRecoveryToken(expirationDate, numberOfUses),
+    send: (api) => api.generateRecoveryToken(expirationDate, numberOfUses),
   );
 }

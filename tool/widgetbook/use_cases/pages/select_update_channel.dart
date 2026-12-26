@@ -10,37 +10,36 @@ import '../../catalog_case.dart';
 import '../../fixtures/models.dart';
 
 @UseCase(name: 'Current', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelCurrent(final BuildContext context) => _example('Current');
+Widget updateChannelCurrent(BuildContext context) => _example('Current');
 
 @UseCase(name: 'Custom', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelCustom(final BuildContext context) => _example('Custom');
+Widget updateChannelCustom(BuildContext context) => _example('Custom');
 
 @UseCase(name: 'Empty', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelEmpty(final BuildContext context) => _example('Empty');
+Widget updateChannelEmpty(BuildContext context) => _example('Empty');
 
 @UseCase(name: 'Loading', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelLoading(final BuildContext context) => _example('Loading');
+Widget updateChannelLoading(BuildContext context) => _example('Loading');
 
 @UseCase(name: 'Error', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelError(final BuildContext context) => _example('Error');
+Widget updateChannelError(BuildContext context) => _example('Error');
 
 @UseCase(name: 'Stale', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelStale(final BuildContext context) => _example('Stale');
+Widget updateChannelStale(BuildContext context) => _example('Stale');
 
 @UseCase(name: 'Queued', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelQueued(final BuildContext context) => _example('Queued');
+Widget updateChannelQueued(BuildContext context) => _example('Queued');
 
 @UseCase(name: 'Applying', type: SelectUpdateChannelPage, path: '[Pages]')
-Widget updateChannelApplying(final BuildContext context) =>
-    _example('Applying');
+Widget updateChannelApplying(BuildContext context) => _example('Applying');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   id: 'SelectUpdateChannelPage/$variant',
   variant: variant,
   width: 360,
   host: PreviewHost.screen,
   height: 800,
-  builder: (final context, final fixtures, final controller, final update) {
+  builder: (context, fixtures, controller, update) {
     final snapshot = CachedValue(
       support: DomainSupport.supported,
       data: variant == 'Loading' || variant == 'Error'
@@ -74,7 +73,7 @@ CatalogCase _example(final String variant) => CatalogCase(
             ),
         ],
       ),
-      onEvent: (final event) => catalogActions.record(
+      onEvent: (event) => catalogActions.record(
         'Queue channel: ${(event as UpdateChannelSelected).channel.id}',
       ),
       onRefresh: () => catalogActions.record('Refresh channels'),

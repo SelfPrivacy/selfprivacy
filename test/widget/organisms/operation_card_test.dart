@@ -10,7 +10,7 @@ import '../../helpers/widget_harness.dart';
 void main() {
   setUpAll(setUpWidgetTestHarness);
   testWidgets('a running upgrade with zero progress keeps animating', (
-    final tester,
+    tester,
   ) async {
     final job = ServerJob.fromGraphQL(
       Fragment$basicApiJobsFields.fromJson({
@@ -57,7 +57,7 @@ void main() {
   });
 
   testWidgets('resize completion discloses that the final size is unverified', (
-    final tester,
+    tester,
   ) async {
     final operation = OperationSnapshot(
       id: 1,
@@ -87,9 +87,7 @@ void main() {
     expect(removed, isTrue);
   });
 
-  testWidgets('only queued operations offer cancellation', (
-    final tester,
-  ) async {
+  testWidgets('only queued operations offer cancellation', (tester) async {
     for (final status in [OperationStatus.queued, OperationStatus.running]) {
       await pumpForTest(
         tester,

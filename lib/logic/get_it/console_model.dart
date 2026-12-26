@@ -16,7 +16,7 @@ class ConsoleModel extends ChangeNotifier {
   bool get paused => _paused;
   List<ConsoleLog> get logs => _logs;
 
-  void log(final ConsoleLog newLog) {
+  void log(ConsoleLog newLog) {
     if (paused) {
       _incomingQueue.add(newLog);
       if (_incomingQueue.length > incomingBufferBreakpoint) {

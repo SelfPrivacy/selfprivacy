@@ -23,14 +23,14 @@ class _OnboardingPageState extends State<OnboardingPage> {
     super.dispose();
   }
 
-  Future<void> scrollTo(final int targetView) => pageController.animateToPage(
+  Future<void> scrollTo(int targetView) => pageController.animateToPage(
     targetView,
     duration: const Duration(milliseconds: 300),
     curve: Curves.easeInOutCubicEmphasized,
   );
 
   @override
-  Widget build(final BuildContext context) => Material(
+  Widget build(BuildContext context) => Material(
     child: PageView(
       controller: pageController,
       children: [
@@ -38,9 +38,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
         OnboardingSecondView(
           onProceed: () async {
             unawaited(
-              InheritedAppController.of(
-                context,
-              ).setShouldShowOnboarding(shouldOnboard: false),
+              InheritedAppController.of(context)
+                  .setShouldShowOnboarding(shouldOnboard: false),
             );
             await context.router.replaceAll([
               const MainShellRoute(),

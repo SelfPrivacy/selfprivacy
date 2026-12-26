@@ -5,18 +5,17 @@ abstract class SubrouteSelector extends StatelessWidget {
 
   final List<RouteDestination> subroutes;
 
-  int getActiveIndex(final BuildContext context) {
+  int getActiveIndex(BuildContext context) {
     final router = context.router;
     final sectionRouter =
         router.innerRouterOf<StackRouter>(RootRoute.name) ?? router;
     int activeIndex = subroutes.indexWhere(
-      (final destination) =>
-          sectionRouter.isRouteActive(destination.route.routeName),
+      (destination) => sectionRouter.isRouteActive(destination.route.routeName),
     );
 
     final prevActiveIndex = subroutes.indexWhere(
-      (final destination) => sectionRouter.stack.any(
-        (final route) => route.name == destination.route.routeName,
+      (destination) => sectionRouter.stack.any(
+        (route) => route.name == destination.route.routeName,
       ),
     );
 
@@ -27,20 +26,19 @@ abstract class SubrouteSelector extends StatelessWidget {
     return activeIndex;
   }
 
-  ValueSetter<int> openSubpage(final BuildContext context) =>
-      (final index) async {
-        final router = context.router;
-        final route = subroutes[index].route;
-        if (router.routeCollection.containsKey(route.routeName)) {
-          await router.replaceAll([route]);
-          return;
-        }
-        final server = router.innerRouterOf<StackRouter>(RootRoute.name);
-        if (server == null) {
-          await router.navigate(RootRoute(children: [route]));
-          return;
-        }
-        router.popUntilRouteWithName(RootRoute.name);
-        await server.replaceAll([route]);
-      };
+  ValueSetter<int> openSubpage(BuildContext context) => (index) async {
+    final router = context.router;
+    final route = subroutes[index].route;
+    if (router.routeCollection.containsKey(route.routeName)) {
+      await router.replaceAll([route]);
+      return;
+    }
+    final server = router.innerRouterOf<StackRouter>(RootRoute.name);
+    if (server == null) {
+      await router.navigate(RootRoute(children: [route]));
+      return;
+    }
+    router.popUntilRouteWithName(RootRoute.name);
+    await server.replaceAll([route]);
+  };
 }

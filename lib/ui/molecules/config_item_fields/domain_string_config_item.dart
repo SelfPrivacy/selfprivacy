@@ -46,7 +46,7 @@ class _DomainStringConfigItemState extends State<DomainStringConfigItem> {
     });
   }
 
-  bool _validateInput(final String value) {
+  bool _validateInput(String value) {
     if (value == '') {
       return false;
     }
@@ -65,7 +65,7 @@ class _DomainStringConfigItemState extends State<DomainStringConfigItem> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final String domain = context.watch<AppReadinessCubit>().state.domain;
 
     return Column(

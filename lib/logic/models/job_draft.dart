@@ -11,7 +11,7 @@ import 'package:selfprivacy/utils/password_generator.dart';
 abstract class JobDraft extends Equatable {
   JobDraft({
     required this.title,
-    final String? id,
+    String? id,
     this.requiresRebuild = true,
     this.requiresDnsUpdate = false,
   }) : id = id ?? StringGenerators.simpleId();
@@ -21,7 +21,7 @@ abstract class JobDraft extends Equatable {
   final bool requiresRebuild;
   final bool requiresDnsUpdate;
 
-  bool canAddTo(final List<JobDraft> jobs) => true;
+  bool canAddTo(List<JobDraft> jobs) => true;
 
   @override
   List<Object> get props => [id, title];
@@ -31,8 +31,8 @@ class UpgradeServerJob extends JobDraft {
   UpgradeServerJob({super.id}) : super(title: 'jobs.start_server_upgrade'.tr());
 
   @override
-  bool canAddTo(final List<JobDraft> jobs) =>
-      !jobs.any((final job) => job is UpgradeServerJob);
+  bool canAddTo(List<JobDraft> jobs) =>
+      !jobs.any((job) => job is UpgradeServerJob);
 }
 
 class UpdateDnsRecordsJob extends JobDraft {
@@ -42,8 +42,8 @@ class UpdateDnsRecordsJob extends JobDraft {
   static String jobId = 'dns_update';
 
   @override
-  bool canAddTo(final List<JobDraft> jobs) =>
-      !jobs.any((final job) => job is UpdateDnsRecordsJob);
+  bool canAddTo(List<JobDraft> jobs) =>
+      !jobs.any((job) => job is UpdateDnsRecordsJob);
 }
 
 class CollectNixGarbageJob extends JobDraft {
@@ -51,8 +51,8 @@ class CollectNixGarbageJob extends JobDraft {
     : super(title: 'jobs.collect_nix_garbage'.tr());
 
   @override
-  bool canAddTo(final List<JobDraft> jobs) =>
-      !jobs.any((final job) => job is CollectNixGarbageJob);
+  bool canAddTo(List<JobDraft> jobs) =>
+      !jobs.any((job) => job is CollectNixGarbageJob);
 }
 
 class RebootServerJob extends JobDraft {
@@ -60,8 +60,8 @@ class RebootServerJob extends JobDraft {
     : super(title: 'jobs.reboot_server'.tr(), requiresRebuild: false);
 
   @override
-  bool canAddTo(final List<JobDraft> jobs) =>
-      !jobs.any((final job) => job is RebootServerJob);
+  bool canAddTo(List<JobDraft> jobs) =>
+      !jobs.any((job) => job is RebootServerJob);
 }
 
 class DeleteUserJob extends JobDraft {
@@ -71,9 +71,8 @@ class DeleteUserJob extends JobDraft {
   final User user;
 
   @override
-  bool canAddTo(final List<JobDraft> jobs) => !jobs.any(
-    (final job) => job is DeleteUserJob && job.user.login == user.login,
-  );
+  bool canAddTo(List<JobDraft> jobs) =>
+      !jobs.any((job) => job is DeleteUserJob && job.user.login == user.login);
 
   @override
   List<Object> get props => [...super.props, user];
@@ -91,8 +90,8 @@ class ServiceToggleJob extends JobDraft {
   final Service service;
 
   @override
-  bool canAddTo(final List<JobDraft> jobs) => !jobs.any(
-    (final job) => job is ServiceToggleJob && job.service.id == service.id,
+  bool canAddTo(List<JobDraft> jobs) => !jobs.any(
+    (job) => job is ServiceToggleJob && job.service.id == service.id,
   );
 
   @override
@@ -118,8 +117,8 @@ class DeleteSSHKeyJob extends JobDraft {
   final String publicKey;
 
   @override
-  bool canAddTo(final List<JobDraft> jobs) => !jobs.any(
-    (final job) =>
+  bool canAddTo(List<JobDraft> jobs) => !jobs.any(
+    (job) =>
         job is DeleteSSHKeyJob &&
         job.publicKey == publicKey &&
         job.user.login == user.login,
@@ -139,7 +138,7 @@ abstract class ReplaceableJobDraft extends JobDraft {
 
   bool get shouldReplaceOnlyIfSameId => false;
 
-  bool replaces(final JobDraft existing) =>
+  bool replaces(JobDraft existing) =>
       existing.runtimeType == runtimeType &&
       (!shouldReplaceOnlyIfSameId || existing.id == id);
 }
@@ -223,11 +222,9 @@ class ChangeServiceConfiguration extends ReplaceableJobDraft {
   ChangeServiceConfiguration({
     required this.serviceId,
     required this.serviceDisplayName,
-    required final Map<String, dynamic> settings,
+    required Map<String, dynamic> settings,
   }) : settings = Map<String, dynamic>.unmodifiable(
-         settings.map(
-           (final key, final value) => MapEntry(key, _copyConfiguration(value)),
-         ),
+         settings.map((key, value) => MapEntry(key, _copyConfiguration(value))),
        ),
        super(
          title: 'jobs.change_service_settings'.tr(args: [serviceDisplayName]),
@@ -240,11 +237,9 @@ class ChangeServiceConfiguration extends ReplaceableJobDraft {
   final String serviceDisplayName;
   final Map<String, dynamic> settings;
 
-  static Object? _copyConfiguration(final Object? value) => switch (value) {
+  static Object? _copyConfiguration(Object? value) => switch (value) {
     Map<String, dynamic>() => Map<String, dynamic>.unmodifiable(
-      value.map(
-        (final key, final value) => MapEntry(key, _copyConfiguration(value)),
-      ),
+      value.map((key, value) => MapEntry(key, _copyConfiguration(value))),
     ),
     List() => List<Object?>.unmodifiable(value.map(_copyConfiguration)),
     _ => value,

@@ -86,8 +86,7 @@ void main() {
     ServerConnectionHub open() => ServerConnectionHub(
       resourcesModel: resources,
       activeServerUuid: settings.get(BNames.activeServerUuid) as String?,
-      persistSelection: (final uuid) =>
-          settings.put(BNames.activeServerUuid, uuid),
+      persistSelection: (uuid) => settings.put(BNames.activeServerUuid, uuid),
       createApi: (_, _, _) => api,
     );
     final first = open();
@@ -164,7 +163,7 @@ void main() {
       final saved = Completer<void>();
       final local = ServerConnectionHub(
         resourcesModel: resources,
-        persistSelection: (final uuid) async {
+        persistSelection: (uuid) async {
           await saved.future;
           await settings.put(BNames.activeServerUuid, uuid);
         },
@@ -254,10 +253,10 @@ void main() {
     () async {
       final active = Completer<void>();
       final first = hub.active!.submit(OperationKind.manageUsers, (
-        final owner,
+        owner,
       ) async {
         await active.future;
-        await hub.active!.run(OperationKind.manageUsers, (final nested) async {
+        await hub.active!.run(OperationKind.manageUsers, (nested) async {
           expect(nested, same(owner));
           expect(hub.active!.rotation.status, RotationStatus.waiting);
         });
@@ -276,7 +275,7 @@ void main() {
       final rotation = hub.active!.rotateToken();
       var sent = false;
       final second = hub.active!.submit(OperationKind.manageServices, (
-        final connection,
+        connection,
       ) async {
         sent = true;
         expect(connection, same(old));
@@ -316,7 +315,7 @@ void main() {
     );
     final local = ServerConnectionHub(
       resourcesModel: resources,
-      createApi: (final binding, _, _) =>
+      createApi: (binding, _, _) =>
           binding.token == 'replacement' ? replacement : api,
     );
     addTearDown(local.dispose);
@@ -358,7 +357,7 @@ void main() {
       expect(previous.cache.apiVersion.isDisposed, isFalse);
       await updating;
       await pumpEventQueue();
-      await local.active!.run(OperationKind.manageUsers, (final owner) async {
+      await local.active!.run(OperationKind.manageUsers, (owner) async {
         expect(owner, isNot(same(previous)));
       });
       expect(creations, 2);
@@ -374,7 +373,7 @@ void main() {
         final dispatch = <void Function()>[];
         final local = ServerConnectionHub(
           resourcesModel: resources,
-          createApi: (_, _, final beforeRequest) {
+          createApi: (_, _, beforeRequest) {
             dispatch.add(beforeRequest);
             return api;
           },
@@ -400,13 +399,10 @@ void main() {
         }
         await pumpEventQueue();
         expect(dispatch.first, throwsA(isA<GraphQLDispatchDeferred>()));
-        await local.active!.run(OperationKind.manageUsers, (final owner) async {
+        await local.active!.run(OperationKind.manageUsers, (owner) async {
           expect(owner, isNot(same(old)));
         });
-        expect(
-          old.cache.stores.every((final store) => store.isDisposed),
-          isTrue,
-        );
+        expect(old.cache.stores.every((store) => store.isDisposed), isTrue);
         expect(dispatch.last, returnsNormally);
       },
     );
@@ -417,7 +413,7 @@ void main() {
     hub.clear();
     await resources.updateServerByUuid(resources.servers.single);
     expect(hub.active, isNull);
-    expect(old.cache.stores.every((final store) => store.isDisposed), isTrue);
+    expect(old.cache.stores.every((store) => store.isDisposed), isTrue);
     hub.resume();
     expect(hub.active, isNotNull);
     expect(hub.active, isNot(same(old)));
@@ -507,44 +503,41 @@ void main() {
     await rotation;
   });
 
-  test(
-    'rotation preserves confirmed users and unfinished job effects before reads',
-    () async {
-      final user = aMutationUser('CreateUser');
-      final job = aServiceMoveJob();
-      final old = hub.active!;
-      when(() => api.createUser(any(), any(), any())).thenAnswer(
-        (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
-          payload: ServerMutationPayload.available(user),
-        ),
-      );
-      await hub.active!.run(
-        OperationKind.manageUsers,
-        (final owner) => owner.users.createUser(user),
-      );
-      old.jobs.applyConfirmed(job, affectedDomains: [old.services.store]);
-      when(api.refreshDeviceApiToken).thenAnswer(
-        (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
-          payload: const ServerMutationPayload.available('replacement'),
-        ),
-      );
-      expect(await hub.active!.rotateToken(), RotationOutcome.succeeded);
-      final current = hub.active!;
-      expect(current.users.value.data, isNull);
-      expect(current.users.knownUsers, [user]);
-      expect(current.jobs.confirmedBeforeLoad.values, [job]);
-      final revision = current.services.store.revision;
-      current.jobs.receiveSnapshot([
-        aServiceMoveJob(
-          status: 'FINISHED',
-          updatedAt: job.updatedAt.add(const Duration(minutes: 1)),
-        ),
-      ]);
-      expect(current.services.store.revision, greaterThan(revision));
-    },
-  );
+  test('rotation preserves confirmed users and unfinished job effects before reads', () async {
+    final user = aMutationUser('CreateUser');
+    final job = aServiceMoveJob();
+    final old = hub.active!;
+    when(() => api.createUser(any(), any(), any())).thenAnswer(
+      (_) async => ServerMutationResult(
+        outcome: ServerMutationOutcome.confirmed,
+        payload: ServerMutationPayload.available(user),
+      ),
+    );
+    await hub.active!.run(
+      OperationKind.manageUsers,
+      (owner) => owner.users.createUser(user),
+    );
+    old.jobs.applyConfirmed(job, affectedDomains: [old.services.store]);
+    when(api.refreshDeviceApiToken).thenAnswer(
+      (_) async => ServerMutationResult(
+        outcome: ServerMutationOutcome.confirmed,
+        payload: const ServerMutationPayload.available('replacement'),
+      ),
+    );
+    expect(await hub.active!.rotateToken(), RotationOutcome.succeeded);
+    final current = hub.active!;
+    expect(current.users.value.data, isNull);
+    expect(current.users.knownUsers, [user]);
+    expect(current.jobs.confirmedBeforeLoad.values, [job]);
+    final revision = current.services.store.revision;
+    current.jobs.receiveSnapshot([
+      aServiceMoveJob(
+        status: 'FINISHED',
+        updatedAt: job.updatedAt.add(const Duration(minutes: 1)),
+      ),
+    ]);
+    expect(current.services.store.revision, greaterThan(revision));
+  });
 
   test(
     'unknown rotation blocks repeat attempts and settles queued actions unsent',
@@ -596,13 +589,11 @@ void main() {
       var foreground = false;
       final lifecycle = _Lifecycle();
       when(() => lifecycle.isForeground).thenAnswer((_) => foreground);
-      when(
-        () => lifecycle.foregroundChanges,
-      ).thenAnswer((_) => visibility.stream);
+      when(() => lifecycle.foregroundChanges)
+          .thenAnswer((_) => visibility.stream);
       final network = _Network();
-      when(
-        network.check,
-      ).thenAnswer((_) async => NetworkConnectivity.available);
+      when(network.check)
+          .thenAnswer((_) async => NetworkConnectivity.available);
       when(() => network.changes).thenAnswer((_) => const Stream.empty());
       when(api.getApiVersion).thenAnswer((_) async => '3.6.0');
       when(api.fetchApiVersion).thenAnswer((_) async => '3.6.0');
@@ -651,13 +642,13 @@ void main() {
     expect(resources.servers.first.hostingDetails.apiToken, 'api-token');
     expect(
       resources.servers
-          .firstWhere((final server) => server.uuid == 'second-server')
+          .firstWhere((server) => server.uuid == 'second-server')
           .hostingDetails
           .apiToken,
       'rotated-token',
     );
   });
-  ServerConnectionHub realHub({final ResourcesModel? resourceOverride}) {
+  ServerConnectionHub realHub({ResourcesModel? resourceOverride}) {
     final result = ServerConnectionHub(
       resourcesModel: resourceOverride ?? resources,
       createApi: (_, _, _) => api,
@@ -666,12 +657,11 @@ void main() {
     return result;
   }
 
-  ServerMutationResult<String> confirmed(final String token) =>
-      ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
-        payload: ServerMutationPayload.available(token),
-        message: 'secret-sentinel',
-      );
+  ServerMutationResult<String> confirmed(String token) => ServerMutationResult(
+    outcome: ServerMutationOutcome.confirmed,
+    payload: ServerMutationPayload.available(token),
+    message: 'secret-sentinel',
+  );
 
   test('rotation is single-flight and saves the replacement', () async {
     final pending = Completer<ServerMutationResult<String>>();
@@ -685,10 +675,9 @@ void main() {
     verify(api.refreshDeviceApiToken).called(1);
     expect(resources.servers.first.hostingDetails.apiToken, 'replacement');
     expect(
-      (Hive.box(BNames.resourcesBox).get(BNames.servers) as List<Server>)
-          .first
-          .hostingDetails
-          .apiToken,
+      (Hive.box(
+        BNames.resourcesBox,
+      ).get(BNames.servers) as List<Server>).first.hostingDetails.apiToken,
       'replacement',
     );
   });
@@ -710,9 +699,8 @@ void main() {
 
         expect(resources.servers.first.hostingDetails.apiToken, 'api-token');
         await connection.active!.rotateToken();
-        verify(
-          api.refreshDeviceApiToken,
-        ).called(outcome == ServerMutationOutcome.rejected ? 2 : 1);
+        verify(api.refreshDeviceApiToken)
+            .called(outcome == ServerMutationOutcome.rejected ? 2 : 1);
       },
     );
   }
@@ -738,9 +726,8 @@ void main() {
           hostingDetails: aServerHostingDetails(apiToken: 'recovered'),
         ),
       );
-      when(
-        api.refreshDeviceApiToken,
-      ).thenAnswer((_) async => confirmed('replacement'));
+      when(api.refreshDeviceApiToken)
+          .thenAnswer((_) async => confirmed('replacement'));
       await connection.active!.rotateToken();
       await pumpEventQueue();
       verify(api.refreshDeviceApiToken).called(1);
@@ -771,13 +758,12 @@ void main() {
       () async {
         registerFallbackValue(aServer());
         final resources = _MockResources();
-        when(
-          () => resources.statusStream,
-        ).thenAnswer((_) => const Stream.empty());
+        when(() => resources.statusStream)
+            .thenAnswer((_) => const Stream.empty());
         var stored = aServer();
         when(() => resources.servers).thenAnswer((_) => [stored]);
         when(() => resources.updateServerByUuid(any())).thenAnswer((
-          final invocation,
+          invocation,
         ) {
           if (updatesMemory) {
             final replacement = invocation.positionalArguments.single as Server;
@@ -790,9 +776,8 @@ void main() {
           }
           throw StateError('secret-sentinel');
         });
-        when(
-          api.refreshDeviceApiToken,
-        ).thenAnswer((_) async => confirmed('replacement'));
+        when(api.refreshDeviceApiToken)
+            .thenAnswer((_) async => confirmed('replacement'));
         final connection = realHub(resourceOverride: resources);
         connection.active!.cache.setVersion(Version(3, 9, 0));
         final result = await connection.active!.rotateToken();

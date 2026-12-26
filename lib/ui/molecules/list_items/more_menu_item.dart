@@ -21,7 +21,7 @@ class MoreMenuItem extends StatelessWidget {
   final bool accent;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Color color = accent
         ? Theme.of(context).colorScheme.onTertiaryContainer
         : Theme.of(context).colorScheme.onSurface;
@@ -36,16 +36,14 @@ class MoreMenuItem extends StatelessWidget {
         leading: Icon(iconData, size: 24, color: color),
         title: Text(
           title,
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(color: color),
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(color: color),
         ),
         subtitle: subtitle != null
             ? Text(
                 subtitle!,
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(color: color),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: color),
               )
             : null,
       ),

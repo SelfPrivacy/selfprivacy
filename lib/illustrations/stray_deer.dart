@@ -9,16 +9,15 @@ class StrayDeerPainter extends CustomPainter {
   final ColorScheme colorScheme;
 
   @override
-  void paint(final Canvas canvas, final Size size) {
+  void paint(Canvas canvas, Size size) {
     final tertiaryPalette = TonalPalette.fromHct(
       Hct.fromInt(colorScheme.tertiary.toARGB32()),
     );
     final Color deerTracks = Color(tertiaryPalette.get(70));
     final Color mailBag = Color(tertiaryPalette.get(80));
     final Color contourColor = Color(tertiaryPalette.get(10));
-    final Color deerSkin = const Color(
-      0xffe0ac9c,
-    ).harmonizeWith(colorScheme.primary);
+    final Color deerSkin = const Color(0xffe0ac9c)
+        .harmonizeWith(colorScheme.primary);
 
     final Path path0 = Path()
       ..moveTo(size.width * 0.6099773, size.height * 0.6719577)
@@ -2894,7 +2893,7 @@ class StrayDeerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant final StrayDeerPainter oldDelegate) =>
+  bool shouldRepaint(covariant StrayDeerPainter oldDelegate) =>
       colorScheme.primary != oldDelegate.colorScheme.primary ||
       colorScheme.tertiary != oldDelegate.colorScheme.tertiary;
 }

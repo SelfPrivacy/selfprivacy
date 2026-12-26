@@ -17,7 +17,7 @@ import '../helpers/widget_harness.dart' show waitForContent;
 
 class _Context extends Mock implements BuildContext {}
 
-Iterable<WidgetbookUseCase> cases(final List<WidgetbookNode> nodes) sync* {
+Iterable<WidgetbookUseCase> cases(List<WidgetbookNode> nodes) sync* {
   for (final node in nodes) {
     if (node is WidgetbookUseCase) {
       yield node;
@@ -31,15 +31,15 @@ Future<void> loadCatalogFonts() async {
   final roboto = FontLoader('Roboto');
   for (final weight in ['Regular', 'Medium', 'Bold']) {
     roboto.addFont(
-      File(
-        'tool/widgetbook/fonts/Roboto-$weight.ttf',
-      ).readAsBytes().then(ByteData.sublistView),
+      File('tool/widgetbook/fonts/Roboto-$weight.ttf')
+          .readAsBytes()
+          .then(ByteData.sublistView),
     );
   }
   await roboto.load();
-  final manifest =
-      jsonDecode(await rootBundle.loadString('FontManifest.json'))
-          as List<dynamic>;
+  final manifest = jsonDecode(
+    await rootBundle.loadString('FontManifest.json'),
+  ) as List<dynamic>;
   for (final entry in manifest.cast<Map<String, dynamic>>()) {
     final loader = FontLoader(entry['family'] as String);
     for (final font
@@ -61,7 +61,7 @@ void main() {
   for (final useCase in cases(directories)) {
     final example = useCase.builder(_Context()) as CatalogCase;
     for (final brightness in Brightness.values) {
-      testWidgets('${example.id} ${brightness.name}', (final tester) async {
+      testWidgets('${example.id} ${brightness.name}', (tester) async {
         tester.view.devicePixelRatio = 1;
         tester.view.physicalSize = Size(example.width, example.height);
         addTearDown(tester.view.resetDevicePixelRatio);
@@ -88,7 +88,7 @@ void main() {
             tester,
             () => tester
                 .widgetList<MarkdownBody>(find.byType(MarkdownBody))
-                .any((final body) => body.data.trim().isNotEmpty),
+                .any((body) => body.data.trim().isNotEmpty),
             'Markdown must load before capture',
           );
         }
@@ -96,7 +96,7 @@ void main() {
           tester,
           () => tester
               .widgetList<RawImage>(find.byType(RawImage))
-              .every((final image) => image.image != null),
+              .every((image) => image.image != null),
           'Images must decode before capture',
         );
         await tester.pump();
@@ -104,7 +104,7 @@ void main() {
         if (!['BrandButton', 'BrandLoader', 'BrandIcons'].contains(component)) {
           expect(
             find.byWidgetPredicate(
-              (final widget) => widget.runtimeType.toString() == component,
+              (widget) => widget.runtimeType.toString() == component,
             ),
             findsWidgets,
             reason: 'Capture must contain $component',

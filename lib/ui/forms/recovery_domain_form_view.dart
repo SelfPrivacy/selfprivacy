@@ -12,7 +12,7 @@ class RecoveryDomainFormView extends StatelessWidget {
   final RecoveryDomainForm recoveryDomainForm;
 
   @override
-  Widget build(final BuildContext context) => legacy.reactiveForm(
+  Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: recoveryDomainForm.form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -25,22 +25,21 @@ class RecoveryDomainFormView extends StatelessWidget {
             border: const legacy.OutlineInputBorder(),
             labelText: context.tr('recovering.domain_recover_placeholder'),
           ),
-          onChanged: (final _) => recoveryDomainForm.clearDomainNotFoundError(),
+          onChanged: (_) => recoveryDomainForm.clearDomainNotFoundError(),
           validationMessages: {
-            ValidationMessage.required: (final _) =>
+            ValidationMessage.required: (_) =>
                 context.tr('validations.required'),
-            RecoveryDomainForm.errDomainNotFound: (final _) =>
+            RecoveryDomainForm.errDomainNotFound: (_) =>
                 context.tr('recovering.domain_recover_error'),
           },
         ),
         const Gap(16),
         ValueListenableBuilder<bool>(
           valueListenable: recoveryDomainForm.isSubmitting,
-          builder: (final context, final isSubmitting, final _) =>
-              BrandButton.filled(
-                onPressed: isSubmitting ? null : recoveryDomainForm.submit,
-                child: Text(context.tr('basis.continue')),
-              ),
+          builder: (context, isSubmitting, _) => BrandButton.filled(
+            onPressed: isSubmitting ? null : recoveryDomainForm.submit,
+            child: Text(context.tr('basis.continue')),
+          ),
         ),
       ],
     ),

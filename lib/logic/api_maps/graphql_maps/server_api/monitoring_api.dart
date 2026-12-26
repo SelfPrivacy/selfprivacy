@@ -2,9 +2,9 @@ part of 'server_api.dart';
 
 mixin MonitoringApi on GraphQLApiMap {
   Future<GenericResult<ServerMetrics?>> getServerMetrics({
-    required final int step,
-    required final DateTime start,
-    required final DateTime end,
+    required int step,
+    required DateTime start,
+    required DateTime end,
   }) async {
     QueryResult<Query$GetOverallCpuAndNetworkMetrics> response;
 
@@ -45,9 +45,9 @@ mixin MonitoringApi on GraphQLApiMap {
   }
 
   Future<GenericResult<MemoryMetrics?>> getMemoryMetrics({
-    required final int step,
-    required final DateTime start,
-    required final DateTime end,
+    required int step,
+    required DateTime start,
+    required DateTime end,
   }) async {
     QueryResult<Query$GetMemoryMetrics> response;
 
@@ -88,9 +88,9 @@ mixin MonitoringApi on GraphQLApiMap {
   }
 
   Future<GenericResult<DiskMetrics?>> getDiskMetrics({
-    required final int step,
-    required final DateTime start,
-    required final DateTime end,
+    required int step,
+    required DateTime start,
+    required DateTime end,
   }) async {
     QueryResult<Query$GetDiskMetrics> response;
 

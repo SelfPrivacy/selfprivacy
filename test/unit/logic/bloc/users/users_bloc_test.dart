@@ -15,7 +15,7 @@ void main() {
     refreshes = 0;
     bloc = UsersBloc(
       users: source.stream,
-      save: (_, {required final create}) async => null,
+      save: (_, {required create}) async => null,
       refresh: () async {
         refreshes++;
       },
@@ -27,7 +27,7 @@ void main() {
     await source.close();
   });
 
-  Future<void> publish(final CachedValue<List<User>> value) async {
+  Future<void> publish(CachedValue<List<User>> value) async {
     source.add(value);
     await pumpEventQueue();
   }

@@ -12,7 +12,7 @@ class RecoveryDeviceFormView extends StatelessWidget {
   final RecoveryDeviceForm recoveryDeviceForm;
 
   @override
-  Widget build(final BuildContext context) => legacy.reactiveForm(
+  Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: recoveryDeviceForm.form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -36,26 +36,25 @@ class RecoveryDeviceFormView extends StatelessWidget {
             },
           ),
           validationMessages: {
-            ValidationMessage.required: (final _) =>
+            ValidationMessage.required: (_) =>
                 context.tr('validations.required'),
-            RecoveryDeviceForm.errInvalidMnemonic: (final _) =>
+            RecoveryDeviceForm.errInvalidMnemonic: (_) =>
                 _invalidMnemonicMessage(context),
           },
         ),
         const Gap(16),
         ValueListenableBuilder<bool>(
           valueListenable: recoveryDeviceForm.isSubmitting,
-          builder: (final context, final isSubmitting, final _) =>
-              BrandButton.filled(
-                onPressed: isSubmitting ? null : recoveryDeviceForm.submit,
-                child: Text(context.tr('basis.continue')),
-              ),
+          builder: (context, isSubmitting, _) => BrandButton.filled(
+            onPressed: isSubmitting ? null : recoveryDeviceForm.submit,
+            child: Text(context.tr('basis.continue')),
+          ),
         ),
       ],
     ),
   );
 
-  String _invalidMnemonicMessage(final BuildContext context) =>
+  String _invalidMnemonicMessage(BuildContext context) =>
       recoveryDeviceForm.tokenType == RecoveryDeviceTokenType.recoveryKey
       ? context.tr('recovering.invalid_recovery_key_format')
       : context.tr('recovering.invalid_new_device_key_format');

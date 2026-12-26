@@ -11,14 +11,14 @@ import 'package:selfprivacy/logic/models/console_log.dart';
 typedef RestApiClientFactory = Dio Function(BaseOptions options);
 
 abstract class RestApiMap {
-  RestApiMap({final RestApiClientFactory? clientFactory})
+  RestApiMap({RestApiClientFactory? clientFactory})
     : _clientFactory = clientFactory ?? Dio.new;
 
   final RestApiClientFactory _clientFactory;
 
   Future<Dio> getClient({
-    final BaseOptions? customOptions,
-    final bool sensitive = false,
+    BaseOptions? customOptions,
+    bool sensitive = false,
   }) async {
     final Dio dio = _clientFactory(customOptions ?? (await options));
     if (!sensitive) {
@@ -36,7 +36,7 @@ abstract class RestApiMap {
 
   ValidateStatus? validateStatus;
 
-  void close(final Dio client) {
+  void close(Dio client) {
     client.close();
     validateStatus = null;
   }
@@ -50,14 +50,14 @@ class ConsoleInterceptor extends InterceptorsWrapper {
     'x-secret-api-key',
   };
 
-  void addConsoleLog(final ConsoleLog message) {
+  void addConsoleLog(ConsoleLog message) {
     getIt.get<ConsoleModel>().log(message);
   }
 
   @override
   Future<void> onRequest(
-    final RequestOptions options,
-    final RequestInterceptorHandler handler,
+    RequestOptions options,
+    RequestInterceptorHandler handler,
   ) async {
     addConsoleLog(
       RestApiRequestConsoleLog(
@@ -65,8 +65,7 @@ class ConsoleInterceptor extends InterceptorsWrapper {
         method: options.method,
         headers: Map.fromEntries(
           options.headers.entries.where(
-            (final entry) =>
-                !_credentialHeaders.contains(entry.key.toLowerCase()),
+            (entry) => !_credentialHeaders.contains(entry.key.toLowerCase()),
           ),
         ),
         data: jsonEncode(options.data),
@@ -77,8 +76,8 @@ class ConsoleInterceptor extends InterceptorsWrapper {
 
   @override
   Future<void> onResponse(
-    final Response response,
-    final ResponseInterceptorHandler handler,
+    Response response,
+    ResponseInterceptorHandler handler,
   ) async {
     addConsoleLog(
       RestApiResponseConsoleLog(
@@ -93,8 +92,8 @@ class ConsoleInterceptor extends InterceptorsWrapper {
 
   @override
   Future<void> onError(
-    final DioException err,
-    final ErrorInterceptorHandler handler,
+    DioException err,
+    ErrorInterceptorHandler handler,
   ) async {
     final Response? response = err.response;
 

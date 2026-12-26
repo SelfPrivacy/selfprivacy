@@ -12,7 +12,7 @@ import '../../../../helpers/fixtures/domain_mutation_fixtures.dart';
 
 class _Api extends Mock implements ServerApi {}
 
-ServerMutationResult<T> confirmed<T>(final T value) => ServerMutationResult(
+ServerMutationResult<T> confirmed<T>(T value) => ServerMutationResult(
   outcome: ServerMutationOutcome.confirmed,
   payload: ServerMutationPayload.available(value),
 );
@@ -63,15 +63,14 @@ void main() {
       final pending = Completer<ServerMutationResult<void>>();
       when(() => api.restartService('gitea')).thenAnswer((_) => pending.future);
       Map<String, dynamic>? sent;
-      when(() => api.setServiceConfiguration('gitea', any())).thenAnswer((
-        final invocation,
-      ) async {
-        sent = invocation.positionalArguments[1] as Map<String, dynamic>;
-        return ServerMutationResult<void>(
-          outcome: ServerMutationOutcome.confirmed,
-          payload: const ServerMutationPayload.notExpected(),
-        );
-      });
+      when(() => api.setServiceConfiguration('gitea', any()))
+          .thenAnswer((invocation) async {
+            sent = invocation.positionalArguments[1] as Map<String, dynamic>;
+            return ServerMutationResult<void>(
+              outcome: ServerMutationOutcome.confirmed,
+              payload: const ServerMutationPayload.notExpected(),
+            );
+          });
       final first = connection.services.restart('gitea');
       final input = <String, dynamic>{'enable': true};
       final second = connection.services.setConfiguration('gitea', input);
@@ -102,9 +101,8 @@ void main() {
     'move retains confirmed job separately before first jobs load',
     () async {
       final job = aServiceMoveJob();
-      when(
-        () => api.moveService('gitea', 'disk'),
-      ).thenAnswer((_) async => confirmed(job));
+      when(() => api.moveService('gitea', 'disk'))
+          .thenAnswer((_) async => confirmed(job));
       await connection.services.move('gitea', 'disk');
       expect(connection.jobs.store.value.data, isNull);
       expect(connection.jobs.confirmedBeforeLoad[job.uid], job);
@@ -116,9 +114,8 @@ void main() {
     final job = aServiceMoveJob();
     final before = List<ServerJob>.unmodifiable([job]);
     connection.jobs.store.push(before);
-    when(
-      () => api.moveService('gitea', 'disk'),
-    ).thenAnswer((_) async => confirmed(job));
+    when(() => api.moveService('gitea', 'disk'))
+        .thenAnswer((_) async => confirmed(job));
     await connection.services.move('gitea', 'disk');
     await connection.services.move('gitea', 'disk');
     expect(connection.jobs.store.value.data, [job]);
@@ -152,9 +149,8 @@ void main() {
     'late move completion cannot publish into a detached connection',
     () async {
       final response = Completer<ServerMutationResult<ServerJob>>();
-      when(
-        () => api.moveService('gitea', 'disk'),
-      ).thenAnswer((_) => response.future);
+      when(() => api.moveService('gitea', 'disk'))
+          .thenAnswer((_) => response.future);
       final future = connection.services.move('gitea', 'disk');
       connection.dispose();
       response.complete(confirmed(aServiceMoveJob()));
@@ -171,9 +167,8 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       connection.services.store.push([]);
       connection.users.store.push([]);
-      when(
-        api.getServerJobs,
-      ).thenAnswer((_) async => [aServiceMoveJob(status: 'FINISHED')]);
+      when(api.getServerJobs)
+          .thenAnswer((_) async => [aServiceMoveJob(status: 'FINISHED')]);
       await connection.jobs.refresh(force: true);
       await Future<void>.delayed(Duration.zero);
       expect(connection.services.store.value.needsReconciliation, isTrue);

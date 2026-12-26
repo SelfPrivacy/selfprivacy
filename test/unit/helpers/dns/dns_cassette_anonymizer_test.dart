@@ -9,11 +9,11 @@ const _zone = 'private-zone.test';
 const _canary = 'selfprivacy-dns-test-canary';
 
 Map<String, dynamic> _interaction(
-  final String uri,
-  final Object? response, {
-  final String method = 'GET',
-  final Object? body,
-  final int status = 200,
+  String uri,
+  Object? response, {
+  String method = 'GET',
+  Object? body,
+  int status = 200,
 }) => {
   'duration': 23,
   'recorded_at': '2026-11-19T10:00:00.000Z',
@@ -32,15 +32,15 @@ Map<String, dynamic> _interaction(
   },
 };
 
-Map<String, dynamic> _cassette(final List<Map<String, dynamic>> entries) => {
+Map<String, dynamic> _cassette(List<Map<String, dynamic>> entries) => {
   'cassetteFormatVersion': 1,
   'interactions': entries,
 };
 
-Map<String, dynamic> _element(final Object? interaction, final String name) =>
+Map<String, dynamic> _element(Object? interaction, String name) =>
     (interaction! as Map<String, dynamic>)[name] as Map<String, dynamic>;
 
-dynamic _body(final Object? interaction) =>
+dynamic _body(Object? interaction) =>
     jsonDecode(_element(interaction, 'response')['body'] as String);
 
 void main() {
@@ -215,7 +215,7 @@ void main() {
         ),
         throwsA(
           isA<FormatException>().having(
-            (final error) => error.toString(),
+            (error) => error.toString(),
             'safe diagnostic',
             isNot(contains('private-sentinel')),
           ),
@@ -281,7 +281,7 @@ void main() {
       expect(mapped[299]['data'], '198.18.1.44');
       expect(mapped.last['data'], '198.18.0.1');
       expect(
-        mapped.take(300).map((final record) => record['data']).toSet(),
+        mapped.take(300).map((record) => record['data']).toSet(),
         hasLength(300),
       );
     },
@@ -438,34 +438,31 @@ void main() {
     );
   });
 
-  test(
-    'unused descriptive currency strings are masked instead of validated as enums',
-    () {
-      final input = _cassette([
-        _interaction('https://api.cloudflare.com/client/v4/zones', {
-          'success': true,
-          'result': [
-            {
-              'id': 'zone-id',
-              'name': _zone,
-              'plan': {
-                'id': 'plan-id',
-                'name': 'private-plan',
-                'currency': 'EUR',
-              },
+  test('unused descriptive currency strings are masked instead of validated as enums', () {
+    final input = _cassette([
+      _interaction('https://api.cloudflare.com/client/v4/zones', {
+        'success': true,
+        'result': [
+          {
+            'id': 'zone-id',
+            'name': _zone,
+            'plan': {
+              'id': 'plan-id',
+              'name': 'private-plan',
+              'currency': 'EUR',
             },
-          ],
-        }),
-      ]);
-      final output = anonymizeDnsCassette(
-        input,
-        provider: 'cloudflare',
-        zone: _zone,
-      );
-      expect(jsonEncode(output), isNot(contains('EUR')));
-      expect(jsonEncode(output), isNot(contains('private-plan')));
-    },
-  );
+          },
+        ],
+      }),
+    ]);
+    final output = anonymizeDnsCassette(
+      input,
+      provider: 'cloudflare',
+      zone: _zone,
+    );
+    expect(jsonEncode(output), isNot(contains('EUR')));
+    expect(jsonEncode(output), isNot(contains('private-plan')));
+  });
   group('file output', () {
     late Directory directory;
     late File input;
@@ -1049,7 +1046,7 @@ void main() {
         ),
         throwsA(
           isA<FormatException>().having(
-            (final error) => error.toString(),
+            (error) => error.toString(),
             'safe message',
             isNot(contains('private-date-sentinel')),
           ),
@@ -1183,20 +1180,20 @@ void main() {
   });
 
   for (final modification in <void Function(Map<String, dynamic>)>[
-    (final cassette) => cassette['cassetteFormatVersion'] = 1.0,
-    (final cassette) => cassette['cassetteFormatVersion'] = 2,
-    (final cassette) => cassette['private-field-sentinel'] = 'secret-sentinel',
-    (final cassette) =>
+    (cassette) => cassette['cassetteFormatVersion'] = 1.0,
+    (cassette) => cassette['cassetteFormatVersion'] = 2,
+    (cassette) => cassette['private-field-sentinel'] = 'secret-sentinel',
+    (cassette) =>
         _element((cassette['interactions'] as List).first, 'request')['uri'] =
             'https://api.digitalocean.com/v2/unsupported/secret-sentinel',
-    (final cassette) =>
+    (cassette) =>
         _element((cassette['interactions'] as List).first, 'response')['body'] =
             '<html>secret-sentinel</html>',
-    (final cassette) => _element(
+    (cassette) => _element(
       (cassette['interactions'] as List).first,
       'response',
     )['bodyEncoding'] = 'base64',
-    (final cassette) =>
+    (cassette) =>
         _element((cassette['interactions'] as List).first, 'response')['body'] =
             '{"account":{"unknown":{"token":"secret-sentinel"}}}',
   ].indexed) {

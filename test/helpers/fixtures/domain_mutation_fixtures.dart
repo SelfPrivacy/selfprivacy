@@ -5,7 +5,7 @@ import 'package:selfprivacy/logic/models/json/server_job.dart';
 
 import 'json_fixture.dart';
 
-User aMutationUser(final String operation) => User.fromGraphQL(
+User aMutationUser(String operation) => User.fromGraphQL(
   Fragment$userFields.fromJson(
     ((loadJsonFixture('graphql/mutation_results.json')[operation]
                     as Map<String, dynamic>)['users']
@@ -17,11 +17,7 @@ User aMutationUser(final String operation) => User.fromGraphQL(
   ),
 );
 
-ServerJob aServiceMoveJob({
-  final String? uid,
-  final String? status,
-  final DateTime? updatedAt,
-}) {
+ServerJob aServiceMoveJob({String? uid, String? status, DateTime? updatedAt}) {
   final operation =
       loadJsonFixture('graphql/mutation_results.json')['MoveService']
           as Map<String, dynamic>;

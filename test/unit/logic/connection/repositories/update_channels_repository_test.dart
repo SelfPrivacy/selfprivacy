@@ -36,7 +36,7 @@ void main() {
       isAttached: () => attached,
       api: ServerApi(
         transport: transportWithLink(
-          Link.function((final request, [final forward]) {
+          Link.function((request, [forward]) {
             final name = request.operation.document.definitions
                 .whereType<OperationDefinitionNode>()
                 .single

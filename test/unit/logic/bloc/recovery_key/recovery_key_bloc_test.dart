@@ -33,7 +33,7 @@ void main() {
     );
     await hub.active!.recoveryKey.refresh();
     bloc = createRecoveryKeyBloc(hub.active!);
-    await bloc.stream.firstWhere((final state) => state is RecoveryKeyLoaded);
+    await bloc.stream.firstWhere((state) => state is RecoveryKeyLoaded);
   });
 
   tearDown(() async {
@@ -58,9 +58,7 @@ void main() {
   test('refresh failure retains the observed status', () async {
     final before = bloc.state;
     when(api.getRecoveryTokenStatus).thenThrow(StateError('unavailable'));
-    final failed = bloc.stream.firstWhere(
-      (final state) => state is RecoveryKeyError,
-    );
+    final failed = bloc.stream.firstWhere((state) => state is RecoveryKeyError);
     bloc.add(const RecoveryKeyStatusRefresh());
     expect((await failed).usesLeft, 3);
     expect(before, isA<RecoveryKeyLoaded>());
@@ -81,7 +79,7 @@ void main() {
   for (final active in [false, true]) {
     testWidgets(
       'generation failure is translated when ${active ? 'no response returns' : 'the caller is inactive'}',
-      (final tester) async {
+      (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         await tester.runAsync(() async {
           final caller = RecoveryKeyBloc(
@@ -98,7 +96,7 @@ void main() {
             caller.generateRecoveryKey(),
             throwsA(
               isA<GenerationError>().having(
-                (final error) => error.message,
+                (error) => error.message,
                 'message',
                 translated,
               ),
@@ -132,7 +130,7 @@ void main() {
 
   for (final outcome in ServerMutationOutcome.values) {
     for (final secret in ['fixture-secret', '', null]) {
-      testWidgets('recovery key ${outcome.name}/$secret', (final tester) async {
+      testWidgets('recovery key ${outcome.name}/$secret', (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         await tester.runAsync(() async {
           final result = ServerMutationResult<String>(
@@ -142,9 +140,8 @@ void main() {
                 : ServerMutationPayload.available(secret),
             message: 'secret-sentinel',
           );
-          when(
-            () => api.generateRecoveryToken(null, null),
-          ).thenAnswer((_) async => result);
+          when(() => api.generateRecoveryToken(null, null))
+              .thenAnswer((_) async => result);
           if (outcome == ServerMutationOutcome.confirmed &&
               secret == 'fixture-secret') {
             expect(await bloc.generateRecoveryKey(), secret);
@@ -163,7 +160,7 @@ void main() {
               bloc.generateRecoveryKey(),
               throwsA(
                 isA<GenerationError>().having(
-                  (final error) => error.message,
+                  (error) => error.message,
                   'message',
                   message,
                 ),

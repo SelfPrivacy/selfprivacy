@@ -56,7 +56,7 @@ class ClearedModel extends ResourcesModelEvent {
 }
 
 class ResourcesModel {
-  ResourcesModel({final Box? box, final WizardDataModel? wizardData})
+  ResourcesModel({Box? box, WizardDataModel? wizardData})
     : _wizardData = wizardData,
       _box = box ?? Hive.box(BNames.resourcesBox);
 
@@ -78,9 +78,9 @@ class ResourcesModel {
   }
 
   Future<void> _persist(
-    final String key,
-    final Object? value, {
-    final ResourcesModelEvent? event,
+    String key,
+    Object? value, {
+    ResourcesModelEvent? event,
   }) {
     final snapshot = switch (value) {
       final List list => list.toList(growable: false),
@@ -107,7 +107,7 @@ class ResourcesModel {
   List<DnsProviderCredential> get dnsProviderCredentials => _dnsProviderTokens;
   List<BackupsCredential> get backupsCredentials => _backupsCredentials;
   List<Server> get servers => _servers;
-  BackblazeBucket? backblazeBucketFor(final String serverUuid) =>
+  BackblazeBucket? backblazeBucketFor(String serverUuid) =>
       _backblazeBuckets[serverUuid];
 
   List<ServerProviderCredential> _serverProviderTokens = [];
@@ -117,8 +117,8 @@ class ResourcesModel {
   Map<String, BackblazeBucket> _backblazeBuckets = {};
 
   Future<ProviderCredentialReservation?> reserveProviderCredential(
-    final ProviderCredentialRef reference,
-    final String serverDomain,
+    ProviderCredentialRef reference,
+    String serverDomain,
   ) => _providerCredentialWrites.withResource(() {
     final credential = providerCredential(reference);
     if (credential == null) {
@@ -143,8 +143,8 @@ class ResourcesModel {
   });
 
   Future<void> addServerProviderToken(
-    final ServerProviderCredential token, {
-    final Future<void> Function()? prepareInstallation,
+    ServerProviderCredential token, {
+    Future<void> Function()? prepareInstallation,
   }) => _providerCredentialWrites.withResource(() async {
     if (prepareInstallation == null ||
         matchingProviderCredentials(token).isEmpty) {
@@ -154,11 +154,11 @@ class ResourcesModel {
   });
 
   Future<void> associateServerWithCredential(
-    final String serverUuid,
-    final String credentialUuid,
+    String serverUuid,
+    String credentialUuid,
   ) => _providerCredentialWrites.withResource(() async {
     final credential = _serverProviderTokens.firstWhere(
-      (final key) => key.uuid == credentialUuid,
+      (key) => key.uuid == credentialUuid,
     );
     await _storeHosting([
       for (final key in _serverProviderTokens)
@@ -170,8 +170,8 @@ class ResourcesModel {
   });
 
   Future<void> addDnsProviderToken(
-    final DnsProviderCredential credential, {
-    final Future<void> Function()? prepareInstallation,
+    DnsProviderCredential credential, {
+    Future<void> Function()? prepareInstallation,
   }) => _providerCredentialWrites.withResource(() async {
     if (matchingProviderCredentials(credential).isNotEmpty) {
       if (prepareInstallation == null) {
@@ -184,11 +184,11 @@ class ResourcesModel {
   });
 
   Future<void> associateDomainWithCredential(
-    final String domain,
-    final DnsProviderCredential newCredential,
+    String domain,
+    DnsProviderCredential newCredential,
   ) => _providerCredentialWrites.withResource(() async {
     final credential = _dnsProviderTokens
-        .where((final key) => _isSameDnsCredential(key, newCredential))
+        .where((key) => _isSameDnsCredential(key, newCredential))
         .single;
     await _storeDns([
       for (final key in _dnsProviderTokens)
@@ -209,7 +209,7 @@ class ResourcesModel {
   });
 
   StoredProviderCredential? providerCredential(
-    final ProviderCredentialRef reference,
+    ProviderCredentialRef reference,
   ) {
     if (reference.uuid.isEmpty) {
       return null;
@@ -217,21 +217,21 @@ class ResourcesModel {
     return switch (reference.kind) {
       ProviderCredentialKind.hosting =>
         _serverProviderTokens
-            .where((final key) => key.uuid == reference.uuid)
+            .where((key) => key.uuid == reference.uuid)
             .singleOrNull,
       ProviderCredentialKind.dns =>
         _dnsProviderTokens
-            .where((final key) => key.uuid == reference.uuid)
+            .where((key) => key.uuid == reference.uuid)
             .singleOrNull,
       ProviderCredentialKind.backups =>
         _backupsCredentials
-            .where((final key) => key.uuid == reference.uuid)
+            .where((key) => key.uuid == reference.uuid)
             .singleOrNull,
     };
   }
 
   List<ProviderCredentialRef> matchingProviderCredentials(
-    final StoredProviderCredential credential,
+    StoredProviderCredential credential,
   ) => switch (credential) {
     final ServerProviderCredential hosting => [
       for (final key in _serverProviderTokens)
@@ -255,8 +255,8 @@ class ResourcesModel {
   };
 
   bool _isSameDnsCredential(
-    final DnsProviderCredential key,
-    final DnsProviderCredential candidate,
+    DnsProviderCredential key,
+    DnsProviderCredential candidate,
   ) {
     final fields = key.provider.requiredCredentials;
     return key.provider == candidate.provider &&
@@ -269,7 +269,7 @@ class ResourcesModel {
   }
 
   Future<List<ProviderCredentialRef>> saveProviderCredential(
-    final StoredProviderCredential credential,
+    StoredProviderCredential credential,
   ) => _providerCredentialWrites.withResource(() async {
     final duplicates = matchingProviderCredentials(credential);
     if (duplicates.isNotEmpty) {
@@ -289,9 +289,9 @@ class ResourcesModel {
   });
 
   Future<void> attachServerProviderCredential({
-    required final Server server,
-    required final ServerProviderCredential credential,
-    required final ServerBasicInfo selectedServer,
+    required Server server,
+    required ServerProviderCredential credential,
+    required ServerBasicInfo selectedServer,
   }) => _providerCredentialWrites.withResource(() async {
     final completion = Completer<void>();
     _pendingServerAttachment = completion.future;
@@ -307,16 +307,16 @@ class ResourcesModel {
   });
 
   Future<void> _attachServerProviderCredential(
-    final Server server,
-    final ServerProviderCredential credential,
-    final ServerBasicInfo selectedServer,
+    Server server,
+    ServerProviderCredential credential,
+    ServerBasicInfo selectedServer,
   ) async {
     final stored = providerCredential((
       kind: ProviderCredentialKind.hosting,
       uuid: credential.uuid,
     ));
     final current = _servers
-        .where((final entry) => entry.uuid == server.uuid)
+        .where((entry) => entry.uuid == server.uuid)
         .singleOrNull;
     if (stored is! ServerProviderCredential ||
         current == null ||
@@ -332,7 +332,7 @@ class ResourcesModel {
         current.domain.domainName != server.domain.domainName ||
         current.domain.provider != server.domain.provider ||
         _serverProviderTokens.any(
-          (final key) =>
+          (key) =>
               !identical(key, stored) &&
               key.associatedServerUuids.contains(current.uuid),
         )) {
@@ -390,8 +390,8 @@ class ResourcesModel {
   }
 
   ServerProviderCredential _withServerAssociation(
-    final ServerProviderCredential key,
-    final String serverUuid,
+    ServerProviderCredential key,
+    String serverUuid,
   ) => ServerProviderCredential(
     uuid: key.uuid,
     tokenId: key.tokenId,
@@ -406,7 +406,7 @@ class ResourcesModel {
   );
 
   ProviderCredentialUsage providerCredentialUsage(
-    final ProviderCredentialRef reference,
+    ProviderCredentialRef reference,
   ) {
     final credential = providerCredential(reference);
     final draft = _wizardData?.serverInstallation;
@@ -479,16 +479,16 @@ class ResourcesModel {
     );
   }
 
-  String _serverLabel(final String uuid) =>
+  String _serverLabel(String uuid) =>
       _servers
-          .where((final server) => server.uuid == uuid)
+          .where((server) => server.uuid == uuid)
           .firstOrNull
           ?.domain
           .domainName ??
       uuid;
 
   Future<ProviderCredentialUsage> removeProviderCredential(
-    final ProviderCredentialRef reference,
+    ProviderCredentialRef reference,
   ) => _providerCredentialWrites.withResource(() async {
     final usage = providerCredentialUsage(reference);
     if (!usage.canRemove) {
@@ -514,7 +514,7 @@ class ResourcesModel {
     return usage;
   });
 
-  Future<void> _storeHosting(final List<ServerProviderCredential> values) =>
+  Future<void> _storeHosting(List<ServerProviderCredential> values) =>
       _persistProviderResources(
         BNames.serverProviderTokens,
         values,
@@ -523,7 +523,7 @@ class ResourcesModel {
         const ChangedServerProviderCredentials(),
       );
 
-  Future<void> _storeDns(final List<DnsProviderCredential> values) =>
+  Future<void> _storeDns(List<DnsProviderCredential> values) =>
       _persistProviderResources(
         BNames.dnsProviderTokens,
         values,
@@ -532,7 +532,7 @@ class ResourcesModel {
         const ChangedDnsProviderCredentials(),
       );
 
-  Future<void> _storeBackups(final List<BackupsCredential> values) =>
+  Future<void> _storeBackups(List<BackupsCredential> values) =>
       _persistProviderResources(
         BNames.backupsProviderTokens,
         values,
@@ -542,12 +542,12 @@ class ResourcesModel {
       );
 
   Future<bool> _persistProviderResources(
-    final String key,
-    final Object values,
-    final Object previous,
-    final void Function() publish,
-    final ResourcesModelEvent event, {
-    final bool Function()? canWrite,
+    String key,
+    Object values,
+    Object previous,
+    void Function() publish,
+    ResourcesModelEvent event, {
+    bool Function()? canWrite,
   }) => _writes.withResource(() async {
     if (canWrite?.call() == false) {
       return false;
@@ -570,39 +570,32 @@ class ResourcesModel {
     return true;
   });
 
-  Future<void> addServer(final Server server) =>
-      _afterServerAttachment(() async {
-        _requireOpen();
-        _servers.add(server);
+  Future<void> addServer(Server server) => _afterServerAttachment(() async {
+    _requireOpen();
+    _servers.add(server);
+    await _persist(BNames.servers, _servers, event: const ChangedServers());
+  });
+
+  Future<void> removeServer(Server server) => _afterServerAttachment(() async {
+    _requireOpen();
+    _servers.removeWhere((storedServer) => storedServer.uuid == server.uuid);
+    await _persist(BNames.servers, _servers, event: const ChangedServers());
+  });
+
+  Future<void> updateServerByUuid(Server server) => _afterServerAttachment(
+    () async {
+      _requireOpen();
+      final index = _servers.indexWhere(
+        (storedServer) => storedServer.uuid == server.uuid,
+      );
+      if (index != -1) {
+        _servers[index] = server;
         await _persist(BNames.servers, _servers, event: const ChangedServers());
-      });
+      }
+    },
+  );
 
-  Future<void> removeServer(final Server server) =>
-      _afterServerAttachment(() async {
-        _requireOpen();
-        _servers.removeWhere(
-          (final storedServer) => storedServer.uuid == server.uuid,
-        );
-        await _persist(BNames.servers, _servers, event: const ChangedServers());
-      });
-
-  Future<void> updateServerByUuid(final Server server) =>
-      _afterServerAttachment(() async {
-        _requireOpen();
-        final index = _servers.indexWhere(
-          (final storedServer) => storedServer.uuid == server.uuid,
-        );
-        if (index != -1) {
-          _servers[index] = server;
-          await _persist(
-            BNames.servers,
-            _servers,
-            event: const ChangedServers(),
-          );
-        }
-      });
-
-  Future<void> _afterServerAttachment(final Future<void> Function() write) {
+  Future<void> _afterServerAttachment(Future<void> Function() write) {
     final pending = _pendingServerAttachment;
     return pending == null
         ? write()
@@ -610,20 +603,20 @@ class ResourcesModel {
   }
 
   Future<bool> setBackblazeBucket(
-    final String serverUuid,
-    final BackblazeBucket bucket, {
-    final bool Function(BackblazeBucket? current)? canSave,
+    String serverUuid,
+    BackblazeBucket bucket, {
+    bool Function(BackblazeBucket? current)? canSave,
   }) => _writeBackblazeBucket(serverUuid, bucket, canWrite: canSave);
 
   Future<bool> removeBackblazeBucket(
-    final String serverUuid, {
-    final bool Function(BackblazeBucket? current)? canRemove,
+    String serverUuid, {
+    bool Function(BackblazeBucket? current)? canRemove,
   }) => _writeBackblazeBucket(serverUuid, null, canWrite: canRemove);
 
   Future<bool> _writeBackblazeBucket(
-    final String serverUuid,
-    final BackblazeBucket? replacement, {
-    final bool Function(BackblazeBucket? current)? canWrite,
+    String serverUuid,
+    BackblazeBucket? replacement, {
+    bool Function(BackblazeBucket? current)? canWrite,
   }) => _providerCredentialWrites.withResource(() {
     final updated = {..._backblazeBuckets};
     if (replacement == null) {
@@ -675,28 +668,25 @@ class ResourcesModel {
           BNames.serverProviderTokens,
           defaultValue: <ServerProviderCredential>[],
         )
-        .map<ServerProviderCredential>(
-          (final e) => e as ServerProviderCredential,
-        )
+        .map<ServerProviderCredential>((e) => e as ServerProviderCredential)
         .toList();
     _dnsProviderTokens = _box
         .get(BNames.dnsProviderTokens, defaultValue: <DnsProviderCredential>[])
-        .map<DnsProviderCredential>((final e) => e as DnsProviderCredential)
+        .map<DnsProviderCredential>((e) => e as DnsProviderCredential)
         .toList();
     _backupsCredentials = _box
         .get(BNames.backupsProviderTokens, defaultValue: <BackupsCredential>[])
-        .map<BackupsCredential>((final e) => e as BackupsCredential)
+        .map<BackupsCredential>((e) => e as BackupsCredential)
         .toList();
     _servers = _box
         .get(BNames.servers, defaultValue: <Server>[])
-        .map<Server>((final e) => e as Server)
+        .map<Server>((e) => e as Server)
         .toList();
     _backblazeBuckets = Map<String, BackblazeBucket>.from(
       _box.get(
-            BNames.backblazeBuckets,
-            defaultValue: <String, BackblazeBucket>{},
-          )
-          as Map,
+        BNames.backblazeBuckets,
+        defaultValue: <String, BackblazeBucket>{},
+      ) as Map,
     );
 
     _statusStreamController.add(const ResourcesModelLoaded());
@@ -710,7 +700,7 @@ class WizardDataModel {
 
   ServerInstallationWizardData? _serverInstallation;
 
-  Future<void> setServerProviderType(final ServerProviderType provider) async {
+  Future<void> setServerProviderType(ServerProviderType provider) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           serverProviderType: provider,
@@ -718,7 +708,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setServerProviderKey(final String key) async {
+  Future<void> setServerProviderKey(String key) async {
     final updated =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           serverProviderKey: () => key,
@@ -735,7 +725,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setDnsProviderType(final DnsProviderType provider) async {
+  Future<void> setDnsProviderType(DnsProviderType provider) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           dnsProviderType: provider,
@@ -744,7 +734,7 @@ class WizardDataModel {
   }
 
   Future<void> setDnsProviderCredential(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) async {
     final updated =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
@@ -759,7 +749,7 @@ class WizardDataModel {
     _serverInstallation = updated;
   }
 
-  Future<void> setServerTypeIdentifier(final String identifier) async {
+  Future<void> setServerTypeIdentifier(String identifier) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           serverTypeIdentifier: identifier,
@@ -767,7 +757,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setServerLocation(final String location) async {
+  Future<void> setServerLocation(String location) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           serverLocation: location,
@@ -794,7 +784,7 @@ class WizardDataModel {
     }
   }
 
-  Future<void> setServerDetails(final ServerHostingDetails details) async {
+  Future<void> setServerDetails(ServerHostingDetails details) async {
     final detailsWithServerType = details.copyWith(
       serverLocation: _serverInstallation?.serverLocation,
       serverType: _serverInstallation?.serverTypeIdentifier,
@@ -814,7 +804,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setServerDomain(final ServerDomain domain) async {
+  Future<void> setServerDomain(ServerDomain domain) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           serverDomain: () => domain,
@@ -830,7 +820,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setIsServerStarted({required final bool isStarted}) async {
+  Future<void> setIsServerStarted({required bool isStarted}) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           isServerStarted: isStarted,
@@ -838,9 +828,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setIsCertificateVerified({
-    required final bool isVerified,
-  }) async {
+  Future<void> setIsCertificateVerified({required bool isVerified}) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           isCertificateVerified: isVerified,
@@ -848,7 +836,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setIsServerRebooted({required final bool isRebooted}) async {
+  Future<void> setIsServerRebooted({required bool isRebooted}) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           isServerRebooted: isRebooted,
@@ -856,7 +844,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setRootUser(final User user) async {
+  Future<void> setRootUser(User user) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           rootUser: user,
@@ -864,7 +852,7 @@ class WizardDataModel {
     await _box.put(BNames.serverInstallationWizardData, _serverInstallation);
   }
 
-  Future<void> setIsRecoveringServer({required final bool isRecovering}) async {
+  Future<void> setIsRecoveringServer({required bool isRecovering}) async {
     _serverInstallation =
         (_serverInstallation ?? ServerInstallationWizardData.empty()).copyWith(
           isRecoveringServer: isRecovering,

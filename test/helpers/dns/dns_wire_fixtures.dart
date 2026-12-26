@@ -2,30 +2,28 @@ import 'package:selfprivacy/logic/models/hive/server_domain.dart';
 
 import '../fixtures/json_fixture.dart';
 
-String dnsFixtureDirectory(final DnsProviderType type) => switch (type) {
+String dnsFixtureDirectory(DnsProviderType type) => switch (type) {
   DnsProviderType.digitalOcean => 'digital_ocean',
   _ => type.name,
 };
 
 Map<String, dynamic> aWireRecord(
-  final DnsProviderType type, {
-  final String owner = 'api.sp-vcr',
-  final String content = '192.0.2.10',
-  final String recordType = 'A',
-  final int id = 1,
+  DnsProviderType type, {
+  String owner = 'api.sp-vcr',
+  String content = '192.0.2.10',
+  String recordType = 'A',
+  int id = 1,
 }) {
   final data = loadJsonFixture(
     'dns_providers/${dnsFixtureDirectory(type)}/test_records.json',
   );
   final Map<String, dynamic> record = Map<String, dynamic>.from(
     (switch (type) {
-                  DnsProviderType.cloudflare => data['result'],
-                  DnsProviderType.digitalOcean => data['domain_records'],
-                  DnsProviderType.porkbun => data['records'],
-                  _ => data['rrsets'],
-                }
-                as List)
-            .single
+          DnsProviderType.cloudflare => data['result'],
+          DnsProviderType.digitalOcean => data['domain_records'],
+          DnsProviderType.porkbun => data['records'],
+          _ => data['rrsets'],
+        } as List).single
         as Map,
   );
   record['type'] = recordType;
@@ -55,10 +53,7 @@ Map<String, dynamic> aWireRecord(
   return record;
 }
 
-Object aWireListing(
-  final DnsProviderType type,
-  final List<Map<String, dynamic>> records,
-) {
+Object aWireListing(DnsProviderType type, List<Map<String, dynamic>> records) {
   final data = loadJsonFixture(
     'dns_providers/${dnsFixtureDirectory(type)}/test_records.json',
   );

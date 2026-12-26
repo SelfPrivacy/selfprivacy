@@ -16,7 +16,7 @@ class KeyDisplay extends StatelessWidget {
   final String infoboxText;
 
   @override
-  Widget build(final BuildContext context) => Column(
+  Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const Divider(),
@@ -24,19 +24,15 @@ class KeyDisplay extends StatelessWidget {
       if (canCopy)
         SelectableText(
           keyToDisplay,
-          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-            fontSize: 24,
-            fontFamily: 'RobotoMono',
-          ),
+          style: Theme.of(context).textTheme.bodyLarge!
+              .copyWith(fontSize: 24, fontFamily: 'RobotoMono'),
           textAlign: TextAlign.center,
         ),
       if (!canCopy)
         Text(
           keyToDisplay,
-          style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-            fontSize: 24,
-            fontFamily: 'RobotoMono',
-          ),
+          style: Theme.of(context).textTheme.bodyLarge!
+              .copyWith(fontSize: 24, fontFamily: 'RobotoMono'),
           textAlign: TextAlign.center,
         ),
       const SizedBox(height: 16),
@@ -47,7 +43,7 @@ class KeyDisplay extends StatelessWidget {
       BrandButton.filled(
         child: Text(context.tr('basis.done')),
         onPressed: () {
-          Navigator.of(context).popUntil((final route) => route.isFirst);
+          Navigator.of(context).popUntil((route) => route.isFirst);
         },
       ),
       const SizedBox(height: 24),

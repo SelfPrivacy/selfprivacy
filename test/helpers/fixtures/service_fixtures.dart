@@ -2,10 +2,10 @@ import 'package:selfprivacy/logic/models/disk_size.dart';
 import 'package:selfprivacy/logic/models/service.dart';
 
 Service aService({
-  final String id = 'gitea',
-  final String displayName = 'Gitea',
-  final ServiceStatus status = ServiceStatus.active,
-  final List<ServiceConfigItem> configuration = const [],
+  String id = 'gitea',
+  String displayName = 'Gitea',
+  ServiceStatus status = ServiceStatus.active,
+  List<ServiceConfigItem> configuration = const [],
 }) => Service(
   id: id,
   displayName: displayName,

@@ -21,7 +21,7 @@ void main() {
   final headerValue = find.descendant(
     of: find
         .byWidgetPredicate(
-          (final widget) =>
+          (widget) =>
               widget is ReactiveTextField<String> &&
               widget.formControlName == 'value',
         )
@@ -39,15 +39,15 @@ void main() {
   });
 
   Future<void> show(
-    final WidgetTester tester, {
-    final TextScaler? textScaler,
-    final bool pending = false,
-    final bool applying = false,
-    final bool loaded = true,
-    final bool telemetryEnabled = false,
-    final bool memoryTracingEnabled = false,
-    final Object? error,
-    final Freshness freshness = Freshness.fresh,
+    WidgetTester tester, {
+    TextScaler? textScaler,
+    bool pending = false,
+    bool applying = false,
+    bool loaded = true,
+    bool telemetryEnabled = false,
+    bool memoryTracingEnabled = false,
+    Object? error,
+    Freshness freshness = Freshness.fresh,
   }) async {
     final settings = aTelemetrySettings(
       enable: telemetryEnabled,
@@ -78,7 +78,7 @@ void main() {
       tester,
       SettingsPageScope(
         state: state,
-        onEvent: (final event) {
+        onEvent: (event) {
           if (event is TelemetrySettingsSelected) {
             submitted.add(event.settings);
           }
@@ -87,7 +87,7 @@ void main() {
         child: textScaler == null
             ? const TelemetryPage()
             : Builder(
-                builder: (final context) => MediaQuery(
+                builder: (context) => MediaQuery(
                   data: MediaQuery.of(context).copyWith(textScaler: textScaler),
                   child: const TelemetryPage(),
                 ),
@@ -98,7 +98,7 @@ void main() {
 
   testWidgets(
     'master switch preserves disabled values and queues only on confirmation',
-    (final tester) async {
+    (tester) async {
       await show(tester);
       expect(find.text('Telemetry'), findsOneWidget);
       expect(find.byIcon(Icons.monitor_heart_outlined), findsOneWidget);
@@ -106,10 +106,7 @@ void main() {
           .widgetList<legacy.SwitchListTile>(find.byType(legacy.SwitchListTile))
           .toList();
       expect(switches.first.onChanged, isNotNull);
-      expect(
-        switches.skip(1).every((final tile) => tile.onChanged == null),
-        true,
-      );
+      expect(switches.skip(1).every((tile) => tile.onChanged == null), true);
       expect(
         tester
             .widget<legacy.TextField>(find.byType(legacy.TextField).first)
@@ -121,7 +118,7 @@ void main() {
             .widgetList<IconButton>(
               find.widgetWithIcon(IconButton, Icons.delete_outline),
             )
-            .every((final button) => button.onPressed == null),
+            .every((button) => button.onPressed == null),
         true,
       );
       await tester.tap(enableTelemetry);
@@ -155,7 +152,7 @@ void main() {
 
   testWidgets(
     'header replacement stays obscured and reaches the queued input',
-    (final tester) async {
+    (tester) async {
       await show(tester);
       await tester.tap(enableTelemetry);
       await tester.pump();
@@ -172,7 +169,7 @@ void main() {
   );
 
   testWidgets('removing a saved header can be undone before queueing', (
-    final tester,
+    tester,
   ) async {
     await show(tester, telemetryEnabled: true);
     final secret = headerValue;
@@ -204,7 +201,7 @@ void main() {
 
   for (final tracing in [false, true]) {
     testWidgets('both API rows explain their read-only state: $tracing', (
-      final tester,
+      tester,
     ) async {
       await show(tester, memoryTracingEnabled: tracing);
       final apiRow = find.byKey(const ValueKey('telemetry_api_traces'));
@@ -231,9 +228,7 @@ void main() {
     });
   }
 
-  testWidgets('queued status clears when the draft is removed', (
-    final tester,
-  ) async {
+  testWidgets('queued status clears when the draft is removed', (tester) async {
     await show(tester, pending: true);
     expect(find.byType(NotAppliedLabel), findsOneWidget);
     await show(tester);
@@ -241,7 +236,7 @@ void main() {
   });
 
   testWidgets('stale telemetry can be refreshed without a gesture', (
-    final tester,
+    tester,
   ) async {
     await show(tester, freshness: Freshness.stale);
     final initial = refreshes;
@@ -250,7 +245,7 @@ void main() {
   });
 
   testWidgets('failed telemetry can be retried without exposing errors', (
-    final tester,
+    tester,
   ) async {
     await show(tester, loaded: false, error: StateError('secret-sentinel'));
     final initial = refreshes;
@@ -261,7 +256,7 @@ void main() {
   });
 
   testWidgets('applying shows its operation card and disables editing', (
-    final tester,
+    tester,
   ) async {
     await show(tester, applying: true);
     expect(find.byType(StatusCard), findsOneWidget);
@@ -273,7 +268,7 @@ void main() {
   });
 
   testWidgets('telemetry remains usable with large text in a narrow window', (
-    final tester,
+    tester,
   ) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(320, 800);

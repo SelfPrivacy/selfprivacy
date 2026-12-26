@@ -78,7 +78,7 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
     });
   }
 
-  Future<void> _loadZoneNames(final String locale) async {
+  Future<void> _loadZoneNames(String locale) async {
     try {
       final zones = await FlutterTimezone.getAvailableTimezones(locale);
       if (!mounted || _locale != locale) {
@@ -115,7 +115,7 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bloc = context.watch<ServerSettingsBloc>();
     final state = bloc.state;
     final selected = _edited ? _selected : state.timezone;
@@ -125,7 +125,7 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
             // Keep regional names and the server's current ID, but avoid
             // listing legacy abbreviations and duplicate Etc/* entries.
             .where(
-              (final location) =>
+              (location) =>
                   location.name == state.timezone ||
                   location.name == 'UTC' ||
                   location.name == 'GMT' ||
@@ -133,7 +133,7 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
                       !location.name.startsWith('Etc/')),
             )
             .where(
-              (final location) =>
+              (location) =>
                   location.name
                       .replaceAll('_', ' ')
                       .toLowerCase()
@@ -148,7 +148,7 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
                       .contains(_filter),
             )
             .toList()
-          ..sort((final a, final b) {
+          ..sort((a, b) {
             final offset = a
                 .timeZone(_now.millisecondsSinceEpoch)
                 .offset
@@ -157,14 +157,14 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
           });
     return PopScope(
       canPop: !_searching,
-      onPopInvokedWithResult: (final didPop, _) {
+      onPopInvokedWithResult: (didPop, _) {
         if (!didPop && _searching) {
           _closeSearch();
         }
       },
       child: RadioGroup<String>(
         groupValue: _useDeviceTimezone ? _deviceChoice : selected,
-        onChanged: (final value) {
+        onChanged: (value) {
           if (state.canEditSettings) {
             setState(() {
               _useDeviceTimezone = value == _deviceChoice;
@@ -186,7 +186,7 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
                     hintText: 'server.timezone_search_bar'.tr(),
                     border: InputBorder.none,
                   ),
-                  onChanged: (final value) =>
+                  onChanged: (value) =>
                       setState(() => _filter = value.toLowerCase()),
                   onSubmitted: (_) => FocusScope.of(context).unfocus(),
                 )

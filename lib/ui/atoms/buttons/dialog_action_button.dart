@@ -14,7 +14,7 @@ class DialogActionButton extends StatelessWidget {
   final bool isRed;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final NavigatorState navigator = Navigator.of(context);
 
     return TextButton(

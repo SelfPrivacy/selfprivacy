@@ -14,18 +14,18 @@ import '../../../helpers/fixtures/json_fixture.dart';
 
 void main() {
   final calls = <String, Future<ServerMutationResult> Function(ServerApi)>{
-    'ForceSnapshotsReload': (final api) => api.forceBackupListReload(),
-    'ForgetSnapshot': (final api) => api.forgetSnapshot('snapshot-1'),
-    'StartBackup': (final api) => api.startBackup('outline'),
-    'RestoreBackup': (final api) => api.restoreBackup(
+    'ForceSnapshotsReload': (api) => api.forceBackupListReload(),
+    'ForgetSnapshot': (api) => api.forgetSnapshot('snapshot-1'),
+    'StartBackup': (api) => api.startBackup('outline'),
+    'RestoreBackup': (api) => api.restoreBackup(
       'snapshot-1',
       BackupRestoreStrategy.downloadVerifyOverwrite,
     ),
-    'SetAutobackupPeriod': (final api) => api.setAutobackupPeriod(period: 15),
-    'setAutobackupQuotas': (final api) =>
+    'SetAutobackupPeriod': (api) => api.setAutobackupPeriod(period: 15),
+    'setAutobackupQuotas': (api) =>
         api.setAutobackupQuotas(aBackupConfiguration().autobackupQuotas),
-    'RemoveRepository': (final api) => api.removeRepository(),
-    'InitializeRepository': (final api) => api.initializeRepository(
+    'RemoveRepository': (api) => api.removeRepository(),
+    'InitializeRepository': (api) => api.initializeRepository(
       InitializeRepositoryInput(
         provider: BackupsProviderType.backblaze,
         locationId: 'bucket-id',
@@ -65,7 +65,7 @@ void main() {
         withErrors = false;
         api = ServerApi(
           transport: transportWithLink(
-            Link.function((final request, [final forward]) {
+            Link.function((request, [forward]) {
               requests.add(request);
               return transportFailure
                   ? Stream.error(StateError('connection lost'))

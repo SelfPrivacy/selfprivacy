@@ -41,7 +41,7 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
           .state
           .services
           .where(
-            (final service) => const {
+            (service) => const {
               'bitwarden',
               'gitea',
               'pleroma',
@@ -71,7 +71,7 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
     }
   }
 
-  void onChange(final String volumeName, final String serviceId) {
+  void onChange(String volumeName, String serviceId) {
     setState(() {
       serviceToDisk[serviceId] = volumeName;
     });
@@ -94,10 +94,7 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
   /// Check the services and if a service is moved (in a serviceToDisk entry)
   /// subtract the used storage from the old volume and add it to the new volume.
   /// The old volume is the volume the service is currently on, shown in services list.
-  DiskVolume recalculatedDiskUsages(
-    final DiskVolume volume,
-    final List<Service> services,
-  ) {
+  DiskVolume recalculatedDiskUsages(DiskVolume volume, List<Service> services) {
     DiskSize used = volume.sizeUsed;
 
     for (final Service service in services) {
@@ -120,7 +117,7 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Size appBarHeight = Size.fromHeight(
       headerHeight +
           headerVerticalPadding * 2 +
@@ -144,7 +141,7 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
               child: Column(
                 children: [
                   ...diskStatus.diskVolumes.map(
-                    (final volume) => Column(
+                    (volume) => Column(
                       children: [
                         ServerStorageListItem(
                           volume: recalculatedDiskUsages(volume, services),
@@ -167,7 +164,7 @@ class _ServicesMigrationPageState extends State<ServicesMigrationPage> {
           if (services.isEmpty)
             const Center(child: CircularProgressIndicator.adaptive()),
           ...services.map(
-            (final service) => Column(
+            (service) => Column(
               children: [
                 const SizedBox(height: 8),
                 ServiceMigrationListItem(

@@ -11,7 +11,7 @@ void main() {
   for (final outcome in ServerMutationOutcome.values) {
     for (final secret in ['', '  ', 'SECRET_SENTINEL']) {
       testWidgets('secret feedback: $outcome / length=${secret.length}', (
-        final tester,
+        tester,
       ) async {
         await pumpForTest(tester, const SizedBox.shrink());
         final result = ServerMutationResult<String>(
@@ -39,7 +39,7 @@ void main() {
     for (final sensitive in [true, false]) {
       for (final message in [null, '', '  ', 'server message']) {
         testWidgets('$outcome / sensitive=$sensitive / message=$message', (
-          final tester,
+          tester,
         ) async {
           await pumpForTest(tester, const SizedBox.shrink());
           final result = ServerMutationResult<void>(
@@ -71,7 +71,7 @@ void main() {
     const ServerMutationPayload<String>.unreadable(),
   ]) {
     testWidgets('confirmed unavailable payload: ${payload.status}', (
-      final tester,
+      tester,
     ) async {
       await pumpForTest(tester, const SizedBox.shrink());
       final result = ServerMutationResult(

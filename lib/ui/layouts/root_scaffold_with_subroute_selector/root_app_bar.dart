@@ -10,17 +10,16 @@ class _RootAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(52);
 
   @override
-  Widget build(final BuildContext context) => AppBar(
+  Widget build(BuildContext context) => AppBar(
     title: AnimatedSwitcher(
       duration: const Duration(milliseconds: 200),
-      transitionBuilder:
-          (final Widget child, final Animation<double> animation) =>
-              SlideTransition(
-                position: animation.drive(
-                  Tween<Offset>(begin: const Offset(0, 0.2), end: Offset.zero),
-                ),
-                child: FadeTransition(opacity: animation, child: child),
-              ),
+      transitionBuilder: (Widget child, Animation<double> animation) =>
+          SlideTransition(
+            position: animation.drive(
+              Tween<Offset>(begin: const Offset(0, 0.2), end: Offset.zero),
+            ),
+            child: FadeTransition(opacity: animation, child: child),
+          ),
       child: SizedBox(
         key: ValueKey<String>(title),
         width: double.infinity,

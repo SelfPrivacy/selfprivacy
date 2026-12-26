@@ -21,7 +21,7 @@ class LinkListTile extends StatelessWidget {
   final String? longPressText;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     title: Text(title),
     subtitle: Text(subtitle),
     onTap: uri != null

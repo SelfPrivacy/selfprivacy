@@ -33,7 +33,7 @@ class SecureStorage {
     );
   }
 
-  static Future<void> setKey(final List<int> key) async {
+  static Future<void> setKey(List<int> key) async {
     final value = base64UrlEncode(key);
     await secureStorage.write(key: keyName, value: value);
   }

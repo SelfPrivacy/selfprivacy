@@ -24,7 +24,7 @@ final class ProvisionedResource {
   ProvisionedResource({
     required this.provider,
     required this.kind,
-    required final String? id,
+    required String? id,
   }) : id = id == null || id.trim().isEmpty ? null : id;
 
   final ServerProviderType provider;
@@ -33,7 +33,7 @@ final class ProvisionedResource {
 }
 
 sealed class ProvisioningResult {
-  ProvisioningResult({required final List<ProvisionedResource> resources})
+  ProvisioningResult({required List<ProvisionedResource> resources})
     : resources = List.unmodifiable(resources);
 
   final List<ProvisionedResource> resources;

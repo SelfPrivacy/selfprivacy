@@ -33,21 +33,21 @@ abstract class BackupsProvider {
   ///
   /// To generate a token for your account follow instructions of your
   /// backups provider respectfully.
-  Future<GenericResult<bool>> tryInitApiByToken(final String token);
+  Future<GenericResult<bool>> tryInitApiByToken(String token);
 
   /// Creates a storage for backups (for example, a bucket)
   /// and returns a storage ID to access it.
-  Future<GenericResult<String>> createStorage(final String desiredName);
+  Future<GenericResult<String>> createStorage(String desiredName);
 
   /// Creates the credentials to access the backups storage
   /// from the server
   Future<GenericResult<BackupsApplicationKey?>> createApplicationKey(
-    final String storageId,
+    String storageId,
   );
 
   /// Get the backups storage
   Future<GenericResult<BackblazeBucket?>> getStorage(
-    final BackupsCredential credentials,
-    final BackupConfiguration configuration,
+    BackupsCredential credentials,
+    BackupConfiguration configuration,
   );
 }

@@ -16,7 +16,7 @@ Future<void> main() async {
   runApp(const CatalogApp());
 }
 
-ThemeData catalogTheme(final Brightness brightness) =>
+ThemeData catalogTheme(Brightness brightness) =>
     AppThemeFactory.fromColorScheme(
       ColorScheme.fromSeed(
         seedColor: BrandColors.primary,
@@ -36,14 +36,11 @@ class CatalogLocaleAddon extends WidgetbookAddon<Locale> {
     ),
   ];
   @override
-  Locale valueFromQueryGroup(final Map<String, String> group) =>
+  Locale valueFromQueryGroup(Map<String, String> group) =>
       valueOf('locale', group)!;
   @override
-  Widget buildUseCase(
-    final BuildContext context,
-    final Widget child,
-    final Locale setting,
-  ) => CatalogLocalization(locale: setting, child: child);
+  Widget buildUseCase(BuildContext context, Widget child, Locale setting) =>
+      CatalogLocalization(locale: setting, child: child);
 }
 
 class CatalogLocalization extends StatelessWidget {
@@ -55,7 +52,7 @@ class CatalogLocalization extends StatelessWidget {
   final Widget child;
   final Locale locale;
   @override
-  Widget build(final BuildContext context) => EasyLocalization(
+  Widget build(BuildContext context) => EasyLocalization(
     key: ValueKey(locale),
     startLocale: locale,
     supportedLocales: Localization.supportedLocales,
@@ -72,13 +69,13 @@ class CatalogApp extends StatelessWidget {
   const CatalogApp({this.initialRoute = '/', super.key});
   final String initialRoute;
   @override
-  Widget build(final BuildContext context) => Widgetbook.material(
+  Widget build(BuildContext context) => Widgetbook.material(
     directories: directories,
     initialRoute: initialRoute,
-    appBuilder: (final context, final child) => child,
+    appBuilder: (context, child) => child,
     addons: [
       ThemeAddon<ThemeData>(
-        themeBuilder: (final context, final theme, final child) =>
+        themeBuilder: (context, theme, child) =>
             Theme(data: theme, child: child),
         themes: [
           WidgetbookTheme(name: 'Light', data: catalogTheme(Brightness.light)),
@@ -92,7 +89,7 @@ class CatalogApp extends StatelessWidget {
       padding: const EdgeInsets.all(8),
       child: ValueListenableBuilder<List<String>>(
         valueListenable: catalogActions,
-        builder: (final context, final actions, final child) => Column(
+        builder: (context, actions, child) => Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text('SelfPrivacy components'),

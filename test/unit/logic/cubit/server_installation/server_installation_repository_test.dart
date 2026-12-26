@@ -41,7 +41,7 @@ class _FixedIpRepository extends ServerInstallationRepository {
   });
 
   @override
-  Future<String> getServerIpFromDomain(final ServerDomain serverDomain) async =>
+  Future<String> getServerIpFromDomain(ServerDomain serverDomain) async =>
       '203.0.113.10';
 }
 
@@ -80,8 +80,8 @@ void main() {
       deviceName: () async => 'Test device',
       serverApi:
           ({
-            required final GraphQLDomainProvider domainProvider,
-            final GraphQLTokenProvider? tokenProvider,
+            required GraphQLDomainProvider domainProvider,
+            GraphQLTokenProvider? tokenProvider,
           }) {
             lastFactoryCall = {
               'isWithToken': tokenProvider != null,
@@ -249,9 +249,8 @@ void main() {
 
   group('probeServer', () {
     test('builds an anonymous client, so no token can leak', () async {
-      when(
-        () => api.probe(),
-      ).thenAnswer((_) async => ServerProbeResult.reachable);
+      when(() => api.probe())
+          .thenAnswer((_) async => ServerProbeResult.reachable);
 
       await repository.probeServer();
 
@@ -261,9 +260,8 @@ void main() {
     });
 
     test('passes the probe result through', () async {
-      when(
-        () => api.probe(),
-      ).thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
+      when(() => api.probe())
+          .thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
 
       expect(
         await repository.probeServer(),
@@ -278,7 +276,7 @@ void main() {
   ]) {
     test('validates access with a Cloudflare token for $zoneName', () async {
       getIt.registerSingleton<ConsoleModel>(ConsoleModel());
-      final transport = ScriptedDnsTransport((final request) async {
+      final transport = ScriptedDnsTransport((request) async {
         expect(request.headers['Authorization'], 'Bearer $token');
         if (request.uri.path.endsWith('/user/tokens/verify')) {
           return const DnsReply({
@@ -347,7 +345,7 @@ void main() {
             ),
           ],
         );
-        final transport = ScriptedDnsTransport((final request) async {
+        final transport = ScriptedDnsTransport((request) async {
           if (request.uri.path.endsWith('/zones')) {
             final zones = loadJsonFixture(
               'dns_providers/cloudflare/zones.json',
@@ -369,8 +367,7 @@ void main() {
         final subject = _FixedIpRepository(
           deviceName: () async => 'test',
           dnsProvider: provider,
-          serverApi: ({required final domainProvider, final tokenProvider}) =>
-              api,
+          serverApi: ({required domainProvider, tokenProvider}) => api,
         );
         await expectLater(
           subject.createDkimRecord(aServerDomain()),
@@ -397,9 +394,8 @@ void main() {
           ),
         ],
       );
-      when(
-        () => dns.setDnsRecord(any(), any()),
-      ).thenAnswer((_) async => GenericResult(success: true, data: null));
+      when(() => dns.setDnsRecord(any(), any()))
+          .thenAnswer((_) async => GenericResult(success: true, data: null));
       await repository.createDkimRecord(aServerDomain());
       final captured = verify(
         () => dns.setDnsRecord(captureAny(), captureAny()),
@@ -472,7 +468,7 @@ void main() {
   );
 
   group('getRecoveryCapabilities', () {
-    Future<ServerRecoveryCapabilities> capabilitiesFor(final String? version) {
+    Future<ServerRecoveryCapabilities> capabilitiesFor(String? version) {
       when(() => api.getApiVersion()).thenAnswer((_) async => version);
       return repository.getRecoveryCapabilities(aServerDomain());
     }
@@ -537,7 +533,7 @@ void main() {
             ),
             throwsA(
               isA<ServerAuthorizationException>().having(
-                (final error) => error.message,
+                (error) => error.message,
                 'message',
                 isNot(contains('secret-sentinel')),
               ),
@@ -556,9 +552,8 @@ void main() {
               payload: const ServerMutationPayload.available('device-key'),
             ),
           );
-          when(
-            () => api.authorizeDevice(any()),
-          ).thenAnswer((_) async => result);
+          when(() => api.authorizeDevice(any()))
+              .thenAnswer((_) async => result);
           await expectLater(
             repository.authorizeByApiToken(
               aServerDomain(),
@@ -567,7 +562,7 @@ void main() {
             ),
             throwsA(
               isA<ServerAuthorizationException>().having(
-                (final error) => error.message,
+                (error) => error.message,
                 'message',
                 isNot(contains('secret-sentinel')),
               ),
@@ -584,12 +579,10 @@ void main() {
         test(
           'authorization recovery=$recovery rejects ${result.outcome.name}/${result.payload.status.name}',
           () async {
-            when(
-              () => api.useRecoveryToken(any()),
-            ).thenAnswer((_) async => result);
-            when(
-              () => api.authorizeDevice(any()),
-            ).thenAnswer((_) async => result);
+            when(() => api.useRecoveryToken(any()))
+                .thenAnswer((_) async => result);
+            when(() => api.authorizeDevice(any()))
+                .thenAnswer((_) async => result);
             await expectLater(
               recovery
                   ? repository.authorizeByRecoveryKey(
@@ -604,7 +597,7 @@ void main() {
                     ),
               throwsA(
                 isA<ServerAuthorizationException>().having(
-                  (final error) => error.message,
+                  (error) => error.message,
                   'message',
                   isNot(contains('secret-sentinel')),
                 ),
@@ -618,7 +611,7 @@ void main() {
 
   group('recovery token age', () {
     Future<void> expectFresh(
-      final Future<ServerHostingDetails> Function() authorize,
+      Future<ServerHostingDetails> Function() authorize,
     ) async {
       final before = DateTime.now();
       final details = await authorize();

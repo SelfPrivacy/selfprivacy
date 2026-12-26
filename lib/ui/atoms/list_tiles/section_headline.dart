@@ -7,12 +7,11 @@ class SectionHeadline extends StatelessWidget {
   final String? subtitle;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     title: Text(
       title,
-      style: Theme.of(context).textTheme.headlineSmall!.copyWith(
-        color: Theme.of(context).colorScheme.secondary,
-      ),
+      style: Theme.of(context).textTheme.headlineSmall!
+          .copyWith(color: Theme.of(context).colorScheme.secondary),
     ),
     subtitle: subtitle != null
         ? Text(subtitle!, style: Theme.of(context).textTheme.labelMedium)

@@ -9,11 +9,11 @@ import 'package:selfprivacy/logic/api_maps/rest_maps/server_providers/hetzner/he
 import '../../../fakes/hive/in_memory_hive.dart';
 import '../../../helpers/fixtures/credential_fixtures.dart';
 
-Dio _recordingClient(final void Function(RequestOptions) record) {
+Dio _recordingClient(void Function(RequestOptions) record) {
   final client = Dio();
   client.interceptors.add(
     InterceptorsWrapper(
-      onRequest: (final options, final handler) {
+      onRequest: (options, handler) {
         record(options);
         handler.reject(
           DioException(
@@ -54,7 +54,7 @@ void main() {
     late RequestOptions request;
     final api = HetznerApi(
       token: 'provider-token',
-      clientFactory: (_) => _recordingClient((final options) {
+      clientFactory: (_) => _recordingClient((options) {
         request = options;
       }),
     );
@@ -81,7 +81,7 @@ void main() {
     late RequestOptions request;
     final api = HetznerApi(
       token: 'provider-token',
-      clientFactory: (_) => _recordingClient((final options) {
+      clientFactory: (_) => _recordingClient((options) {
         request = options;
       }),
     );
@@ -106,7 +106,7 @@ void main() {
     late RequestOptions request;
     final api = DigitalOceanApi(
       token: 'provider-token',
-      clientFactory: (_) => _recordingClient((final options) {
+      clientFactory: (_) => _recordingClient((options) {
         request = options;
       }),
     );
@@ -132,7 +132,7 @@ void main() {
     late RequestOptions request;
     final api = DigitalOceanApi(
       token: 'provider-token',
-      clientFactory: (_) => _recordingClient((final options) {
+      clientFactory: (_) => _recordingClient((options) {
         request = options;
       }),
     );

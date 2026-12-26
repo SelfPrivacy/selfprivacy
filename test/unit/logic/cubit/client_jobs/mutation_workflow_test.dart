@@ -56,7 +56,7 @@ void main() {
     when(() => resources.servers).thenReturn([aServer()]);
     when(api.getDnsRecords).thenAnswer((_) async => []);
     when(() => api.setTimezone(any())).thenAnswer(
-      (final call) async => ServerMutationResult(
+      (call) async => ServerMutationResult(
         outcome: ServerMutationOutcome.confirmed,
         payload: ServerMutationPayload.available(
           call.positionalArguments.single as String,
@@ -186,9 +186,8 @@ void main() {
       final before = [aDnsRecord()];
       final after = [aDnsRecord(content: '203.0.113.11')];
       var reads = 0;
-      when(
-        api.getDnsRecords,
-      ).thenAnswer((_) async => reads++ == 0 ? before : after);
+      when(api.getDnsRecords)
+          .thenAnswer((_) async => reads++ == 0 ? before : after);
       when(() => original.isAuthorized).thenReturn(true);
       when(
         () => original.updateDnsRecords(
@@ -199,12 +198,11 @@ void main() {
       ).thenAnswer((_) async => GenericResult(success: true, data: null));
       final sent = Completer<void>();
       final receipt = Completer<ServerMutationResult<void>>();
-      when(
-        () => api.switchService(serviceId: 'gitea', needTurnOn: false),
-      ).thenAnswer((_) {
-        sent.complete();
-        return receipt.future;
-      });
+      when(() => api.switchService(serviceId: 'gitea', needTurnOn: false))
+          .thenAnswer((_) {
+            sent.complete();
+            return receipt.future;
+          });
       when(api.apply).thenAnswer(
         (_) async => ServerMutationResult(
           outcome: ServerMutationOutcome.confirmed,
@@ -239,16 +237,15 @@ void main() {
   for (final outcome in ServerMutationOutcome.values) {
     testWidgets(
       'queued garbage collection uses $outcome and retains the result',
-      (final tester) async {
+      (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         final result = ServerMutationResult(
           outcome: outcome,
           payload: ServerMutationPayload.available(aServiceMoveJob()),
         );
         when(api.collectNixGarbage).thenAnswer((_) async => result);
-        final feedback = await configurationOperation(
-          connection,
-        ).execute(CollectNixGarbageJob());
+        final feedback = await configurationOperation(connection)
+            .execute(CollectNixGarbageJob());
         expect(feedback.outcome, outcome);
         expect(
           connection.jobs.confirmedBeforeLoad.isNotEmpty,
@@ -256,7 +253,7 @@ void main() {
         );
       },
     );
-    testWidgets('reboot reports $outcome', (final tester) async {
+    testWidgets('reboot reports $outcome', (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       when(api.reboot).thenAnswer(
         (_) async => ServerMutationResult(
@@ -276,7 +273,7 @@ void main() {
     });
     for (final action in ['upgrade', 'garbage']) {
       for (final hasJob in [true, false]) {
-        testWidgets('$action / $outcome / job=$hasJob', (final tester) async {
+        testWidgets('$action / $outcome / job=$hasJob', (tester) async {
           await pumpForTest(tester, const SizedBox.shrink());
           final job = aServiceMoveJob();
           final result = ServerMutationResult<ServerJob>(
@@ -354,7 +351,7 @@ void main() {
       await applying;
       expect(connection.jobs.confirmedBeforeLoad.keys, contains(job.uid));
       final steps = connection.operations.history.single.steps;
-      expect(steps.map((final step) => step.status), [
+      expect(steps.map((step) => step.status), [
         OperationStatus.succeeded,
         OperationStatus.accepted,
       ]);
@@ -362,48 +359,44 @@ void main() {
     },
   );
 
-  test(
-    'recreating the UI cannot start another configuration batch while a job runs',
-    () async {
-      when(api.apply).thenAnswer(
-        (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
-          payload: ServerMutationPayload.available(aServiceMoveJob()),
-        ),
-      );
-      cubit.addJob(ChangeServerTimezoneJob(timezone: 'Europe/Helsinki'));
-      await cubit.applyAll();
-      await cubit.close();
-      cubit = createJobsCubit(
-        connection,
-        resources: resources,
-        dnsProvider: () => dnsProvider,
-        showMessage: messages.add,
-      );
-      await pumpEventQueue();
-      cubit.addJob(ChangeServerTimezoneJob(timezone: 'Europe/Berlin'));
-      await cubit.applyAll();
-      expect(cubit.state, isA<JobsStateWithJobs>());
-      verifyNever(() => api.setTimezone('Europe/Berlin'));
-      verify(api.apply).called(1);
-      var independentRan = false;
-      await connection.run(OperationKind.manageUsers, (_) async {
-        independentRan = true;
-      });
-      expect(independentRan, isTrue);
-      connection.operations.observeJob(aServiceMoveJob().uid, succeeded: true);
-      await cubit.applyAll();
-      verify(() => api.setTimezone('Europe/Berlin')).called(1);
-    },
-  );
+  test('recreating the UI cannot start another configuration batch while a job runs', () async {
+    when(api.apply).thenAnswer(
+      (_) async => ServerMutationResult(
+        outcome: ServerMutationOutcome.confirmed,
+        payload: ServerMutationPayload.available(aServiceMoveJob()),
+      ),
+    );
+    cubit.addJob(ChangeServerTimezoneJob(timezone: 'Europe/Helsinki'));
+    await cubit.applyAll();
+    await cubit.close();
+    cubit = createJobsCubit(
+      connection,
+      resources: resources,
+      dnsProvider: () => dnsProvider,
+      showMessage: messages.add,
+    );
+    await pumpEventQueue();
+    cubit.addJob(ChangeServerTimezoneJob(timezone: 'Europe/Berlin'));
+    await cubit.applyAll();
+    expect(cubit.state, isA<JobsStateWithJobs>());
+    verifyNever(() => api.setTimezone('Europe/Berlin'));
+    verify(api.apply).called(1);
+    var independentRan = false;
+    await connection.run(OperationKind.manageUsers, (_) async {
+      independentRan = true;
+    });
+    expect(independentRan, isTrue);
+    connection.operations.observeJob(aServiceMoveJob().uid, succeeded: true);
+    await cubit.applyAll();
+    verify(() => api.setTimezone('Europe/Berlin')).called(1);
+  });
 
   test(
     'submitted changes leave only safe progress and a separate draft',
     () async {
       final response = Completer<ServerMutationResult<void>>();
-      when(
-        () => api.setServiceConfiguration('gitea', any()),
-      ).thenAnswer((_) => response.future);
+      when(() => api.setServiceConfiguration('gitea', any()))
+          .thenAnswer((_) => response.future);
       when(api.apply).thenAnswer(
         (_) async => ServerMutationResult(
           outcome: ServerMutationOutcome.confirmed,
@@ -434,7 +427,7 @@ void main() {
             settings: const {'port': 8080},
           ),
         );
-      expect(cubit.state.draft.map((final change) => change.id), [
+      expect(cubit.state.draft.map((change) => change.id), [
         'change_settings_gitea',
         'change_settings_nextcloud',
       ]);
@@ -446,9 +439,7 @@ void main() {
         connection.operations.history.single.status,
         OperationStatus.running,
       );
-      expect(cubit.state.draft.map((final job) => job.id), [
-        'change_settings_gitea',
-      ]);
+      expect(cubit.state.draft.map((job) => job.id), ['change_settings_gitea']);
       response.complete(
         ServerMutationResult(
           outcome: ServerMutationOutcome.confirmed,
@@ -466,7 +457,7 @@ void main() {
   );
 
   testWidgets('mixed command results still apply the saved configuration', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     when(() => api.setServiceConfiguration('gitea', any())).thenAnswer(
@@ -498,7 +489,7 @@ void main() {
       ..addJob(ChangeServerTimezoneJob(timezone: 'Europe/Helsinki'));
     await tester.runAsync(cubit.applyAll);
     final state = connection.operations.history.single;
-    expect(state.steps.map((final job) => job.status), [
+    expect(state.steps.map((job) => job.status), [
       OperationStatus.succeeded,
       OperationStatus.unknown,
       OperationStatus.failed,
@@ -527,18 +518,17 @@ void main() {
   });
 
   testWidgets('a failed DNS read does not prevent edits or rebuild', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     when(api.getDnsRecords).thenThrow(StateError('secret-sentinel'));
-    when(
-      () => api.switchService(serviceId: 'gitea', needTurnOn: false),
-    ).thenAnswer(
-      (_) async => ServerMutationResult<void>(
-        outcome: ServerMutationOutcome.confirmed,
-        payload: const ServerMutationPayload.notExpected(),
-      ),
-    );
+    when(() => api.switchService(serviceId: 'gitea', needTurnOn: false))
+        .thenAnswer(
+          (_) async => ServerMutationResult<void>(
+            outcome: ServerMutationOutcome.confirmed,
+            payload: const ServerMutationPayload.notExpected(),
+          ),
+        );
     when(api.apply).thenAnswer(
       (_) async => ServerMutationResult(
         outcome: ServerMutationOutcome.confirmed,
@@ -547,14 +537,11 @@ void main() {
     );
     cubit.addJob(ServiceToggleJob(service: aService(), needToTurnOn: false));
     await tester.runAsync(cubit.applyAll);
-    verify(
-      () => api.switchService(serviceId: 'gitea', needTurnOn: false),
-    ).called(1);
+    verify(() => api.switchService(serviceId: 'gitea', needTurnOn: false))
+        .called(1);
     verify(api.apply).called(1);
     expect(
-      connection.operations.history.single.steps.map(
-        (final step) => step.status,
-      ),
+      connection.operations.history.single.steps.map((step) => step.status),
       [
         OperationStatus.succeeded,
         OperationStatus.failed,
@@ -564,7 +551,7 @@ void main() {
   });
 
   testWidgets('successful commands without rebuild do not request one', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     when(api.reboot).thenAnswer(
@@ -588,9 +575,7 @@ void main() {
       const ServerMutationPayload<ServerJob>.missing(),
       const ServerMutationPayload<ServerJob>.notExpected(),
     ]) {
-      testWidgets('rebuild / $outcome / ${payload.status}', (
-        final tester,
-      ) async {
+      testWidgets('rebuild / $outcome / ${payload.status}', (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         final result = ServerMutationResult(outcome: outcome, payload: payload);
         when(api.apply).thenAnswer((_) async => result);
@@ -615,7 +600,7 @@ void main() {
     }
   }
   testWidgets('a missing tracked job does not prove completion', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     final job = aServiceMoveJob();
@@ -646,7 +631,7 @@ void main() {
   });
 
   testWidgets('a detached operation never dispatches its later jobs', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     when(() => api.setTimezone('Europe/Helsinki')).thenAnswer((_) async {

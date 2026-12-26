@@ -63,9 +63,7 @@ void main() {
       });
 
       test('rejects a login reported by the injected predicate', () {
-        final form = _form(
-          isLoginRegistered: (final login) => login == 'alice',
-        );
+        final form = _form(isLoginRegistered: (login) => login == 'alice');
         addTearDown(form.dispose);
 
         form.form.control(UserForm.loginControlName).value = 'alice';
@@ -96,7 +94,7 @@ void main() {
     group('submit', () {
       test('submits a new normal user with default groups', () async {
         User? submitted;
-        final form = _form(onSubmit: (final user) async => submitted = user);
+        final form = _form(onSubmit: (user) async => submitted = user);
         addTearDown(form.dispose);
         form.form.control(UserForm.loginControlName).value = 'alice';
 
@@ -116,7 +114,7 @@ void main() {
             displayName: 'Alice',
             directmemberof: const ['sp.admins', 'service.group'],
           ),
-          onSubmit: (final user) async => submitted = user,
+          onSubmit: (user) async => submitted = user,
         );
         addTearDown(form.dispose);
 
@@ -133,7 +131,7 @@ void main() {
 
       test('does not submit an invalid form and marks it as touched', () async {
         var submitCalls = 0;
-        final form = _form(onSubmit: (final _) async => submitCalls++);
+        final form = _form(onSubmit: (_) async => submitCalls++);
         addTearDown(form.dispose);
 
         await form.submit();
@@ -148,7 +146,7 @@ void main() {
           final callback = Completer<void>();
           var submitCalls = 0;
           final form = _form(
-            onSubmit: (final _) {
+            onSubmit: (_) {
               submitCalls++;
               return callback.future;
             },
@@ -173,11 +171,11 @@ void main() {
 }
 
 UserForm _form({
-  final User? initialUser,
-  final bool Function(String login)? isLoginRegistered,
-  final Future<void> Function(User user)? onSubmit,
+  User? initialUser,
+  bool Function(String login)? isLoginRegistered,
+  Future<void> Function(User user)? onSubmit,
 }) => UserForm(
   initialUser: initialUser,
-  isLoginRegistered: isLoginRegistered ?? (final _) => false,
-  onSubmit: onSubmit ?? (final _) async {},
+  isLoginRegistered: isLoginRegistered ?? (_) => false,
+  onSubmit: onSubmit ?? (_) async {},
 );

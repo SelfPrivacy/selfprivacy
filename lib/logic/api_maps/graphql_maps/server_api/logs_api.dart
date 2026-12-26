@@ -2,11 +2,11 @@ part of 'server_api.dart';
 
 mixin LogsApi on GraphQLApiMap {
   Future<(List<ServerLogEntry>, ServerLogsPageMeta)> getServerLogs({
-    required final int limit,
-    final String? upCursor,
-    final String? downCursor,
-    final String? slice,
-    final String? unit,
+    required int limit,
+    String? upCursor,
+    String? downCursor,
+    String? slice,
+    String? unit,
   }) async {
     final client = await getClient();
     final response = await client.query$Logs(
@@ -41,7 +41,7 @@ mixin LogsApi on GraphQLApiMap {
         try {
           client = await getSubscriptionClient();
           inner = client!.subscribe$LogEntries().listen(
-            (final response) {
+            (response) {
               if (controller.isClosed) {
                 return;
               }
@@ -49,7 +49,7 @@ mixin LogsApi on GraphQLApiMap {
                 ServerLogEntry.fromGraphQL(response.parsedData!.logEntries),
               );
             },
-            onError: (final Object e, final StackTrace s) {
+            onError: (Object e, StackTrace s) {
               if (!controller.isClosed) {
                 controller.addError(e, s);
               }

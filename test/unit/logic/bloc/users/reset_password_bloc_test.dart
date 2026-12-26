@@ -47,7 +47,7 @@ void main() {
             ),
           );
           final result = bloc.stream.firstWhere(
-            (final state) =>
+            (state) =>
                 !state.isLoading &&
                 (state.passwordResetLink != null ||
                     state.errorMessage.isNotEmpty),
@@ -71,17 +71,16 @@ void main() {
   test('cancellation prevents a reset queued behind another command', () async {
     final blocker = Completer<ServerMutationResult<User>>();
     final user = User.fake(login: 'alex');
-    when(
-      () => api.updateUser(any(), any(), any()),
-    ).thenAnswer((_) => blocker.future);
+    when(() => api.updateUser(any(), any(), any()))
+        .thenAnswer((_) => blocker.future);
     final active = hub.active!.run(
       OperationKind.manageUsers,
-      (final owner) => owner.users.updateUser(user),
+      (owner) => owner.users.updateUser(user),
     );
     bloc.add(const RequestNewPassword());
-    await bloc.stream.firstWhere((final state) => state.isLoading);
+    await bloc.stream.firstWhere((state) => state.isLoading);
     bloc.add(const CancelNewPasswordRequest());
-    await bloc.stream.firstWhere((final state) => !state.isLoading);
+    await bloc.stream.firstWhere((state) => !state.isLoading);
     blocker.complete(
       ServerMutationResult(
         outcome: ServerMutationOutcome.confirmed,
@@ -103,7 +102,7 @@ void main() {
     });
     bloc.add(const RequestNewPassword());
     await sent.future;
-    final cancelled = bloc.stream.firstWhere((final state) => !state.isLoading);
+    final cancelled = bloc.stream.firstWhere((state) => !state.isLoading);
     bloc.add(const CancelNewPasswordRequest());
     await cancelled;
     pending.complete(

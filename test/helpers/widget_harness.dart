@@ -10,14 +10,14 @@ Future<void> setUpWidgetTestHarness() async {
   await EasyLocalization.ensureInitialized();
 }
 
-Widget wrapForTest({required final Widget child}) => EasyLocalization(
+Widget wrapForTest({required Widget child}) => EasyLocalization(
   supportedLocales: const [Locale('en')],
   path: 'assets/translations',
   fallbackLocale: const Locale('en'),
   useFallbackTranslations: true,
   saveLocale: false,
   child: Builder(
-    builder: (final context) => MaterialApp(
+    builder: (context) => MaterialApp(
       localizationsDelegates: Localization.delegates(context),
       supportedLocales: context.supportedLocales,
       locale: context.locale,
@@ -26,7 +26,7 @@ Widget wrapForTest({required final Widget child}) => EasyLocalization(
   ),
 );
 
-Future<void> pumpForTest(final WidgetTester tester, final Widget child) async {
+Future<void> pumpForTest(WidgetTester tester, Widget child) async {
   await tester.runAsync(() async {
     await tester.pumpWidget(wrapForTest(child: child));
     await Future<void>.delayed(Duration.zero);
@@ -35,9 +35,9 @@ Future<void> pumpForTest(final WidgetTester tester, final Widget child) async {
 }
 
 Future<void> waitForContent(
-  final WidgetTester tester,
-  final bool Function() ready,
-  final String reason,
+  WidgetTester tester,
+  bool Function() ready,
+  String reason,
 ) async {
   for (var attempt = 0; attempt < 100 && !ready(); attempt++) {
     await tester.runAsync(() async {

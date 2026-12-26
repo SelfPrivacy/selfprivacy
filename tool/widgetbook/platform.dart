@@ -1,6 +1,8 @@
 import 'dart:ui' as ui;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+
 import 'catalog_case.dart';
 
 class CatalogBinding extends WidgetsFlutterBinding {
@@ -13,7 +15,7 @@ class CatalogMessenger extends BinaryMessenger {
   CatalogMessenger(this.delegate);
   final BinaryMessenger delegate;
   @override
-  Future<ByteData?>? send(final String channel, final ByteData? message) {
+  Future<ByteData?>? send(String channel, ByteData? message) {
     if (channel == 'flutter/platform' && message != null) {
       const codec = JSONMethodCodec();
       final call = codec.decodeMethodCall(message);
@@ -47,13 +49,13 @@ class CatalogMessenger extends BinaryMessenger {
   }
 
   @override
-  void setMessageHandler(final String channel, final MessageHandler? handler) =>
+  void setMessageHandler(String channel, MessageHandler? handler) =>
       delegate.setMessageHandler(channel, handler);
   @override
   Future<void> handlePlatformMessage(
-    final String channel,
-    final ByteData? data,
-    final ui.PlatformMessageResponseCallback? callback,
+    String channel,
+    ByteData? data,
+    ui.PlatformMessageResponseCallback? callback,
   ) =>
       // ignore: deprecated_member_use
       delegate.handlePlatformMessage(channel, data, callback);

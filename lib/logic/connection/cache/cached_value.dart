@@ -26,13 +26,13 @@ class CachedValue<T extends Object> {
   final bool needsReconciliation;
 
   CachedValue<T> copyWith({
-    final T? data,
-    final DateTime? updatedAt,
-    final Freshness? freshness,
-    final bool? isRefreshing,
-    final DomainSupport? support,
-    final Object? Function()? lastError,
-    final bool? needsReconciliation,
+    T? data,
+    DateTime? updatedAt,
+    Freshness? freshness,
+    bool? isRefreshing,
+    DomainSupport? support,
+    Object? Function()? lastError,
+    bool? needsReconciliation,
   }) => CachedValue<T>(
     data: data ?? this.data,
     updatedAt: updatedAt ?? this.updatedAt,

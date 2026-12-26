@@ -39,9 +39,9 @@ part '../server_installation/server_installation_state.dart';
 
 class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   ServerInstallationCubit({
-    final ServerInstallationRepository? repository,
-    final ServerProvider? serverProvider,
-    final DnsProvider? dnsProvider,
+    ServerInstallationRepository? repository,
+    ServerProvider? serverProvider,
+    DnsProvider? dnsProvider,
   }) : repository = repository ?? ServerInstallationRepository(),
        _serverProvider = serverProvider,
        _dnsProvider = dnsProvider,
@@ -59,8 +59,8 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   final DiskSize initialStorage = DiskSize.fromGibibyte(10);
 
   ServerApi _serverApi({
-    required final GraphQLDomainProvider domainProvider,
-    final GraphQLTokenProvider? tokenProvider,
+    required GraphQLDomainProvider domainProvider,
+    GraphQLTokenProvider? tokenProvider,
   }) => ServerApi(
     transport: createGraphQLTransport(
       domainProvider: domainProvider,
@@ -92,16 +92,14 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     }
   }
 
-  Future<void> setServerProviderType(
-    final ServerProviderType providerType,
-  ) async {
+  Future<void> setServerProviderType(ServerProviderType providerType) async {
     await repository.saveServerProviderType(providerType);
     ProvidersController.initServerProvider(
       ServerProviderSettings(provider: providerType),
     );
   }
 
-  Future<void> setDnsProviderType(final DnsProviderType providerType) async {
+  Future<void> setDnsProviderType(DnsProviderType providerType) async {
     await repository.saveDnsProviderType(providerType);
     ProvidersController.initDnsProvider(
       DnsProviderSettings(provider: providerType),
@@ -127,7 +125,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   }
 
   Future<List<ServerType>> fetchAvailableTypesByLocation(
-    final ServerProviderLocation location,
+    ServerProviderLocation location,
   ) async {
     if (ProvidersController.currentServerProvider == null) {
       return [];
@@ -144,11 +142,11 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     return apiResult.data;
   }
 
-  String _providerErrorMessage(final GenericResult result) =>
+  String _providerErrorMessage(GenericResult result) =>
       (result.message ?? serverProviderConnectionErrorMessageKey).tr();
 
   Future<AdditionalPricing?> fetchAvailableAdditionalPricing(
-    final ServerProviderLocation location,
+    ServerProviderLocation location,
   ) async {
     AdditionalPricing? prices;
     final pricingResult = await ProvidersController.currentServerProvider!
@@ -161,7 +159,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     return pricingResult.data;
   }
 
-  Future<void> setServerProviderKey(final String serverProviderKey) async {
+  Future<void> setServerProviderKey(String serverProviderKey) async {
     await repository.saveServerProviderKey(serverProviderKey);
 
     if (state is ServerInstallationRecovery) {
@@ -181,7 +179,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
   }
 
-  Future<void> setLocationIdentifier(final String locationId) async {
+  Future<void> setLocationIdentifier(String locationId) async {
     emit(
       (state as ServerInstallationNotFinished).copyWith(
         serverLocation: locationId,
@@ -189,7 +187,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
   }
 
-  Future<void> setServerType(final ServerType serverType) async {
+  Future<void> setServerType(ServerType serverType) async {
     await repository.saveServerType(serverType);
 
     emit(
@@ -200,9 +198,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
   }
 
-  Future<void> setDnsApiCredential(
-    final DnsProviderCredential dnsApiToken,
-  ) async {
+  Future<void> setDnsApiCredential(DnsProviderCredential dnsApiToken) async {
     if (state is ServerInstallationRecovery) {
       await setAndValidateDnsApiToken(dnsApiToken);
       return;
@@ -216,7 +212,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
   }
 
-  Future<void> setDomain(final ServerDomain serverDomain) async {
+  Future<void> setDomain(ServerDomain serverDomain) async {
     await repository.saveDomain(serverDomain);
     emit(
       (state as ServerInstallationNotFinished).copyWith(
@@ -225,9 +221,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
   }
 
-  Future<void> onCreateServerSuccess(
-    final ServerHostingDetails serverDetails,
-  ) async {
+  Future<void> onCreateServerSuccess(ServerHostingDetails serverDetails) async {
     final request = _provisioningRequest;
     if (request == null || !_isCurrentProvisioning(request)) {
       return;
@@ -276,11 +270,11 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
   }
 
-  Future<void> setCustomSshKey(final String key) async {
+  Future<void> setCustomSshKey(String key) async {
     emit((state as ServerInstallationNotFinished).copyWith(customSshKey: key));
   }
 
-  bool _isCurrentProvisioning(final ProvisioningRequest request) =>
+  bool _isCurrentProvisioning(ProvisioningRequest request) =>
       !isClosed &&
       identical(_provisioningRequest, request) &&
       state is ServerInstallationNotFinished &&
@@ -341,7 +335,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
                 }
                 return attempt();
               },
-              deleteResource: (final resource) {
+              deleteResource: (resource) {
                 if (!_isCurrentProvisioning(request)) {
                   return Future.value(
                     GenericResult(success: false, data: null),
@@ -370,7 +364,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   }
 
   Future<void> startServerIfDnsIsOkay({
-    final ServerInstallationNotFinished? state,
+    ServerInstallationNotFinished? state,
   }) async {
     final ServerInstallationNotFinished dataState =
         state ?? this.state as ServerInstallationNotFinished;
@@ -387,7 +381,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
 
     if (matches.values.every(
-          (final DnsRecordStatus value) => value == DnsRecordStatus.ok,
+          (DnsRecordStatus value) => value == DnsRecordStatus.ok,
         ) &&
         matches.values.isNotEmpty) {
       final ServerHostingDetails server = await repository.startServer(
@@ -423,7 +417,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   }
 
   Future<void> waitForCertificate({
-    final ServerInstallationNotFinished? state,
+    ServerInstallationNotFinished? state,
   }) async {
     final ServerInstallationNotFinished dataState =
         state ?? this.state as ServerInstallationNotFinished;
@@ -464,9 +458,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     }
   }
 
-  Future<void> rebootServer({
-    final ServerInstallationNotFinished? state,
-  }) async {
+  Future<void> rebootServer({ServerInstallationNotFinished? state}) async {
     final ServerInstallationNotFinished dataState =
         state ?? this.state as ServerInstallationNotFinished;
 
@@ -497,7 +489,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   }
 
   Future<void> finishCheckIfServerIsOkay({
-    final ServerInstallationNotFinished? state,
+    ServerInstallationNotFinished? state,
   }) async {
     final ServerInstallationNotFinished dataState =
         state ?? this.state as ServerInstallationNotFinished;
@@ -538,9 +530,9 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   }
 
   Future<void> runDelayed(
-    final void Function() work,
-    final Duration delay,
-    final ServerInstallationNotFinished? state,
+    void Function() work,
+    Duration delay,
+    ServerInstallationNotFinished? state,
   ) async {
     final ServerInstallationNotFinished dataState =
         state ?? this.state as ServerInstallationNotFinished;
@@ -556,7 +548,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     timer = Timer(delay, work);
   }
 
-  Future<void> submitDomainForAccessRecovery(final String domain) async {
+  Future<void> submitDomainForAccessRecovery(String domain) async {
     final ServerDomain serverDomain = ServerDomain(
       domainName: domain,
       provider: DnsProviderType.unknown,
@@ -576,7 +568,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     );
   }
 
-  void selectRecoveryMethod(final ServerRecoveryMethods method) {
+  void selectRecoveryMethod(ServerRecoveryMethods method) {
     final ServerInstallationRecovery dataState =
         state as ServerInstallationRecovery;
     switch (method) {
@@ -589,10 +581,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     }
   }
 
-  Future<void> tryToRecover(
-    final String token,
-    final ServerRecoveryMethods method,
-  ) async {
+  Future<void> tryToRecover(String token, ServerRecoveryMethods method) async {
     final ServerInstallationRecovery dataState =
         state as ServerInstallationRecovery;
     final ServerDomain? serverDomain = dataState.serverDomain;
@@ -714,7 +703,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
         .getServersOnProviderAccount();
     try {
       final Iterable<ServerBasicInfoWithValidators> validated = servers.map(
-        (final ServerBasicInfo server) =>
+        (ServerBasicInfo server) =>
             ServerBasicInfoWithValidators.fromServerBasicInfo(
               serverBasicInfo: server,
               expectedIp: dataState.serverDetails?.ip4,
@@ -731,7 +720,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
     return validatedList;
   }
 
-  Future<void> setServerId(final ServerBasicInfo server) async {
+  Future<void> setServerId(ServerBasicInfo server) async {
     final ServerInstallationRecovery dataState =
         state as ServerInstallationRecovery;
     final ServerDomain? serverDomain = dataState.serverDomain;
@@ -767,7 +756,7 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
 
   // Merged with finish recovery process
   Future<void> setAndValidateDnsApiToken(
-    final DnsProviderCredential credential,
+    DnsProviderCredential credential,
   ) async {
     final ServerInstallationRecovery dataState =
         state as ServerInstallationRecovery;
@@ -815,14 +804,14 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   }
 
   @override
-  void onChange(final Change<ServerInstallationState> change) {
+  void onChange(Change<ServerInstallationState> change) {
     if (change.nextState.installationDialoguePopUp != null &&
         change.currentState.installationDialoguePopUp !=
             change.nextState.installationDialoguePopUp) {
       final branching = change.nextState.installationDialoguePopUp!;
       final action = branching.choices.length > 1 ? branching.choices[1] : null;
       final cancel = branching.choices.first;
-      Future<void> invoke(final CallbackDialogueChoice choice) async {
+      Future<void> invoke(CallbackDialogueChoice choice) async {
         final result = await choice.callback?.call();
         if (result == null || result.success || isClosed) {
           return;

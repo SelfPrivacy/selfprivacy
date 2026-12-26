@@ -21,7 +21,7 @@ class _PendingOperation {
 }
 
 class OperationQueue {
-  OperationQueue({required this.serverId, final DateTime Function()? now})
+  OperationQueue({required this.serverId, DateTime Function()? now})
     : _now = now ?? DateTime.now;
 
   static const completedHistoryLimit = 100;
@@ -40,17 +40,16 @@ class OperationQueue {
   bool _disposed = false;
 
   List<OperationSnapshot> get history => List.unmodifiable(_records.values);
-  List<OperationSnapshot> get pending => List.unmodifiable(
-    _records.values.where((final item) => item.status.isPending),
-  );
+  List<OperationSnapshot> get pending =>
+      List.unmodifiable(_records.values.where((item) => item.status.isPending));
   Stream<List<OperationSnapshot>> get changes => _changes.stream;
   Set<String> get pendingJobIds => {
     for (final jobs in _remainingJobs.values) ...jobs,
   };
-  bool get isIdle => !_pending.values.any((final item) => item.running);
+  bool get isIdle => !_pending.values.any((item) => item.running);
   bool get isPaused => _paused;
   bool get hasPendingConfiguration => pending.any(
-    (final operation) => switch (operation.kind) {
+    (operation) => switch (operation.kind) {
       OperationKind.applyChanges ||
       OperationKind.rebootServer ||
       OperationKind.upgradeServer ||
@@ -69,9 +68,9 @@ class OperationQueue {
   }
 
   OperationHandle<T> submit<T>(
-    final OperationKind kind,
-    final Future<T> Function() action, {
-    final OperationReport Function(T)? describe,
+    OperationKind kind,
+    Future<T> Function() action, {
+    OperationReport Function(T)? describe,
   }) {
     final id = _nextId++;
     final completion = Completer<OperationResult<T>>();
@@ -96,7 +95,7 @@ class OperationQueue {
     _pending[id] = _PendingOperation(
       () {
         final execution = OperationExecution(
-          onStepsChanged: (final steps) => _updateSteps(id, steps),
+          onStepsChanged: (steps) => _updateSteps(id, steps),
         );
         unawaited(
           runZoned(() async {
@@ -143,7 +142,7 @@ class OperationQueue {
           }, zoneValues: {OperationExecution.zoneKey: execution}),
         );
       },
-      (final status) {
+      (status) {
         if (!completion.isCompleted) {
           completion.complete(OperationResult(status));
         }
@@ -159,7 +158,7 @@ class OperationQueue {
     );
   }
 
-  bool cancel(final int id) {
+  bool cancel(int id) {
     final item = _pending[id];
     if (item == null || item.running) {
       return false;
@@ -170,7 +169,7 @@ class OperationQueue {
     return true;
   }
 
-  bool removeCompleted(final int id) {
+  bool removeCompleted(int id) {
     final record = _records[id];
     if (_disposed || record == null || record.status.isPending) {
       return false;
@@ -182,7 +181,7 @@ class OperationQueue {
 
   void pause() => _paused = true;
 
-  int recordExternal(final OperationKind kind, final OperationStatus status) {
+  int recordExternal(OperationKind kind, OperationStatus status) {
     final id = _nextId++;
     _records[id] = OperationSnapshot(
       id: id,
@@ -194,15 +193,14 @@ class OperationQueue {
     return id;
   }
 
-  void updateExternal(final int id, final OperationStatus status) =>
-      _record(id, status);
+  void updateExternal(int id, OperationStatus status) => _record(id, status);
 
   void resume() {
     _paused = false;
     _drain();
   }
 
-  void rejectWaiting(final OperationReason reason) {
+  void rejectWaiting(OperationReason reason) {
     for (final entry in _pending.entries.toList()) {
       if (entry.value.running) {
         continue;
@@ -213,16 +211,15 @@ class OperationQueue {
     }
   }
 
-  void observeJob(final String uid, {required final bool succeeded}) =>
-      _settleJob(
-        uid,
-        succeeded ? OperationStatus.succeeded : OperationStatus.failed,
-      );
+  void observeJob(String uid, {required bool succeeded}) => _settleJob(
+    uid,
+    succeeded ? OperationStatus.succeeded : OperationStatus.failed,
+  );
 
-  void observeMissingJob(final String uid) =>
+  void observeMissingJob(String uid) =>
       _settleJob(uid, OperationStatus.unknown);
 
-  void _settleJob(final String uid, final OperationStatus status) {
+  void _settleJob(String uid, OperationStatus status) {
     if (_disposed) {
       return;
     }
@@ -239,7 +236,7 @@ class OperationQueue {
       _updateSteps(
         entry.key,
         _records[entry.key]!.steps.map(
-          (final step) => step.jobId == uid ? step.withStatus(status) : step,
+          (step) => step.jobId == uid ? step.withStatus(status) : step,
         ),
       );
       if (entry.value.isEmpty) {
@@ -274,10 +271,10 @@ class OperationQueue {
   }
 
   void _record(
-    final int id,
-    final OperationStatus status, {
-    final OperationReason? reason,
-    final Set<String>? jobIds,
+    int id,
+    OperationStatus status, {
+    OperationReason? reason,
+    Set<String>? jobIds,
   }) {
     final previous = _records[id];
     if (previous == null || _disposed) {
@@ -295,7 +292,7 @@ class OperationQueue {
       steps: status.isPending
           ? previous.steps
           : previous.steps.map(
-              (final step) => step.status.isPending
+              (step) => step.status.isPending
                   ? step.withStatus(
                       step.status == OperationStatus.queued
                           ? OperationStatus.notSent
@@ -311,10 +308,8 @@ class OperationQueue {
       }
     }
     final completed =
-        _records.values.where((final item) => !item.status.isPending).toList()
-          ..sort(
-            (final a, final b) => a.events.last.at.compareTo(b.events.last.at),
-          );
+        _records.values.where((item) => !item.status.isPending).toList()
+          ..sort((a, b) => a.events.last.at.compareTo(b.events.last.at));
     if (completed.length > completedHistoryLimit) {
       for (final record in completed.take(
         completed.length - completedHistoryLimit,
@@ -326,9 +321,9 @@ class OperationQueue {
   }
 
   void _recordReport(
-    final int id,
-    final OperationReport report, {
-    final OperationReason? reason,
+    int id,
+    OperationReport report, {
+    OperationReason? reason,
   }) {
     if (report.jobIds.isNotEmpty) {
       _remainingJobs[id] = {...report.jobIds};
@@ -348,7 +343,7 @@ class OperationQueue {
     }
   }
 
-  void _updateSteps(final int id, final Iterable<OperationStep> steps) {
+  void _updateSteps(int id, Iterable<OperationStep> steps) {
     final previous = _records[id];
     if (_disposed || previous == null || !previous.status.isPending) {
       return;

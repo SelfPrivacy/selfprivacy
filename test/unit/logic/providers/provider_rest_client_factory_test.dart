@@ -18,16 +18,13 @@ class _RecordingClientFactory {
   final List<BaseOptions> options = [];
   final List<RequestOptions> requests = [];
 
-  Dio call(final BaseOptions baseOptions) {
+  Dio call(BaseOptions baseOptions) {
     options.add(baseOptions);
     return Dio(baseOptions)
       ..interceptors.add(
         InterceptorsWrapper(
           onRequest:
-              (
-                final RequestOptions request,
-                final RequestInterceptorHandler handler,
-              ) {
+              (RequestOptions request, RequestInterceptorHandler handler) {
                 requests.add(request);
                 handler.resolve(
                   Response<dynamic>(
@@ -41,7 +38,7 @@ class _RecordingClientFactory {
       );
   }
 
-  Object _responseFor(final RequestOptions request) {
+  Object _responseFor(RequestOptions request) {
     switch (request.uri.path) {
       case '/servers':
         return {'servers': <Object>[]};
@@ -262,16 +259,14 @@ void main() {
 
   test('Cloudflare keeps the client factory after caching a zone ID', () async {
     final clients = _RecordingClientFactory();
-    final provider =
-        DnsProviderFactory.createDnsProviderInterface(
-              DnsProviderSettings(
-                provider: DnsProviderType.cloudflare,
-                token: 'loaded-token',
-                isAuthorized: true,
-              ),
-              clientFactory: clients.call,
-            )
-            as CloudflareDnsProvider;
+    final provider = DnsProviderFactory.createDnsProviderInterface(
+      DnsProviderSettings(
+        provider: DnsProviderType.cloudflare,
+        token: 'loaded-token',
+        isAuthorized: true,
+      ),
+      clientFactory: clients.call,
+    ) as CloudflareDnsProvider;
 
     final syncResult = await provider.syncZoneId('example.org');
     final domainsResult = await provider.domainList();

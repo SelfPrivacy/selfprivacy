@@ -10,12 +10,12 @@ class DiskChart extends GenericLineChart {
     required super.period,
     required super.start,
     super.key,
-  }) : super(data: diskData.map((final e) => e.diskData).toList());
+  }) : super(data: diskData.map((e) => e.diskData).toList());
 
   final List<DiskGraphData> diskData;
 
   @override
-  String screenReaderDescription(final BuildContext context) {
+  String screenReaderDescription(BuildContext context) {
     final buffer = StringBuffer()
       ..write(
         context.tr(
@@ -47,11 +47,11 @@ class DiskChart extends GenericLineChart {
 
   @override
   LineTooltipItem generateTooltipItem({
-    required final bool timeShown,
-    required final DateTime date,
-    required final double value,
-    required final LineBarSpot spot,
-    required final BuildContext context,
+    required bool timeShown,
+    required DateTime date,
+    required double value,
+    required LineBarSpot spot,
+    required BuildContext context,
   }) => LineTooltipItem(
     '${timeShown ? '' : DateFormat('HH:mm dd.MM.yyyy').format(date)} ${diskData[spot.barIndex].volume.displayName} ${value.toInt()}%',
     TextStyle(

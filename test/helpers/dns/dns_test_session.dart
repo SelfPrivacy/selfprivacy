@@ -31,8 +31,8 @@ class DnsTestConfig {
   );
 
   factory DnsTestConfig.fromEnvironment(
-    final DnsProviderType type,
-    final Map<String, String> environment,
+    DnsProviderType type,
+    Map<String, String> environment,
   ) {
     final mode = vcrModeFromEnvironment(environment);
     if (mode == Mode.auto) {
@@ -103,7 +103,7 @@ class DnsZoneLock {
   final String path;
   final RandomAccessFile _file;
 
-  static Future<DnsZoneLock> acquire(final String zoneName) async {
+  static Future<DnsZoneLock> acquire(String zoneName) async {
     final zone = DnsRecordScope(zoneName: zoneName).zoneName;
     final path = '${Directory.systemTemp.path}/selfprivacy-sp-vcr-$zone.lock';
     if (!_held.add(path)) {
@@ -164,11 +164,11 @@ class DnsSessionFailure implements Exception {
 }
 
 Future<void> withDnsTestSession({
-  required final DnsProviderType providerType,
-  required final Map<String, String> environment,
-  required final Future<void> Function(DnsTestSession) run,
-  final RestApiClientFactory? liveClientFactory,
-  final String? cassetteDirectory,
+  required DnsProviderType providerType,
+  required Map<String, String> environment,
+  required Future<void> Function(DnsTestSession) run,
+  RestApiClientFactory? liveClientFactory,
+  String? cassetteDirectory,
 }) async {
   final config = DnsTestConfig.fromEnvironment(providerType, environment);
   final isLive = config.mode != Mode.replay;
@@ -239,9 +239,7 @@ Future<void> withDnsTestSession({
     }
     final domains = await provider.domainList();
     if (!domains.success ||
-        !domains.data.any(
-          (final domain) => domain.domainName == config.zoneName,
-        )) {
+        !domains.data.any((domain) => domain.domainName == config.zoneName)) {
       throw StateError('DNS test domain is not accessible.');
     }
     phase = 'domain access';

@@ -26,7 +26,7 @@ void main() {
   tearDown(getIt.reset);
 
   testWidgets('disposing the reset page discards its pending secret', (
-    final tester,
+    tester,
   ) async {
     tester.view.physicalSize = const Size(1000, 900);
     tester.view.devicePixelRatio = 1;
@@ -34,9 +34,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final api = _Api();
     final pending = Completer<ServerMutationResult<String>>();
-    when(
-      () => api.generatePasswordResetLink('alex'),
-    ).thenAnswer((_) => pending.future);
+    when(() => api.generatePasswordResetLink('alex'))
+        .thenAnswer((_) => pending.future);
     final hub = fixtureHub(api);
     getIt.registerSingleton<ServerConnectionHub>(hub);
     final jobs = _Jobs();
@@ -77,10 +76,7 @@ void main() {
       );
       await closed.future;
       expect(bloc.isClosed, isTrue);
-      expect(
-        states.any((final state) => state.passwordResetLink != null),
-        isFalse,
-      );
+      expect(states.any((state) => state.passwordResetLink != null), isFalse);
       expect(tester.takeException(), isNull);
       await subscription.cancel();
     });

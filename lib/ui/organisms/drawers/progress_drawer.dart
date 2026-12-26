@@ -21,7 +21,7 @@ class ProgressDrawer extends StatelessWidget {
   final String title;
 
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     width: 300,
     height: constraints.maxHeight,
     child: Drawer(
@@ -43,7 +43,7 @@ class ProgressDrawer extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      ...steps.map((final step) {
+                      ...steps.map((step) {
                         final index = steps.indexOf(step);
                         return _StepIndicator(
                           title: step.tr(context: context),
@@ -77,7 +77,7 @@ class _StepIndicator extends StatelessWidget {
   final bool isCurrent;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     selected: isCurrent,
     leading: isCurrent
         ? const _StepCurrentIcon()
@@ -94,20 +94,19 @@ class _StepCompletedIcon extends StatelessWidget {
   const _StepCompletedIcon();
 
   @override
-  Widget build(final BuildContext context) => const Icon(Icons.check_circle);
+  Widget build(BuildContext context) => const Icon(Icons.check_circle);
 }
 
 class _StepPendingIcon extends StatelessWidget {
   const _StepPendingIcon();
 
   @override
-  Widget build(final BuildContext context) => const Icon(Icons.circle_outlined);
+  Widget build(BuildContext context) => const Icon(Icons.circle_outlined);
 }
 
 class _StepCurrentIcon extends StatelessWidget {
   const _StepCurrentIcon();
 
   @override
-  Widget build(final BuildContext context) =>
-      const Icon(Icons.build_circle_outlined);
+  Widget build(BuildContext context) => const Icon(Icons.build_circle_outlined);
 }

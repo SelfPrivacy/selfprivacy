@@ -53,34 +53,31 @@ void main() {
         await resources.saveProviderCredential(firstCredential);
         await resources.saveProviderCredential(secondCredential);
         final pendingStorage = Completer<GenericResult<String>>();
-        when(
-          () => firstProvider.createStorage(any()),
-        ).thenAnswer((_) => pendingStorage.future);
+        when(() => firstProvider.createStorage(any()))
+            .thenAnswer((_) => pendingStorage.future);
         when(() => secondProvider.createStorage(any())).thenAnswer(
           (_) async => GenericResult(success: true, data: 'second-bucket'),
         );
-        when(
-          () => firstProvider.createApplicationKey('first-bucket'),
-        ).thenAnswer(
-          (_) async => GenericResult(
-            success: true,
-            data: aBackupsApplicationKey(
-              applicationKeyId: 'first-generated-id',
-              applicationKey: 'first-generated-secret',
-            ),
-          ),
-        );
-        when(
-          () => secondProvider.createApplicationKey('second-bucket'),
-        ).thenAnswer(
-          (_) async => GenericResult(
-            success: true,
-            data: aBackupsApplicationKey(
-              applicationKeyId: 'second-generated-id',
-              applicationKey: 'second-generated-secret',
-            ),
-          ),
-        );
+        when(() => firstProvider.createApplicationKey('first-bucket'))
+            .thenAnswer(
+              (_) async => GenericResult(
+                success: true,
+                data: aBackupsApplicationKey(
+                  applicationKeyId: 'first-generated-id',
+                  applicationKey: 'first-generated-secret',
+                ),
+              ),
+            );
+        when(() => secondProvider.createApplicationKey('second-bucket'))
+            .thenAnswer(
+              (_) async => GenericResult(
+                success: true,
+                data: aBackupsApplicationKey(
+                  applicationKeyId: 'second-generated-id',
+                  applicationKey: 'second-generated-secret',
+                ),
+              ),
+            );
         for (final api in [firstApi, secondApi]) {
           when(() => api.initializeRepository(any())).thenAnswer(
             (_) async => ServerMutationResult(
@@ -91,12 +88,12 @@ void main() {
         }
         final hub = ServerConnectionHub(
           resourcesModel: resources,
-          createApi: (final binding, _, _) =>
+          createApi: (binding, _, _) =>
               binding.serverId == 'first' ? firstApi : secondApi,
         );
         addTearDown(hub.dispose);
         final messages = <String>[];
-        BackupsBloc presentation(final ServerConnection connection) {
+        BackupsBloc presentation(ServerConnection connection) {
           connection.cache.setVersion(Version(3, 6, 0));
           connection.backups.configStore.push(
             aBackupConfiguration().copyWith(isInitialized: false),
@@ -106,7 +103,7 @@ void main() {
             connection,
             resources: resources,
             showMessage: messages.add,
-            createProvider: (final credential) {
+            createProvider: (credential) {
               if (identical(credential, firstCredential)) {
                 return firstProvider;
               }
@@ -130,14 +127,14 @@ void main() {
         addTearDown(secondBloc.close);
         await pumpEventQueue();
         final initialized = secondBloc.stream.firstWhere(
-          (final state) => state is BackupsInitialized,
+          (state) => state is BackupsInitialized,
         );
         secondBloc.add(InitializeBackupsRepository(secondCredential));
         await initialized;
         final secondInput =
-            verify(
-                  () => secondApi.initializeRepository(captureAny()),
-                ).captured.single
+            verify(() => secondApi.initializeRepository(captureAny()))
+                    .captured
+                    .single
                 as InitializeRepositoryInput;
         expect(secondInput.locationId, 'second-bucket');
         expect(secondInput.login, 'second-generated-id');
@@ -168,7 +165,7 @@ void main() {
         final previousMessages = List<String>.of(messages);
         final settled = transition == 'switch'
             ? first.operations.changes.firstWhere(
-                (final operations) => !operations.single.status.isPending,
+                (operations) => !operations.single.status.isPending,
               )
             : Future<void>.value();
         pendingStorage.complete(
@@ -180,9 +177,9 @@ void main() {
         expect(messages, previousMessages);
         if (transition == 'switch') {
           final firstInput =
-              verify(
-                    () => firstApi.initializeRepository(captureAny()),
-                  ).captured.single
+              verify(() => firstApi.initializeRepository(captureAny()))
+                      .captured
+                      .single
                   as InitializeRepositoryInput;
           expect(firstInput.locationId, 'first-bucket');
           expect(firstInput.login, 'first-generated-id');

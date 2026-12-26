@@ -51,7 +51,7 @@ void main() {
     expect(
       serverCredentials.single.credentials,
       isA<BearerTokenCredential>().having(
-        (final credential) => credential.token,
+        (credential) => credential.token,
         'token',
         v1ServerToken,
       ),

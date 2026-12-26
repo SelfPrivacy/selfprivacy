@@ -10,7 +10,7 @@ class ResetPasswordTile extends StatelessWidget {
   final User user;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     iconColor: Theme.of(context).colorScheme.onSurface,
     onTap: () => context.pushRoute(ResetPasswordRoute(user: user)),
     leading: const Icon(Icons.lock_reset_outlined),

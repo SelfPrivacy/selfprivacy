@@ -19,20 +19,20 @@ typedef FetchServerLogs =
 
 class ServerLogsBloc extends Bloc<ServerLogsEvent, ServerLogsState> {
   ServerLogsBloc({
-    required final Stream<bool?> access,
-    required final FetchServerLogs fetch,
-    required final Stream<ServerLogEntry> Function() entries,
+    required Stream<bool?> access,
+    required FetchServerLogs fetch,
+    required Stream<ServerLogEntry> Function() entries,
   }) : _fetch = fetch,
        _entries = entries,
        super(ServerLogsInitial()) {
     on<_ReadLogs>(_read, transformer: restartable());
-    on<_ResetLogs>((final event, final emit) {
+    on<_ResetLogs>((event, emit) {
       if (identical(event.view, _view)) {
         emit(ServerLogsInitial());
       }
     });
     on<_LogReceived>(_receive);
-    _accessSubscription = access.listen((final observation) {
+    _accessSubscription = access.listen((observation) {
       _access = observation;
       _accessRevision++;
       if (observation == null) {
@@ -57,7 +57,7 @@ class ServerLogsBloc extends Bloc<ServerLogsEvent, ServerLogsState> {
   Object _view = Object();
 
   @override
-  void add(final ServerLogsEvent event) {
+  void add(ServerLogsEvent event) {
     if (event is ServerLogsDisconnect) {
       _reset();
     } else if (event is ServerLogsFetch || event is ServerLogsFetchMore) {
@@ -87,13 +87,10 @@ class ServerLogsBloc extends Bloc<ServerLogsEvent, ServerLogsState> {
     super.add(_ResetLogs(_view));
   }
 
-  bool _isCurrent(final _ReadLogs request) =>
+  bool _isCurrent(_ReadLogs request) =>
       !isClosed && identical(request.view, _view) && _access != null;
 
-  Future<void> _read(
-    final _ReadLogs request,
-    final Emitter<ServerLogsState> emit,
-  ) async {
+  Future<void> _read(_ReadLogs request, Emitter<ServerLogsState> emit) async {
     if (!_isCurrent(request)) {
       return;
     }
@@ -151,7 +148,7 @@ class ServerLogsBloc extends Bloc<ServerLogsEvent, ServerLogsState> {
       if (!more) {
         unawaited(_entriesSubscription?.cancel());
         _entriesSubscription = _entries().listen(
-          (final entry) => add(_LogReceived(entry, request.view)),
+          (entry) => add(_LogReceived(entry, request.view)),
         );
       }
     } on GraphQLDispatchDeferred {
@@ -177,11 +174,11 @@ class ServerLogsBloc extends Bloc<ServerLogsEvent, ServerLogsState> {
     }
   }
 
-  List<ServerLogEntry> _sorted(final Iterable<ServerLogEntry> entries) =>
+  List<ServerLogEntry> _sorted(Iterable<ServerLogEntry> entries) =>
       entries.toSet().toList()
-        ..sort((final a, final b) => b.timestamp.compareTo(a.timestamp));
+        ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
 
-  void _receive(final _LogReceived event, final Emitter<ServerLogsState> emit) {
+  void _receive(_LogReceived event, Emitter<ServerLogsState> emit) {
     final current = state;
     if (!identical(event.view, _view) ||
         current is! ServerLogsLoaded ||

@@ -23,7 +23,7 @@ class ServerCharts extends StatelessWidget {
   const ServerCharts({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final MetricsCubit cubit = context.watch<MetricsCubit>();
     final Period period = cubit.state.period;
     final MetricsState state = cubit.state;
@@ -86,10 +86,8 @@ class ServerCharts extends StatelessWidget {
         const Gap(8),
         if (!(metricsLoaded && state.diskMetrics == null))
           Builder(
-            builder: (final context) {
-              List<DiskGraphData> getDisksGraphData(
-                final BuildContext context,
-              ) {
+            builder: (context) {
+              List<DiskGraphData> getDisksGraphData(BuildContext context) {
                 if (state is! MetricsLoaded) {
                   return [];
                 }
@@ -126,7 +124,7 @@ class ServerCharts extends StatelessWidget {
                 ),
                 legendItems: [
                   ...disksGraphData.map(
-                    (final disk) => Legend(
+                    (disk) => Legend(
                       color: disk.color,
                       text: disk.volume.displayName,
                     ),
@@ -176,7 +174,7 @@ class ServerCpuChart extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (state == null) {
       return const SizedBox();
     }
@@ -201,7 +199,7 @@ class ServerDiskChart extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (state == null) {
       return const SizedBox();
     }
@@ -222,7 +220,7 @@ class ServerMemoryChart extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (state?.memoryMetrics == null) {
       return const SizedBox();
     }
@@ -243,7 +241,7 @@ class ServerSwapChart extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (state?.memoryMetrics == null) {
       return const SizedBox();
     }
@@ -265,7 +263,7 @@ class ServerBandwidthChart extends StatelessWidget {
   final MetricsLoaded? state;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     if (state == null) {
       return const SizedBox();
     }

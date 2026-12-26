@@ -9,7 +9,7 @@ import 'fixtures/server_fixtures.dart';
 
 class _Resources extends Mock implements ResourcesModel {}
 
-ServerConnectionHub fixtureHub(final ServerApi api) {
+ServerConnectionHub fixtureHub(ServerApi api) {
   final resources = _Resources();
   when(() => resources.servers).thenReturn([aServer()]);
   when(() => resources.statusStream).thenAnswer((_) => const Stream.empty());

@@ -10,7 +10,7 @@ class _BottomTabBar extends SubrouteSelector {
   final bool hidden;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final int activeIndex = getActiveIndex(context);
 
     final bottomPadding = MediaQuery.of(context).viewPadding.bottom;

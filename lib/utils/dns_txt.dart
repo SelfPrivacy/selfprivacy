@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-String encodeDnsTxt(final String text) {
+String encodeDnsTxt(String text) {
   final bytes = utf8.encode(text);
   final parts = <String>[];
   for (var start = 0; start < bytes.length || start == 0; start += 255) {
@@ -20,7 +20,7 @@ String encodeDnsTxt(final String text) {
   return parts.join(' ');
 }
 
-String decodeDnsTxt(final String presentation) {
+String decodeDnsTxt(String presentation) {
   if (!presentation.trimLeft().startsWith('"')) {
     return presentation;
   }

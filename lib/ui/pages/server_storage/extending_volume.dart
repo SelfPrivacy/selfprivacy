@@ -62,171 +62,163 @@ class _ExtendingVolumePageState extends State<ExtendingVolumePage> {
   }
 
   @override
-  Widget build(final BuildContext context) => FutureBuilder(
+  Widget build(BuildContext context) => FutureBuilder(
     future: context.read<VolumesBloc>().getPricePerGb(),
-    builder:
-        (final BuildContext context, final AsyncSnapshot<Price?> snapshot) {
-          if (!snapshot.hasData) {
-            return BrandHeroScreen(
-              hasBackButton: true,
-              heroTitle: context.tr('storage.extending_volume_title'),
-              heroSubtitle: context.tr('storage.extending_volume_description'),
-              children: const [
-                SizedBox(height: 16),
-                Center(child: CircularProgressIndicator.adaptive()),
-              ],
-            );
-          }
-          final price = snapshot.data!;
-          _pricePerGb = price.value;
-          final currentSizeValue = _currentSliderGbValue.truncate().toString();
-          _sizeController.text = _currentSliderGbValue == 0
-              ? ''
-              : currentSizeValue;
-          _priceController.text =
-              (_pricePerGb * _currentSliderGbValue.truncate()).toStringAsFixed(
-                2,
-              );
-          minSize =
-              widget.diskVolumeToResize.sizeTotal + DiskSize.fromGibibyte(3);
-          if (_currentSliderGbValue < 0) {
-            _currentSliderGbValue = minSize.gibibyte;
-          }
+    builder: (BuildContext context, AsyncSnapshot<Price?> snapshot) {
+      if (!snapshot.hasData) {
+        return BrandHeroScreen(
+          hasBackButton: true,
+          heroTitle: context.tr('storage.extending_volume_title'),
+          heroSubtitle: context.tr('storage.extending_volume_description'),
+          children: const [
+            SizedBox(height: 16),
+            Center(child: CircularProgressIndicator.adaptive()),
+          ],
+        );
+      }
+      final price = snapshot.data!;
+      _pricePerGb = price.value;
+      final currentSizeValue = _currentSliderGbValue.truncate().toString();
+      _sizeController.text = _currentSliderGbValue == 0 ? '' : currentSizeValue;
+      _priceController.text = (_pricePerGb * _currentSliderGbValue.truncate())
+          .toStringAsFixed(2);
+      minSize = widget.diskVolumeToResize.sizeTotal + DiskSize.fromGibibyte(3);
+      if (_currentSliderGbValue < 0) {
+        _currentSliderGbValue = minSize.gibibyte;
+      }
 
-          final isAlreadyResizing =
-              context.watch<VolumesBloc>().state is VolumesResizing;
+      final isAlreadyResizing =
+          context.watch<VolumesBloc>().state is VolumesResizing;
 
-          if (_selection != null) {
-            _sizeController.selection = _selection!;
-          }
+      if (_selection != null) {
+        _sizeController.selection = _selection!;
+      }
 
-          return BrandHeroScreen(
-            hasBackButton: true,
-            heroTitle: context.tr('storage.extending_volume_title'),
-            heroSubtitle: context.tr('storage.extending_volume_description'),
+      return BrandHeroScreen(
+        hasBackButton: true,
+        heroTitle: context.tr('storage.extending_volume_title'),
+        heroSubtitle: context.tr('storage.extending_volume_description'),
+        children: [
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.max,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.max,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 130),
-                    child: TextField(
-                      readOnly: false,
-                      textAlign: TextAlign.start,
-                      textInputAction: TextInputAction.next,
-                      enabled: true,
-                      keyboardType: TextInputType.number,
-                      inputFormatters: [
-                        FilteringTextInputFormatter(
-                          RegExp(r'^[1-9][0-9]*$'),
-                          allow: true,
-                        ),
-                      ],
-                      controller: _sizeController,
-                      decoration: InputDecoration(
-                        suffixText: context.tr('storage.gb', args: ['']),
-                        border: const OutlineInputBorder(),
-                        errorText: _isError ? ' ' : null,
-                        labelText: context.tr('storage.size'),
-                      ),
-                      onChanged: (final text) {
-                        setState(() {
-                          if (text == '') {
-                            _currentSliderGbValue = 0;
-                            _selection = null;
-                          } else {
-                            _currentSliderGbValue = double.parse(text);
-                            _selection = _sizeController.selection;
-                          }
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 130),
+                child: TextField(
+                  readOnly: false,
+                  textAlign: TextAlign.start,
+                  textInputAction: TextInputAction.next,
+                  enabled: true,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter(
+                      RegExp(r'^[1-9][0-9]*$'),
+                      allow: true,
+                    ),
+                  ],
+                  controller: _sizeController,
+                  decoration: InputDecoration(
+                    suffixText: context.tr('storage.gb', args: ['']),
+                    border: const OutlineInputBorder(),
+                    errorText: _isError ? ' ' : null,
+                    labelText: context.tr('storage.size'),
+                  ),
+                  onChanged: (text) {
+                    setState(() {
+                      if (text == '') {
+                        _currentSliderGbValue = 0;
+                        _selection = null;
+                      } else {
+                        _currentSliderGbValue = double.parse(text);
+                        _selection = _sizeController.selection;
+                      }
 
-                          _updateErrorStatuses();
-                        });
-                      },
-                    ),
+                      _updateErrorStatuses();
+                    });
+                  },
+                ),
+              ),
+              const SizedBox(width: 16),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 130),
+                child: TextField(
+                  readOnly: true,
+                  textAlign: TextAlign.start,
+                  textInputAction: TextInputAction.next,
+                  enabled: true,
+                  controller: _priceController,
+                  decoration: InputDecoration(
+                    suffixText: price.currency.shortcode,
+                    border: const OutlineInputBorder(),
+                    errorText: _isError ? ' ' : null,
+                    labelText: context.tr('storage.price'),
                   ),
-                  const SizedBox(width: 16),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 130),
-                    child: TextField(
-                      readOnly: true,
-                      textAlign: TextAlign.start,
-                      textInputAction: TextInputAction.next,
-                      enabled: true,
-                      controller: _priceController,
-                      decoration: InputDecoration(
-                        suffixText: price.currency.shortcode,
-                        border: const OutlineInputBorder(),
-                        errorText: _isError ? ' ' : null,
-                        labelText: context.tr('storage.price'),
-                      ),
-                    ),
-                  ),
-                ],
+                ),
               ),
-              const SizedBox(height: 16),
-              Slider(
-                min: minSize.gibibyte,
-                value: _isError ? minSize.gibibyte : _currentSliderGbValue,
-                max: maxSize.gibibyte,
-                onChanged: (final double value) {
-                  setState(() {
-                    _currentSliderGbValue = value;
-                    _updateErrorStatuses();
-                  });
-                },
-              ),
-              const SizedBox(height: 16),
-              BrandButton.filled(
-                onPressed: _isError || isAlreadyResizing
-                    ? null
-                    : () {
-                        showPopUpAlert(
-                          context: context,
-                          alertTitle: context.tr(
-                            'storage.extending_volume_title',
-                          ),
-                          description: context.tr(
-                            'storage.extending_volume_modal_description',
-                            namedArgs: {
-                              'size': context.tr(
-                                'storage.gb',
-                                args: [currentSizeValue],
-                              ),
-                              'price':
-                                  '${_priceController.text}'
-                                  ' '
-                                  '${price.currency.shortcode}',
-                            },
-                          ),
-                          actionButtonTitle: context.tr('basis.continue'),
-                          actionButtonOnPressed: () {
-                            context.read<VolumesBloc>().add(
-                              VolumeResize(
-                                widget.diskVolumeToResize,
-                                DiskSize.fromGibibyte(
-                                  _currentSliderGbValue.truncate().toDouble(),
-                                ),
-                              ),
-                            );
-                            context.router.popUntilRoot();
-                          },
-                        );
-                      },
-                child: Text(context.tr('storage.extend_volume_button')),
-              ),
-              const SizedBox(height: 16),
-              const Divider(height: 1),
-              const SizedBox(height: 16),
-              InfoBox(
-                text: context.tr('storage.extending_volume_price_info'),
-                isWarning: false,
-              ),
-              const SizedBox(height: 16),
             ],
-          );
-        },
+          ),
+          const SizedBox(height: 16),
+          Slider(
+            min: minSize.gibibyte,
+            value: _isError ? minSize.gibibyte : _currentSliderGbValue,
+            max: maxSize.gibibyte,
+            onChanged: (double value) {
+              setState(() {
+                _currentSliderGbValue = value;
+                _updateErrorStatuses();
+              });
+            },
+          ),
+          const SizedBox(height: 16),
+          BrandButton.filled(
+            onPressed: _isError || isAlreadyResizing
+                ? null
+                : () {
+                    showPopUpAlert(
+                      context: context,
+                      alertTitle: context.tr('storage.extending_volume_title'),
+                      description: context.tr(
+                        'storage.extending_volume_modal_description',
+                        namedArgs: {
+                          'size': context.tr(
+                            'storage.gb',
+                            args: [currentSizeValue],
+                          ),
+                          'price':
+                              '${_priceController.text}'
+                              ' '
+                              '${price.currency.shortcode}',
+                        },
+                      ),
+                      actionButtonTitle: context.tr('basis.continue'),
+                      actionButtonOnPressed: () {
+                        context.read<VolumesBloc>().add(
+                          VolumeResize(
+                            widget.diskVolumeToResize,
+                            DiskSize.fromGibibyte(
+                              _currentSliderGbValue.truncate().toDouble(),
+                            ),
+                          ),
+                        );
+                        context.router.popUntilRoot();
+                      },
+                    );
+                  },
+            child: Text(context.tr('storage.extend_volume_button')),
+          ),
+          const SizedBox(height: 16),
+          const Divider(height: 1),
+          const SizedBox(height: 16),
+          InfoBox(
+            text: context.tr('storage.extending_volume_price_info'),
+            isWarning: false,
+          ),
+          const SizedBox(height: 16),
+        ],
+      );
+    },
   );
 }

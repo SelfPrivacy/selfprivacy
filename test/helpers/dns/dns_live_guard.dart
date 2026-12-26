@@ -45,13 +45,13 @@ class DnsLiveGuard {
     _ => throw StateError('Unsupported DNS test provider.'),
   };
 
-  RestApiClientFactory wrap(final RestApiClientFactory inner) {
-    Dio create(final BaseOptions options) {
+  RestApiClientFactory wrap(RestApiClientFactory inner) {
+    Dio create(BaseOptions options) {
       _options = options;
       return inner(options)
         ..interceptors.add(
           InterceptorsWrapper(
-            onRequest: (final request, final handler) async {
+            onRequest: (request, handler) async {
               _requestFailure = null;
               request
                 ..followRedirects = false
@@ -73,7 +73,7 @@ class DnsLiveGuard {
                 );
               }
             },
-            onResponse: (final response, final handler) {
+            onResponse: (response, handler) {
               if ((response.statusCode ?? 0) >= 400) {
                 _requestFailure = 'HTTP ${response.statusCode}';
               }
@@ -91,7 +91,7 @@ class DnsLiveGuard {
                 );
               }
             },
-            onError: (final error, final handler) {
+            onError: (error, handler) {
               final status = error.response?.statusCode;
               _requestFailure = status != null
                   ? 'HTTP $status'
@@ -108,7 +108,7 @@ class DnsLiveGuard {
     return _factory = create;
   }
 
-  bool _isRead(final RequestOptions request) {
+  bool _isRead(RequestOptions request) {
     final path = request.uri.path;
     final reads = switch (providerType) {
       DnsProviderType.cloudflare => [
@@ -139,7 +139,7 @@ class DnsLiveGuard {
                 request.method == 'POST'));
   }
 
-  Future<void> _validate(final RequestOptions request) async {
+  Future<void> _validate(RequestOptions request) async {
     final uri = request.uri;
     if (uri.scheme != 'https' ||
         uri.host != _host ||
@@ -184,16 +184,16 @@ class DnsLiveGuard {
       throw StateError('Empty DNS mutation.');
     }
     final records = bodies
-        .map((final body) => _decode(body, fromRequest: true))
+        .map((body) => _decode(body, fromRequest: true))
         .toList();
-    if (records.any((final record) => !scope.containsOwner(record.name))) {
+    if (records.any((record) => !scope.containsOwner(record.name))) {
       throw StateError('Foreign DNS owner.');
     }
     if (providerType == DnsProviderType.desec) {
       final current = await _readAll();
       for (final record in records) {
         final existing = current
-            .where((final item) => item.key == record.key)
+            .where((item) => item.key == record.key)
             .toList();
         if (existing.isNotEmpty) {
           final owned = _owned[record.key];
@@ -207,7 +207,7 @@ class DnsLiveGuard {
     _pending[request] = records;
   }
 
-  void _observe(final Response<dynamic> response) {
+  void _observe(Response<dynamic> response) {
     final request = response.requestOptions;
     final status = response.statusCode ?? 0;
     if (status < 200 || status >= 300) {
@@ -251,10 +251,8 @@ class DnsLiveGuard {
           _owned.remove(record.key);
         } else {
           final returned = data
-              .map(
-                (final item) => _decode(Map<String, dynamic>.from(item as Map)),
-              )
-              .where((final item) => item.key == record.key)
+              .map((item) => _decode(Map<String, dynamic>.from(item as Map)))
+              .where((item) => item.key == record.key)
               .toList();
           if (returned.length != 1 || !returned.single.sameValues(record)) {
             throw StateError('Unknown RRset result.');
@@ -297,10 +295,7 @@ class DnsLiveGuard {
     _pending.remove(request);
   }
 
-  _OwnedRecord _decode(
-    final Map<String, dynamic> data, {
-    final bool fromRequest = false,
-  }) {
+  _OwnedRecord _decode(Map<String, dynamic> data, {bool fromRequest = false}) {
     final owner =
         (providerType == DnsProviderType.desec ? data['subname'] : data['name'])
             as String;
@@ -421,9 +416,7 @@ class DnsLiveGuard {
             throw StateError('Unsupported DNS test provider.');
         }
         records.addAll(
-          items.map(
-            (final item) => _decode(Map<String, dynamic>.from(item as Map)),
-          ),
+          items.map((item) => _decode(Map<String, dynamic>.from(item as Map))),
         );
       }
       if (expectedCount != null && records.length != expectedCount) {
@@ -441,7 +434,7 @@ class DnsLiveGuard {
     }
     final records = await _readAll();
     if (records.any(
-      (final record) =>
+      (record) =>
           scope.containsOwner(record.name) ||
           ((record.type == 'CNAME' || record.type == 'DNAME') &&
               'sp-vcr.${scope.zoneName}'.endsWith('.${record.name}')),
@@ -453,13 +446,10 @@ class DnsLiveGuard {
     _ready = true;
   }
 
-  void _requireUnchanged(
-    final _OwnedRecord owned,
-    final List<_OwnedRecord> records,
-  ) {
+  void _requireUnchanged(_OwnedRecord owned, List<_OwnedRecord> records) {
     final current = records
         .where(
-          (final record) => providerType == DnsProviderType.desec
+          (record) => providerType == DnsProviderType.desec
               ? record.key == owned.key
               : record.id == owned.id,
         )
@@ -476,8 +466,8 @@ class DnsLiveGuard {
     final records = await _readAll();
     final errors = <Object>[];
     final uncertain = <String>{};
-    for (final pending in _pending.values.expand((final entries) => entries)) {
-      if (records.any((final record) => record.key == pending.key)) {
+    for (final pending in _pending.values.expand((entries) => entries)) {
+      if (records.any((record) => record.key == pending.key)) {
         uncertain.add(pending.key);
         errors.add(
           StateError(
@@ -492,7 +482,7 @@ class DnsLiveGuard {
         continue;
       }
       final current = records.where(
-        (final record) => providerType == DnsProviderType.desec
+        (record) => providerType == DnsProviderType.desec
             ? record.key == owned.key
             : record.id == owned.id,
       );
@@ -542,7 +532,7 @@ class DnsLiveGuard {
     }
     try {
       if ((await _readAll()).any(
-        (final record) => scope.containsOwner(record.name),
+        (record) => scope.containsOwner(record.name),
       )) {
         errors.add(StateError('DNS test records remain after cleanup.'));
       }
@@ -559,7 +549,7 @@ class DnsLiveGuard {
 }
 
 class DnsCleanupFailure extends StateError {
-  DnsCleanupFailure(final List<Object> errors)
+  DnsCleanupFailure(List<Object> errors)
     : errors = List.unmodifiable(errors),
       super(
         'Some DNS test records could not be cleaned. Inspect sp-vcr leftovers.',
@@ -583,7 +573,7 @@ class _OwnedRecord {
   final String? id;
   final int? priority;
   String get key => '$name/$type';
-  bool sameValues(final _OwnedRecord other) =>
+  bool sameValues(_OwnedRecord other) =>
       key == other.key &&
       ttl == other.ttl &&
       (type != 'MX' || priority == other.priority) &&

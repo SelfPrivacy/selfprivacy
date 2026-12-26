@@ -61,17 +61,15 @@ void main() {
       refresh: () async {
         await connection.services.refresh(force: true);
       },
-      restart: (final id) => connection.services.restart(id),
-      move: (final destinations) =>
-          moveServices(connection.services, destinations),
+      restart: (id) => connection.services.restart(id),
+      move: (destinations) => moveServices(connection.services, destinations),
       showMessage: navigation.showSnackBar,
     );
     jobs = ServerJobsBloc(
       jobs: Stream.value(connection.jobs.snapshot),
-      removeJob: (final id) => connection.jobs.removeJob(id),
+      removeJob: (id) => connection.jobs.removeJob(id),
       removeFinished: () => connection.jobs.removeAllFinished(),
-      migrate: (final destinations) =>
-          connection.jobs.migrateToBinds(destinations),
+      migrate: (destinations) => connection.jobs.migrateToBinds(destinations),
       showMessage: navigation.showSnackBar,
     );
   });
@@ -84,7 +82,7 @@ void main() {
 
   for (final outcome in ServerMutationOutcome.values) {
     testWidgets('restart handles $outcome with translated feedback', (
-      final tester,
+      tester,
     ) async {
       await pumpForTest(tester, const SizedBox.shrink());
       when(() => api.restartService(service.id)).thenAnswer(
@@ -113,7 +111,7 @@ void main() {
       }
     });
     testWidgets('move applies a returned job only for $outcome', (
-      final tester,
+      tester,
     ) async {
       await pumpForTest(tester, const SizedBox.shrink());
       final job = aServiceMoveJob();
@@ -137,24 +135,22 @@ void main() {
       }
     });
     testWidgets('toggle client job requires $outcome confirmation', (
-      final tester,
+      tester,
     ) async {
       await pumpForTest(tester, const SizedBox.shrink());
-      when(
-        () => api.switchService(serviceId: service.id, needTurnOn: true),
-      ).thenAnswer(
-        (_) async => ServerMutationResult(
-          outcome: outcome,
-          payload: const ServerMutationPayload.notExpected(),
-        ),
-      );
-      final result = await configurationOperation(
-        connection,
-      ).execute(ServiceToggleJob(service: service, needToTurnOn: true));
+      when(() => api.switchService(serviceId: service.id, needTurnOn: true))
+          .thenAnswer(
+            (_) async => ServerMutationResult(
+              outcome: outcome,
+              payload: const ServerMutationPayload.notExpected(),
+            ),
+          );
+      final result = await configurationOperation(connection)
+          .execute(ServiceToggleJob(service: service, needToTurnOn: true));
       expect(result.outcome, outcome);
       expect(connection.services.value.freshness, Freshness.stale);
     });
-    testWidgets('job deletion reports $outcome', (final tester) async {
+    testWidgets('job deletion reports $outcome', (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       when(() => api.removeApiJob('job-1')).thenAnswer(
         (_) async => ServerMutationResult(
@@ -175,7 +171,7 @@ void main() {
   }
 
   testWidgets('confirmed move without a job warns and invalidates', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     connection.jobs.store.push([]);
@@ -196,7 +192,7 @@ void main() {
     verify(() => navigation.showSnackBar(key.tr())).called(1);
   });
   testWidgets('move upserts an existing job and preserves stale status', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     final updated = aServiceMoveJob();
@@ -217,7 +213,7 @@ void main() {
     expect(connection.jobs.value.freshness, Freshness.stale);
   });
   testWidgets('move seeds unloaded jobs without marking the list complete', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     final job = aServiceMoveJob();
@@ -238,7 +234,7 @@ void main() {
 
   for (final outcome in ServerMutationOutcome.values) {
     testWidgets('migration applies only the typed result: $outcome', (
-      final tester,
+      tester,
     ) async {
       await pumpForTest(tester, const SizedBox.shrink());
       connection.cache.volumes.push([]);
@@ -246,9 +242,8 @@ void main() {
         outcome: outcome,
         payload: ServerMutationPayload.available(aServiceMoveJob()),
       );
-      when(
-        () => api.migrateToBinds({'gitea': 'sdb'}, 'sda1'),
-      ).thenAnswer((_) async => result);
+      when(() => api.migrateToBinds({'gitea': 'sdb'}, 'sda1'))
+          .thenAnswer((_) async => result);
       await jobs.migrateToBinds({'gitea': 'sdb'});
       expect(
         connection.jobs.confirmedBeforeLoad.isNotEmpty,
@@ -270,7 +265,7 @@ void main() {
     });
   }
   testWidgets('migration uses the loaded root volume as fallback', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     connection.cache.volumes.push(
@@ -280,30 +275,28 @@ void main() {
       ).storage.volumes.map(ServerDiskVolume.fromGraphQL).toList(),
     );
     final root = connection.cache.volumes.value.data!.firstWhere(
-      (final volume) => volume.root,
+      (volume) => volume.root,
     );
     final result = ServerMutationResult(
       outcome: ServerMutationOutcome.confirmed,
       payload: ServerMutationPayload.available(aServiceMoveJob()),
     );
-    when(
-      () => api.migrateToBinds({}, root.name),
-    ).thenAnswer((_) async => result);
+    when(() => api.migrateToBinds({}, root.name))
+        .thenAnswer((_) async => result);
     await jobs.migrateToBinds({});
     verify(() => api.migrateToBinds({}, root.name)).called(1);
   });
 
   testWidgets(
     'migration with missing confirmed job reports unavailable payload',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       final result = ServerMutationResult<ServerJob>(
         outcome: ServerMutationOutcome.confirmed,
         payload: const ServerMutationPayload.missing(),
       );
-      when(
-        () => api.migrateToBinds({}, 'sda1'),
-      ).thenAnswer((_) async => result);
+      when(() => api.migrateToBinds({}, 'sda1'))
+          .thenAnswer((_) async => result);
       await jobs.migrateToBinds({});
       verify(
         () => navigation.showSnackBar(
@@ -314,9 +307,7 @@ void main() {
     },
   );
 
-  testWidgets('bulk deletion reports each failed result only', (
-    final tester,
-  ) async {
+  testWidgets('bulk deletion reports each failed result only', (tester) async {
     await pumpForTest(tester, const SizedBox.shrink());
     connection.jobs.store.push([
       for (final id in ['deleted', 'rejected', 'unknown'])
@@ -338,9 +329,8 @@ void main() {
       jobs.add(RemoveAllFinishedJobs());
       await pumpEventQueue();
     });
-    verify(
-      () => navigation.showSnackBar('server_mutation.rejected'.tr()),
-    ).called(1);
+    verify(() => navigation.showSnackBar('server_mutation.rejected'.tr()))
+        .called(1);
     verify(
       () => navigation.showSnackBar('server_mutation.outcome_unknown'.tr()),
     ).called(1);

@@ -29,7 +29,7 @@ class ListTileOnSurfaceVariant extends StatelessWidget {
   }
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     title: Text(title),
     subtitle: getSubtitle(),
     onTap: onTap,

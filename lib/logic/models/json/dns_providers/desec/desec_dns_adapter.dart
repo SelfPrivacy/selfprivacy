@@ -1,9 +1,6 @@
 part of 'desec_dns_info.dart';
 
-DesecDnsRecord _fromDnsRecord(
-  final DnsRecord dnsRecord,
-  final String domainName,
-) {
+DesecDnsRecord _fromDnsRecord(DnsRecord dnsRecord, String domainName) {
   final String type = dnsRecord.type;
   String content = dnsRecord.content ?? '';
   String name = dnsRecord.name ?? '';
@@ -25,10 +22,7 @@ DesecDnsRecord _fromDnsRecord(
   );
 }
 
-DnsRecord _toDnsRecord(
-  final DesecDnsRecord desecRecord,
-  final String domainName,
-) {
+DnsRecord _toDnsRecord(DesecDnsRecord desecRecord, String domainName) {
   final String type = desecRecord.type;
   String content = desecRecord.records.isEmpty ? '' : desecRecord.records[0];
   String name = desecRecord.subname;
@@ -61,8 +55,8 @@ DnsRecord _toDnsRecord(
   );
 }
 
-DesecDomain _fromServerDomain(final ServerDomain serverDomain) =>
+DesecDomain _fromServerDomain(ServerDomain serverDomain) =>
     DesecDomain(name: serverDomain.domainName);
 
-ServerDomain _toServerDomain(final DesecDomain desecDomain) =>
+ServerDomain _toServerDomain(DesecDomain desecDomain) =>
     ServerDomain(domainName: desecDomain.name, provider: DnsProviderType.desec);

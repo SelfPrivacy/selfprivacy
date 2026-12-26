@@ -1,6 +1,6 @@
 import 'package:sp_vcr/sp_vcr.dart';
 
-Mode vcrModeFromEnvironment(final Map<String, String> environment) {
+Mode vcrModeFromEnvironment(Map<String, String> environment) {
   final raw = environment['VCR_MODE'];
   if (raw == null || raw.isEmpty) {
     return Mode.replay;

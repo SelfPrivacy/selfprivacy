@@ -5,17 +5,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/buttons/dialog_action_button.dart';
 
 DialogRoute<void> showPopUpAlert({
-  required final BuildContext context,
-  required final String description,
-  final String? actionButtonTitle,
-  final void Function()? actionButtonOnPressed,
-  final void Function()? cancelButtonOnPressed,
-  final String? alertTitle,
-  final String? cancelButtonTitle,
+  required BuildContext context,
+  required String description,
+  String? actionButtonTitle,
+  void Function()? actionButtonOnPressed,
+  void Function()? cancelButtonOnPressed,
+  String? alertTitle,
+  String? cancelButtonTitle,
 }) {
   final route = DialogRoute<void>(
     context: context,
-    builder: (final context) => AlertDialog(
+    builder: (context) => AlertDialog(
       title: Text(alertTitle ?? context.tr('basis.alert')),
       content: Text(description),
       actions: [

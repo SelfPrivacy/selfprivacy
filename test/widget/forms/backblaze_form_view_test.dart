@@ -8,10 +8,10 @@ import 'package:selfprivacy/ui/forms/backblaze_form_view.dart';
 
 import '../../helpers/widget_harness.dart';
 
-FilledButton _submitButton(final WidgetTester tester) =>
+FilledButton _submitButton(WidgetTester tester) =>
     tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Connect'));
 
-Future<void> _fill(final WidgetTester tester) async {
+Future<void> _fill(WidgetTester tester) async {
   final fields = find.byType(ReactiveTextField<String>);
   await tester.enterText(fields.at(0), 'key-id');
   await tester.enterText(fields.at(1), 'application-key');
@@ -22,8 +22,8 @@ void main() {
   setUpAll(setUpWidgetTestHarness);
 
   group('BackblazeFormView', () {
-    testWidgets('renders both credential fields', (final tester) async {
-      final form = BackblazeForm(onSubmit: (final _) async {});
+    testWidgets('renders both credential fields', (tester) async {
+      final form = BackblazeForm(onSubmit: (_) async {});
       addTearDown(form.dispose);
 
       await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
@@ -33,10 +33,8 @@ void main() {
       expect(find.byType(ReactiveTextField<String>), findsNWidgets(2));
     });
 
-    testWidgets('shows required errors after invalid submit', (
-      final tester,
-    ) async {
-      final form = BackblazeForm(onSubmit: (final _) async {});
+    testWidgets('shows required errors after invalid submit', (tester) async {
+      final form = BackblazeForm(onSubmit: (_) async {});
       addTearDown(form.dispose);
       await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
 
@@ -48,9 +46,9 @@ void main() {
     });
 
     testWidgets('shows a rejected message and safe provider detail', (
-      final tester,
+      tester,
     ) async {
-      final form = BackblazeForm(onSubmit: (final _) async {});
+      final form = BackblazeForm(onSubmit: (_) async {});
       addTearDown(form.dispose);
       await pumpForTest(
         tester,
@@ -74,9 +72,9 @@ void main() {
     });
 
     testWidgets('translates and suppresses a duplicate provider detail', (
-      final tester,
+      tester,
     ) async {
-      final form = BackblazeForm(onSubmit: (final _) async {});
+      final form = BackblazeForm(onSubmit: (_) async {});
       addTearDown(form.dispose);
       await pumpForTest(
         tester,
@@ -99,9 +97,9 @@ void main() {
     });
 
     testWidgets('checks block edits and submission until the result arrives', (
-      final tester,
+      tester,
     ) async {
-      final form = BackblazeForm(onSubmit: (final _) async {});
+      final form = BackblazeForm(onSubmit: (_) async {});
       addTearDown(form.dispose);
       await pumpForTest(tester, BackblazeFormView(backblazeForm: form));
       await _fill(tester);

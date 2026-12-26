@@ -25,7 +25,7 @@ class AppSettingsPage extends StatefulWidget {
 
 class _AppSettingsPageState extends State<AppSettingsPage> {
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     hasBackButton: true,
     hasFlashButton: false,
     heroTitle: context.tr('application_settings.title'),

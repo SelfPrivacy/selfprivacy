@@ -20,9 +20,9 @@ class BackupsCredential implements StoredProviderCredential {
   });
 
   factory BackupsCredential.create({
-    required final String keyId,
-    required final String applicationKey,
-    required final BackupsProviderType provider,
+    required String keyId,
+    required String applicationKey,
+    required BackupsProviderType provider,
   }) => BackupsCredential(
     uuid: const Uuid().v4(),
     keyId: keyId,
@@ -54,7 +54,7 @@ class BackupsCredential implements StoredProviderCredential {
   String toString() => 'BackupsCredential';
 }
 
-String encodedBackblazeKey(final String? keyId, final String? applicationKey) {
+String encodedBackblazeKey(String? keyId, String? applicationKey) {
   final String apiKey = '$keyId:$applicationKey';
   final String encodedApiKey = base64.encode(utf8.encode(apiKey));
   return encodedApiKey;
@@ -71,7 +71,7 @@ enum BackupsProviderType implements ProviderIdentity {
   @HiveField(3)
   backblaze;
 
-  factory BackupsProviderType.fromGraphQL(final Enum$BackupProvider provider) =>
+  factory BackupsProviderType.fromGraphQL(Enum$BackupProvider provider) =>
       switch (provider) {
         Enum$BackupProvider.NONE => none,
         Enum$BackupProvider.MEMORY => memory,

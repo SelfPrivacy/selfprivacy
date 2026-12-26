@@ -30,7 +30,7 @@ class HetznerServerInfo {
   @JsonKey(name: 'public_net')
   final HetznerPublicNetInfo publicNet;
 
-  static HetznerServerInfo fromJson(final Map<String, dynamic> json) =>
+  static HetznerServerInfo fromJson(Map<String, dynamic> json) =>
       _$HetznerServerInfoFromJson(json);
 }
 
@@ -39,7 +39,7 @@ class HetznerPublicNetInfo {
   HetznerPublicNetInfo(this.ipv4);
   final HetznerIp4? ipv4;
 
-  static HetznerPublicNetInfo fromJson(final Map<String, dynamic> json) =>
+  static HetznerPublicNetInfo fromJson(Map<String, dynamic> json) =>
       _$HetznerPublicNetInfoFromJson(json);
 }
 
@@ -57,7 +57,7 @@ class HetznerIp4 {
   final int? id;
   final String ip;
 
-  static HetznerIp4 fromJson(final Map<String, dynamic> json) =>
+  static HetznerIp4 fromJson(Map<String, dynamic> json) =>
       _$HetznerIp4FromJson(json);
 }
 
@@ -98,7 +98,7 @@ class HetznerServerTypeInfo {
   @JsonKey(defaultValue: [])
   final List<HetznerServerTypeLocation> locations;
 
-  static HetznerServerTypeInfo fromJson(final Map<String, dynamic> json) =>
+  static HetznerServerTypeInfo fromJson(Map<String, dynamic> json) =>
       _$HetznerServerTypeInfoFromJson(json);
 }
 
@@ -112,7 +112,7 @@ class HetznerServerTypeLocation {
 
   final bool available;
 
-  static HetznerServerTypeLocation fromJson(final Map<String, dynamic> json) =>
+  static HetznerServerTypeLocation fromJson(Map<String, dynamic> json) =>
       _$HetznerServerTypeLocationFromJson(json);
 }
 
@@ -128,11 +128,10 @@ class HetznerPriceInfo {
 
   final String location;
 
-  static HetznerPriceInfo fromJson(final Map<String, dynamic> json) =>
+  static HetznerPriceInfo fromJson(Map<String, dynamic> json) =>
       _$HetznerPriceInfoFromJson(json);
 
-  static double getPrice(final Map json) =>
-      double.parse(json['gross'] as String);
+  static double getPrice(Map json) => double.parse(json['gross'] as String);
 }
 
 @JsonSerializable()
@@ -155,7 +154,7 @@ class HetznerLocation {
   @JsonKey(name: 'network_zone')
   final String zone;
 
-  static HetznerLocation fromJson(final Map<String, dynamic> json) =>
+  static HetznerLocation fromJson(Map<String, dynamic> json) =>
       _$HetznerLocationFromJson(json);
 
   String get flag {
@@ -219,10 +218,7 @@ class HetznerVolume {
   @JsonKey(name: 'assignee', readValue: _readServerId)
   final int? serverId;
 
-  static Object? _readServerId(
-    final Map<dynamic, dynamic> json,
-    final String key,
-  ) {
+  static Object? _readServerId(Map<dynamic, dynamic> json, String key) {
     // Older responses (and recorded cassettes) only have `server`. An explicit
     // null assignee must not fall back to a stale value of the deprecated field.
     if (!json.containsKey(key)) {
@@ -254,7 +250,7 @@ class HetznerVolume {
 
   final HetznerLocation location;
 
-  static HetznerVolume fromJson(final Map<String, dynamic> json) =>
+  static HetznerVolume fromJson(Map<String, dynamic> json) =>
       _$HetznerVolumeFromJson(json);
 }
 

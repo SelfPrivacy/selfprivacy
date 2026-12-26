@@ -8,14 +8,14 @@ class ServerStatus {
   final StatusTypes imap;
   final StatusTypes smtp;
 
-  ServerStatus fromJson(final Map<String, dynamic> json) => ServerStatus(
+  ServerStatus fromJson(Map<String, dynamic> json) => ServerStatus(
     http: statusTypeFromNumber(json['http']),
     imap: statusTypeFromNumber(json['imap']),
     smtp: statusTypeFromNumber(json['smtp']),
   );
 }
 
-StatusTypes statusTypeFromNumber(final int? number) {
+StatusTypes statusTypeFromNumber(int? number) {
   if (number == 0) {
     return StatusTypes.ok;
   } else if (number == 1) {

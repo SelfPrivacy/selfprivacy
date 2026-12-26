@@ -6,18 +6,15 @@ import 'package:flutter/widgets.dart';
 class UiHelpers {
   static final _formatter = NumberFormat()..minimumFractionDigits = 0;
 
-  static String formatWithPrecision(
-    final double value, {
-    final int fraction = 2,
-  }) {
+  static String formatWithPrecision(double value, {int fraction = 2}) {
     _formatter.maximumFractionDigits = fraction;
     return _formatter.format(value);
   }
 
   static String permissionTitle(
-    final BuildContext context,
-    final String permissionType,
-    final String serviceName,
+    BuildContext context,
+    String permissionType,
+    String serviceName,
   ) {
     if (permissionType == 'users') {
       return context.tr(

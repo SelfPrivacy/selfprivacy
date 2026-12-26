@@ -27,7 +27,7 @@ class _DnsProvider extends Mock implements DnsProvider {}
 class _ConnectionHub extends Mock implements ServerConnectionHub {}
 
 ServerInstallationNotFinished _stateAfterServerStarted({
-  final bool isCertificateVerified = false,
+  bool isCertificateVerified = false,
 }) => ServerInstallationNotFinished(
   providerApiToken: 'srv-token',
   serverTypeIdentificator: 'cx22',
@@ -91,22 +91,17 @@ void main() {
         serverDetails: aServerHostingDetails(),
       );
       when(repository.load).thenAnswer((_) async => dnsStep);
-      when(
-        () => repository.validateDnsToken(denied, domain.domainName),
-      ).thenAnswer((_) async => GenericResult(success: true, data: false));
-      when(
-        () => repository.validateDnsToken(allowed, domain.domainName),
-      ).thenAnswer((_) async => GenericResult(success: true, data: true));
+      when(() => repository.validateDnsToken(denied, domain.domainName))
+          .thenAnswer((_) async => GenericResult(success: true, data: false));
+      when(() => repository.validateDnsToken(allowed, domain.domainName))
+          .thenAnswer((_) async => GenericResult(success: true, data: true));
       when(() => repository.setDnsApiToken(allowed)).thenAnswer((_) async {});
-      when(
-        () => repository.saveIsServerStarted(serverStarted: true),
-      ).thenAnswer((_) async {});
-      when(
-        () => repository.saveIsRecoveringServer(isRecoveringServer: false),
-      ).thenAnswer((_) async {});
-      when(
-        () => repository.saveHasFinalChecked(finalCheckCompleted: true),
-      ).thenAnswer((_) async {});
+      when(() => repository.saveIsServerStarted(serverStarted: true))
+          .thenAnswer((_) async {});
+      when(() => repository.saveIsRecoveringServer(isRecoveringServer: false))
+          .thenAnswer((_) async {});
+      when(() => repository.saveHasFinalChecked(finalCheckCompleted: true))
+          .thenAnswer((_) async {});
 
       await cubit.load();
       await cubit.setDnsApiCredential(denied);
@@ -142,9 +137,8 @@ void main() {
         serverProvider: provider,
       );
       response = Completer<ProvisioningResult>();
-      when(
-        () => provider.provisionServer(any()),
-      ).thenAnswer((_) => response.future);
+      when(() => provider.provisionServer(any()))
+          .thenAnswer((_) => response.future);
       when(() => repository.load()).thenAnswer(
         (_) async => ServerInstallationNotFinished(
           providerApiToken: 'provider-token',
@@ -174,9 +168,8 @@ void main() {
           dnsProvider: dns,
         );
         await cubit.load();
-        when(
-          () => repository.saveServerDetails(any()),
-        ).thenAnswer((_) async {});
+        when(() => repository.saveServerDetails(any()))
+            .thenAnswer((_) async {});
         final removalStarted = Completer<void>();
         final allowCreation = Completer<GenericResult<void>>();
         List<DnsRecord>? removed;
@@ -186,7 +179,7 @@ void main() {
             records: any(named: 'records'),
             domain: any(named: 'domain'),
           ),
-        ).thenAnswer((final invocation) {
+        ).thenAnswer((invocation) {
           removed = invocation.namedArguments[#records] as List<DnsRecord>;
           removalStarted.complete();
           return allowCreation.future;
@@ -196,7 +189,7 @@ void main() {
             records: any(named: 'records'),
             domain: any(named: 'domain'),
           ),
-        ).thenAnswer((final invocation) async {
+        ).thenAnswer((invocation) async {
           created = invocation.namedArguments[#records] as List<DnsRecord>;
           return GenericResult(success: true, data: null);
         });
@@ -209,7 +202,7 @@ void main() {
         );
         await removalStarted.future;
         expect(created, isNull);
-        expect(removed!.map((final r) => (r.name, r.type)), [
+        expect(removed!.map((r) => (r.name, r.type)), [
           ('example.org', 'A'),
           ('api', 'A'),
           ('auth', 'A'),
@@ -221,7 +214,7 @@ void main() {
         ]);
         allowCreation.complete(GenericResult(success: true, data: null));
         await pending;
-        expect(created!.map((final r) => (r.name, r.type)), [
+        expect(created!.map((r) => (r.name, r.type)), [
           ('example.org', 'A'),
           ('api', 'A'),
           ('auth', 'A'),
@@ -231,7 +224,7 @@ void main() {
           ('example.org', 'TXT'),
         ]);
         expect(
-          created!.singleWhere((final r) => r.type == 'MX').content,
+          created!.singleWhere((r) => r.type == 'MX').content,
           'example.org',
         );
         expect(created!.last.content, 'v=spf1 a mx ip4:203.0.113.10 -all');
@@ -295,9 +288,8 @@ void main() {
   });
 
   test('an unreachable server keeps waiting and sends nothing', () async {
-    when(
-      () => repository.probeServer(),
-    ).thenAnswer((_) async => ServerProbeResult.unreachable);
+    when(() => repository.probeServer())
+        .thenAnswer((_) async => ServerProbeResult.unreachable);
 
     await cubit.waitForCertificate(state: _stateAfterServerStarted());
 
@@ -312,9 +304,8 @@ void main() {
   test(
     'a self-signed certificate keeps waiting rather than rebooting',
     () async {
-      when(
-        () => repository.probeServer(),
-      ).thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
+      when(() => repository.probeServer())
+          .thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
 
       await cubit.waitForCertificate(state: _stateAfterServerStarted());
 
@@ -329,9 +320,8 @@ void main() {
   );
 
   test('a verified certificate records the gate as passed', () async {
-    when(
-      () => repository.probeServer(),
-    ).thenAnswer((_) async => ServerProbeResult.reachable);
+    when(() => repository.probeServer())
+        .thenAnswer((_) async => ServerProbeResult.reachable);
 
     await cubit.waitForCertificate(state: _stateAfterServerStarted());
 
@@ -355,9 +345,8 @@ void main() {
 
       await cubit.rebootServer(state: afterCertificate());
 
-      verify(
-        () => repository.saveIsServerRebooted(serverRebooted: true),
-      ).called(1);
+      verify(() => repository.saveIsServerRebooted(serverRebooted: true))
+          .called(1);
       expect(cubit.state.isServerRebooted, isTrue);
     });
 
@@ -394,9 +383,8 @@ void main() {
     'a self-signed retry clears a stale certificate flag, so the wizard does '
     'not falsely claim success',
     () async {
-      when(
-        () => repository.probeServer(),
-      ).thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
+      when(() => repository.probeServer())
+          .thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
 
       await cubit.waitForCertificate(
         state: _stateAfterServerStarted(isCertificateVerified: true),
@@ -417,9 +405,8 @@ void main() {
     // The count lives in the state, so each probe has to be handed the state
     // the previous one produced, exactly as runDelayed does in the real loop.
     Future<void> waitOut(
-      final int attempts, {
-      final ServerProbeResult probeResult =
-          ServerProbeResult.untrustedCertificate,
+      int attempts, {
+      ServerProbeResult probeResult = ServerProbeResult.untrustedCertificate,
     }) async {
       when(() => repository.probeServer()).thenAnswer((_) async => probeResult);
 
@@ -458,9 +445,8 @@ void main() {
 
     test('an unreachable probe hides a stalled certificate warning', () async {
       await waitOut(ServerInstallationCubit.certificateAttemptsBeforePrompt);
-      when(
-        () => repository.probeServer(),
-      ).thenAnswer((_) async => ServerProbeResult.unreachable);
+      when(() => repository.probeServer())
+          .thenAnswer((_) async => ServerProbeResult.unreachable);
 
       await cubit.waitForCertificate(state: current());
 
@@ -477,16 +463,14 @@ void main() {
       );
 
       expect(stalled(), isTrue);
-      verify(
-        () => repository.probeServer(),
-      ).called(ServerInstallationCubit.certificateAttemptsBeforePrompt + 3);
+      verify(() => repository.probeServer())
+          .called(ServerInstallationCubit.certificateAttemptsBeforePrompt + 3);
     });
 
     test('a certificate that does arrive clears the count', () async {
       await waitOut(ServerInstallationCubit.certificateAttemptsBeforePrompt);
-      when(
-        () => repository.probeServer(),
-      ).thenAnswer((_) async => ServerProbeResult.reachable);
+      when(() => repository.probeServer())
+          .thenAnswer((_) async => ServerProbeResult.reachable);
 
       await cubit.waitForCertificate(state: current());
 
@@ -497,9 +481,9 @@ void main() {
 
   test('a rebooted server resumes at the final checks', () async {
     when(() => repository.load()).thenAnswer(
-      (_) async => _stateAfterServerStarted(
-        isCertificateVerified: true,
-      ).copyWith(isServerRebooted: () => true),
+      (_) async =>
+          _stateAfterServerStarted(isCertificateVerified: true)
+              .copyWith(isServerRebooted: () => true),
     );
     when(() => repository.isHttpServerWorking()).thenAnswer((_) async => false);
 
@@ -516,9 +500,8 @@ void main() {
     when(() => repository.load()).thenAnswer(
       (_) async => _stateAfterServerStarted(isCertificateVerified: true),
     );
-    when(
-      () => repository.probeServer(),
-    ).thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
+    when(() => repository.probeServer())
+        .thenAnswer((_) async => ServerProbeResult.untrustedCertificate);
 
     await cubit.load();
 

@@ -10,9 +10,7 @@ mixin ServicesApi on GraphQLApiMap {
     ).services.allServices.map(Service.fromGraphQL).toList();
   }
 
-  Future<ServerMutationResult<void>> enableService(
-    final String serviceId,
-  ) async {
+  Future<ServerMutationResult<void>> enableService(String serviceId) async {
     final client = await getClient();
     final response = await client.mutate$EnableService(
       Options$Mutation$EnableService(
@@ -23,13 +21,11 @@ mixin ServicesApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.services.enableService,
+      select: (data) => data.services.enableService,
     );
   }
 
-  Future<ServerMutationResult<void>> disableService(
-    final String serviceId,
-  ) async {
+  Future<ServerMutationResult<void>> disableService(String serviceId) async {
     final client = await getClient();
     final response = await client.mutate$DisableService(
       Options$Mutation$DisableService(
@@ -40,11 +36,11 @@ mixin ServicesApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.services.disableService,
+      select: (data) => data.services.disableService,
     );
   }
 
-  Future<ServerMutationResult<void>> stopService(final String serviceId) async {
+  Future<ServerMutationResult<void>> stopService(String serviceId) async {
     final client = await getClient();
     final response = await client.mutate$StopService(
       Options$Mutation$StopService(
@@ -55,13 +51,11 @@ mixin ServicesApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.services.stopService,
+      select: (data) => data.services.stopService,
     );
   }
 
-  Future<ServerMutationResult<void>> startService(
-    final String serviceId,
-  ) async {
+  Future<ServerMutationResult<void>> startService(String serviceId) async {
     final client = await getClient();
     final response = await client.mutate$StartService(
       Options$Mutation$StartService(
@@ -72,13 +66,11 @@ mixin ServicesApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.services.startService,
+      select: (data) => data.services.startService,
     );
   }
 
-  Future<ServerMutationResult<void>> restartService(
-    final String serviceId,
-  ) async {
+  Future<ServerMutationResult<void>> restartService(String serviceId) async {
     final client = await getClient();
     final response = await client.mutate$RestartService(
       Options$Mutation$RestartService(
@@ -89,13 +81,13 @@ mixin ServicesApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.services.restartService,
+      select: (data) => data.services.restartService,
     );
   }
 
   Future<ServerMutationResult<ServerJob>> moveService(
-    final String serviceId,
-    final String destination,
+    String serviceId,
+    String destination,
   ) async {
     final client = await getClient();
     final response = await client.mutate$MoveService(
@@ -112,15 +104,15 @@ mixin ServicesApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.services.moveService,
-      decodePayload: (final mutation) =>
+      select: (data) => data.services.moveService,
+      decodePayload: (mutation) =>
           mutation.job == null ? null : ServerJob.fromGraphQL(mutation.job!),
     );
   }
 
   Future<ServerMutationResult<void>> setServiceConfiguration(
-    final String serviceId,
-    final Map<String, dynamic> settings,
+    String serviceId,
+    Map<String, dynamic> settings,
   ) async {
     final client = await getClient();
     final response = await client.mutate$SetServiceConfiguration(
@@ -138,7 +130,7 @@ mixin ServicesApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.services.setServiceConfiguration,
+      select: (data) => data.services.setServiceConfiguration,
     );
   }
 }

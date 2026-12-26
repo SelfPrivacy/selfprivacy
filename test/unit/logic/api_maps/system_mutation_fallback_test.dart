@@ -10,8 +10,8 @@ import '../../../helpers/fixtures/json_fixture.dart';
 void main() {
   final calls =
       <String, Future<ServerMutationResult<ServerJob>> Function(ServerApi)>{
-        'RunSystemRebuild': (final api) => api.apply(),
-        'RunSystemUpgrade': (final api) => api.upgrade(),
+        'RunSystemRebuild': (api) => api.apply(),
+        'RunSystemUpgrade': (api) => api.upgrade(),
       };
   for (final call in calls.entries) {
     group(call.key, () {
@@ -37,7 +37,7 @@ void main() {
         extraError = false;
         api = ServerApi(
           transport: transportWithLink(
-            Link.function((final request, [final forward]) {
+            Link.function((request, [forward]) {
               requests.add(request);
               if (requests.length == 1) {
                 if (transportFailure) {

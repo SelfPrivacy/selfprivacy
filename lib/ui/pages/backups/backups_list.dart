@@ -15,7 +15,7 @@ class BackupsListPage extends StatelessWidget {
   final Service? service;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     // If the service is null, get all backups from state. If not null, call the
     // serviceBackups(serviceId) on the backups state.
     final List<Backup> backups = service == null
@@ -33,7 +33,7 @@ class BackupsListPage extends StatelessWidget {
           Center(child: Text(context.tr('backup.no_backups')))
         else
           ...backups.map(
-            (final Backup backup) =>
+            (Backup backup) =>
                 SnapshotItem(backup: backup, preventActions: preventActions),
           ),
       ],

@@ -16,7 +16,7 @@ class DnsRecord extends Equatable {
     this.proxied = false,
   });
 
-  DnsRecord.fromGraphQL(final Fragment$fragmentDnsRecords record)
+  DnsRecord.fromGraphQL(Fragment$fragmentDnsRecords record)
     : this(
         type: record.recordType,
         name: record.name,

@@ -29,14 +29,14 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
   final ProviderCredentialKind kind;
 
   @override
-  Widget wrappedRoute(final BuildContext context) => BlocProvider(
-    create: (final context) => AddProviderTokenBloc(getIt<ResourcesModel>()),
+  Widget wrappedRoute(BuildContext context) => BlocProvider(
+    create: (context) => AddProviderTokenBloc(getIt<ResourcesModel>()),
     child: this,
   );
 
   Future<void> _onState(
-    final BuildContext context,
-    final AddProviderTokenState state,
+    BuildContext context,
+    AddProviderTokenState state,
   ) async {
     switch (state) {
       case AddProviderTokenFormState(submission: AddProviderTokenSaved()):
@@ -55,12 +55,12 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
   }
 
   Future<void> _showDuplicates(
-    final BuildContext context,
-    final List<ProviderCredentialRef> duplicates,
+    BuildContext context,
+    List<ProviderCredentialRef> duplicates,
   ) async {
     final open = await showDialog<bool>(
       context: context,
-      builder: (final dialogContext) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: Text(dialogContext.tr('tokens.duplicate_token')),
         content: duplicates.length > 1
             ? Text(dialogContext.tr('tokens.duplicate_token_ambiguous'))
@@ -86,10 +86,10 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
   }
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       BlocConsumer<AddProviderTokenBloc, AddProviderTokenState>(
         listener: _onState,
-        builder: (final context, final state) {
+        builder: (context, state) {
           final name = switch (state) {
             HostingTokenFormState(:final provider) => provider.displayName,
             DnsTokenFormState(:final provider) => provider.displayName,
@@ -104,12 +104,12 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
             heroIcon: Icons.add_circle_outline,
             ignoreBreakpoints: true,
             children: state is AddProviderTokenFormState
-                ? [
+                ? <Widget>[
                     _ProviderTokenForm(formState: state),
                     if (hasBackblazeHelp) ...[
                       const SizedBox(height: 16),
                       Builder(
-                        builder: (final context) => BrandButton.text(
+                        builder: (context) => BrandButton.text(
                           title: context.tr('initializing.how'),
                           onPressed: () {
                             context.read<SupportSystemCubit>().showArticle(
@@ -127,7 +127,7 @@ class AddProviderTokenPage extends StatelessWidget implements AutoRouteWrapper {
         },
       );
 
-  List<Widget> _providerCards(final BuildContext context) {
+  List<Widget> _providerCards(BuildContext context) {
     final bloc = context.read<AddProviderTokenBloc>();
     return [
       if (kind == ProviderCredentialKind.hosting)
@@ -181,7 +181,7 @@ class _ProviderTokenFormState extends State<_ProviderTokenForm> {
     switch (widget.formState) {
       case HostingTokenFormState():
         final form = ServerProviderForm(
-          onSubmit: (final key) async {
+          onSubmit: (key) async {
             bloc.add(HostingTokenSubmitted(key));
           },
         );
@@ -198,7 +198,7 @@ class _ProviderTokenFormState extends State<_ProviderTokenForm> {
       case DnsTokenFormState(:final provider):
         final form = DnsProviderForm(
           providerType: provider,
-          onSubmit: (final credential) async {
+          onSubmit: (credential) async {
             bloc.add(DnsTokenSubmitted(credential));
           },
         );
@@ -214,7 +214,7 @@ class _ProviderTokenFormState extends State<_ProviderTokenForm> {
         );
       case BackupsTokenFormState():
         final form = BackblazeForm(
-          onSubmit: (final credentials) async {
+          onSubmit: (credentials) async {
             bloc.add(BackupsTokenSubmitted(credentials));
           },
         );
@@ -237,5 +237,5 @@ class _ProviderTokenFormState extends State<_ProviderTokenForm> {
   }
 
   @override
-  Widget build(final BuildContext context) => _form.$2();
+  Widget build(BuildContext context) => _form.$2();
 }

@@ -9,7 +9,7 @@ class SystemSettings {
     required this.timezone,
   });
 
-  SystemSettings.fromGraphQL(final Query$SystemSettings$system system)
+  SystemSettings.fromGraphQL(Query$SystemSettings$system system)
     : this(
         sshSettings: SshSettings.fromGraphQL(system.settings.ssh),
         autoUpgradeSettings: AutoUpgradeSettings.fromGraphQL(
@@ -19,9 +19,9 @@ class SystemSettings {
       );
 
   SystemSettings copyWith({
-    final SshSettings? sshSettings,
-    final AutoUpgradeSettings? autoUpgradeSettings,
-    final String? timezone,
+    SshSettings? sshSettings,
+    AutoUpgradeSettings? autoUpgradeSettings,
+    String? timezone,
   }) => SystemSettings(
     sshSettings: sshSettings ?? this.sshSettings,
     autoUpgradeSettings: autoUpgradeSettings ?? this.autoUpgradeSettings,

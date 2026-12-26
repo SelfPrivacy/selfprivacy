@@ -20,14 +20,14 @@ class SshKeyForm {
     ),
   });
 
-  Map<String, dynamic>? _notDuplicate(final AbstractControl<dynamic> control) =>
+  Map<String, dynamic>? _notDuplicate(AbstractControl<dynamic> control) =>
       existingKeys.isNotEmpty &&
           control.value is String &&
           existingKeys.contains((control.value as String?)?.trim() ?? '')
       ? {errDuplicateSshKey: true}
       : null;
 
-  Map<String, dynamic>? _isValidKey(final AbstractControl<dynamic> control) =>
+  Map<String, dynamic>? _isValidKey(AbstractControl<dynamic> control) =>
       control.isNotNull &&
           control.value is String &&
           SshValidator.validate(control.value)

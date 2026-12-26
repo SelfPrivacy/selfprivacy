@@ -14,7 +14,7 @@ class ConnectionRuntime {
   ConnectionRuntime({
     required this.connection,
     required this.lifecycle,
-    required final NetworkConnectivitySource connectivity,
+    required NetworkConnectivitySource connectivity,
     required this.operations,
     required this.onChanged,
   }) {
@@ -73,7 +73,7 @@ class ConnectionRuntime {
     _visibilityChanged();
   }
 
-  void event(final GraphQLTransportEvent event) {
+  void event(GraphQLTransportEvent event) {
     if (_disposed) {
       return;
     }
@@ -93,7 +93,7 @@ class ConnectionRuntime {
     }
   }
 
-  void setSuspended({required final bool suspended}) {
+  void setSuspended({required bool suspended}) {
     if (_disposed) {
       return;
     }
@@ -146,7 +146,7 @@ class ConnectionRuntime {
     );
   }
 
-  void _setJobsHealth(final bool healthy) {
+  void _setJobsHealth(bool healthy) {
     if (_disposed) {
       return;
     }
@@ -188,19 +188,19 @@ class ConnectionRuntime {
 
     _jobs = connection.api
         .getServerJobsStream(
-          onConnectionState: ({required final bool connected}) {
+          onConnectionState: ({required bool connected}) {
             if (isCurrent()) {
               _setJobsHealth(connected);
             }
           },
         )
         .listen(
-          (final jobs) {
+          (jobs) {
             if (isCurrent()) {
               connection.jobs.receiveSnapshot(jobs);
             }
           },
-          onError: (final Object _) => lost(),
+          onError: (Object _) => lost(),
           onDone: lost,
         );
   }
@@ -230,7 +230,7 @@ class ConnectionRuntime {
       }
     }
     _checkedJobs.removeWhere(
-      (final uid, _) => !operations.pendingJobIds.contains(uid),
+      (uid, _) => !operations.pendingJobIds.contains(uid),
     );
     if (!_checkingJobs && !_disposed && !_suspended && connection.canRead) {
       unawaited(_verifyMissingJobs());
@@ -243,12 +243,12 @@ class ConnectionRuntime {
       return;
     }
     final known = {
-      ...snapshot.map((final job) => job.uid),
+      ...snapshot.map((job) => job.uid),
       ...connection.jobs.confirmedBeforeLoad.keys,
     };
     final missing = operations.pendingJobIds
         .where(
-          (final uid) =>
+          (uid) =>
               !known.contains(uid) && !identical(_checkedJobs[uid], snapshot),
         )
         .toList();
@@ -267,13 +267,11 @@ class ConnectionRuntime {
         _checkedJobs[uid] = snapshot;
         try {
           final job = await connection.read(
-            (final owner) => owner.api.getServerJob(uid),
+            (owner) => owner.api.getServerJob(uid),
           );
           if (_disposed ||
               !operations.pendingJobIds.contains(uid) ||
-              connection.jobs.snapshot.jobs.any(
-                (final job) => job.uid == uid,
-              )) {
+              connection.jobs.snapshot.jobs.any((job) => job.uid == uid)) {
             continue;
           }
           if (job == null) {

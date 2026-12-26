@@ -24,11 +24,11 @@ class MetricsStateUpdate {
 
 class MetricsRepository {
   MetricsRepository({
-    required final ServerApi api,
-    required final Version? version,
-    required final bool Function() isAvailable,
-    final ServerProvider? provider,
-    final String? providerId,
+    required ServerApi api,
+    required Version? version,
+    required bool Function() isAvailable,
+    ServerProvider? provider,
+    String? providerId,
   }) : _api = api,
        _version = version,
        _isAvailable = isAvailable,
@@ -49,9 +49,7 @@ class MetricsRepository {
 
   static const String metricsSupportedVersion = '>=3.3.0';
 
-  Future<MetricsStateUpdate> getRelevantServerMetrics(
-    final Period period,
-  ) async {
+  Future<MetricsStateUpdate> getRelevantServerMetrics(Period period) async {
     _requireAvailable();
     MetricsLoaded? state;
     int nextUpdate = 0;
@@ -91,7 +89,7 @@ class MetricsRepository {
     return MetricsStateUpdate(MetricsUnsupported(period), nextUpdate);
   }
 
-  Future<MetricsLoaded> _getServerMetrics(final Period period) async {
+  Future<MetricsLoaded> _getServerMetrics(Period period) async {
     final apiVersion = _version;
     if (apiVersion == null) {
       throw Exception('basis.network_error'.tr());
@@ -153,7 +151,7 @@ class MetricsRepository {
     );
   }
 
-  Future<MetricsLoaded> _getLegacyMetrics(final Period period) async {
+  Future<MetricsLoaded> _getLegacyMetrics(Period period) async {
     if (!(_provider?.isAuthorized ?? false)) {
       throw MetricsUnsupportedException('Server Provider data is null');
     }

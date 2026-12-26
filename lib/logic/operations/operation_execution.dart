@@ -10,7 +10,7 @@ class OperationExecution {
   final void Function(List<OperationStep>)? onStepsChanged;
   final _steps = <String, OperationStep>{};
 
-  void recordStep(final OperationStep step) {
+  void recordStep(OperationStep step) {
     _steps[step.id] = step;
     onStepsChanged?.call(List.unmodifiable(_steps.values));
   }
@@ -25,12 +25,12 @@ class OperationExecution {
   bool _confirmed = false;
   bool _failed = false;
 
-  void recordCompletion({required final bool succeeded}) {
+  void recordCompletion({required bool succeeded}) {
     _confirmed |= succeeded;
     _failed |= !succeeded;
   }
 
-  void record<T>(final ServerMutationResult<T> result) {
+  void record<T>(ServerMutationResult<T> result) {
     switch (result.outcome) {
       case ServerMutationOutcome.rejected:
         _rejected = true;

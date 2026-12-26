@@ -10,7 +10,7 @@ class ServerProviderForm {
     if (validateCredential == null) {
       return;
     }
-    _valueSubscription = form.valueChanges.listen((final _) {
+    _valueSubscription = form.valueChanges.listen((_) {
       final failedCredential = _failedCredential;
       if (_credentialCheckState.value is CredentialCheckFailed &&
           failedCredential != null &&
@@ -87,7 +87,7 @@ class ServerProviderForm {
     }
   }
 
-  void _handleUnexpectedFailure(final String credential) {
+  void _handleUnexpectedFailure(String credential) {
     if (_isDisposed) {
       return;
     }

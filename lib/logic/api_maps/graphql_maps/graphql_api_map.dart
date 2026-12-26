@@ -9,8 +9,8 @@ abstract class GraphQLApiMap {
   Future<GraphQLClient> getClient() async => transport.client();
 
   Future<GraphQLClient> getSubscriptionClient({
-    final Future<Duration?>? Function(int?, String?)? onConnectionLost,
-    final void Function({required bool connected})? onConnectionState,
+    Future<Duration?>? Function(int?, String?)? onConnectionLost,
+    void Function({required bool connected})? onConnectionState,
   }) async => transport.subscriptionClient(
     onConnectionLost: onConnectionLost,
     onConnectionState: onConnectionState,

@@ -15,9 +15,9 @@ class _ResponseAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-    final RequestOptions options,
-    final Stream<Uint8List>? requestStream,
-    final Future<void>? cancelFuture,
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
   ) async => ResponseBody.fromString(
     body,
     200,
@@ -27,7 +27,7 @@ class _ResponseAdapter implements HttpClientAdapter {
   );
 
   @override
-  void close({final bool force = false}) {
+  void close({bool force = false}) {
     wasClosed = true;
   }
 }
@@ -58,7 +58,7 @@ void main() {
     'Console retains request and response bodies for inspection and copying',
     () async {
       final api = _TestRestApiMap(
-        clientFactory: (final options) => Dio(options)
+        clientFactory: (options) => Dio(options)
           ..httpClientAdapter = _ResponseAdapter(
             body: '{"authorizationToken":"secret-response"}',
           ),
@@ -89,7 +89,7 @@ void main() {
     final adapters = <_ResponseAdapter>[];
     final api = HetznerApi(
       token: 'provider-token',
-      clientFactory: (final options) {
+      clientFactory: (options) {
         receivedOptions.add(options);
         final adapter = _ResponseAdapter();
         adapters.add(adapter);
@@ -110,14 +110,14 @@ void main() {
       expect(options.responseType, ResponseType.json);
     }
     expect(adapters, hasLength(2));
-    expect(adapters.every((final adapter) => adapter.wasClosed), isTrue);
+    expect(adapters.every((adapter) => adapter.wasClosed), isTrue);
   });
 
   test(
     'provider credential headers are kept out of the stored console log',
     () async {
       final api = _TestRestApiMap(
-        clientFactory: (final options) =>
+        clientFactory: (options) =>
             Dio(options)..httpClientAdapter = _ResponseAdapter(),
       );
       final client = await api.getClient();
@@ -145,7 +145,7 @@ void main() {
   test('custom options are passed to the injected factory', () async {
     late BaseOptions receivedOptions;
     final api = _TestRestApiMap(
-      clientFactory: (final options) {
+      clientFactory: (options) {
         receivedOptions = options;
         return Dio(options);
       },

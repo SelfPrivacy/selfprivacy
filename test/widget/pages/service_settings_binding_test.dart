@@ -35,7 +35,7 @@ void main() {
   setUpAll(setUpWidgetTestHarness);
 
   testWidgets('authoritative missing job releases service settings', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     final fixture = (await tester.runAsync(() async {
@@ -134,7 +134,7 @@ void main() {
   for (final queued in [false, true]) {
     testWidgets(
       'service draft survives refreshed server data: queued=$queued',
-      (final tester) async {
+      (tester) async {
         final source = StreamController<CachedValue<List<Service>>?>.broadcast(
           sync: true,
         );
@@ -147,18 +147,16 @@ void main() {
         );
         final jobs = _Jobs();
         final operations = _Operations();
-        when(
-          () => operations.state,
-        ).thenReturn(OperationsState(operations: const []));
+        when(() => operations.state)
+            .thenReturn(OperationsState(operations: const []));
         when(() => operations.stream).thenAnswer((_) => const Stream.empty());
         final draft = ChangeServiceConfiguration(
           serviceId: 'gitea',
           serviceDisplayName: 'Gitea',
           settings: const {'disableRegistration': false},
         );
-        when(
-          () => jobs.state,
-        ).thenReturn(queued ? JobsStateWithJobs([draft]) : JobsStateEmpty());
+        when(() => jobs.state)
+            .thenReturn(queued ? JobsStateWithJobs([draft]) : JobsStateEmpty());
         when(() => jobs.stream).thenAnswer((_) => const Stream.empty());
         final service = aService(
           configuration: const [

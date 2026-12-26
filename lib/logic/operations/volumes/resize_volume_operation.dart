@@ -21,18 +21,14 @@ class ResizeVolumeOperation {
   }
 
   Future<ServerMutationResult<void>?> resize({
-    required final String name,
-    required final ServerProviderVolume providerVolume,
-    required final DiskSize size,
-    required final void Function(VolumeResizeStage) onProgress,
+    required String name,
+    required ServerProviderVolume providerVolume,
+    required DiskSize size,
+    required void Function(VolumeResizeStage) onProgress,
   }) async {
     _requireAttached();
     onProgress(VolumeResizeStage.started);
-    void step(
-      final String id,
-      final String titleKey,
-      final OperationStatus status,
-    ) {
+    void step(String id, String titleKey, OperationStatus status) {
       OperationExecution.current?.recordStep(
         OperationStep(id: id, titleKey: titleKey, status: status, target: name),
       );

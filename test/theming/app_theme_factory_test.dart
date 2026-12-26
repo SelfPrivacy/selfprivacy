@@ -15,7 +15,7 @@ void main() {
   test('uses the fallback when the platform color APIs fail', () async {
     messenger.setMockMethodCallHandler(
       DynamicColorPlugin.channel,
-      (final call) async => throw PlatformException(code: 'unavailable'),
+      (call) async => throw PlatformException(code: 'unavailable'),
     );
     final theme = await AppThemeFactory.create(
       isDark: false,
@@ -39,7 +39,7 @@ void main() {
       ]);
       messenger.setMockMethodCallHandler(
         DynamicColorPlugin.channel,
-        (final call) async => call.method == 'getCorePalette' ? colors : null,
+        (call) async => call.method == 'getCorePalette' ? colors : null,
       );
       final theme = await AppThemeFactory.create(
         isDark: brightness == Brightness.dark,
@@ -54,7 +54,7 @@ void main() {
       test('creates $brightness theme with accent $accent', () async {
         messenger.setMockMethodCallHandler(
           DynamicColorPlugin.channel,
-          (final call) async =>
+          (call) async =>
               call.method == 'getAccentColor' ? accent?.toARGB32() : null,
         );
         final theme = await AppThemeFactory.create(

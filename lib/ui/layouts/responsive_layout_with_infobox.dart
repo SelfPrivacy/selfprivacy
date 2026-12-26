@@ -14,13 +14,13 @@ class ResponsiveLayoutWithInfobox extends StatelessWidget {
   final Widget? secondaryColumn;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final hasSecondaryColumn = secondaryColumn != null;
     final hasTopChild = topChild != null;
 
     if (Breakpoints.large.isActive(context)) {
       return LayoutBuilder(
-        builder: (final context, final constraints) => Column(
+        builder: (context, constraints) => Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (hasTopChild)

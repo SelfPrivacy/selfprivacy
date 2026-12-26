@@ -6,7 +6,7 @@ import 'package:selfprivacy/logic/models/json/hetzner_server_info.dart';
 
 import '../../../helpers/fixtures/json_fixture.dart';
 
-Map<String, dynamic> _volume(final Object? assignee) =>
+Map<String, dynamic> _volume(Object? assignee) =>
     loadJsonFixtureItem('server_providers/hetzner/volumes.json', 'volumes')
       ..remove('server')
       ..['assignee'] = assignee;
@@ -87,10 +87,10 @@ void main() {
       responseAssignee = {'id': 7, 'type': 'server'};
       api = HetznerApi(
         token: 'test-token',
-        clientFactory: (final options) => Dio(options)
+        clientFactory: (options) => Dio(options)
           ..interceptors.add(
             InterceptorsWrapper(
-              onRequest: (final request, final handler) {
+              onRequest: (request, handler) {
                 requests.add(request);
                 final Object data;
                 switch ((request.method, request.path)) {

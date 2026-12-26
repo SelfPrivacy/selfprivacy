@@ -14,7 +14,7 @@ class SnapshotServiceTile extends StatelessWidget {
   final String fallbackServiceName;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     leading: service != null
         ? SvgPicture.string(
             service!.svgIcon,

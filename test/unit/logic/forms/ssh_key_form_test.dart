@@ -9,14 +9,14 @@ void main() {
   group('SshKeyForm', () {
     group('validators', () {
       test('required fires when the key is empty', () {
-        final form = SshKeyForm(onSubmit: (final _) async {});
+        final form = SshKeyForm(onSubmit: (_) async {});
 
         final control = form.form.control('key');
         expect(control.hasError(ValidationMessage.required), isTrue);
       });
 
       test('invalid-format error fires for malformed input', () {
-        final form = SshKeyForm(onSubmit: (final _) async {});
+        final form = SshKeyForm(onSubmit: (_) async {});
 
         form.form.control('key').value = 'not-an-ssh-key';
 
@@ -27,7 +27,7 @@ void main() {
       });
 
       test('invalid-format error does not fire for a valid key', () {
-        final form = SshKeyForm(onSubmit: (final _) async {});
+        final form = SshKeyForm(onSubmit: (_) async {});
 
         form.form.control('key').value = _validKey;
 
@@ -39,7 +39,7 @@ void main() {
 
       test('duplicate error fires when existingKeys contains the value', () {
         final form = SshKeyForm(
-          onSubmit: (final _) async {},
+          onSubmit: (_) async {},
           existingKeys: const [_validKey],
         );
 
@@ -52,7 +52,7 @@ void main() {
       });
 
       test('duplicate validator is absent when existingKeys is empty', () {
-        final form = SshKeyForm(onSubmit: (final _) async {});
+        final form = SshKeyForm(onSubmit: (_) async {});
 
         form.form.control('key').value = _validKey;
 
@@ -65,7 +65,7 @@ void main() {
 
       test('duplicate detection is whitespace-insensitive', () {
         final form = SshKeyForm(
-          onSubmit: (final _) async {},
+          onSubmit: (_) async {},
           existingKeys: const [_validKey],
         );
 
@@ -81,9 +81,7 @@ void main() {
     group('submit', () {
       test('calls onSubmit with the trimmed key on valid input', () async {
         final submitted = <String>[];
-        final form = SshKeyForm(
-          onSubmit: (final key) async => submitted.add(key),
-        );
+        final form = SshKeyForm(onSubmit: (key) async => submitted.add(key));
 
         form.form.control('key').value = '  $_validKey  ';
         await form.submit();
@@ -95,7 +93,7 @@ void main() {
         'is a no-op on invalid input and marks the key control as touched',
         () async {
           var calls = 0;
-          final form = SshKeyForm(onSubmit: (final _) async => calls++);
+          final form = SshKeyForm(onSubmit: (_) async => calls++);
 
           await form.submit();
 

@@ -7,7 +7,7 @@ import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 import '../../catalog_case.dart';
 
 @UseCase(name: 'Stacked', type: ResponsiveLayoutWithInfobox, path: '[Layouts]')
-Widget responsiveLayoutWithInfoboxStacked(final BuildContext context) =>
+Widget responsiveLayoutWithInfoboxStacked(BuildContext context) =>
     _example('Stacked', 390);
 
 @UseCase(
@@ -15,7 +15,7 @@ Widget responsiveLayoutWithInfoboxStacked(final BuildContext context) =>
   type: ResponsiveLayoutWithInfobox,
   path: '[Layouts]',
 )
-Widget responsiveLayoutWithInfoboxBelowColumns(final BuildContext context) =>
+Widget responsiveLayoutWithInfoboxBelowColumns(BuildContext context) =>
     _example('Below columns', 839);
 
 @UseCase(
@@ -23,11 +23,11 @@ Widget responsiveLayoutWithInfoboxBelowColumns(final BuildContext context) =>
   type: ResponsiveLayoutWithInfobox,
   path: '[Layouts]',
 )
-Widget responsiveLayoutWithInfoboxColumnsBoundary(final BuildContext context) =>
+Widget responsiveLayoutWithInfoboxColumnsBoundary(BuildContext context) =>
     _example('Columns boundary', 840);
 
 @UseCase(name: 'Columns', type: ResponsiveLayoutWithInfobox, path: '[Layouts]')
-Widget responsiveLayoutWithInfoboxColumns(final BuildContext context) =>
+Widget responsiveLayoutWithInfoboxColumns(BuildContext context) =>
     _example('Columns', 1200);
 
 @UseCase(
@@ -35,7 +35,7 @@ Widget responsiveLayoutWithInfoboxColumns(final BuildContext context) =>
   type: ResponsiveLayoutWithInfobox,
   path: '[Layouts]',
 )
-Widget responsiveLayoutWithInfoboxPrimaryOnly(final BuildContext context) =>
+Widget responsiveLayoutWithInfoboxPrimaryOnly(BuildContext context) =>
     _example('Primary only', 1200);
 
 @UseCase(
@@ -43,16 +43,16 @@ Widget responsiveLayoutWithInfoboxPrimaryOnly(final BuildContext context) =>
   type: ResponsiveLayoutWithInfobox,
   path: '[Layouts]',
 )
-Widget responsiveLayoutWithInfoboxNoHeader(final BuildContext context) =>
+Widget responsiveLayoutWithInfoboxNoHeader(BuildContext context) =>
     _example('No header', 1200);
 
-CatalogCase _example(final String variant, final double width) => CatalogCase(
+CatalogCase _example(String variant, double width) => CatalogCase(
   key: ValueKey('ResponsiveLayoutWithInfobox/$variant'),
   id: 'ResponsiveLayoutWithInfobox/$variant',
   variant: variant,
   width: width,
   height: 800,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       ResponsiveLayoutWithInfobox(
         topChild: variant == 'No header'
             ? null

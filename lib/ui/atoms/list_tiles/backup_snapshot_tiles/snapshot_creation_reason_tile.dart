@@ -7,7 +7,7 @@ class SnapshotCreationReasonTile extends StatelessWidget {
   final String reason;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     leading: Icon(
       Icons.info_outline,
       color: Theme.of(context).colorScheme.onSurface,

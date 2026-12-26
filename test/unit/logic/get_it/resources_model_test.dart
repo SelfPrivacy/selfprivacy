@@ -273,7 +273,7 @@ void main() {
       );
 
       expect(
-        model.serverProviderCredentials.map((final c) => c.bearerToken),
+        model.serverProviderCredentials.map((c) => c.bearerToken),
         contains('srv-a'),
       );
 
@@ -284,7 +284,7 @@ void main() {
         'server-credential-uuid',
       );
       expect(
-        reloaded.serverProviderCredentials.map((final c) => c.bearerToken),
+        reloaded.serverProviderCredentials.map((c) => c.bearerToken),
         contains('srv-a'),
       );
     });
@@ -399,7 +399,7 @@ void main() {
         'dns-credential-uuid',
       );
       expect(
-        reloaded.dnsProviderCredentials.map((final c) => c.token),
+        reloaded.dnsProviderCredentials.map((c) => c.token),
         contains('dns-a'),
       );
     });

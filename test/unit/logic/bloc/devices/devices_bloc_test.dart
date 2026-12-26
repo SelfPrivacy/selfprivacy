@@ -41,17 +41,17 @@ void main() {
     final data =
         loadJsonFixture('graphql/domain_reads.json')['GetApiTokens']
             as Map<String, dynamic>;
-    final tokens = Query$GetApiTokens.fromJson(
-      data,
-    ).api.devices.map(ApiToken.fromGraphQL).toList();
-    device = tokens.firstWhere((final token) => !token.isCaller);
+    final tokens = Query$GetApiTokens.fromJson(data).api.devices
+        .map(ApiToken.fromGraphQL)
+        .toList();
+    device = tokens.firstWhere((token) => !token.isCaller);
     when(api.getApiTokens).thenAnswer((_) async => tokens);
     final hub = fixtureHub(api);
     connection = hub.active!;
     devices = connection.devices;
     await devices.refresh();
     bloc = createDevicesBloc(hub.active!, showMessage: navigation.showSnackBar);
-    await bloc.stream.firstWhere((final state) => state.isLoaded);
+    await bloc.stream.firstWhere((state) => state.isLoaded);
   });
 
   tearDown(() async {
@@ -113,7 +113,7 @@ void main() {
   test('refresh failure retains the last valid list', () async {
     final before = bloc.state;
     when(api.getApiTokens).thenAnswer((_) async => []);
-    final failed = bloc.stream.firstWhere((final state) => state.hasError);
+    final failed = bloc.stream.firstWhere((state) => state.hasError);
     await bloc.refresh();
     expect((await failed).devices, before.devices);
     expect(bloc.state.isLoaded, isTrue);
@@ -122,11 +122,10 @@ void main() {
 
   test('duplicate revoke events are dropped while pending', () async {
     final pending = Completer<ServerMutationResult<void>>();
-    when(
-      () => api.deleteApiToken(device.name),
-    ).thenAnswer((_) => pending.future);
+    when(() => api.deleteApiToken(device.name))
+        .thenAnswer((_) => pending.future);
     final deleting = bloc.stream.firstWhere(
-      (final state) => state is DevicesDeleting,
+      (state) => state is DevicesDeleting,
     );
     bloc
       ..add(DeleteDevice(device))
@@ -134,9 +133,7 @@ void main() {
     await deleting;
     await pumpEventQueue();
     verify(() => api.deleteApiToken(device.name)).called(1);
-    final loaded = bloc.stream.firstWhere(
-      (final state) => state is DevicesLoaded,
-    );
+    final loaded = bloc.stream.firstWhere((state) => state is DevicesLoaded);
     pending.complete(
       ServerMutationResult(
         outcome: ServerMutationOutcome.confirmed,
@@ -150,11 +147,10 @@ void main() {
 
   test('closing the BLoC does not cancel a confirmed domain effect', () async {
     final pending = Completer<ServerMutationResult<void>>();
-    when(
-      () => api.deleteApiToken(device.name),
-    ).thenAnswer((_) => pending.future);
+    when(() => api.deleteApiToken(device.name))
+        .thenAnswer((_) => pending.future);
     final deleting = bloc.stream.firstWhere(
-      (final state) => state is DevicesDeleting,
+      (state) => state is DevicesDeleting,
     );
     bloc.add(DeleteDevice(device));
     await deleting;
@@ -169,7 +165,7 @@ void main() {
     await closing;
     await pumpEventQueue();
     expect(
-      devices.value.data!.any((final token) => token.name == device.name),
+      devices.value.data!.any((token) => token.name == device.name),
       isFalse,
     );
     verifyNever(() => navigation.showSnackBar(any()));
@@ -179,11 +175,10 @@ void main() {
     'detaching a pending command produces no old-session feedback',
     () async {
       final pending = Completer<ServerMutationResult<void>>();
-      when(
-        () => api.deleteApiToken(device.name),
-      ).thenAnswer((_) => pending.future);
+      when(() => api.deleteApiToken(device.name))
+          .thenAnswer((_) => pending.future);
       final deleting = bloc.stream.firstWhere(
-        (final state) => state is DevicesDeleting,
+        (state) => state is DevicesDeleting,
       );
       bloc.add(DeleteDevice(device));
       await deleting;
@@ -200,19 +195,16 @@ void main() {
   );
 
   for (final outcome in ServerMutationOutcome.values) {
-    testWidgets('device deletion handles ${outcome.name}', (
-      final tester,
-    ) async {
+    testWidgets('device deletion handles ${outcome.name}', (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         final originalData = List<ApiToken>.of(devices.value.data!);
         final originalState = bloc.state;
         final pending = Completer<ServerMutationResult<void>>();
-        when(
-          () => api.deleteApiToken(device.name),
-        ).thenAnswer((_) => pending.future);
+        when(() => api.deleteApiToken(device.name))
+            .thenAnswer((_) => pending.future);
         final deleting = bloc.stream.firstWhere(
-          (final state) => state is DevicesDeleting,
+          (state) => state is DevicesDeleting,
         );
         bloc.add(DeleteDevice(device));
         await deleting;
@@ -220,7 +212,7 @@ void main() {
         expect(bloc.state.pendingDeviceName, device.name);
 
         final loaded = bloc.stream.firstWhere(
-          (final state) => state is DevicesLoaded,
+          (state) => state is DevicesLoaded,
         );
         pending.complete(
           ServerMutationResult(
@@ -234,9 +226,7 @@ void main() {
         await loaded;
 
         final expectedDevices = outcome == ServerMutationOutcome.confirmed
-            ? originalData
-                  .where((final token) => token.name != device.name)
-                  .toList()
+            ? originalData.where((token) => token.name != device.name).toList()
             : originalData;
         expect(devices.value.data, expectedDevices);
         expect(bloc.state.devices, expectedDevices);
@@ -256,7 +246,7 @@ void main() {
   }
 
   testWidgets('device rejection without a message uses translated fallback', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
@@ -266,9 +256,7 @@ void main() {
           payload: const ServerMutationPayload.notExpected(),
         ),
       );
-      final loaded = bloc.stream.firstWhere(
-        (final state) => state is DevicesLoaded,
-      );
+      final loaded = bloc.stream.firstWhere((state) => state is DevicesLoaded);
       bloc.add(DeleteDevice(device));
       await loaded;
       final message = 'server_mutation.rejected'.tr();
@@ -278,7 +266,7 @@ void main() {
   });
   for (final outcome in ServerMutationOutcome.values) {
     for (final secret in ['fixture-secret', '', null]) {
-      testWidgets('device key ${outcome.name}/$secret', (final tester) async {
+      testWidgets('device key ${outcome.name}/$secret', (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         await tester.runAsync(() async {
           final result = ServerMutationResult<String>(

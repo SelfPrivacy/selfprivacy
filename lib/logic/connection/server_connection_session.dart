@@ -9,7 +9,7 @@ class _Rotation {
 
 class _Session {
   _Session({
-    required final Server server,
+    required Server server,
     required this.resources,
     required this.createApiFactory,
     required this.history,
@@ -36,18 +36,18 @@ class _Session {
   _Rotation? _rotation;
 
   Server? get server => resources.servers
-      .where((final server) => server.uuid == binding.serverId)
+      .where((server) => server.uuid == binding.serverId)
       .firstOrNull;
   bool get hasUnsavedToken =>
       history.unsavedToken != null && history.unsavedToken == binding.token;
-  bool matches(final Server? server) =>
+  bool matches(Server? server) =>
       !_disposed && (_saving || binding.matches(server));
 
   ServerApi createApi() {
     final captured = binding;
     return createApiFactory(
       captured,
-      (final event) {
+      (event) {
         if (_disposed ||
             !identical(captured, binding) ||
             !connection.isAttached) {
@@ -84,10 +84,7 @@ class _Session {
     );
   }
 
-  void start(
-    final AppLifecycle lifecycle,
-    final NetworkConnectivitySource connectivity,
-  ) {
+  void start(AppLifecycle lifecycle, NetworkConnectivitySource connectivity) {
     if (_disposed || runtime != null || hasUnsavedToken) {
       return;
     }
@@ -139,7 +136,7 @@ class _Session {
     return true;
   }
 
-  Future<void> _rotate(final _Rotation pending) async {
+  Future<void> _rotate(_Rotation pending) async {
     await connection.operations.whenIdle;
     if (!identical(_rotation, pending)) {
       return;
@@ -229,7 +226,7 @@ class _Session {
     }
   }
 
-  void _finish(final _Rotation pending, final RotationOutcome outcome) {
+  void _finish(_Rotation pending, RotationOutcome outcome) {
     if (!identical(_rotation, pending)) {
       return;
     }

@@ -57,9 +57,7 @@ void main() {
     final resources = _Resources();
     when(() => resources.servers).thenAnswer((_) => [selected]);
     when(() => resources.statusStream).thenAnswer((_) => changes.stream);
-    when(() => resources.updateServerByUuid(any())).thenAnswer((
-      final call,
-    ) async {
+    when(() => resources.updateServerByUuid(any())).thenAnswer((call) async {
       selected = call.positionalArguments.single as Server;
       changes.add(const ChangedServers());
     });
@@ -83,8 +81,8 @@ void main() {
   });
 
   Future<void> showPage(
-    final WidgetTester tester, {
-    final Widget page = const DevicesPage(),
+    WidgetTester tester, {
+    Widget page = const DevicesPage(),
   }) async {
     tester.view.physicalSize = const Size(900, 1000);
     tester.view.devicePixelRatio = 1;
@@ -96,7 +94,7 @@ void main() {
   for (final outcome in ServerMutationOutcome.values) {
     testWidgets(
       'new device ${outcome.name} without a key does not claim unsent',
-      (final tester) async {
+      (tester) async {
         when(api.createDeviceToken).thenAnswer(
           (_) async => ServerMutationResult<String>(
             outcome: outcome,
@@ -122,7 +120,7 @@ void main() {
     );
   }
 
-  testWidgets('new device displays a confirmed key', (final tester) async {
+  testWidgets('new device displays a confirmed key', (tester) async {
     when(api.createDeviceToken).thenAnswer(
       (_) async => ServerMutationResult<String>(
         outcome: ServerMutationOutcome.confirmed,
@@ -141,9 +139,7 @@ void main() {
     expect(find.text('No data'), findsNothing);
   });
 
-  testWidgets('closing new device discards a late secret', (
-    final tester,
-  ) async {
+  testWidgets('closing new device discards a late secret', (tester) async {
     final pending = Completer<ServerMutationResult<String>>();
     when(api.createDeviceToken).thenAnswer((_) => pending.future);
     await tester.runAsync(bloc.refresh);
@@ -174,7 +170,7 @@ void main() {
 
   testWidgets(
     'the current device rotates its token without provider credential state',
-    (final tester) async {
+    (tester) async {
       when(api.refreshDeviceApiToken).thenAnswer(
         (_) async => ServerMutationResult(
           outcome: ServerMutationOutcome.confirmed,
@@ -184,7 +180,7 @@ void main() {
       await tester.runAsync(bloc.refresh);
       await showPage(tester);
       await tester.tap(
-        find.text(tokens.firstWhere((final token) => token.isCaller).name),
+        find.text(tokens.firstWhere((token) => token.isCaller).name),
       );
       await tester.pumpAndSettle();
       await tester.runAsync(() async {
@@ -207,12 +203,11 @@ void main() {
 
   testWidgets(
     'confirming a device row dispatches once and retains it until confirmation',
-    (final tester) async {
-      final device = tokens.firstWhere((final token) => !token.isCaller);
+    (tester) async {
+      final device = tokens.firstWhere((token) => !token.isCaller);
       final pending = Completer<ServerMutationResult<void>>();
-      when(
-        () => api.deleteApiToken(device.name),
-      ).thenAnswer((_) => pending.future);
+      when(() => api.deleteApiToken(device.name))
+          .thenAnswer((_) => pending.future);
       await tester.runAsync(bloc.refresh);
       await showPage(tester);
       await tester.tap(find.text(device.name));
@@ -250,8 +245,8 @@ void main() {
   for (final replacement in [true, false]) {
     testWidgets(
       'an open revoke dialog ${replacement ? 'rejects replacement' : 'survives confirmed rotation'}',
-      (final tester) async {
-        final device = tokens.firstWhere((final token) => !token.isCaller);
+      (tester) async {
+        final device = tokens.firstWhere((token) => !token.isCaller);
         when(() => api.deleteApiToken(device.name)).thenAnswer(
           (_) async => ServerMutationResult(
             outcome: ServerMutationOutcome.confirmed,
@@ -299,20 +294,19 @@ void main() {
 
   for (final outcome in ServerMutationOutcome.values) {
     testWidgets('visible list follows ${outcome.name} before polling', (
-      final tester,
+      tester,
     ) async {
       await tester.runAsync(() async {
         await bloc.refresh();
       });
       await showPage(tester);
-      final device = tokens.firstWhere((final token) => !token.isCaller);
+      final device = tokens.firstWhere((token) => !token.isCaller);
       final pending = Completer<ServerMutationResult<void>>();
-      when(
-        () => api.deleteApiToken(device.name),
-      ).thenAnswer((_) => pending.future);
+      when(() => api.deleteApiToken(device.name))
+          .thenAnswer((_) => pending.future);
       await tester.runAsync(() async {
         final deleting = bloc.stream.firstWhere(
-          (final state) => state is DevicesDeleting,
+          (state) => state is DevicesDeleting,
         );
         bloc.add(DeleteDevice(device));
         await deleting;
@@ -325,7 +319,7 @@ void main() {
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       await tester.runAsync(() async {
         final loaded = bloc.stream.firstWhere(
-          (final state) => state is DevicesLoaded,
+          (state) => state is DevicesLoaded,
         );
         pending.complete(
           ServerMutationResult(
@@ -350,7 +344,7 @@ void main() {
       );
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(
-        find.text(tokens.firstWhere((final token) => token.isCaller).name),
+        find.text(tokens.firstWhere((token) => token.isCaller).name),
         findsOneWidget,
       );
       verify(api.getApiTokens).called(1);
@@ -358,7 +352,7 @@ void main() {
   }
 
   testWidgets('missing current device shows Retry without fabricated rows', (
-    final tester,
+    tester,
   ) async {
     when(api.getApiTokens).thenAnswer((_) async => []);
     await tester.runAsync(() async {
@@ -370,7 +364,7 @@ void main() {
     expect(find.text('No other devices'), findsNothing);
     when(api.getApiTokens).thenAnswer((_) async => tokens);
     await tester.runAsync(() async {
-      final loaded = bloc.stream.firstWhere((final state) => state.isLoaded);
+      final loaded = bloc.stream.firstWhere((state) => state.isLoaded);
       await tester.tap(find.text('Retry'));
       await loaded;
     });
@@ -379,14 +373,14 @@ void main() {
     expect(find.text('Could not load the device list.'), findsNothing);
   });
 
-  testWidgets('refresh failure retains rows with Retry', (final tester) async {
+  testWidgets('refresh failure retains rows with Retry', (tester) async {
     await tester.runAsync(() async {
       await bloc.refresh();
     });
     await showPage(tester);
     when(api.getApiTokens).thenThrow(StateError('unavailable'));
     await tester.runAsync(() async {
-      final failed = bloc.stream.firstWhere((final state) => state.hasError);
+      final failed = bloc.stream.firstWhere((state) => state.hasError);
       await bloc.refresh();
       await failed;
     });
@@ -396,10 +390,8 @@ void main() {
     expect(find.text('Could not load the device list.'), findsOneWidget);
   });
 
-  testWidgets('disabled and pending rows cannot open a dialog', (
-    final tester,
-  ) async {
-    final device = tokens.firstWhere((final token) => !token.isCaller);
+  testWidgets('disabled and pending rows cannot open a dialog', (tester) async {
+    final device = tokens.firstWhere((token) => !token.isCaller);
     var calls = 0;
     await pumpForTest(
       tester,
@@ -427,9 +419,9 @@ void main() {
   });
 
   testWidgets('revoke confirmation supports intercepted actions', (
-    final tester,
+    tester,
   ) async {
-    final device = tokens.firstWhere((final token) => !token.isCaller);
+    final device = tokens.firstWhere((token) => !token.isCaller);
     var calls = 0;
     await pumpForTest(
       tester,

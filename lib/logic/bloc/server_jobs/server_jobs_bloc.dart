@@ -19,17 +19,15 @@ part 'server_jobs_state.dart';
 
 class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
   ServerJobsBloc({
-    required final Stream<JobsSnapshot?> jobs,
-    required final Future<ServerMutationResult<void>?> Function(String)
-    removeJob,
-    required final Future<Map<String, ServerMutationResult<void>>?> Function()
+    required Stream<JobsSnapshot?> jobs,
+    required Future<ServerMutationResult<void>?> Function(String) removeJob,
+    required Future<Map<String, ServerMutationResult<void>>?> Function()
     removeFinished,
-    required final Future<ServerMutationResult<ServerJob>?> Function(
+    required Future<ServerMutationResult<ServerJob>?> Function(
       Map<String, String>,
     )
     migrate,
-    required final void Function(String, {SnackBarBehavior? behavior})
-    showMessage,
+    required void Function(String, {SnackBarBehavior? behavior}) showMessage,
   }) : _removeJob = removeJob,
        _removeFinished = removeFinished,
        _migrate = migrate,
@@ -38,7 +36,7 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
     on<_JobsObserved>(_observe, transformer: sequential());
     on<RemoveServerJob>(_act, transformer: sequential());
     on<RemoveAllFinishedJobs>(_act, transformer: droppable());
-    _subscription = jobs.listen((final observation) {
+    _subscription = jobs.listen((observation) {
       _latest = observation;
       add(_JobsObserved(observation));
     });
@@ -54,10 +52,7 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
   late final StreamSubscription<JobsSnapshot?> _subscription;
   JobsSnapshot? _latest;
 
-  void _observe(
-    final _JobsObserved event,
-    final Emitter<ServerJobsState> emit,
-  ) {
+  void _observe(_JobsObserved event, Emitter<ServerJobsState> emit) {
     final snapshot = event.observation;
     if (snapshot == null) {
       emit(ServerJobsInitialState());
@@ -83,8 +78,8 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
   bool get _isActive => !isClosed && _latest != null;
 
   Future<void> _act(
-    final ServerJobsEvent action,
-    final Emitter<ServerJobsState> emit,
+    ServerJobsEvent action,
+    Emitter<ServerJobsState> emit,
   ) async {
     if (!_isActive) {
       if (action case RemoveServerJob(:final result)) {
@@ -119,7 +114,7 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
     }
   }
 
-  Future<bool> remove(final String uid) {
+  Future<bool> remove(String uid) {
     if (isClosed) {
       return Future.value(false);
     }
@@ -133,9 +128,9 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
   }
 
   void _report<T>(
-    final ServerMutationResult<T>? result, {
-    final bool requirePayload = false,
-    final SnackBarBehavior? behavior,
+    ServerMutationResult<T>? result, {
+    bool requirePayload = false,
+    SnackBarBehavior? behavior,
   }) {
     if (result == null) {
       _showMessage(
@@ -148,7 +143,7 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
     }
   }
 
-  Future<void> migrateToBinds(final Map<String, String> serviceToDisk) async {
+  Future<void> migrateToBinds(Map<String, String> serviceToDisk) async {
     if (!_isActive) {
       return;
     }

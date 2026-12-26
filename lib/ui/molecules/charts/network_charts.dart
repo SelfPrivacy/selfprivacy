@@ -18,31 +18,29 @@ class NetworkChart extends GenericLineChart {
   bool get showRightTitle => true;
 
   @override
-  String screenReaderDescription(final BuildContext context) {
+  String screenReaderDescription(BuildContext context) {
     final lastDataIn = data[0].last;
     final lastDataOut = data[1].last;
     final lastValueIn = lastDataIn.value;
     final lastValueOut = lastDataOut.value;
 
     final averageUsageIn =
-        data[0].map((final e) => e.value).reduce((final a, final b) => a + b) /
-        data[0].length;
+        data[0].map((e) => e.value).reduce((a, b) => a + b) / data[0].length;
     final averageUsageOut =
-        data[1].map((final e) => e.value).reduce((final a, final b) => a + b) /
-        data[1].length;
+        data[1].map((e) => e.value).reduce((a, b) => a + b) / data[1].length;
 
     final maxUsageIn = data[0]
-        .map((final e) => e.value)
-        .reduce((final a, final b) => a > b ? a : b);
+        .map((e) => e.value)
+        .reduce((a, b) => a > b ? a : b);
     final maxUsageOut = data[1]
-        .map((final e) => e.value)
-        .reduce((final a, final b) => a > b ? a : b);
+        .map((e) => e.value)
+        .reduce((a, b) => a > b ? a : b);
 
     final maxUsageTimeIn = data[0]
-        .firstWhere((final e) => e.value == maxUsageIn)
+        .firstWhere((e) => e.value == maxUsageIn)
         .time;
     final maxUsageTimeOut = data[1]
-        .firstWhere((final e) => e.value == maxUsageOut)
+        .firstWhere((e) => e.value == maxUsageOut)
         .time;
 
     final label = context.tr(
@@ -73,19 +71,19 @@ class NetworkChart extends GenericLineChart {
   double getMaxY() => max(
     1,
     [
-          ...data[0].map((final e) => e.value),
-          ...data[1].map((final e) => e.value),
+          ...data[0].map((e) => e.value),
+          ...data[1].map((e) => e.value),
         ].reduce(max) *
         1.2,
   );
 
   @override
   LineTooltipItem generateTooltipItem({
-    required final bool timeShown,
-    required final DateTime date,
-    required final double value,
-    required final LineBarSpot spot,
-    required final BuildContext context,
+    required bool timeShown,
+    required DateTime date,
+    required double value,
+    required LineBarSpot spot,
+    required BuildContext context,
   }) => LineTooltipItem(
     '${timeShown ? '' : DateFormat('HH:mm dd.MM.yyyy').format(date)} ${spot.barIndex == 0 ? context.tr('resource_chart.in') : context.tr('resource_chart.out')} ${DiskSize(byte: value.toInt())}',
     TextStyle(
@@ -95,6 +93,6 @@ class NetworkChart extends GenericLineChart {
   );
 
   @override
-  String getRightTitle(final double value) =>
+  String getRightTitle(double value) =>
       DiskSize(byte: value.toInt()).toString();
 }

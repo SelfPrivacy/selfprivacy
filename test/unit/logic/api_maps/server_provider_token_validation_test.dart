@@ -32,9 +32,9 @@ class _StubHttpClientAdapter implements HttpClientAdapter {
 
   @override
   Future<ResponseBody> fetch(
-    final RequestOptions options,
-    final Stream<Uint8List>? requestStream,
-    final Future<void>? cancelFuture,
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
   ) async {
     requests.add(options);
     if (error != null) {
@@ -57,22 +57,22 @@ class _StubHttpClientAdapter implements HttpClientAdapter {
   }
 
   @override
-  void close({final bool force = false}) {}
+  void close({bool force = false}) {}
 }
 
 void _runTokenValidationTests({
-  required final String providerName,
-  required final String rootAddress,
-  required final String endpoint,
-  required final Future<GenericResult<bool>> Function(String token) Function(
+  required String providerName,
+  required String rootAddress,
+  required String endpoint,
+  required Future<GenericResult<bool>> Function(String token) Function(
     Dio client,
   )
   createValidator,
 }) {
   group('$providerName token validation', () {
     Future<({GenericResult<bool> result, RequestOptions request})> validate({
-      final int? statusCode,
-      final Object? error,
+      int? statusCode,
+      Object? error,
     }) async {
       final adapter = error == null
           ? _StubHttpClientAdapter.response(statusCode)
@@ -137,7 +137,7 @@ void main() {
     providerName: 'Hetzner',
     rootAddress: 'https://api.hetzner.cloud/v1',
     endpoint: '/servers',
-    createValidator: (final client) {
+    createValidator: (client) {
       final api = HetznerApi(isWithToken: false, clientFactory: (_) => client);
       return api.isApiTokenValid;
     },
@@ -147,7 +147,7 @@ void main() {
     providerName: 'DigitalOcean',
     rootAddress: 'https://api.digitalocean.com/v2',
     endpoint: '/droplets',
-    createValidator: (final client) {
+    createValidator: (client) {
       final api = DigitalOceanApi(
         isWithToken: false,
         clientFactory: (_) => client,
@@ -158,23 +158,23 @@ void main() {
 
   final validators =
       <String, Future<GenericResult<bool>> Function(RestApiClientFactory)>{
-        'Backblaze': (final createClient) => BackblazeApi(
+        'Backblaze': (createClient) => BackblazeApi(
           isWithToken: false,
           clientFactory: createClient,
         ).isApiTokenValid('fixture-key'),
-        'Cloudflare': (final createClient) => CloudflareApi(
+        'Cloudflare': (createClient) => CloudflareApi(
           isWithToken: false,
           clientFactory: createClient,
         ).isApiTokenValid('fixture-key'),
-        'deSEC': (final createClient) => DesecApi(
+        'deSEC': (createClient) => DesecApi(
           isWithToken: false,
           clientFactory: createClient,
         ).isApiTokenValid('fixture-key'),
-        'DigitalOcean DNS': (final createClient) => DigitalOceanDnsApi(
+        'DigitalOcean DNS': (createClient) => DigitalOceanDnsApi(
           isWithToken: false,
           clientFactory: createClient,
         ).isApiTokenValid('fixture-key'),
-        'Porkbun': (final createClient) => PorkbunApi(
+        'Porkbun': (createClient) => PorkbunApi(
           isWithToken: false,
           clientFactory: createClient,
         ).isApiTokenValid('fixture-key', 'fixture-id'),
@@ -183,7 +183,7 @@ void main() {
     'Porkbun does not describe rejected credentials as HTTP success',
     () async {
       final result = await validators['Porkbun']!(
-        (final options) => Dio(options)
+        (options) => Dio(options)
           ..httpClientAdapter = _StubHttpClientAdapter.response(
             200,
             body: '{"credentialsValid":false}',
@@ -192,7 +192,7 @@ void main() {
       expect(
         CredentialValidationResult.fromAuthentication(result),
         isA<CredentialValidationRejected>().having(
-          (final error) => error.providerMessage,
+          (error) => error.providerMessage,
           'providerMessage',
           isNull,
         ),
@@ -203,7 +203,7 @@ void main() {
   for (final entry in validators.entries) {
     test('${entry.key} preserves HTTP 503 as an unavailable check', () async {
       final result = await entry.value(
-        (final options) =>
+        (options) =>
             Dio(options)
               ..httpClientAdapter = _StubHttpClientAdapter.response(503),
       );
@@ -218,7 +218,7 @@ void main() {
     (
       'DigitalOcean hosting',
       '/droplets',
-      (final RestApiClientFactory createClient) => DigitalOceanApi(
+      (RestApiClientFactory createClient) => DigitalOceanApi(
         isWithToken: false,
         clientFactory: createClient,
       ).isApiTokenValid('fixture-key'),
@@ -229,7 +229,7 @@ void main() {
       test('$provider probes $rolePath directly for HTTP $status', () async {
         final adapter = _StubHttpClientAdapter.response(status);
         final result = await validate(
-          (final options) => Dio(options)..httpClientAdapter = adapter,
+          (options) => Dio(options)..httpClientAdapter = adapter,
         );
 
         expect(result.success, status == 200 || status == 401);
@@ -250,7 +250,7 @@ void main() {
     (503, isA<CredentialValidationUnavailable>()),
   ]) {
     test('DigitalOcean forms agree on HTTP $status', () async {
-      Dio createClient(final BaseOptions options) =>
+      Dio createClient(BaseOptions options) =>
           Dio(options)
             ..httpClientAdapter = _StubHttpClientAdapter.response(status);
       expect(
@@ -306,7 +306,7 @@ void main() {
   ]) {
     test('Cloudflare checks verify response $body', () async {
       final result = await validators['Cloudflare']!(
-        (final options) => Dio(
+        (options) => Dio(
           options,
         )..httpClientAdapter = _StubHttpClientAdapter.response(200, body: body),
       );

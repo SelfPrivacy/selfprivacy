@@ -20,9 +20,10 @@ class _RecoverByRecoveryKeyState extends State<RecoverByRecoveryKey> {
     super.initState();
     _form = RecoveryDeviceForm(
       tokenType: RecoveryDeviceTokenType.recoveryKey,
-      onSubmit: (final token) => context
-          .read<ServerInstallationCubit>()
-          .tryToRecover(token, ServerRecoveryMethods.recoveryKey),
+      onSubmit: (token) => context.read<ServerInstallationCubit>().tryToRecover(
+        token,
+        ServerRecoveryMethods.recoveryKey,
+      ),
     );
   }
 
@@ -33,7 +34,7 @@ class _RecoverByRecoveryKeyState extends State<RecoverByRecoveryKey> {
   }
 
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('recovering.recovery_main_header'),
     heroSubtitle: context.tr('recovering.method_recovery_input_description'),
     hasBackButton: true,

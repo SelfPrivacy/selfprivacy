@@ -31,7 +31,7 @@ class _RecoveryServerProviderConnectedState
         .serverDetails
         ?.provider;
     serverProviderForm = ServerProviderForm(
-      validateCredential: (final credential) => checkServerProviderCredential(
+      validateCredential: (credential) => checkServerProviderCredential(
         providerType ?? ServerProviderType.unknown,
         credential,
       ),
@@ -46,7 +46,7 @@ class _RecoveryServerProviderConnectedState
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final ServerInstallationCubit appConfig = context
         .watch<ServerInstallationCubit>();
 
@@ -67,7 +67,7 @@ class _RecoveryServerProviderConnectedState
         hasFlashButton: false,
         ignoreBreakpoints: true,
         onBackButtonPressed: () {
-          Navigator.of(context).popUntil((final route) => route.isFirst);
+          Navigator.of(context).popUntil((route) => route.isFirst);
         },
         children: [
           BrandButton.filled(
@@ -94,7 +94,7 @@ class _RecoveryServerProviderConnectedState
       ignoreBreakpoints: true,
       hasSupportDrawer: true,
       onBackButtonPressed: () {
-        Navigator.of(context).popUntil((final route) => route.isFirst);
+        Navigator.of(context).popUntil((route) => route.isFirst);
       },
       children: [
         ServerProviderFormView(
@@ -107,7 +107,7 @@ class _RecoveryServerProviderConnectedState
         ),
         const Gap(16),
         Builder(
-          builder: (final context) => BrandButton.text(
+          builder: (context) => BrandButton.text(
             title: context.tr('initializing.how'),
             onPressed: () => context.read<SupportSystemCubit>().showArticle(
               article: supportArticle,

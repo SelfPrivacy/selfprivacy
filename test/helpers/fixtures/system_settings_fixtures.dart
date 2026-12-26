@@ -3,10 +3,10 @@ import 'package:selfprivacy/logic/models/ssh_settings.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 
 SystemSettings aSystemSettings({
-  final String timezone = 'Europe/Helsinki',
-  final bool autoUpgrade = true,
-  final bool allowReboot = false,
-  final bool ssh = true,
+  String timezone = 'Europe/Helsinki',
+  bool autoUpgrade = true,
+  bool allowReboot = false,
+  bool ssh = true,
 }) => SystemSettings(
   timezone: timezone,
   autoUpgradeSettings: AutoUpgradeSettings(

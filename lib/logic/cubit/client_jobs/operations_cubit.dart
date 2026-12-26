@@ -7,8 +7,8 @@ import 'package:selfprivacy/logic/operations/operation_queue.dart';
 
 class OperationsState extends Equatable {
   OperationsState({
-    required final Iterable<OperationSnapshot> operations,
-    final Set<int> removing = const {},
+    required Iterable<OperationSnapshot> operations,
+    Set<int> removing = const {},
     this.focusId,
   }) : operations = List.unmodifiable(operations),
        removing = Set.unmodifiable(removing);
@@ -18,7 +18,7 @@ class OperationsState extends Equatable {
   final int? focusId;
 
   bool get hasPendingConfiguration => operations.any(
-    (final operation) =>
+    (operation) =>
         operation.status.isPending &&
         switch (operation.kind) {
           OperationKind.applyChanges ||
@@ -35,22 +35,22 @@ class OperationsState extends Equatable {
 
 class OperationsCubit extends Cubit<OperationsState> {
   OperationsCubit({
-    required final OperationQueue queue,
-    required final Future<bool> Function(int) remove,
-    required final void Function(String) showMessage,
+    required OperationQueue queue,
+    required Future<bool> Function(int) remove,
+    required void Function(String) showMessage,
   }) : _queue = queue,
        _remove = remove,
        _showMessage = showMessage,
        super(OperationsState(operations: queue.history.where(_visible))) {
-    _opened.addAll(queue.history.map((final operation) => operation.id));
-    _subscription = queue.changes.listen((final history) {
+    _opened.addAll(queue.history.map((operation) => operation.id));
+    _subscription = queue.changes.listen((history) {
       var focusId = state.focusId;
       for (final operation in history.where(_visible)) {
         if (_longOperation(operation) && _opened.add(operation.id)) {
           focusId = operation.id;
         }
       }
-      _opened.retainAll(history.map((final operation) => operation.id));
+      _opened.retainAll(history.map((operation) => operation.id));
       emit(
         OperationsState(
           operations: history.where(_visible),
@@ -68,9 +68,9 @@ class OperationsCubit extends Cubit<OperationsState> {
   late final StreamSubscription<List<OperationSnapshot>> _subscription;
   bool sheetOpen = false;
 
-  static bool _visible(final OperationSnapshot operation) =>
+  static bool _visible(OperationSnapshot operation) =>
       operation.kind != OperationKind.manageJobs;
-  static bool _longOperation(final OperationSnapshot operation) =>
+  static bool _longOperation(OperationSnapshot operation) =>
       switch (operation.kind) {
         OperationKind.createBackups ||
         OperationKind.restoreBackup ||
@@ -86,9 +86,9 @@ class OperationsCubit extends Cubit<OperationsState> {
         _ => false,
       };
 
-  void cancel(final int id) => _queue.cancel(id);
+  void cancel(int id) => _queue.cancel(id);
 
-  Future<bool> remove(final int id) async {
+  Future<bool> remove(int id) async {
     if (state.removing.contains(id)) {
       return false;
     }

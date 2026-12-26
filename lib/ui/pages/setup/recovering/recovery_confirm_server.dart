@@ -21,12 +21,12 @@ class _RecoveryConfirmServerState extends State<RecoveryConfirmServer> {
       .getAvailableServers();
 
   @override
-  Widget build(final BuildContext context) =>
+  Widget build(BuildContext context) =>
       FutureBuilder<List<ServerBasicInfoWithValidators>>(
         future: _servers,
-        builder: (final context, final snapshot) => HostingServerSelection(
+        builder: (context, snapshot) => HostingServerSelection(
           servers: snapshot.data,
-          onConfirm: (final server) => unawaited(
+          onConfirm: (server) => unawaited(
             context.read<ServerInstallationCubit>().setServerId(server),
           ),
         ),
@@ -52,20 +52,20 @@ class HostingServerSelection extends StatefulWidget {
 class _HostingServerSelectionState extends State<HostingServerSelection> {
   bool _isExtended = false;
 
-  bool _isServerFound(final List<ServerBasicInfoWithValidators> servers) =>
+  bool _isServerFound(List<ServerBasicInfoWithValidators> servers) =>
       servers
-          .where((final server) => server.isIpValid && server.isReverseDnsValid)
+          .where((server) => server.isIpValid && server.isReverseDnsValid)
           .length ==
       1;
 
   ServerBasicInfoWithValidators _firstValidServer(
-    final List<ServerBasicInfoWithValidators> servers,
+    List<ServerBasicInfoWithValidators> servers,
   ) => servers
-      .where((final server) => server.isIpValid && server.isReverseDnsValid)
+      .where((server) => server.isIpValid && server.isReverseDnsValid)
       .first;
 
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: _isExtended
         ? context.tr('recovering.choose_server')
         : context.tr('recovering.confirm_server'),
@@ -75,7 +75,7 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
     hasBackButton: true,
     ignoreBreakpoints: true,
     onBackButtonPressed: () {
-      Navigator.of(context).popUntil((final route) => route.isFirst);
+      Navigator.of(context).popUntil((route) => route.isFirst);
     },
     hasFlashButton: false,
     children: [
@@ -102,9 +102,9 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
   );
 
   Widget confirmServer({
-    required final BuildContext context,
-    required final ServerBasicInfoWithValidators server,
-    required final bool showMoreServersButton,
+    required BuildContext context,
+    required ServerBasicInfoWithValidators server,
+    required bool showMoreServersButton,
   }) => Column(
     children: [
       serverCard(context: context, server: server),
@@ -125,8 +125,8 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
   );
 
   Widget chooseServer(
-    final BuildContext context,
-    final List<ServerBasicInfoWithValidators> servers,
+    BuildContext context,
+    List<ServerBasicInfoWithValidators> servers,
   ) => Column(
     children: [
       for (final server in servers)
@@ -144,18 +144,17 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
   );
 
   Widget serverCard({
-    required final BuildContext context,
-    required final ServerBasicInfoWithValidators server,
-    final VoidCallback? onTap,
+    required BuildContext context,
+    required ServerBasicInfoWithValidators server,
+    VoidCallback? onTap,
   }) => FilledCard(
     child: ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       onTap: onTap,
       title: Text(
         server.name,
-        style: Theme.of(context).textTheme.titleMedium!.copyWith(
-          color: Theme.of(context).colorScheme.onSurface,
-        ),
+        style: Theme.of(context).textTheme.titleMedium!
+            .copyWith(color: Theme.of(context).colorScheme.onSurface),
       ),
       leading: Icon(
         Icons.dns_outlined,
@@ -174,9 +173,8 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
               Expanded(
                 child: Text(
                   'rDNS: ${server.reverseDns}',
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium!
+                      .copyWith(color: Theme.of(context).colorScheme.onSurface),
                 ),
               ),
             ],
@@ -191,9 +189,8 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
               Expanded(
                 child: Text(
                   'IP: ${server.ip}',
-                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium!
+                      .copyWith(color: Theme.of(context).colorScheme.onSurface),
                 ),
               ),
             ],
@@ -204,11 +201,11 @@ class _HostingServerSelectionState extends State<HostingServerSelection> {
   );
 
   Future<void> _showConfirmationDialog(
-    final BuildContext context,
-    final ServerBasicInfoWithValidators server,
+    BuildContext context,
+    ServerBasicInfoWithValidators server,
   ) => showDialog<void>(
     context: context,
-    builder: (final context) => AlertDialog(
+    builder: (context) => AlertDialog(
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -287,7 +284,7 @@ class IsValidStringDisplay extends StatelessWidget {
   final String textIfInvalid;
 
   @override
-  Widget build(final BuildContext context) => Row(
+  Widget build(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       if (isValid)
@@ -299,15 +296,13 @@ class IsValidStringDisplay extends StatelessWidget {
         child: isValid
             ? Text(
                 textIfValid,
-                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium!
+                    .copyWith(color: Theme.of(context).colorScheme.onSurface),
               )
             : Text(
                 textIfInvalid,
-                style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-                  color: Theme.of(context).colorScheme.error,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium!
+                    .copyWith(color: Theme.of(context).colorScheme.error),
               ),
       ),
     ],

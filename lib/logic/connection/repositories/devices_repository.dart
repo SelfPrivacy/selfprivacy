@@ -13,9 +13,9 @@ class DevicesRepository {
     }
   }
 
-  static Future<List<ApiToken>> fetch(final ServerApi api) async {
+  static Future<List<ApiToken>> fetch(ServerApi api) async {
     final values = await api.getApiTokens();
-    if (!values.any((final device) => device.isCaller)) {
+    if (!values.any((device) => device.isCaller)) {
       throw StateError('Device snapshot has no current device.');
     }
     return List.unmodifiable(values);
@@ -27,35 +27,34 @@ class DevicesRepository {
   CachedValue<List<ApiToken>> get value => reader.value;
   Stream<CachedValue<List<ApiToken>>> get changes => reader.changes;
 
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
   Future<ServerMutationResult<String>> createAuthorizationKey() =>
       commands.mutate(
         domains: [_store],
-        send: (final api) => api.createDeviceToken(),
+        send: (api) => api.createDeviceToken(),
         applyConfirmed: (_) => [_store],
       );
 
   /// Returns null when the device cannot be revoked or a revocation is pending.
-  Future<CommandCompletion<void>?> revoke(final String name) async {
+  Future<CommandCompletion<void>?> revoke(String name) async {
     if (!commands.isAttached ||
         commands.isReserved(_store) ||
         value.support != DomainSupport.supported ||
         !(value.data?.any(
-              (final device) => device.name == name && !device.isCaller,
+              (device) => device.name == name && !device.isCaller,
             ) ??
             false)) {
       return null;
     }
     return commands.submit<void>(
       domains: [_store],
-      send: (final api) => api.deleteApiToken(name),
+      send: (api) => api.deleteApiToken(name),
       applyConfirmed: (_) {
         _store.patch(
-          (final devices) => List.unmodifiable(
-            devices.where((final device) => device.name != name),
-          ),
+          (devices) =>
+              List.unmodifiable(devices.where((device) => device.name != name)),
         );
         return [_store];
       },

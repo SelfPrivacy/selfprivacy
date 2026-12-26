@@ -33,7 +33,7 @@ class _ConsolePageState extends State<ConsolePage> {
     /// listener update could come at any time, like when widget is already
     /// unmounted or during frame build, adding as postframe callback ensures
     /// that element is marked for rebuild
-    WidgetsBinding.instance.addPostFrameCallback((final _) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         setState(() => {});
       }
@@ -41,7 +41,7 @@ class _ConsolePageState extends State<ConsolePage> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final List<ConsoleLog> logs = console.logs;
 
     return Scaffold(
@@ -73,7 +73,7 @@ class _ConsoleViewEmpty extends StatelessWidget {
   const _ConsoleViewEmpty();
 
   @override
-  Widget build(final BuildContext context) => Align(
+  Widget build(BuildContext context) => Align(
     alignment: Alignment.topCenter,
     child: Text(context.tr('console_page.history_empty')),
   );
@@ -85,15 +85,15 @@ class _ConsoleViewLoaded extends StatelessWidget {
   final List<ConsoleLog> logs;
 
   @override
-  Widget build(final BuildContext context) => ListView.separated(
+  Widget build(BuildContext context) => ListView.separated(
     primary: true,
     padding: const EdgeInsets.symmetric(vertical: 8),
     itemCount: logs.length,
-    itemBuilder: (final BuildContext context, final int index) {
+    itemBuilder: (BuildContext context, int index) {
       final log = logs[logs.length - 1 - index];
 
       return ConsoleLogItemWidget(key: ValueKey(log), log: log);
     },
-    separatorBuilder: (final context, final _) => const Divider(),
+    separatorBuilder: (context, _) => const Divider(),
   );
 }

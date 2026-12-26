@@ -23,9 +23,9 @@ void main() {
   });
 
   QueryResult<Mutation$StartBackup> response({
-    final List<GraphQLError> errors = const [],
-    final LinkException? linkException,
-    final bool withoutData = false,
+    List<GraphQLError> errors = const [],
+    LinkException? linkException,
+    bool withoutData = false,
   }) => QueryResult(
     options: Options$Mutation$StartBackup(
       variables: Variables$Mutation$StartBackup(serviceId: 'outline'),
@@ -41,17 +41,17 @@ void main() {
   );
 
   ServerMutationResult<Fragment$basicApiJobsFields> decode({
-    final List<GraphQLError> errors = const [],
-    final LinkException? linkException,
-    final bool withoutData = false,
+    List<GraphQLError> errors = const [],
+    LinkException? linkException,
+    bool withoutData = false,
   }) => decodeServerMutation(
     response(
       errors: errors,
       linkException: linkException,
       withoutData: withoutData,
     ),
-    select: (final data) => data.backup.startBackup,
-    decodePayload: (final mutation) => mutation.job,
+    select: (data) => data.backup.startBackup,
+    decodePayload: (mutation) => mutation.job,
   );
 
   test('preserves confirmation and the generated payload type', () {
@@ -320,7 +320,7 @@ void main() {
     () {
       final result = decodeServerMutation(
         response(),
-        select: (final data) => data.backup.startBackup,
+        select: (data) => data.backup.startBackup,
         decodePayload: (_) => throw const FormatException('secret'),
       );
       expect(result.outcome, ServerMutationOutcome.indeterminate);
@@ -328,7 +328,7 @@ void main() {
       expect(
         () => decodeServerMutation(
           response(),
-          select: (final data) => data.backup.startBackup,
+          select: (data) => data.backup.startBackup,
           decodePayload: (_) => throw StateError('programming error'),
         ),
         throwsStateError,
@@ -341,7 +341,7 @@ void main() {
     var called = false;
     final result = decodeServerMutation(
       response(),
-      select: (final data) {
+      select: (data) {
         called = true;
         return data.backup.startBackup;
       },

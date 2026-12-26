@@ -11,14 +11,14 @@ class DeleteUserTile extends StatelessWidget {
   final User user;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     iconColor: Theme.of(context).colorScheme.error,
     textColor: Theme.of(context).colorScheme.error,
     onTap: () async {
       final confirmed = await showDialog<bool>(
         context: context,
         useRootNavigator: false,
-        builder: (final BuildContext context) => AlertDialog(
+        builder: (BuildContext context) => AlertDialog(
           title: Text(context.tr('basis.confirmation')),
           content: SingleChildScrollView(
             child: ListBody(

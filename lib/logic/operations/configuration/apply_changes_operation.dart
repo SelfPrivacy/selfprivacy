@@ -21,10 +21,10 @@ enum DnsUpdateOutcome { unchanged, updated, unavailable, failed }
 enum ConfigurationStage { change, dns, rebuild }
 
 OperationStep configurationStep(
-  final JobDraft change, {
-  final OperationStatus status = OperationStatus.queued,
-  final String? jobId,
-  final String? messageKey,
+  JobDraft change, {
+  OperationStatus status = OperationStatus.queued,
+  String? jobId,
+  String? messageKey,
 }) => OperationStep(
   id: change.id,
   titleKey: switch (change) {
@@ -70,9 +70,9 @@ class ConfigurationProgress {
   });
 
   factory ConfigurationProgress.fromResult(
-    final ConfigurationStage stage,
-    final ServerMutationResult<Object?> result, {
-    final String? changeId,
+    ConfigurationStage stage,
+    ServerMutationResult<Object?> result, {
+    String? changeId,
   }) {
     final step = OperationStep.fromMutation(
       id: changeId ?? stage.name,
@@ -97,17 +97,17 @@ class ConfigurationProgress {
 
 class ApplyChangesOperation {
   ApplyChangesOperation({
-    required final UsersRepository users,
-    required final SettingsRepository settings,
-    required final UpdateChannelsRepository updateChannels,
-    required final CredentialPolicyRepository credentialPolicy,
-    required final TelemetryRepository telemetry,
-    required final ServicesRepository services,
-    required final JobsRepository jobs,
-    required final VolumesRepository volumes,
-    required final Future<List<DnsRecord>?> Function() readDns,
-    required final DnsProvider? dnsProvider,
-    required final ServerDomain domain,
+    required UsersRepository users,
+    required SettingsRepository settings,
+    required UpdateChannelsRepository updateChannels,
+    required CredentialPolicyRepository credentialPolicy,
+    required TelemetryRepository telemetry,
+    required ServicesRepository services,
+    required JobsRepository jobs,
+    required VolumesRepository volumes,
+    required Future<List<DnsRecord>?> Function() readDns,
+    required DnsProvider? dnsProvider,
+    required ServerDomain domain,
   }) : _users = users,
        _settings = settings,
        _updateChannels = updateChannels,
@@ -133,13 +133,13 @@ class ApplyChangesOperation {
   final ServerDomain _domain;
 
   Future<void> run(
-    final List<JobDraft> changes, {
-    required final void Function(ConfigurationProgress) onProgress,
+    List<JobDraft> changes, {
+    required void Function(ConfigurationProgress) onProgress,
   }) async {
     final submitted = List<JobDraft>.unmodifiable(changes);
-    void publish(final ConfigurationProgress progress) {
+    void publish(ConfigurationProgress progress) {
       final change = submitted.firstWhereOrNull(
-        (final change) => change.id == progress.changeId,
+        (change) => change.id == progress.changeId,
       );
       OperationExecution.current?.recordStep(
         change == null
@@ -162,9 +162,7 @@ class ApplyChangesOperation {
       onProgress(progress);
     }
 
-    final dnsRequired = submitted.any(
-      (final change) => change.requiresDnsUpdate,
-    );
+    final dnsRequired = submitted.any((change) => change.requiresDnsUpdate);
     var rebuildRequired = false;
     final previousDns = dnsRequired ? await readDns() : null;
     for (final change in submitted) {
@@ -239,7 +237,7 @@ class ApplyChangesOperation {
     }
   }
 
-  Future<ServerMutationResult<Object?>> execute(final JobDraft job) {
+  Future<ServerMutationResult<Object?>> execute(JobDraft job) {
     _requireAttached();
     return switch (job) {
       ChangeTelemetrySettingsJob(:final settings) => _telemetry.save(settings),
@@ -283,7 +281,7 @@ class ApplyChangesOperation {
     };
   }
 
-  Future<void> executeMaintenance(final JobDraft job) async {
+  Future<void> executeMaintenance(JobDraft job) async {
     OperationExecution.current?.recordStep(
       configurationStep(job, status: OperationStatus.running),
     );
@@ -321,7 +319,7 @@ class ApplyChangesOperation {
     }
   }
 
-  Future<DnsUpdateOutcome> updateDns(final List<DnsRecord> previous) async {
+  Future<DnsUpdateOutcome> updateDns(List<DnsRecord> previous) async {
     final current = await readDns();
     if (previous.isEmpty || current.isEmpty) {
       OperationExecution.current?.recordCompletion(succeeded: false);
@@ -342,9 +340,7 @@ class ApplyChangesOperation {
     _requireAttached();
     try {
       final result = await provider.updateDnsRecords(
-        newRecords: current
-            .where((final record) => record.content != null)
-            .toList(),
+        newRecords: current.where((record) => record.content != null).toList(),
         oldRecords: previous,
         domain: _domain,
       );

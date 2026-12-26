@@ -4,9 +4,9 @@ import 'package:selfprivacy/logic/api_maps/tls_policy.dart';
 import 'package:selfprivacy/logic/get_it/developer_settings_model.dart';
 
 GraphQLTransport aGraphQLTransport({
-  final GraphQLDomainProvider? domainProvider,
-  final GraphQLTokenProvider? tokenProvider,
-  final GraphQLAuthFailureHandler? onAuthFailure,
+  GraphQLDomainProvider? domainProvider,
+  GraphQLTokenProvider? tokenProvider,
+  GraphQLAuthFailureHandler? onAuthFailure,
 }) => GraphQLTransport(
   domainProvider: domainProvider ?? () => null,
   tokenProvider: tokenProvider,
@@ -17,8 +17,8 @@ GraphQLTransport aGraphQLTransport({
 );
 
 ServerApi aServerApi({
-  final GraphQLDomainProvider? domainProvider,
-  final GraphQLTokenProvider? tokenProvider,
+  GraphQLDomainProvider? domainProvider,
+  GraphQLTokenProvider? tokenProvider,
 }) => ServerApi(
   transport: aGraphQLTransport(
     domainProvider: domainProvider,

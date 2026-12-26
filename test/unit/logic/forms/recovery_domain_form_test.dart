@@ -7,8 +7,8 @@ void main() {
   group('RecoveryDomainForm', () {
     test('requires a domain', () async {
       final form = RecoveryDomainForm(
-        validateDomain: (final _) async => true,
-        onSubmit: (final _) async {},
+        validateDomain: (_) async => true,
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -25,11 +25,11 @@ void main() {
       final validatedDomains = <String>[];
       final submittedDomains = <String>[];
       final form = RecoveryDomainForm(
-        validateDomain: (final domain) async {
+        validateDomain: (domain) async {
           validatedDomains.add(domain);
           return false;
         },
-        onSubmit: (final domain) async => submittedDomains.add(domain),
+        onSubmit: (domain) async => submittedDomains.add(domain),
       );
       addTearDown(form.dispose);
       form.form.control(RecoveryDomainForm.domainControlName).value =
@@ -53,11 +53,11 @@ void main() {
       final validatedDomains = <String>[];
       final submittedDomains = <String>[];
       final form = RecoveryDomainForm(
-        validateDomain: (final domain) async {
+        validateDomain: (domain) async {
           validatedDomains.add(domain);
           return true;
         },
-        onSubmit: (final domain) async => submittedDomains.add(domain),
+        onSubmit: (domain) async => submittedDomains.add(domain),
       );
       addTearDown(form.dispose);
       form.form.control(RecoveryDomainForm.domainControlName).value =
@@ -75,8 +75,8 @@ void main() {
         final submittedDomains = <String>[];
         final completer = Completer<void>();
         final form = RecoveryDomainForm(
-          validateDomain: (final _) async => true,
-          onSubmit: (final domain) {
+          validateDomain: (_) async => true,
+          onSubmit: (domain) {
             submittedDomains.add(domain);
             return completer.future;
           },
@@ -113,8 +113,8 @@ void main() {
       final completer = Completer<void>();
       late final RecoveryDomainForm form;
       form = RecoveryDomainForm(
-        validateDomain: (final _) async => true,
-        onSubmit: (final _) {
+        validateDomain: (_) async => true,
+        onSubmit: (_) {
           form.showDomainNotFoundError();
           return completer.future;
         },

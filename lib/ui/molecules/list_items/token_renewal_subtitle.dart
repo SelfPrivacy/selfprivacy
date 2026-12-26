@@ -58,7 +58,7 @@ class _TokenRenewalSubtitleState extends State<TokenRenewalSubtitle> {
   }
 
   @override
-  Widget build(final BuildContext context) => Text(switch (_schedule.state) {
+  Widget build(BuildContext context) => Text(switch (_schedule.state) {
     TokenRenewalState.noToken => context.tr(
       'developer_settings.token_renewal_no_token',
     ),
@@ -71,10 +71,7 @@ class _TokenRenewalSubtitleState extends State<TokenRenewalSubtitle> {
     ),
   });
 
-  String _scheduledRenewal(
-    final BuildContext context,
-    final DateTime renewalAt,
-  ) {
+  String _scheduledRenewal(BuildContext context, DateTime renewalAt) {
     final now = widget.now();
     if (renewalAt.isAfter(now)) {
       return context.tr(
@@ -88,7 +85,7 @@ class _TokenRenewalSubtitleState extends State<TokenRenewalSubtitle> {
     );
   }
 
-  String _relativeDuration(final Duration duration) {
+  String _relativeDuration(Duration duration) {
     final displayDuration = duration.inMinutes == 0
         ? const Duration(minutes: 1)
         : duration;

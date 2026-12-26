@@ -22,12 +22,12 @@ void main() {
   });
 
   ServerApi apiReturning({
-    final List<GraphQLError> errors = const [],
-    final bool withoutData = false,
-    final Object? failure,
+    List<GraphQLError> errors = const [],
+    bool withoutData = false,
+    Object? failure,
   }) => ServerApi(
     transport: transportWithLink(
-      Link.function((final request, [final forward]) {
+      Link.function((request, [forward]) {
         requests.add(request);
         return failure != null
             ? Stream.error(failure)
@@ -90,9 +90,8 @@ void main() {
   });
 
   test('device deletion with no acknowledgement is indeterminate', () async {
-    final result = await apiReturning(
-      withoutData: true,
-    ).deleteApiToken('Laptop');
+    final result = await apiReturning(withoutData: true)
+        .deleteApiToken('Laptop');
     expect(result.outcome, ServerMutationOutcome.indeterminate);
   });
 
@@ -124,9 +123,8 @@ void main() {
   });
 
   test('device deletion does not replay a lost response', () async {
-    final result = await apiReturning(
-      failure: StateError('connection lost'),
-    ).deleteApiToken('Laptop');
+    final result = await apiReturning(failure: StateError('connection lost'))
+        .deleteApiToken('Laptop');
     expect(result.outcome, ServerMutationOutcome.indeterminate);
     expect(result.diagnostics, contains(ServerMutationDiagnostic.transport));
     expect(requests, hasLength(1));

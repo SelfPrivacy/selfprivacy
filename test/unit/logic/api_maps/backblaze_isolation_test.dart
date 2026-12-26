@@ -18,10 +18,10 @@ void main() {
       final api = BackblazeApi(
         tokenId: 'test-id',
         token: 'test-key',
-        clientFactory: (final options) => Dio(options)
+        clientFactory: (options) => Dio(options)
           ..interceptors.add(
             InterceptorsWrapper(
-              onRequest: (final request, final handler) {
+              onRequest: (request, handler) {
                 requests.add(request.path);
                 handler.resolve(
                   Response<dynamic>(
@@ -66,10 +66,10 @@ void main() {
       final api = BackblazeApi(
         tokenId: 'application-key-id',
         token: 'application-key-secret',
-        clientFactory: (final options) => Dio(options)
+        clientFactory: (options) => Dio(options)
           ..interceptors.add(
             InterceptorsWrapper(
-              onRequest: (final request, final handler) {
+              onRequest: (request, handler) {
                 requests.add(request);
                 final data = switch (request.uri.path.split('/').last) {
                   'b2_authorize_account' => loadJsonFixture(
@@ -105,9 +105,7 @@ void main() {
       );
       await api.fetchBucket(aBackupsCredential(), aBackupConfiguration());
       final accountRequests = requests
-          .where(
-            (final request) => !request.path.endsWith('b2_authorize_account'),
-          )
+          .where((request) => !request.path.endsWith('b2_authorize_account'))
           .toList();
       expect(accountRequests, hasLength(3));
       for (final request in accountRequests) {
@@ -118,7 +116,7 @@ void main() {
         expect(request.headers['Authorization'], 'test-auth-token');
       }
       final console = getIt<ConsoleModel>().logs
-          .map((final entry) => entry.content)
+          .map((entry) => entry.content)
           .join('\n');
       expect(console, isNot(contains('restricted-key-secret')));
     },

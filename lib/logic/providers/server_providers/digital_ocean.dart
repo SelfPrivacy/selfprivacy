@@ -21,17 +21,14 @@ import 'package:selfprivacy/utils/extensions/string_extensions.dart';
 import 'package:selfprivacy/utils/network_utils.dart';
 
 class ApiAdapter {
-  ApiAdapter({
-    final bool isWithToken = true,
-    final String? token,
-    this.clientFactory,
-  }) : _api = DigitalOceanApi(
-         isWithToken: isWithToken,
-         token: token ?? '',
-         clientFactory: clientFactory,
-       );
+  ApiAdapter({bool isWithToken = true, String? token, this.clientFactory})
+    : _api = DigitalOceanApi(
+        isWithToken: isWithToken,
+        token: token ?? '',
+        clientFactory: clientFactory,
+      );
 
-  DigitalOceanApi api({final bool getInitialized = true}) => getInitialized
+  DigitalOceanApi api({bool getInitialized = true}) => getInitialized
       ? _api
       : DigitalOceanApi(isWithToken: false, clientFactory: clientFactory);
 
@@ -40,11 +37,11 @@ class ApiAdapter {
 }
 
 class DigitalOceanServerProvider extends ServerProvider {
-  DigitalOceanServerProvider({final RestApiClientFactory? clientFactory})
+  DigitalOceanServerProvider({RestApiClientFactory? clientFactory})
     : _adapter = ApiAdapter(isWithToken: false, clientFactory: clientFactory);
   DigitalOceanServerProvider.load({
-    required final String token,
-    final RestApiClientFactory? clientFactory,
+    required String token,
+    RestApiClientFactory? clientFactory,
   }) : _adapter = ApiAdapter(
          isWithToken: true,
          token: token,
@@ -69,12 +66,12 @@ class DigitalOceanServerProvider extends ServerProvider {
     return ProviderCredentialDetails(
       accounts: api.getAccountNames(),
       resources: api.getServers().then(
-        (final result) => GenericResult(
+        (result) => GenericResult(
           success: result.success,
           code: result.code,
           data: result.data
               .cast<Map<String, dynamic>>()
-              .map((final server) => server['name'] as String)
+              .map((server) => server['name'] as String)
               .toList(),
         ),
       ),
@@ -120,7 +117,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     return GenericResult(success: true, data: servers);
   }
 
-  String? _publicIpv4(final Object? server) {
+  String? _publicIpv4(Object? server) {
     if (server is! Map) {
       return null;
     }
@@ -149,9 +146,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<ServerType?>> getServerType(
-    final String providerId,
-  ) async {
+  Future<GenericResult<ServerType?>> getServerType(String providerId) async {
     ServerType? serverType;
     dynamic server;
     final result = await _adapter.api().getServers();
@@ -232,7 +227,7 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<ProvisioningResult> provisionServer(
-    final ProvisioningRequest request,
+    ProvisioningRequest request,
   ) async {
     final resources = <ProvisionedResource>[];
     final hostname = getHostnameFromDomain(request.serverDomain.domainName);
@@ -245,7 +240,7 @@ class DigitalOceanServerProvider extends ServerProvider {
         code: pastServers.code,
       );
     }
-    if (pastServers.data.any((final server) => server.name == hostname)) {
+    if (pastServers.data.any((server) => server.name == hostname)) {
       return ProvisioningFailed(
         stage: ProvisioningStage.discoverServers,
         kind: ProvisioningFailureKind.nameConflict,
@@ -363,7 +358,7 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<void>> deleteProvisionedResource(
-    final ProvisionedResource resource,
+    ProvisionedResource resource,
   ) async {
     if (resource.provider != type || resource.id == null) {
       return GenericResult(success: false, data: null);
@@ -377,7 +372,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<void>> deleteServer(final String providerId) async {
+  Future<GenericResult<void>> deleteServer(String providerId) async {
     final id = int.tryParse(providerId);
     if (id == null || id <= 0) {
       return GenericResult(success: false, data: null);
@@ -386,7 +381,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<bool>> tryInitApiByToken(final String token) {
+  Future<GenericResult<bool>> tryInitApiByToken(String token) {
     final api = _adapter.api(getInitialized: false);
     return api.isApiTokenValid(token);
   }
@@ -427,7 +422,7 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<List<ServerType>>> getServerTypes({
-    required final ServerProviderLocation location,
+    required ServerProviderLocation location,
   }) async {
     final List<ServerType> types = [];
     final result = await _adapter.api().getAvailableServerTypes();
@@ -471,7 +466,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<DateTime?>> powerOn(final String providerId) async {
+  Future<GenericResult<DateTime?>> powerOn(String providerId) async {
     DateTime? timestamp;
     final result = await _adapter.api().powerOn(int.parse(providerId));
     if (!result.success) {
@@ -489,7 +484,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<DateTime?>> restart(final String providerId) async {
+  Future<GenericResult<DateTime?>> restart(String providerId) async {
     DateTime? timestamp;
     final result = await _adapter.api().restart(int.parse(providerId));
     if (!result.success) {
@@ -508,7 +503,7 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<AdditionalPricing?>> getAdditionalPricing(
-    final String location,
+    String location,
   ) async => GenericResult(
     success: true,
     data: AdditionalPricing(
@@ -523,7 +518,7 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<List<ServerProviderVolume>>> getVolumes({
-    final String? status,
+    String? status,
   }) async {
     final List<ServerProviderVolume> volumes = [];
 
@@ -575,8 +570,8 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<ResourceCreationResult<ServerProviderVolume>> createVolume(
-    final int gb,
-    final String location,
+    int gb,
+    String location,
   ) async {
     ServerProviderVolume? volume;
 
@@ -630,7 +625,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   Future<GenericResult<ServerProviderVolume?>> getVolume(
-    final String volumeUuid,
+    String volumeUuid,
   ) async {
     ServerProviderVolume? requestedVolume;
 
@@ -656,8 +651,8 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<bool>> attachVolume(
-    final ServerProviderVolume volume,
-    final String providerId,
+    ServerProviderVolume volume,
+    String providerId,
   ) async {
     final id = volume.id;
     if (id == null || id.trim().isEmpty) {
@@ -671,9 +666,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<bool>> detachVolume(
-    final ServerProviderVolume volume,
-  ) async {
+  Future<GenericResult<bool>> detachVolume(ServerProviderVolume volume) async {
     final id = volume.id;
     if (id == null || id.trim().isEmpty) {
       return GenericResult(success: false, data: false);
@@ -686,9 +679,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   }
 
   @override
-  Future<GenericResult<void>> deleteVolume(
-    final ServerProviderVolume volume,
-  ) async {
+  Future<GenericResult<void>> deleteVolume(ServerProviderVolume volume) async {
     final id = volume.id;
     if (id == null || id.trim().isEmpty) {
       return GenericResult(success: false, data: null);
@@ -698,8 +689,8 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<bool>> resizeVolume(
-    final ServerProviderVolume volume,
-    final DiskSize size,
+    ServerProviderVolume volume,
+    DiskSize size,
   ) async {
     final id = volume.id;
     if (id == null || id.trim().isEmpty) {
@@ -714,8 +705,8 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<List<ServerMetadataEntity>>> getMetadata(
-    final String providerId,
-    final String location,
+    String providerId,
+    String location,
   ) async {
     List<ServerMetadataEntity> metadata = [];
     final result = await _adapter.api().getServers();
@@ -751,11 +742,11 @@ class DigitalOceanServerProvider extends ServerProvider {
     try {
       final Price pricePerGb = resultPricePerGb.data!.perVolumeGb;
       final droplet = servers.firstWhere(
-        (final server) => server['id'].toString() == providerId,
+        (server) => server['id'].toString() == providerId,
       );
 
       final volume = volumes.firstWhere(
-        (final volume) => droplet['volume_ids'].contains(volume.id),
+        (volume) => droplet['volume_ids'].contains(volume.id),
       );
       if (volume.id == null ||
           volume.name == null ||
@@ -822,7 +813,7 @@ class DigitalOceanServerProvider extends ServerProvider {
   ///
   /// For more info please proceed to read:
   /// https://rosettacode.org/wiki/Linux_CPU_utilization
-  List<TimeSeriesData> calculateCpuLoadMetrics(final List rawProcStatMetrics) {
+  List<TimeSeriesData> calculateCpuLoadMetrics(List rawProcStatMetrics) {
     final List<TimeSeriesData> cpuLoads = [];
 
     final int pointsInTime = (rawProcStatMetrics[0]['values'] as List).length;
@@ -853,9 +844,9 @@ class DigitalOceanServerProvider extends ServerProvider {
 
   @override
   Future<GenericResult<ServerMetrics?>> getMetrics(
-    final String providerId,
-    final DateTime start,
-    final DateTime end,
+    String providerId,
+    DateTime start,
+    DateTime end,
   ) async {
     ServerMetrics? metrics;
 
@@ -911,7 +902,7 @@ class DigitalOceanServerProvider extends ServerProvider {
     metrics = ServerMetrics(
       bandwidthIn: inboundResult.data
           .map(
-            (final el) => TimeSeriesData(
+            (el) => TimeSeriesData(
               el[0],
               double.parse(el[1]) * bytesPerSecondPerMegabit,
             ),
@@ -919,7 +910,7 @@ class DigitalOceanServerProvider extends ServerProvider {
           .toList(),
       bandwidthOut: outboundResult.data
           .map(
-            (final el) => TimeSeriesData(
+            (el) => TimeSeriesData(
               el[0],
               double.parse(el[1]) * bytesPerSecondPerMegabit,
             ),

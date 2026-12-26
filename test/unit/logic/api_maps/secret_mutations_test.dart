@@ -20,17 +20,17 @@ void main() {
 
   final operations =
       <String, Future<ServerMutationResult<String>> Function(ServerApi)>{
-        'GetNewRecoveryApiKey': (final api) =>
+        'GetNewRecoveryApiKey': (api) =>
             api.generateRecoveryToken(DateTime.utc(2027), 3),
-        'GetNewDeviceApiKey': (final api) => api.createDeviceToken(),
-        'AuthorizeWithNewDeviceApiKey': (final api) => api.authorizeDevice(
+        'GetNewDeviceApiKey': (api) => api.createDeviceToken(),
+        'AuthorizeWithNewDeviceApiKey': (api) => api.authorizeDevice(
           DeviceToken(device: 'Laptop', token: 'input-secret'),
         ),
-        'UseRecoveryApiKey': (final api) => api.useRecoveryToken(
+        'UseRecoveryApiKey': (api) => api.useRecoveryToken(
           DeviceToken(device: 'Laptop', token: 'input-secret'),
         ),
-        'RefreshDeviceApiToken': (final api) => api.refreshDeviceApiToken(),
-        'GeneratePasswordResetLink': (final api) =>
+        'RefreshDeviceApiToken': (api) => api.refreshDeviceApiToken(),
+        'GeneratePasswordResetLink': (api) =>
             api.generatePasswordResetLink('alex'),
       };
 
@@ -71,7 +71,7 @@ void main() {
             policy: any(named: 'policy'),
           ),
         ).thenReturn(
-          MockClient((final request) async {
+          MockClient((request) async {
             requests.add(request);
             if (transportFailure) {
               throw http.ClientException('input-secret fixture-secret');
@@ -102,7 +102,7 @@ void main() {
         );
       });
 
-      void expectSafe(final ServerMutationResult<String> result) {
+      void expectSafe(ServerMutationResult<String> result) {
         expect(requests, hasLength(1));
         expect(logs, hasLength(2));
         for (final log in logs) {

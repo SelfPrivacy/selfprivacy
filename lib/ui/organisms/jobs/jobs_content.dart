@@ -39,7 +39,7 @@ class _JobsContentState extends State<JobsContent> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final jobs = context.watch<ServerJobsBloc>().state;
     final draft = context.watch<JobsCubit>().state.draft;
     final history = context.watch<OperationsCubit>().state;
@@ -55,11 +55,10 @@ class _JobsContentState extends State<JobsContent> {
     final operations = history.operations.reversed.toList();
     final grouped = {for (final operation in operations) ...operation.jobIds};
     final standalone = jobs.serverJobList.where(
-      (final job) => !grouped.contains(job.uid),
+      (job) => !grouped.contains(job.uid),
     );
     final busy = history.hasPendingConfiguration;
-    Widget inset(final Widget child) =>
-        Padding(padding: paddingH16V0, child: child);
+    Widget inset(Widget child) => Padding(padding: paddingH16V0, child: child);
     return ListView(
       controller: widget.controller,
       padding: EdgeInsets.zero,
@@ -134,7 +133,7 @@ class _JobsContentState extends State<JobsContent> {
                   expanded: history.focusId == operation.id,
                   removing: history.removing.contains(operation.id),
                   jobs: jobs.serverJobList
-                      .where((final job) => operation.jobIds.contains(job.uid))
+                      .where((job) => operation.jobIds.contains(job.uid))
                       .toList(),
                   onCancel: () =>
                       context.read<OperationsCubit>().cancel(operation.id),
@@ -261,7 +260,7 @@ class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     super.build(context);
     if (_dismissed) {
       return const SizedBox.shrink();
@@ -274,9 +273,8 @@ class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
         if (swipe != null && reveal > 0)
           Positioned.fill(
             child: ColoredBox(
-              color: Theme.of(
-                context,
-              ).colorScheme.errorContainer.withValues(alpha: reveal),
+              color: Theme.of(context).colorScheme.errorContainer
+                  .withValues(alpha: reveal),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Align(
@@ -296,7 +294,7 @@ class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
           direction: widget.enabled
               ? DismissDirection.horizontal
               : DismissDirection.none,
-          onUpdate: (final details) => setState(() => _swipe = details),
+          onUpdate: (details) => setState(() => _swipe = details),
           onDismissed: (_) => unawaited(_dismiss()),
           child: Padding(padding: paddingH16V0, child: widget.child),
         ),
@@ -305,5 +303,5 @@ class _DismissibleHistoryCardState extends State<_DismissibleHistoryCard>
   }
 }
 
-bool _finished(final ServerJob job) =>
+bool _finished(ServerJob job) =>
     job.status == JobStatusEnum.finished || job.status == JobStatusEnum.error;

@@ -17,7 +17,7 @@ class SshKeysCard extends StatelessWidget {
   final User user;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final settings = context.watch<ServerSettingsBloc>().state.settings.data;
     final bool sshDisabled = settings != null && !settings.sshSettings.enable;
 
@@ -43,23 +43,21 @@ class SshKeysCard extends StatelessWidget {
                 context: context,
                 isScrollControlled: true,
                 useRootNavigator: false,
-                builder: (final BuildContext context) =>
-                    DraggableScrollableSheet(
-                      expand: false,
-                      maxChildSize: 0.9,
-                      minChildSize: 0.3,
-                      initialChildSize: 0.5,
-                      builder: (final context, final scrollController) =>
-                          NewSshKeyModal(
-                            user: user,
-                            scrollController: scrollController,
-                          ),
-                    ),
+                builder: (BuildContext context) => DraggableScrollableSheet(
+                  expand: false,
+                  maxChildSize: 0.9,
+                  minChildSize: 0.3,
+                  initialChildSize: 0.5,
+                  builder: (context, scrollController) => NewSshKeyModal(
+                    user: user,
+                    scrollController: scrollController,
+                  ),
+                ),
               );
             },
           ),
           Column(
-            children: user.sshKeys.map((final String fullKey) {
+            children: user.sshKeys.map((String fullKey) {
               final keyParts = fullKey.split(' ');
               final keyType = keyParts[0];
               final publicKey = keyParts.length > 1 ? keyParts[1] : fullKey;
@@ -76,7 +74,7 @@ class SshKeysCard extends StatelessWidget {
                   await showDialog(
                     useRootNavigator: false,
                     context: context,
-                    builder: (final BuildContext context) =>
+                    builder: (BuildContext context) =>
                         _DeleteSshKeyConfirmationDialog(
                           fullKey: fullKey,
                           keyType: keyType,
@@ -124,7 +122,7 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
   final User user;
 
   @override
-  Widget build(final BuildContext context) => AlertDialog(
+  Widget build(BuildContext context) => AlertDialog(
     title: Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -148,9 +146,8 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
           Text('$keyName ($keyType)'),
           Text(
             publicKey,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.copyWith(fontFamily: 'RobotoMono'),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(fontFamily: 'RobotoMono'),
           ),
         ],
       ),
@@ -165,9 +162,8 @@ class _DeleteSshKeyConfirmationDialog extends StatelessWidget {
       TextButton(
         child: Text(
           context.tr('basis.delete'),
-          style: Theme.of(context).textTheme.labelLarge?.copyWith(
-            color: Theme.of(context).colorScheme.error,
-          ),
+          style: Theme.of(context).textTheme.labelLarge
+              ?.copyWith(color: Theme.of(context).colorScheme.error),
         ),
         onPressed: () async {
           context.read<JobsCubit>().addJob(

@@ -85,7 +85,7 @@ void main() {
     await connection.users.deleteEmailPassword(user, uuid);
     expect(
       connection.users.knownUsers.single.emailPasswordMetadata!.any(
-        (final metadata) => metadata.uuid == uuid,
+        (metadata) => metadata.uuid == uuid,
       ),
       isFalse,
     );
@@ -144,45 +144,39 @@ void main() {
     });
   }
 
-  test(
-    'missing user payload requests reconciliation without fabricating success data',
-    () async {
-      final user = aMutationUser('CreateUser');
-      connection.users.store.push([user]);
-      when(
-        () => api.updateUser(user.login, user.displayName, user.directmemberof),
-      ).thenAnswer(
-        (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
-          payload: const ServerMutationPayload.missing(),
-        ),
-      );
-      await connection.users.updateUser(user);
-      expect(connection.users.value.data, [user]);
-      expect(connection.users.value.needsReconciliation, isTrue);
-    },
-  );
+  test('missing user payload requests reconciliation without fabricating success data', () async {
+    final user = aMutationUser('CreateUser');
+    connection.users.store.push([user]);
+    when(
+      () => api.updateUser(user.login, user.displayName, user.directmemberof),
+    ).thenAnswer(
+      (_) async => ServerMutationResult(
+        outcome: ServerMutationOutcome.confirmed,
+        payload: const ServerMutationPayload.missing(),
+      ),
+    );
+    await connection.users.updateUser(user);
+    expect(connection.users.value.data, [user]);
+    expect(connection.users.value.needsReconciliation, isTrue);
+  });
 
-  test(
-    'password reset secret is returned only to caller without entering user state',
-    () async {
-      final user = aMutationUser('CreateUser');
-      connection.users.store.push([user]);
-      final before = connection.users.value;
-      when(() => api.generatePasswordResetLink(user.login)).thenAnswer(
-        (_) async => ServerMutationResult(
-          outcome: ServerMutationOutcome.confirmed,
-          payload: const ServerMutationPayload.available(
-            'https://example.org/reset/secret',
-          ),
+  test('password reset secret is returned only to caller without entering user state', () async {
+    final user = aMutationUser('CreateUser');
+    connection.users.store.push([user]);
+    final before = connection.users.value;
+    when(() => api.generatePasswordResetLink(user.login)).thenAnswer(
+      (_) async => ServerMutationResult(
+        outcome: ServerMutationOutcome.confirmed,
+        payload: const ServerMutationPayload.available(
+          'https://example.org/reset/secret',
         ),
-      );
-      final result = await connection.users.generatePasswordResetLink(user);
-      expect(result.confirmedSecret, 'https://example.org/reset/secret');
-      expect(connection.users.value.data, same(before.data));
-      expect(connection.users.value.needsReconciliation, isFalse);
-    },
-  );
+      ),
+    );
+    final result = await connection.users.generatePasswordResetLink(user);
+    expect(result.confirmedSecret, 'https://example.org/reset/secret');
+    expect(connection.users.value.data, same(before.data));
+    expect(connection.users.value.needsReconciliation, isFalse);
+  });
 
   test('returned SSH and upgrade settings override submitted values', () async {
     final fixture = loadJsonFixture('graphql/domain_reads.json');
@@ -340,22 +334,21 @@ void main() {
     await connection.users.deleteEmailPassword(user, uuid);
     expect(
       connection.users.value.data!.single.emailPasswordMetadata!.any(
-        (final item) => item.uuid == uuid,
+        (item) => item.uuid == uuid,
       ),
       isFalse,
     );
     expect(
-      user.emailPasswordMetadata!.any((final item) => item.uuid == uuid),
+      user.emailPasswordMetadata!.any((item) => item.uuid == uuid),
       isTrue,
     );
   });
 
   final userCalls = <String, Future<ServerMutationResult<User>> Function(User)>{
-    'CreateUser': (final user) => connection.users.createUser(user),
-    'UpdateUser': (final user) => connection.users.updateUser(user),
-    'AddSshKey': (final user) =>
-        connection.users.addSshKey(user, 'fixture-key'),
-    'RemoveSshKey': (final user) =>
+    'CreateUser': (user) => connection.users.createUser(user),
+    'UpdateUser': (user) => connection.users.updateUser(user),
+    'AddSshKey': (user) => connection.users.addSshKey(user, 'fixture-key'),
+    'RemoveSshKey': (user) =>
         connection.users.deleteSshKey(user, 'fixture-key'),
   };
   for (final call in userCalls.entries) {
@@ -371,12 +364,10 @@ void main() {
             payload: ServerMutationPayload.available(user),
           ),
         );
-        when(
-          () => api.createUser(any(), any(), any()),
-        ).thenAnswer((_) => response);
-        when(
-          () => api.updateUser(any(), any(), any()),
-        ).thenAnswer((_) => response);
+        when(() => api.createUser(any(), any(), any()))
+            .thenAnswer((_) => response);
+        when(() => api.updateUser(any(), any(), any()))
+            .thenAnswer((_) => response);
         when(() => api.addSshKey(any(), any())).thenAnswer((_) => response);
         when(() => api.removeSshKey(any(), any())).thenAnswer((_) => response);
         connection.users.store.push([]);
@@ -390,15 +381,14 @@ void main() {
   test('in-flight user update upserts against the latest snapshot', () async {
     final user = aMutationUser('UpdateUser');
     final response = Completer<ServerMutationResult<User>>();
-    when(
-      () => api.updateUser(any(), any(), any()),
-    ).thenAnswer((_) => response.future);
+    when(() => api.updateUser(any(), any(), any()))
+        .thenAnswer((_) => response.future);
     connection.users.store.push([]);
     final pending = connection.users.updateUser(user);
     final other = User.fake(login: 'other');
     connection.users.store.push([aMutationUser('CreateUser'), other]);
     final changed = connection.users.changes.firstWhere(
-      (final value) => value.data?.first == user,
+      (value) => value.data?.first == user,
     );
     response.complete(
       ServerMutationResult(
@@ -413,9 +403,8 @@ void main() {
   test('detached user completion cannot publish into its old store', () async {
     final user = aMutationUser('UpdateUser');
     final response = Completer<ServerMutationResult<User>>();
-    when(
-      () => api.updateUser(any(), any(), any()),
-    ).thenAnswer((_) => response.future);
+    when(() => api.updateUser(any(), any(), any()))
+        .thenAnswer((_) => response.future);
     final pending = connection.users.updateUser(user);
     connection.dispose();
     response.complete(

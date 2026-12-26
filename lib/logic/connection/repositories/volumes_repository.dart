@@ -19,14 +19,14 @@ class VolumesRepository {
 
   CachedValue<List<ServerDiskVolume>> get value => reader.value;
   Stream<CachedValue<List<ServerDiskVolume>>> get changes => reader.changes;
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
-  Future<ServerMutationResult<void>> resize(final String name) => commands
-      .mutate(domains: [store], send: (final api) => api.resizeVolume(name));
+  Future<ServerMutationResult<void>> resize(String name) =>
+      commands.mutate(domains: [store], send: (api) => api.resizeVolume(name));
 
   Future<ServerMutationResult<void>> reboot() => commands.mutate(
     domains: [store, servicesStore],
-    send: (final api) => api.reboot(),
+    send: (api) => api.reboot(),
   );
 }

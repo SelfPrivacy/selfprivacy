@@ -5,13 +5,12 @@ class NotAppliedLabel extends StatelessWidget {
   const NotAppliedLabel({super.key});
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(top: 4),
     child: Text(
       context.tr('data_status.not_applied'),
-      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-        color: Theme.of(context).colorScheme.primary,
-      ),
+      style: Theme.of(context).textTheme.labelMedium
+          ?.copyWith(color: Theme.of(context).colorScheme.primary),
     ),
   );
 }

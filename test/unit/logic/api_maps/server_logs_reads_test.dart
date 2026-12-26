@@ -10,7 +10,7 @@ void main() {
     final api = ServerApi(
       transport: transportWithLink(
         Link.function(
-          (_, [final forward]) => Stream.error(const GraphQLDispatchDeferred()),
+          (_, [forward]) => Stream.error(const GraphQLDispatchDeferred()),
         ),
       ),
     );

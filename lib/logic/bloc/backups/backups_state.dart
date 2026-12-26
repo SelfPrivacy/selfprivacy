@@ -15,7 +15,7 @@ sealed class BackupsState extends Equatable {
 
   List<Backup> get backups => [];
 
-  List<Backup> serviceBackups(final String serviceId) => [];
+  List<Backup> serviceBackups(String serviceId) => [];
 
   Duration? timeSinceLastBackup() => null;
 
@@ -25,7 +25,7 @@ sealed class BackupsState extends Equatable {
 
   String? get encryptionKey => null;
 
-  BackupsState copyWith({required final BackblazeBucket backblazeBucket});
+  BackupsState copyWith({required BackblazeBucket backblazeBucket});
 }
 
 class BackupsInitial extends BackupsState {
@@ -34,7 +34,7 @@ class BackupsInitial extends BackupsState {
   List<Object?> get props => [];
 
   @override
-  BackupsInitial copyWith({final BackblazeBucket? backblazeBucket}) =>
+  BackupsInitial copyWith({BackblazeBucket? backblazeBucket}) =>
       BackupsInitial(backblazeBucket: backblazeBucket ?? this.backblazeBucket);
 }
 
@@ -48,7 +48,7 @@ class BackupsLoading extends BackupsState {
   bool get refreshing => true;
 
   @override
-  BackupsLoading copyWith({final BackblazeBucket? backblazeBucket}) =>
+  BackupsLoading copyWith({BackblazeBucket? backblazeBucket}) =>
       BackupsLoading(backblazeBucket: backblazeBucket ?? this.backblazeBucket);
 }
 
@@ -64,12 +64,11 @@ class BackupsUnavailable extends BackupsState {
   List<Object?> get props => [isUnsupported, backblazeBucket];
 
   @override
-  BackupsUnavailable copyWith({
-    required final BackblazeBucket backblazeBucket,
-  }) => BackupsUnavailable(
-    isUnsupported: isUnsupported,
-    backblazeBucket: backblazeBucket,
-  );
+  BackupsUnavailable copyWith({required BackblazeBucket backblazeBucket}) =>
+      BackupsUnavailable(
+        isUnsupported: isUnsupported,
+        backblazeBucket: backblazeBucket,
+      );
 }
 
 class BackupsUninitialized extends BackupsState {
@@ -81,7 +80,7 @@ class BackupsUninitialized extends BackupsState {
   bool get preventActions => false;
 
   @override
-  BackupsUninitialized copyWith({final BackblazeBucket? backblazeBucket}) =>
+  BackupsUninitialized copyWith({BackblazeBucket? backblazeBucket}) =>
       BackupsUninitialized(
         backblazeBucket: backblazeBucket ?? this.backblazeBucket,
       );
@@ -93,7 +92,7 @@ class BackupsInitializing extends BackupsState {
   List<Object?> get props => [];
 
   @override
-  BackupsInitializing copyWith({final BackblazeBucket? backblazeBucket}) =>
+  BackupsInitializing copyWith({BackblazeBucket? backblazeBucket}) =>
       BackupsInitializing(
         backblazeBucket: backblazeBucket ?? this.backblazeBucket,
       );
@@ -101,12 +100,11 @@ class BackupsInitializing extends BackupsState {
 
 class BackupsInitialized extends BackupsState {
   BackupsInitialized({
-    final List<Backup> backups = const [],
-    final BackupConfiguration? backupConfig,
+    List<Backup> backups = const [],
+    BackupConfiguration? backupConfig,
     super.backblazeBucket,
   }) : _backupList = List.unmodifiable(
-         List<Backup>.of(backups)
-           ..sort((final a, final b) => b.time.compareTo(a.time)),
+         List<Backup>.of(backups)..sort((a, b) => b.time.compareTo(a.time)),
        ),
        _backupConfig = backupConfig;
 
@@ -148,15 +146,15 @@ class BackupsInitialized extends BackupsState {
   List<Backup> get backups => _backupList;
 
   @override
-  List<Backup> serviceBackups(final String serviceId) => backups
-      .where((final backup) => backup.serviceId == serviceId)
+  List<Backup> serviceBackups(String serviceId) => backups
+      .where((backup) => backup.serviceId == serviceId)
       .toList(growable: false);
 
   @override
   List<Object?> get props => [_backupList, _backupConfig, backblazeBucket];
 
   @override
-  BackupsState copyWith({required final BackblazeBucket backblazeBucket}) =>
+  BackupsState copyWith({required BackblazeBucket backblazeBucket}) =>
       BackupsInitialized(
         backups: backups,
         backupConfig: _backupConfig,
@@ -165,7 +163,7 @@ class BackupsInitialized extends BackupsState {
 }
 
 class BackupsBusy extends BackupsInitialized {
-  BackupsBusy.fromState(final BackupsInitialized state)
+  BackupsBusy.fromState(BackupsInitialized state)
     : super(
         backups: state.backups,
         backupConfig: state._backupConfig,

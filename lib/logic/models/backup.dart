@@ -13,9 +13,8 @@ class Backup {
     required this.reason,
   });
 
-  Backup.fromGraphQL(
-    final Query$AllBackupSnapshots$backup$allSnapshots snapshot,
-  ) : this(
+  Backup.fromGraphQL(Query$AllBackupSnapshots$backup$allSnapshots snapshot)
+    : this(
         id: snapshot.id,
         time: snapshot.createdAt,
         serviceId: snapshot.service.id,
@@ -53,7 +52,7 @@ class BackupConfiguration extends Equatable {
   });
 
   BackupConfiguration.fromGraphQL(
-    final Fragment$backupConfigurationFields configuration,
+    Fragment$backupConfigurationFields configuration,
   ) : this(
         // Provided by API as int of minutes
         autobackupPeriod: configuration.autobackupPeriod != null
@@ -89,13 +88,13 @@ class BackupConfiguration extends Equatable {
   ];
 
   BackupConfiguration copyWith({
-    final Duration? autobackupPeriod,
-    final String? encryptionKey,
-    final bool? isInitialized,
-    final String? locationId,
-    final String? locationName,
-    final BackupsProviderType? provider,
-    final AutobackupQuotas? autobackupQuotas,
+    Duration? autobackupPeriod,
+    String? encryptionKey,
+    bool? isInitialized,
+    String? locationId,
+    String? locationName,
+    BackupsProviderType? provider,
+    AutobackupQuotas? autobackupQuotas,
   }) => BackupConfiguration(
     autobackupPeriod: autobackupPeriod ?? this.autobackupPeriod,
     encryptionKey: encryptionKey ?? this.encryptionKey,
@@ -116,7 +115,7 @@ class AutobackupQuotas extends Equatable {
     required this.yearly,
   });
   AutobackupQuotas.fromGraphQL(
-    final Fragment$backupConfigurationFields$autobackupQuotas autobackupQuotas,
+    Fragment$backupConfigurationFields$autobackupQuotas autobackupQuotas,
   ) : this(
         last: autobackupQuotas.last,
         daily: autobackupQuotas.daily,
@@ -132,11 +131,11 @@ class AutobackupQuotas extends Equatable {
   final int yearly;
 
   AutobackupQuotas copyWith({
-    final int? last,
-    final int? daily,
-    final int? weekly,
-    final int? monthly,
-    final int? yearly,
+    int? last,
+    int? daily,
+    int? weekly,
+    int? monthly,
+    int? yearly,
   }) => AutobackupQuotas(
     last: last ?? this.last,
     daily: daily ?? this.daily,
@@ -154,13 +153,13 @@ enum BackupRestoreStrategy {
   downloadVerifyOverwrite,
   unknown;
 
-  factory BackupRestoreStrategy.fromGraphQL(
-    final Enum$RestoreStrategy strategy,
-  ) => switch (strategy) {
-    Enum$RestoreStrategy.INPLACE => inplace,
-    Enum$RestoreStrategy.DOWNLOAD_VERIFY_OVERWRITE => downloadVerifyOverwrite,
-    Enum$RestoreStrategy.$unknown => unknown,
-  };
+  factory BackupRestoreStrategy.fromGraphQL(Enum$RestoreStrategy strategy) =>
+      switch (strategy) {
+        Enum$RestoreStrategy.INPLACE => inplace,
+        Enum$RestoreStrategy.DOWNLOAD_VERIFY_OVERWRITE =>
+          downloadVerifyOverwrite,
+        Enum$RestoreStrategy.$unknown => unknown,
+      };
 
   Enum$RestoreStrategy get toGraphQL => switch (this) {
     inplace => Enum$RestoreStrategy.INPLACE,

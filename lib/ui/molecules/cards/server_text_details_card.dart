@@ -13,7 +13,7 @@ class ServerTextDetailsCard extends StatelessWidget {
   const ServerTextDetailsCard({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final details = context.watch<ServerMetadataBloc>().state;
 
     final isLoading =
@@ -45,15 +45,13 @@ class ServerTextDetailsCard extends StatelessWidget {
               ),
               if (!isLoading)
                 ...details.metadata.map(
-                  (final metadata) => _ServerTextDetailTile(metadata: metadata),
+                  (metadata) => _ServerTextDetailTile(metadata: metadata),
                 ),
               if (isLoading)
                 ...List.generate(
                   8,
-                  (final index) => FakeSelfPrivacyData.fakeServerMetadataEntity,
-                ).map(
-                  (final metadata) => _ServerTextDetailTile(metadata: metadata),
-                ),
+                  (index) => FakeSelfPrivacyData.fakeServerMetadataEntity,
+                ).map((metadata) => _ServerTextDetailTile(metadata: metadata)),
             ],
           ),
         ),
@@ -68,7 +66,7 @@ class _ServerTextDetailTile extends StatelessWidget {
   final ServerMetadataEntity metadata;
 
   @override
-  Widget build(final BuildContext context) => ListTileOnSurfaceVariant(
+  Widget build(BuildContext context) => ListTileOnSurfaceVariant(
     leadingIcon: metadata.type.icon,
     title: metadata.trId.tr(context: context),
     subtitle: metadata.value,
@@ -80,7 +78,7 @@ class _TempMessage extends StatelessWidget {
 
   final String message;
   @override
-  Widget build(final BuildContext context) => SizedBox(
+  Widget build(BuildContext context) => SizedBox(
     height: 200,
     child: Center(
       child: Text(message, style: Theme.of(context).textTheme.bodyMedium),

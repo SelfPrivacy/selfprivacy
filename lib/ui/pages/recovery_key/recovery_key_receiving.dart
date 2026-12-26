@@ -9,7 +9,7 @@ class NewRecoveryKeyPage extends StatelessWidget {
   final String recoveryKey;
 
   @override
-  Widget build(final BuildContext context) => BrandHeroScreen(
+  Widget build(BuildContext context) => BrandHeroScreen(
     heroTitle: context.tr('recovery_key.key_main_header'),
     heroSubtitle: context.tr('recovery_key.key_receiving_description'),
     hasBackButton: false,

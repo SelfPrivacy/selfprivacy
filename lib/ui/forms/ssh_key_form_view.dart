@@ -12,7 +12,7 @@ class SshKeyFormView extends StatelessWidget {
   final SshKeyForm sshKeyForm;
 
   @override
-  Widget build(final BuildContext context) => legacy.reactiveForm(
+  Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: sshKeyForm.form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,21 +26,20 @@ class SshKeyFormView extends StatelessWidget {
             filled: true,
           ),
           validationMessages: {
-            SshKeyForm.errDuplicateSshKey: (final error) =>
+            SshKeyForm.errDuplicateSshKey: (error) =>
                 context.tr('validations.already_exist'),
-            SshKeyForm.errInvalidSshKey: (final error) =>
+            SshKeyForm.errInvalidSshKey: (error) =>
                 context.tr('validations.invalid_format_ssh'),
-            ValidationMessage.required: (final error) =>
+            ValidationMessage.required: (error) =>
                 context.tr('validations.required'),
           },
         ),
         const Gap(16),
         ReactiveFormConsumer(
-          builder: (final context, final form, final child) =>
-              BrandButton.filled(
-                onPressed: form.valid ? sshKeyForm.submit : null,
-                title: context.tr('ssh.create'),
-              ),
+          builder: (context, form, child) => BrandButton.filled(
+            onPressed: form.valid ? sshKeyForm.submit : null,
+            title: context.tr('ssh.create'),
+          ),
         ),
       ],
     ),

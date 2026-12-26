@@ -12,19 +12,17 @@ import '../../helpers/widget_harness.dart';
 String _validNewDeviceKey() =>
     Mnemonic(List<int>.filled(16, 0), Language.english).sentence;
 
-FilledButton _submitButton(final WidgetTester tester) =>
+FilledButton _submitButton(WidgetTester tester) =>
     tester.widget(find.widgetWithText(FilledButton, 'Continue'));
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
 
   group('RecoveryDeviceFormView', () {
-    testWidgets('shows the required error after submission', (
-      final tester,
-    ) async {
+    testWidgets('shows the required error after submission', (tester) async {
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.oldToken,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -39,12 +37,10 @@ void main() {
       expect(find.text('Required'), findsOneWidget);
     });
 
-    testWidgets('shows the method-specific mnemonic error', (
-      final tester,
-    ) async {
+    testWidgets('shows the method-specific mnemonic error', (tester) async {
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.newDeviceKey,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -62,10 +58,10 @@ void main() {
       expect(find.text('Enter a valid 12-word new-device key'), findsOneWidget);
     });
 
-    testWidgets('shows the recovery-key mnemonic error', (final tester) async {
+    testWidgets('shows the recovery-key mnemonic error', (tester) async {
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.recoveryKey,
-        onSubmit: (final _) async {},
+        onSubmit: (_) async {},
       );
       addTearDown(form.dispose);
 
@@ -84,13 +80,13 @@ void main() {
     });
 
     testWidgets('submits a valid token and disables during submission', (
-      final tester,
+      tester,
     ) async {
       final submitted = <String>[];
       final completer = Completer<void>();
       final form = RecoveryDeviceForm(
         tokenType: RecoveryDeviceTokenType.newDeviceKey,
-        onSubmit: (final token) {
+        onSubmit: (token) {
           submitted.add(token);
           return completer.future;
         },

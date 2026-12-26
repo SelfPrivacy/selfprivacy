@@ -22,7 +22,7 @@ class _LayoutScrollPreviewState extends State<LayoutScrollPreview> {
         if (!mounted) {
           return;
         }
-        void visit(final Element element) {
+        void visit(Element element) {
           if (element is StatefulElement && element.state is ScrollableState) {
             final position = (element.state as ScrollableState).position;
             if (position.hasContentDimensions) {
@@ -39,5 +39,5 @@ class _LayoutScrollPreviewState extends State<LayoutScrollPreview> {
   }
 
   @override
-  Widget build(final BuildContext context) => widget.child;
+  Widget build(BuildContext context) => widget.child;
 }

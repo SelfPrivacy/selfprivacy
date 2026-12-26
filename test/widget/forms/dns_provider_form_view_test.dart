@@ -10,7 +10,7 @@ import 'package:selfprivacy/ui/forms/dns_provider_form_view.dart';
 
 import '../../helpers/widget_harness.dart';
 
-FilledButton _submitButton(final WidgetTester tester) =>
+FilledButton _submitButton(WidgetTester tester) =>
     tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Connect'));
 
 void main() {
@@ -18,7 +18,7 @@ void main() {
 
   group('DnsProviderFormView', () {
     testWidgets('renders only the fields required by the provider', (
-      final tester,
+      tester,
     ) async {
       final cloudflareForm = _form(DnsProviderType.cloudflare);
       final porkbunForm = _form(DnsProviderType.porkbun);
@@ -34,7 +34,7 @@ void main() {
     });
 
     testWidgets('shows required errors after an invalid submit', (
-      final tester,
+      tester,
     ) async {
       final form = _form(DnsProviderType.porkbun);
       addTearDown(form.dispose);
@@ -47,15 +47,12 @@ void main() {
       expect(_submitButton(tester).onPressed, isNull);
     });
 
-    testWidgets('shows DNS rejection and provider detail', (
-      final tester,
-    ) async {
+    testWidgets('shows DNS rejection and provider detail', (tester) async {
       final form = _form(
         DnsProviderType.cloudflare,
-        validateCredential: (final _) async =>
-            const CredentialValidationRejected(
-              providerMessage: 'Account is disabled',
-            ),
+        validateCredential: (_) async => const CredentialValidationRejected(
+          providerMessage: 'Account is disabled',
+        ),
       );
       addTearDown(form.dispose);
       await pumpForTest(tester, _view(form));
@@ -71,12 +68,12 @@ void main() {
     });
 
     testWidgets('disables the form while checking and permits retry', (
-      final tester,
+      tester,
     ) async {
       final validation = Completer<CredentialValidationResult>();
       final form = _form(
         DnsProviderType.cloudflare,
-        validateCredential: (final _) => validation.future,
+        validateCredential: (_) => validation.future,
       );
       addTearDown(form.dispose);
       await pumpForTest(tester, _view(form));
@@ -100,18 +97,18 @@ void main() {
 }
 
 DnsProviderForm _form(
-  final DnsProviderType providerType, {
-  final Future<CredentialValidationResult> Function(Object credential)?
+  DnsProviderType providerType, {
+  Future<CredentialValidationResult> Function(Object credential)?
   validateCredential,
 }) => DnsProviderForm(
   providerType: providerType,
-  validateCredential: (final credential) =>
+  validateCredential: (credential) =>
       validateCredential?.call(credential) ??
       Future.value(const CredentialValidationValid()),
-  onSubmit: (final _) async {},
+  onSubmit: (_) async {},
 );
 
-DnsProviderFormView _view(final DnsProviderForm form) => DnsProviderFormView(
+DnsProviderFormView _view(DnsProviderForm form) => DnsProviderFormView(
   dnsProviderForm: form,
   tokenLabel: 'DNS API token',
   submitLabel: 'Connect',

@@ -5,9 +5,9 @@ import 'package:selfprivacy/logic/providers/provider_settings.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider_factory.dart';
 
 Future<CredentialValidationResult> checkServerProviderCredential(
-  final ServerProviderType providerType,
-  final String credential, {
-  final RestApiClientFactory? clientFactory,
+  ServerProviderType providerType,
+  String credential, {
+  RestApiClientFactory? clientFactory,
 }) async {
   if (providerType == ServerProviderType.unknown) {
     return const CredentialValidationUnavailable();

@@ -9,33 +9,31 @@ import '../../catalog_case.dart';
 import '../../form_preview.dart';
 
 @UseCase(name: 'Empty', type: RecoveryDomainFormView, path: '[Forms]')
-Widget recoveryDomainFormViewEmpty(final BuildContext context) =>
-    _example('Empty');
+Widget recoveryDomainFormViewEmpty(BuildContext context) => _example('Empty');
 
 @UseCase(name: 'Required', type: RecoveryDomainFormView, path: '[Forms]')
-Widget recoveryDomainFormViewRequired(final BuildContext context) =>
+Widget recoveryDomainFormViewRequired(BuildContext context) =>
     _example('Required');
 
 @UseCase(name: 'Ready', type: RecoveryDomainFormView, path: '[Forms]')
-Widget recoveryDomainFormViewReady(final BuildContext context) =>
-    _example('Ready');
+Widget recoveryDomainFormViewReady(BuildContext context) => _example('Ready');
 
 @UseCase(name: 'Not found', type: RecoveryDomainFormView, path: '[Forms]')
-Widget recoveryDomainFormViewNotFound(final BuildContext context) =>
+Widget recoveryDomainFormViewNotFound(BuildContext context) =>
     _example('Not found');
 
 @UseCase(name: 'Submitting', type: RecoveryDomainFormView, path: '[Forms]')
-Widget recoveryDomainFormViewSubmitting(final BuildContext context) =>
+Widget recoveryDomainFormViewSubmitting(BuildContext context) =>
     _example('Submitting');
 
-CatalogCase _example(final String variant) => CatalogCase(
+CatalogCase _example(String variant) => CatalogCase(
   key: ValueKey('RecoveryDomainFormView/$variant'),
   id: 'RecoveryDomainFormView/$variant',
   variant: variant,
   height: 900,
-  builder: (final context, final fixtures, final controller, final update) =>
+  builder: (context, fixtures, controller, update) =>
       FormPreview<RecoveryDomainForm>(
-        create: (final scope) {
+        create: (scope) {
           final form = RecoveryDomainForm(
             validateDomain: (_) async => variant != 'Not found',
             onSubmit: (_) => scope.submit(variant),
@@ -47,7 +45,7 @@ CatalogCase _example(final String variant) => CatalogCase(
           }
           return form;
         },
-        builder: (final context, final form) =>
+        builder: (context, form) =>
             RecoveryDomainFormView(recoveryDomainForm: form),
       ),
 );

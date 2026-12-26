@@ -59,7 +59,7 @@ class AppBuilder extends StatelessWidget {
   const AppBuilder({super.key});
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final appController = InheritedAppController.of(context);
 
     if (appController.loaded) {
@@ -76,7 +76,7 @@ class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
-  Widget build(final BuildContext context) => const ColoredBox(
+  Widget build(BuildContext context) => const ColoredBox(
     color: Colors.white,
     child: Center(
       child: CircularProgressIndicator.adaptive(
@@ -98,7 +98,7 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
   final _appRouter = RootRouter(getIt.get<NavigationService>().navigatorKey);
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final appController = InheritedAppController.of(context);
 
     return BlocAndProviderConfig(
@@ -131,12 +131,12 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
     );
   }
 
-  Widget _builder(final BuildContext context, final Widget? widget) {
+  Widget _builder(BuildContext context, Widget? widget) {
     Widget error = const Center(child: Text('...rendering error...'));
     if (widget is Scaffold || widget is Navigator) {
       error = Scaffold(body: error);
     }
-    ErrorWidget.builder = (final FlutterErrorDetails errorDetails) => error;
+    ErrorWidget.builder = (FlutterErrorDetails errorDetails) => error;
 
     return wrapWithAppTheme(context, widget ?? error);
   }

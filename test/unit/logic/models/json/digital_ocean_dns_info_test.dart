@@ -12,7 +12,7 @@ void main() {
                 )['domain_records']
                 as List<dynamic>)
             .map(
-              (final record) => DigitalOceanDnsRecord.fromJson(
+              (record) => DigitalOceanDnsRecord.fromJson(
                 record as Map<String, dynamic>,
               ),
             )

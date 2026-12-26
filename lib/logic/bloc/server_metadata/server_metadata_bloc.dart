@@ -11,14 +11,14 @@ part 'server_metadata_state.dart';
 class ServerMetadataBloc
     extends Bloc<ServerMetadataEvent, ServerMetadataState> {
   ServerMetadataBloc({
-    required final Future<List<ServerMetadataEntity>> Function() loadMetadata,
-    required final bool Function() isAttached,
-    required final Stream<void> connectionChanges,
-    required final void Function() onFailure,
+    required Future<List<ServerMetadataEntity>> Function() loadMetadata,
+    required bool Function() isAttached,
+    required Stream<void> connectionChanges,
+    required void Function() onFailure,
   }) : super(
          isAttached() ? ServerMetadataLoading() : ServerMetadataDetached(),
        ) {
-    on<ServerMetadataRequested>((final event, final emit) async {
+    on<ServerMetadataRequested>((event, emit) async {
       if (!isAttached()) {
         return;
       }
@@ -35,7 +35,7 @@ class ServerMetadataBloc
         }
       }
     }, transformer: droppable());
-    on<_MetadataDetached>((final event, final emit) {
+    on<_MetadataDetached>((event, emit) {
       emit(ServerMetadataDetached());
     });
     _subscription = connectionChanges.listen((_) {

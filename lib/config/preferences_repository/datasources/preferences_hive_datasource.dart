@@ -11,7 +11,7 @@ class PreferencesHiveDataSource implements PreferencesDataSource {
       _appSettingsBox.get(BNames.shouldShowOnboarding, defaultValue: true);
 
   @override
-  Future<void> setOnboardingFlag({required final bool shouldOnboard}) =>
+  Future<void> setOnboardingFlag({required bool shouldOnboard}) =>
       _appSettingsBox.put(BNames.shouldShowOnboarding, shouldOnboard);
 
   @override
@@ -19,7 +19,7 @@ class PreferencesHiveDataSource implements PreferencesDataSource {
       _appSettingsBox.get(BNames.systemThemeModeOn);
 
   @override
-  Future<void> setSystemThemeModeFlag({required final bool useSystem}) =>
+  Future<void> setSystemThemeModeFlag({required bool useSystem}) =>
       _appSettingsBox.put(BNames.systemThemeModeOn, useSystem);
 
   @override
@@ -27,14 +27,14 @@ class PreferencesHiveDataSource implements PreferencesDataSource {
       _appSettingsBox.get(BNames.darkThemeModeOn);
 
   @override
-  Future<void> setDarkThemeModeFlag({required final bool useDark}) =>
+  Future<void> setDarkThemeModeFlag({required bool useDark}) =>
       _appSettingsBox.put(BNames.darkThemeModeOn, useDark);
 
   @override
   Future<String?> getLocale() async => _appSettingsBox.get(BNames.appLocale);
 
   @override
-  Future<void> setLocale(final String? newLocale) => newLocale == null
+  Future<void> setLocale(String? newLocale) => newLocale == null
       ? _appSettingsBox.delete(BNames.appLocale)
       : _appSettingsBox.put(BNames.appLocale, newLocale);
 }

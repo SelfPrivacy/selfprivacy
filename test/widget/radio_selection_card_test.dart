@@ -7,7 +7,7 @@ void main() {
     for (final selected in [false, true]) {
       testWidgets(
         'disabled card preserves selection in $brightness: $selected',
-        (final tester) async {
+        (tester) async {
           final colors = ColorScheme.fromSeed(
             seedColor: const Color(0xFF455C99),
             brightness: brightness,
@@ -51,7 +51,7 @@ void main() {
   }
 
   testWidgets('disabling keeps selection but removes the tap action', (
-    final tester,
+    tester,
   ) async {
     final enabled = ValueNotifier(true);
     addTearDown(enabled.dispose);
@@ -62,13 +62,12 @@ void main() {
         home: Scaffold(
           body: ValueListenableBuilder<bool>(
             valueListenable: enabled,
-            builder: (final context, final value, final child) =>
-                RadioSelectionCard(
-                  isSelected: true,
-                  title: 'Stable channel',
-                  subtitle: 'Latest tested release',
-                  onTap: value ? () => taps++ : null,
-                ),
+            builder: (context, value, child) => RadioSelectionCard(
+              isSelected: true,
+              title: 'Stable channel',
+              subtitle: 'Latest tested release',
+              onTap: value ? () => taps++ : null,
+            ),
           ),
         ),
       ),

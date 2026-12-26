@@ -39,7 +39,7 @@ void main() {
     connection.dispose();
   });
 
-  Future<void> show(final WidgetTester tester) async {
+  Future<void> show(WidgetTester tester) async {
     await pumpForTest(
       tester,
       BlocProvider<ServerSettingsBloc>.value(
@@ -52,7 +52,7 @@ void main() {
   }
 
   testWidgets('cached telemetry can be refreshed through its status card', (
-    final tester,
+    tester,
   ) async {
     await show(tester);
     final initial = reads;
@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('removing a queued change resets an untouched form', (
-    final tester,
+    tester,
   ) async {
     final change = ChangeTelemetrySettingsJob(settings: aTelemetryUpdate());
     connection.telemetry.stageChange(change);

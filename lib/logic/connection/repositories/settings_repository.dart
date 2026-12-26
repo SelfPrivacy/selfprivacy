@@ -14,7 +14,7 @@ class SettingsRepository {
   SettingsRepository({
     required this.commands,
     required this.reader,
-    required final ChangeDraft draft,
+    required ChangeDraft draft,
   }) : _draft = draft {
     if (!commands.owns(store)) {
       throw ArgumentError('Settings store belongs to another connection.');
@@ -28,10 +28,10 @@ class SettingsRepository {
 
   CachedValue<SystemSettings> get value => reader.value;
   Stream<CachedValue<SystemSettings>> get changes => reader.changes;
-  Future<RefreshResult> refresh({final bool force = false}) =>
+  Future<RefreshResult> refresh({bool force = false}) =>
       reader.refresh(force: force);
 
-  bool stageChange(final ServerSettingsJob change) => _matchesCurrent(change)
+  bool stageChange(ServerSettingsJob change) => _matchesCurrent(change)
       ? _draft.removeWhere(change.replaces)
       : _draft.add(change);
 
@@ -44,11 +44,11 @@ class SettingsRepository {
       return;
     }
     _draft.removeWhere(
-      (final change) => change is ServerSettingsJob && _matchesCurrent(change),
+      (change) => change is ServerSettingsJob && _matchesCurrent(change),
     );
   }
 
-  bool _matchesCurrent(final ServerSettingsJob change) => switch (change) {
+  bool _matchesCurrent(ServerSettingsJob change) => switch (change) {
     ChangeAutoUpgradeSettingsJob(:final enable, :final allowReboot) =>
       value.data?.autoUpgradeSettings.enable == enable &&
           value.data?.autoUpgradeSettings.allowReboot == allowReboot,
@@ -59,42 +59,40 @@ class SettingsRepository {
   };
 
   Future<ServerMutationResult<AutoUpgradeSettings>> setAutoUpgradeSettings({
-    required final bool enable,
-    required final bool allowReboot,
+    required bool enable,
+    required bool allowReboot,
   }) => _patch(
-    (final api) => api.setAutoUpgradeSettings(
+    (api) => api.setAutoUpgradeSettings(
       AutoUpgradeSettings(enable: enable, allowReboot: allowReboot),
     ),
-    (final current, final returned) =>
-        current.copyWith(autoUpgradeSettings: returned),
+    (current, returned) => current.copyWith(autoUpgradeSettings: returned),
   );
 
-  Future<ServerMutationResult<String>> setServerTimezone(
-    final String timezone,
-  ) => _patch(
-    (final api) => api.setTimezone(timezone),
-    (final current, final returned) => current.copyWith(timezone: returned),
-  );
+  Future<ServerMutationResult<String>> setServerTimezone(String timezone) =>
+      _patch(
+        (api) => api.setTimezone(timezone),
+        (current, returned) => current.copyWith(timezone: returned),
+      );
 
   Future<ServerMutationResult<SshSettings>> setSshSettings({
-    required final bool enable,
+    required bool enable,
   }) => _patch(
-    (final api) => api.setSshSettings(SshSettings(enable: enable)),
-    (final current, final returned) => current.copyWith(sshSettings: returned),
+    (api) => api.setSshSettings(SshSettings(enable: enable)),
+    (current, returned) => current.copyWith(sshSettings: returned),
   );
 
   Future<ServerMutationResult<T>> _patch<T>(
-    final Future<ServerMutationResult<T>> Function(ServerApi) send,
-    final SystemSettings Function(SystemSettings, T) reduce,
+    Future<ServerMutationResult<T>> Function(ServerApi) send,
+    SystemSettings Function(SystemSettings, T) reduce,
   ) => commands.mutate(
     domains: [store],
     send: send,
-    applyConfirmed: (final result) {
+    applyConfirmed: (result) {
       final returned = result.payload.value;
       if (returned == null) {
         return [];
       }
-      final applied = store.patch((final current) => reduce(current, returned));
+      final applied = store.patch((current) => reduce(current, returned));
       return applied ? [store] : [];
     },
   );

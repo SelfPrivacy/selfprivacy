@@ -31,7 +31,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
   TelemetrySettings? _loaded;
   TelemetryUpdate? _pending;
 
-  void _synchronize(final ServerSettingsState state) {
+  void _synchronize(ServerSettingsState state) {
     final data = state.telemetry.data;
     final pending = state.pending<ChangeTelemetrySettingsJob>()?.settings;
     if (data != null &&
@@ -61,12 +61,12 @@ class _TelemetryPageState extends State<TelemetryPage> {
   }
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final bloc = context.read<ServerSettingsBloc>();
     final scrollBehavior = ScrollConfiguration.of(context);
     return BlocConsumer<ServerSettingsBloc, ServerSettingsState>(
-      listener: (_, final state) => _synchronize(state),
-      builder: (final context, final state) {
+      listener: (_, state) => _synchronize(state),
+      builder: (context, state) {
         final snapshot = state.telemetry;
         return RefreshIndicator(
           onRefresh: bloc.refresh,
@@ -120,7 +120,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
                       key: ObjectKey(form),
                       formGroup: form.form,
                       child: ReactiveFormConsumer(
-                        builder: (final context, final group, final child) =>
+                        builder: (context, group, child) =>
                             _fields(context, form, state),
                       ),
                     )
@@ -153,10 +153,10 @@ class _TelemetryPageState extends State<TelemetryPage> {
   }
 
   Widget _error(
-    final BuildContext context,
-    final TelemetryForm form,
-    final String error,
-    final String key,
+    BuildContext context,
+    TelemetryForm form,
+    String error,
+    String key,
   ) => form.form.hasError(error)
       ? Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
@@ -168,9 +168,9 @@ class _TelemetryPageState extends State<TelemetryPage> {
       : const SizedBox.shrink();
 
   Widget _fields(
-    final BuildContext context,
-    final TelemetryForm form,
-    final ServerSettingsState state,
+    BuildContext context,
+    TelemetryForm form,
+    ServerSettingsState state,
   ) {
     final dependent =
         state.canEditTelemetry && form.form.control('enable').value == true;
@@ -325,10 +325,10 @@ class _TelemetryPageState extends State<TelemetryPage> {
   }
 
   Widget _header(
-    final BuildContext context,
-    final TelemetryForm form,
-    final int index,
-    final bool enabled,
+    BuildContext context,
+    TelemetryForm form,
+    int index,
+    bool enabled,
   ) {
     final header = form.headers[index];
     final existing = header.control('existing').value == true;

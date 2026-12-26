@@ -19,13 +19,14 @@ final _user = User.fake(login: 'alice', sshKeys: const []);
 
 class MockJobsCubit extends Mock implements JobsCubit {}
 
-FilledButton _submitButton(final WidgetTester tester) => tester
-    .widget<FilledButton>(find.widgetWithText(FilledButton, 'Add an SSH key'));
+FilledButton _submitButton(WidgetTester tester) => tester.widget<FilledButton>(
+  find.widgetWithText(FilledButton, 'Add an SSH key'),
+);
 
 Future<void> _pumpModal(
-  final WidgetTester tester, {
-  required final JobsCubit jobsCubit,
-  required final User user,
+  WidgetTester tester, {
+  required JobsCubit jobsCubit,
+  required User user,
 }) async {
   final controller = ScrollController();
   addTearDown(controller.dispose);
@@ -39,16 +40,16 @@ Future<void> _pumpModal(
         useFallbackTranslations: true,
         saveLocale: false,
         child: Builder(
-          builder: (final context) => MaterialApp(
+          builder: (context) => MaterialApp(
             localizationsDelegates: Localization.delegates(context),
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             home: Scaffold(
               body: Builder(
-                builder: (final context) => TextButton(
+                builder: (context) => TextButton(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (final _) => BlocProvider<JobsCubit>.value(
+                      builder: (_) => BlocProvider<JobsCubit>.value(
                         value: jobsCubit,
                         child: Scaffold(
                           body: NewSshKeyModal(
@@ -86,13 +87,12 @@ void main() {
   setUp(() {
     jobsCubit = MockJobsCubit();
     when(() => jobsCubit.state).thenReturn(JobsStateEmpty());
-    when(
-      () => jobsCubit.stream,
-    ).thenAnswer((_) => const Stream<JobsState>.empty());
+    when(() => jobsCubit.stream)
+        .thenAnswer((_) => const Stream<JobsState>.empty());
   });
 
   group('NewSshKeyModal', () {
-    testWidgets('renders the key text field', (final tester) async {
+    testWidgets('renders the key text field', (tester) async {
       await _pumpModal(tester, jobsCubit: jobsCubit, user: _user);
 
       expect(find.byType(ReactiveTextField<String>), findsOneWidget);
@@ -100,7 +100,7 @@ void main() {
     });
 
     testWidgets('keeps submit disabled for a key the user already has', (
-      final tester,
+      tester,
     ) async {
       await _pumpModal(
         tester,
@@ -116,7 +116,7 @@ void main() {
     });
 
     testWidgets('valid submit adds a CreateSSHKeyJob and pops the modal', (
-      final tester,
+      tester,
     ) async {
       await _pumpModal(tester, jobsCubit: jobsCubit, user: _user);
 
@@ -132,8 +132,8 @@ void main() {
         () => jobsCubit.addJob(
           any(
             that: isA<CreateSSHKeyJob>()
-                .having((final j) => j.publicKey, 'publicKey', _validKey)
-                .having((final j) => j.user.login, 'user.login', 'alice'),
+                .having((j) => j.publicKey, 'publicKey', _validKey)
+                .having((j) => j.user.login, 'user.login', 'alice'),
           ),
         ),
       ).called(1);

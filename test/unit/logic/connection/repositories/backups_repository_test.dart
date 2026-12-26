@@ -98,7 +98,7 @@ void main() {
           expect(before.data, loaded ? backups : null);
           if (loaded) {
             expect(
-              repository.value.data!.any((final backup) => backup.id == id),
+              repository.value.data!.any((backup) => backup.id == id),
               outcome != ServerMutationOutcome.confirmed,
             );
             expect(
@@ -118,9 +118,8 @@ void main() {
     final repository = connection.backups;
     repository.store.push(List.unmodifiable(backups));
     final pending = Completer<ServerMutationResult<void>>();
-    when(
-      () => api.forgetSnapshot(backups.first.id),
-    ).thenAnswer((_) => pending.future);
+    when(() => api.forgetSnapshot(backups.first.id))
+        .thenAnswer((_) => pending.future);
     final command = repository.forgetSnapshot(backups.first.id);
     await pumpEventQueue();
     attached = false;
@@ -150,7 +149,7 @@ void main() {
     pending.complete(backups);
     expect(await reading, RefreshResult.superseded);
     expect(
-      repository.value.data!.map((final backup) => backup.id),
+      repository.value.data!.map((backup) => backup.id),
       isNot(contains(backups.first.id)),
     );
   });

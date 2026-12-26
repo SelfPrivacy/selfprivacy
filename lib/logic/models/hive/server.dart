@@ -15,8 +15,8 @@ class Server {
   });
 
   factory Server.create({
-    required final ServerHostingDetails hostingDetails,
-    required final ServerDomain domain,
+    required ServerHostingDetails hostingDetails,
+    required ServerDomain domain,
   }) => Server(
     uuid: const Uuid().v4(),
     hostingDetails: hostingDetails,

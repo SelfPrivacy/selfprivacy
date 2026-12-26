@@ -16,7 +16,7 @@ class ServerStorageListItem extends StatelessWidget {
   final bool dense;
 
   @override
-  Widget build(final BuildContext context) => ConsumptionListItem(
+  Widget build(BuildContext context) => ConsumptionListItem(
     title: context.tr('storage.disk_usage', args: [volume.sizeUsed.toString()]),
     subtitle: context.tr(
       'storage.disk_total',
@@ -64,7 +64,7 @@ class ConsumptionListItem extends StatelessWidget {
   final bool dense;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final TextStyle? titleStyle = dense
         ? Theme.of(context).textTheme.titleMedium
         : Theme.of(context).textTheme.titleLarge;

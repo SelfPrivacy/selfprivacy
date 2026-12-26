@@ -75,10 +75,10 @@ void main() {
     'resolved providers keep their own credentials after associations change',
     () async {
       final headers = <Object?>[];
-      Dio client(final BaseOptions options) => Dio(options)
+      Dio client(BaseOptions options) => Dio(options)
         ..interceptors.add(
           InterceptorsWrapper(
-            onRequest: (final request, final handler) {
+            onRequest: (request, handler) {
               headers.add(request.headers['Authorization']);
               handler.resolve(
                 Response<dynamic>(
@@ -129,47 +129,45 @@ void main() {
 
   for (final scenario in ['missing', 'ambiguous', 'wrong provider']) {
     test('rejects $scenario associations', () {
-      when(() => resources.serverProviderCredentials).thenReturn(
-        switch (scenario) {
-          'missing' => [
-            aServerProviderCredential(associatedServerUuids: ['a']),
-          ],
-          'ambiguous' => [
-            aServerProviderCredential(associatedServerUuids: ['b']),
-            aServerProviderCredential(
-              uuid: 'duplicate',
-              associatedServerUuids: ['b'],
-            ),
-          ],
-          _ => [
-            aServerProviderCredential(
-              provider: ServerProviderType.digitalOcean,
-              associatedServerUuids: ['b'],
-            ),
-          ],
-        },
-      );
-      when(() => resources.dnsProviderCredentials).thenReturn(
-        switch (scenario) {
-          'missing' => [
-            aDnsProviderCredential(associatedDomainNames: ['example.org']),
-          ],
-          'ambiguous' => [
-            aDnsProviderCredential(associatedDomainNames: ['second.example']),
-            aDnsProviderCredential(
-              uuid: 'duplicate',
-              token: 'duplicate',
-              associatedDomainNames: ['second.example'],
-            ),
-          ],
-          _ => [
-            aDnsProviderCredential(
-              provider: DnsProviderType.desec,
-              associatedDomainNames: ['second.example'],
-            ),
-          ],
-        },
-      );
+      when(() => resources.serverProviderCredentials)
+          .thenReturn(switch (scenario) {
+            'missing' => [
+              aServerProviderCredential(associatedServerUuids: ['a']),
+            ],
+            'ambiguous' => [
+              aServerProviderCredential(associatedServerUuids: ['b']),
+              aServerProviderCredential(
+                uuid: 'duplicate',
+                associatedServerUuids: ['b'],
+              ),
+            ],
+            _ => [
+              aServerProviderCredential(
+                provider: ServerProviderType.digitalOcean,
+                associatedServerUuids: ['b'],
+              ),
+            ],
+          });
+      when(() => resources.dnsProviderCredentials)
+          .thenReturn(switch (scenario) {
+            'missing' => [
+              aDnsProviderCredential(associatedDomainNames: ['example.org']),
+            ],
+            'ambiguous' => [
+              aDnsProviderCredential(associatedDomainNames: ['second.example']),
+              aDnsProviderCredential(
+                uuid: 'duplicate',
+                token: 'duplicate',
+                associatedDomainNames: ['second.example'],
+              ),
+            ],
+            _ => [
+              aDnsProviderCredential(
+                provider: DnsProviderType.desec,
+                associatedDomainNames: ['second.example'],
+              ),
+            ],
+          });
       expect(resolveServerProvider(resources, 'b'), isNull);
       expect(resolveDnsProvider(resources, 'b'), isNull);
       expect(resolveServerProvider(resources, 'unknown'), isNull);

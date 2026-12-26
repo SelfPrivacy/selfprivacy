@@ -27,82 +27,78 @@ class _HetznerInstallationClientFactory {
   int serverDeleteStatus = 204;
   int volumeDeleteStatus = 204;
 
-  Dio call(final BaseOptions options) => Dio(options)
+  Dio call(BaseOptions options) => Dio(options)
     ..interceptors.add(
       InterceptorsWrapper(
-        onRequest:
-            (
-              final RequestOptions request,
-              final RequestInterceptorHandler handler,
-            ) {
-              requests.add(request);
-              switch ((request.method, request.path)) {
-                case ('GET', '/servers'):
-                  final server =
-                      loadJsonFixtureItem(
-                          'server_providers/hetzner/servers.json',
-                          'servers',
-                        )
-                        ..['name'] = 'example'
-                        ..['volumes'] = [41, 99];
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 200,
-                      data: {
-                        'servers': [server],
-                      },
+        onRequest: (RequestOptions request, RequestInterceptorHandler handler) {
+          requests.add(request);
+          switch ((request.method, request.path)) {
+            case ('GET', '/servers'):
+              final server =
+                  loadJsonFixtureItem(
+                      'server_providers/hetzner/servers.json',
+                      'servers',
+                    )
+                    ..['name'] = 'example'
+                    ..['volumes'] = [41, 99];
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 200,
+                  data: {
+                    'servers': [server],
+                  },
+                ),
+              );
+            case ('POST', '/volumes/41/actions/detach'):
+            case ('POST', '/volumes/99/actions/detach'):
+              handler.resolve(_response(request, statusCode: 201));
+            case ('POST', '/volumes'):
+              handler.resolve(
+                _response(
+                  request,
+                  statusCode: 201,
+                  statusMessage: 'volume-created',
+                  data: {
+                    'volume': loadJsonFixtureItem(
+                      'server_providers/hetzner/volumes.json',
+                      'volumes',
                     ),
-                  );
-                case ('POST', '/volumes/41/actions/detach'):
-                case ('POST', '/volumes/99/actions/detach'):
-                  handler.resolve(_response(request, statusCode: 201));
-                case ('POST', '/volumes'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      statusCode: 201,
-                      statusMessage: 'volume-created',
-                      data: {
-                        'volume': loadJsonFixtureItem(
-                          'server_providers/hetzner/volumes.json',
-                          'volumes',
-                        ),
-                      },
-                    ),
-                  );
-                case ('DELETE', '/volumes/41'):
-                  _deleteResponse(request, handler, volumeDeleteStatus);
-                case ('DELETE', '/volumes/99'):
-                  handler.resolve(_response(request, statusCode: 204));
-                case ('DELETE', '/servers/7'):
-                  _deleteResponse(request, handler, serverDeleteStatus);
-                case ('POST', '/servers'):
-                  _handleServerCreation(request, handler);
-                case ('POST', '/servers/7/actions/change_dns_ptr'):
-                  handler.reject(
-                    DioException(
-                      requestOptions: request,
-                      type: DioExceptionType.connectionError,
-                      error: 'reverse-dns-failed',
-                    ),
-                  );
-                default:
-                  handler.reject(
-                    DioException(
-                      requestOptions: request,
-                      error: StateError('Unexpected request: ${request.uri}'),
-                    ),
-                  );
-              }
-            },
+                  },
+                ),
+              );
+            case ('DELETE', '/volumes/41'):
+              _deleteResponse(request, handler, volumeDeleteStatus);
+            case ('DELETE', '/volumes/99'):
+              handler.resolve(_response(request, statusCode: 204));
+            case ('DELETE', '/servers/7'):
+              _deleteResponse(request, handler, serverDeleteStatus);
+            case ('POST', '/servers'):
+              _handleServerCreation(request, handler);
+            case ('POST', '/servers/7/actions/change_dns_ptr'):
+              handler.reject(
+                DioException(
+                  requestOptions: request,
+                  type: DioExceptionType.connectionError,
+                  error: 'reverse-dns-failed',
+                ),
+              );
+            default:
+              handler.reject(
+                DioException(
+                  requestOptions: request,
+                  error: StateError('Unexpected request: ${request.uri}'),
+                ),
+              );
+          }
+        },
       ),
     );
 
   void _deleteResponse(
-    final RequestOptions request,
-    final RequestInterceptorHandler handler,
-    final int status,
+    RequestOptions request,
+    RequestInterceptorHandler handler,
+    int status,
   ) {
     final response = _response(request, statusCode: status);
     if (status >= 400) {
@@ -119,8 +115,8 @@ class _HetznerInstallationClientFactory {
   }
 
   void _handleServerCreation(
-    final RequestOptions request,
-    final RequestInterceptorHandler handler,
+    RequestOptions request,
+    RequestInterceptorHandler handler,
   ) {
     switch (failureStage) {
       case _FailureStage.server:
@@ -164,10 +160,10 @@ class _HetznerInstallationClientFactory {
   }
 
   Response<dynamic> _response(
-    final RequestOptions request, {
-    required final int statusCode,
-    final String? statusMessage,
-    final Object? data,
+    RequestOptions request, {
+    required int statusCode,
+    String? statusMessage,
+    Object? data,
   }) => Response<dynamic>(
     requestOptions: request,
     statusCode: statusCode,
@@ -179,108 +175,102 @@ class _HetznerInstallationClientFactory {
 class _HetznerMetadataClientFactory {
   final List<RequestOptions> requests = [];
 
-  Dio call(final BaseOptions options) => Dio(options)
+  Dio call(BaseOptions options) => Dio(options)
     ..interceptors.add(
       InterceptorsWrapper(
-        onRequest:
-            (
-              final RequestOptions request,
-              final RequestInterceptorHandler handler,
-            ) {
-              requests.add(request);
+        onRequest: (RequestOptions request, RequestInterceptorHandler handler) {
+          requests.add(request);
 
-              switch ((request.method, request.path)) {
-                case ('GET', '/servers'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      data: loadJsonFixture(
-                        'server_providers/hetzner/servers.json',
-                      ),
+          switch ((request.method, request.path)) {
+            case ('GET', '/servers'):
+              handler.resolve(
+                _response(
+                  request,
+                  data: loadJsonFixture(
+                    'server_providers/hetzner/servers.json',
+                  ),
+                ),
+              );
+            case ('GET', '/volumes'):
+              handler.resolve(
+                _response(
+                  request,
+                  data: loadJsonFixture(
+                    'server_providers/hetzner/volumes.json',
+                  ),
+                ),
+              );
+            case ('GET', '/server_types'):
+              handler.resolve(
+                _response(
+                  request,
+                  data: loadJsonFixture(
+                    'server_providers/hetzner/server_types.json',
+                  ),
+                ),
+              );
+            case ('GET', '/pricing'):
+              handler.resolve(
+                _response(
+                  request,
+                  data: loadJsonFixture(
+                    'server_providers/hetzner/pricing.json',
+                  ),
+                ),
+              );
+            case ('POST', '/servers/7/actions/poweron'):
+            case ('POST', '/servers/7/actions/reset'):
+              handler.resolve(_response(request, data: const {}));
+            case ('POST', '/volumes'):
+              handler.resolve(
+                _response(
+                  request,
+                  data: {
+                    'volume': loadJsonFixtureItem(
+                      'server_providers/hetzner/volumes.json',
+                      'volumes',
                     ),
-                  );
-                case ('GET', '/volumes'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      data: loadJsonFixture(
-                        'server_providers/hetzner/volumes.json',
-                      ),
-                    ),
-                  );
-                case ('GET', '/server_types'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      data: loadJsonFixture(
-                        'server_providers/hetzner/server_types.json',
-                      ),
-                    ),
-                  );
-                case ('GET', '/pricing'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      data: loadJsonFixture(
-                        'server_providers/hetzner/pricing.json',
-                      ),
-                    ),
-                  );
-                case ('POST', '/servers/7/actions/poweron'):
-                case ('POST', '/servers/7/actions/reset'):
-                  handler.resolve(_response(request, data: const {}));
-                case ('POST', '/volumes'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      data: {
-                        'volume': loadJsonFixtureItem(
-                          'server_providers/hetzner/volumes.json',
-                          'volumes',
-                        ),
-                      },
-                    ),
-                  );
-                case ('POST', '/volumes/41/actions/attach'):
-                case ('POST', '/volumes/41/actions/resize'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      data: {
-                        'action': {'status': 'running'},
-                      },
-                    ),
-                  );
-                case ('GET', '/servers/7/metrics'):
-                  handler.resolve(
-                    _response(
-                      request,
-                      data: loadJsonFixture(
-                        'server_providers/hetzner/metrics_${request.queryParameters['type']}.json',
-                      ),
-                    ),
-                  );
-                default:
-                  handler.reject(
-                    DioException(
-                      requestOptions: request,
-                      error: StateError('Unexpected request: ${request.uri}'),
-                    ),
-                  );
-              }
-            },
+                  },
+                ),
+              );
+            case ('POST', '/volumes/41/actions/attach'):
+            case ('POST', '/volumes/41/actions/resize'):
+              handler.resolve(
+                _response(
+                  request,
+                  data: {
+                    'action': {'status': 'running'},
+                  },
+                ),
+              );
+            case ('GET', '/servers/7/metrics'):
+              handler.resolve(
+                _response(
+                  request,
+                  data: loadJsonFixture(
+                    'server_providers/hetzner/metrics_${request.queryParameters['type']}.json',
+                  ),
+                ),
+              );
+            default:
+              handler.reject(
+                DioException(
+                  requestOptions: request,
+                  error: StateError('Unexpected request: ${request.uri}'),
+                ),
+              );
+          }
+        },
       ),
     );
 
-  Response<dynamic> _response(
-    final RequestOptions request, {
-    required final Object data,
-  }) => Response<dynamic>(requestOptions: request, statusCode: 200, data: data);
+  Response<dynamic> _response(RequestOptions request, {required Object data}) =>
+      Response<dynamic>(requestOptions: request, statusCode: 200, data: data);
 }
 
 ServerProvider _provider(
-  final _FailureStage failureStage, {
-  final _HetznerInstallationClientFactory? clients,
+  _FailureStage failureStage, {
+  _HetznerInstallationClientFactory? clients,
 }) => ServerProviderFactory.createServerProviderInterface(
   ServerProviderSettings(
     provider: ServerProviderType.hetzner,
@@ -290,7 +280,7 @@ ServerProvider _provider(
       (clients ?? _HetznerInstallationClientFactory(failureStage)).call,
 );
 
-ServerProvider _metadataProvider(final _HetznerMetadataClientFactory clients) =>
+ServerProvider _metadataProvider(_HetznerMetadataClientFactory clients) =>
     ServerProviderFactory.createServerProviderInterface(
       ServerProviderSettings(
         provider: ServerProviderType.hetzner,
@@ -322,29 +312,22 @@ void main() {
       final clients = _HetznerInstallationClientFactory(
         _FailureStage.uniqueness,
       );
-      final result =
-          await _provider(
-                _FailureStage.uniqueness,
-                clients: clients,
-              ).provisionServer(aProvisioningRequest())
-              as ProvisioningFailed;
+      final result = await _provider(
+        _FailureStage.uniqueness,
+        clients: clients,
+      ).provisionServer(aProvisioningRequest()) as ProvisioningFailed;
       expect(result.kind, ProvisioningFailureKind.nameConflict);
       expect(result.code, 409);
       expect(result.resources.single.id, '41');
-      expect(
-        clients.requests.where((final r) => r.method == 'DELETE'),
-        isEmpty,
-      );
+      expect(clients.requests.where((r) => r.method == 'DELETE'), isEmpty);
     });
 
     test(
       'server rejection reports its stage and the volume it created',
       () async {
-        final result =
-            await _provider(
-                  _FailureStage.server,
-                ).provisionServer(aProvisioningRequest())
-                as ProvisioningFailed;
+        final result = await _provider(
+          _FailureStage.server,
+        ).provisionServer(aProvisioningRequest()) as ProvisioningFailed;
         expect(result.stage, ProvisioningStage.createServer);
         expect(result.kind, ProvisioningFailureKind.rejected);
         expect(result.code, 422);
@@ -357,19 +340,16 @@ void main() {
         _FailureStage.reverseDns,
       );
       final provider = _provider(_FailureStage.reverseDns, clients: clients);
-      final result =
-          await provider.provisionServer(aProvisioningRequest())
-              as ProvisioningFailed;
+      final result = await provider.provisionServer(
+        aProvisioningRequest(),
+      ) as ProvisioningFailed;
       expect(result.stage, ProvisioningStage.setReverseDns);
       expect(result.kind, ProvisioningFailureKind.actionFailed);
-      expect(result.resources.map((final r) => (r.kind, r.id)), [
+      expect(result.resources.map((r) => (r.kind, r.id)), [
         (ProvisionedResourceKind.volume, '41'),
         (ProvisionedResourceKind.server, '7'),
       ]);
-      expect(
-        clients.requests.where((final r) => r.method == 'DELETE'),
-        isEmpty,
-      );
+      expect(clients.requests.where((r) => r.method == 'DELETE'), isEmpty);
       for (final resource in result.resources.reversed) {
         expect(
           (await provider.deleteProvisionedResource(resource)).success,
@@ -377,12 +357,10 @@ void main() {
         );
       }
       expect(
-        clients.requests
-            .where((final r) => r.method == 'DELETE')
-            .map((final r) => r.path),
+        clients.requests.where((r) => r.method == 'DELETE').map((r) => r.path),
         ['/servers/7', '/volumes/41'],
       );
-      expect(clients.requests.where((final r) => r.method == 'GET'), isEmpty);
+      expect(clients.requests.where((r) => r.method == 'GET'), isEmpty);
     });
   });
 
@@ -395,10 +373,10 @@ void main() {
 
       expect(result.success, isTrue);
       final cost = result.data.singleWhere(
-        (final metadata) => metadata.type == MetadataType.cost,
+        (metadata) => metadata.type == MetadataType.cost,
       );
       expect(cost.value, '3.49 + 1.00 + 0.50 EUR');
-      expect(clients.requests.map((final request) => request.path), [
+      expect(clients.requests.map((request) => request.path), [
         '/servers',
         '/volumes',
         '/pricing',
@@ -434,7 +412,7 @@ void main() {
 
     expect(powerOnResult.success, isTrue);
     expect(restartResult.success, isTrue);
-    expect(clients.requests.map((final request) => request.path), [
+    expect(clients.requests.map((request) => request.path), [
       '/servers/7/actions/poweron',
       '/servers/7/actions/reset',
     ]);
@@ -452,7 +430,7 @@ void main() {
         await provider.detachVolume(volume),
         await provider.resizeVolume(volume, DiskSize.fromGibibyte(20)),
       ];
-      expect(results.every((final result) => !result.success), isTrue);
+      expect(results.every((result) => !result.success), isTrue);
       expect(clients.requests, isEmpty);
     },
   );
@@ -488,7 +466,7 @@ void main() {
     );
 
     expect(result.success, isTrue);
-    expect(result.data.map((final serverType) => serverType.identifier), [
+    expect(result.data.map((serverType) => serverType.identifier), [
       'cpx22',
       'cpx32',
     ]);
@@ -516,7 +494,7 @@ void main() {
     expect(resizeResult.success, isTrue);
     expect(attachResult.success, isTrue);
     final attachRequest = clients.requests.singleWhere(
-      (final request) => request.path == '/volumes/41/actions/attach',
+      (request) => request.path == '/volumes/41/actions/attach',
     );
     expect(attachRequest.data, {
       'automount': true,
@@ -536,20 +514,17 @@ void main() {
     expect(metrics.start, start);
     expect(metrics.end, end);
     expect(metrics.stepsInSecond, 60);
-    expect(metrics.cpu.map((final point) => point.secondsSinceEpoch), [
+    expect(metrics.cpu.map((point) => point.secondsSinceEpoch), [
       1767225600,
       1767225660,
     ]);
-    expect(metrics.cpu.map((final point) => point.value), [20, 30]);
-    expect(metrics.bandwidthIn.map((final point) => point.value), [2048, 4096]);
-    expect(metrics.bandwidthOut.map((final point) => point.value), [
-      1024,
-      3072,
-    ]);
+    expect(metrics.cpu.map((point) => point.value), [20, 30]);
+    expect(metrics.bandwidthIn.map((point) => point.value), [2048, 4096]);
+    expect(metrics.bandwidthOut.map((point) => point.value), [1024, 3072]);
     expect(
       clients.requests
-          .where((final request) => request.path == '/servers/7/metrics')
-          .map((final request) => request.queryParameters['type']),
+          .where((request) => request.path == '/servers/7/metrics')
+          .map((request) => request.queryParameters['type']),
       ['cpu', 'network'],
     );
   });

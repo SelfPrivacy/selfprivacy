@@ -7,7 +7,7 @@ class SnapshotCreationTimeTile extends StatelessWidget {
   final DateTime time;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     leading: Icon(
       Icons.access_time_outlined,
       color: Theme.of(context).colorScheme.onSurface,

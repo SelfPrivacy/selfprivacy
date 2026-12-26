@@ -9,7 +9,7 @@ class OnboardingSecondView extends StatelessWidget {
   final VoidCallback onProceed;
 
   @override
-  Widget build(final BuildContext context) => OnboardingView(
+  Widget build(BuildContext context) => OnboardingView(
     buttonTitle: 'basis.got_it',
     onProceed: onProceed,
     children: [

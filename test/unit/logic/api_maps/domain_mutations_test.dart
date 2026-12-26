@@ -13,40 +13,36 @@ import '../../../helpers/fixtures/json_fixture.dart';
 
 void main() {
   final calls = <String, Future<ServerMutationResult> Function(ServerApi)>{
-    'RebootSystem': (final api) => api.reboot(),
-    'PullRepositoryChanges': (final api) => api.pullConfigurationUpdate(),
-    'RunSystemRebuild': (final api) => api.apply(),
-    'RunSystemUpgrade': (final api) => api.upgrade(),
-    'NixCollectGarbage': (final api) => api.collectNixGarbage(),
-    'MountVolume': (final api) => api.mountVolume('sdb'),
-    'UnmountVolume': (final api) => api.unmountVolume('sdb'),
-    'ResizeVolume': (final api) => api.resizeVolume('sdb'),
-    'MigrateToBinds': (final api) =>
-        api.migrateToBinds({'gitea': 'sdb'}, 'sda1'),
-    'CreateUser': (final api) =>
-        api.createUser('bob', 'Bob', ['sp.full_users']),
-    'UpdateUser': (final api) =>
-        api.updateUser('bob', 'Robert', ['sp.full_users']),
-    'DeleteUser': (final api) => api.deleteUser('bob'),
-    'AddSshKey': (final api) => api.addSshKey('bob', 'fixture-key'),
-    'RemoveSshKey': (final api) => api.removeSshKey('bob', 'fixture-key'),
-    'DeleteEmailPassword': (final api) =>
+    'RebootSystem': (api) => api.reboot(),
+    'PullRepositoryChanges': (api) => api.pullConfigurationUpdate(),
+    'RunSystemRebuild': (api) => api.apply(),
+    'RunSystemUpgrade': (api) => api.upgrade(),
+    'NixCollectGarbage': (api) => api.collectNixGarbage(),
+    'MountVolume': (api) => api.mountVolume('sdb'),
+    'UnmountVolume': (api) => api.unmountVolume('sdb'),
+    'ResizeVolume': (api) => api.resizeVolume('sdb'),
+    'MigrateToBinds': (api) => api.migrateToBinds({'gitea': 'sdb'}, 'sda1'),
+    'CreateUser': (api) => api.createUser('bob', 'Bob', ['sp.full_users']),
+    'UpdateUser': (api) => api.updateUser('bob', 'Robert', ['sp.full_users']),
+    'DeleteUser': (api) => api.deleteUser('bob'),
+    'AddSshKey': (api) => api.addSshKey('bob', 'fixture-key'),
+    'RemoveSshKey': (api) => api.removeSshKey('bob', 'fixture-key'),
+    'DeleteEmailPassword': (api) =>
         api.deleteEmailPassword('bob', 'password-id'),
-    'ChangeTimezone': (final api) => api.setTimezone('Europe/Berlin'),
-    'ChangeAutoUpgradeSettings': (final api) => api.setAutoUpgradeSettings(
+    'ChangeTimezone': (api) => api.setTimezone('Europe/Berlin'),
+    'ChangeAutoUpgradeSettings': (api) => api.setAutoUpgradeSettings(
       AutoUpgradeSettings(enable: true, allowReboot: true),
     ),
-    'ChangeSshSettings': (final api) =>
-        api.setSshSettings(SshSettings(enable: true)),
-    'EnableService': (final api) => api.enableService('outline'),
-    'DisableService': (final api) => api.disableService('outline'),
-    'StartService': (final api) => api.startService('outline'),
-    'StopService': (final api) => api.stopService('outline'),
-    'RestartService': (final api) => api.restartService('outline'),
-    'MoveService': (final api) => api.moveService('outline', 'sdb'),
-    'SetServiceConfiguration': (final api) =>
+    'ChangeSshSettings': (api) => api.setSshSettings(SshSettings(enable: true)),
+    'EnableService': (api) => api.enableService('outline'),
+    'DisableService': (api) => api.disableService('outline'),
+    'StartService': (api) => api.startService('outline'),
+    'StopService': (api) => api.stopService('outline'),
+    'RestartService': (api) => api.restartService('outline'),
+    'MoveService': (api) => api.moveService('outline', 'sdb'),
+    'SetServiceConfiguration': (api) =>
         api.setServiceConfiguration('outline', {'fixture-setting': true}),
-    'RemoveJob': (final api) => api.removeApiJob('job-1'),
+    'RemoveJob': (api) => api.removeApiJob('job-1'),
   };
   for (final call in calls.entries) {
     group(call.key, () {
@@ -81,7 +77,7 @@ void main() {
         withErrors = false;
         api = ServerApi(
           transport: transportWithLink(
-            Link.function((final request, [final forward]) {
+            Link.function((request, [forward]) {
               requests.add(request);
               return lostResponse
                   ? Stream.error(StateError('lost response'))
@@ -262,7 +258,7 @@ void main() {
         final requests = <Request>[];
         final api = ServerApi(
           transport: transportWithLink(
-            Link.function((final request, [final forward]) {
+            Link.function((request, [forward]) {
               requests.add(request);
               return Stream.value(
                 Response(

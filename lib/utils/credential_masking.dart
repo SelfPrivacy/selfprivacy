@@ -1,6 +1,6 @@
 String tokenIdOrMaskedPrefix({
-  required final String? tokenId,
-  required final String? token,
+  required String? tokenId,
+  required String? token,
 }) {
   final prefix =
       tokenId ??
@@ -8,5 +8,5 @@ String tokenIdOrMaskedPrefix({
   return '$prefix...';
 }
 
-String abbreviateCredentialId(final String id) =>
+String abbreviateCredentialId(String id) =>
     id.length > 8 ? '${id.substring(0, 4)}…${id.substring(id.length - 4)}' : id;

@@ -62,7 +62,7 @@ class DigitalOceanApi extends RestApiMap {
         client: client,
         path: '/droplets',
         resourceKey: 'droplets',
-        parseItem: (final item) => item,
+        parseItem: (item) => item,
       );
     } catch (e) {
       return GenericResult(
@@ -102,13 +102,13 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<ResourceCreationResult<int>> createServer({
-    required final DnsProviderCredential dnsApiCredential,
-    required final String serverApiToken,
-    required final String domainName,
-    required final String hostName,
-    required final String serverType,
-    required final String? customSshKey,
-    required final String region,
+    required DnsProviderCredential dnsApiCredential,
+    required String serverApiToken,
+    required String domainName,
+    required String hostName,
+    required String serverType,
+    required String? customSshKey,
+    required String region,
   }) async {
     final String stagingAcme = getIt<DeveloperSettingsModel>().stagingAcme
         ? 'true'
@@ -178,7 +178,7 @@ class DigitalOceanApi extends RestApiMap {
     );
   }
 
-  Future<GenericResult<void>> deleteServer(final int serverId) async {
+  Future<GenericResult<void>> deleteServer(int serverId) async {
     final Dio client = await getClient();
     try {
       await client.delete('/droplets/$serverId');
@@ -197,7 +197,7 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(success: true, data: null);
   }
 
-  Future<GenericResult<bool>> isApiTokenValid(final String token) async {
+  Future<GenericResult<bool>> isApiTokenValid(String token) async {
     final client = await getClient();
     try {
       final response = await client.get<dynamic>(
@@ -205,7 +205,7 @@ class DigitalOceanApi extends RestApiMap {
         queryParameters: {'per_page': 1},
         options: Options(
           followRedirects: false,
-          validateStatus: (final status) =>
+          validateStatus: (status) =>
               status == HttpStatus.ok || status == HttpStatus.unauthorized,
           headers: {'Authorization': 'Bearer $token'},
         ),
@@ -273,7 +273,7 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(data: types, success: true);
   }
 
-  Future<GenericResult<void>> powerOn(final int serverId) async {
+  Future<GenericResult<void>> powerOn(int serverId) async {
     final Dio client = await getClient();
     try {
       await client.post(
@@ -289,7 +289,7 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(success: true, data: null);
   }
 
-  Future<GenericResult<void>> restart(final int serverId) async {
+  Future<GenericResult<void>> restart(int serverId) async {
     final Dio client = await getClient();
     try {
       await client.post(
@@ -306,7 +306,7 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<GenericResult<List<DigitalOceanVolume>>> getVolumes({
-    final String? status,
+    String? status,
   }) async {
     List<DigitalOceanVolume> volumes = [];
 
@@ -329,12 +329,12 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<List<T>> _getAllPages<T>({
-    required final Dio client,
-    required final String path,
-    required final String resourceKey,
-    required final T Function(Map<String, dynamic>) parseItem,
-    final Map<String, dynamic>? queryParameters,
-  }) => getAllPages((final page) async {
+    required Dio client,
+    required String path,
+    required String resourceKey,
+    required T Function(Map<String, dynamic>) parseItem,
+    Map<String, dynamic>? queryParameters,
+  }) => getAllPages((page) async {
     final response = await client.get<dynamic>(
       path,
       queryParameters: {...?queryParameters, 'page': page, 'per_page': 200},
@@ -343,13 +343,13 @@ class DigitalOceanApi extends RestApiMap {
     final rawItems = data[resourceKey] as List<dynamic>;
     return PaginatedPage(
       items: rawItems
-          .map((final item) => parseItem(item as Map<String, dynamic>))
+          .map((item) => parseItem(item as Map<String, dynamic>))
           .toList(),
       nextPage: _getNextPage(data),
     );
   });
 
-  int? _getNextPage(final Map<String, dynamic> data) {
+  int? _getNextPage(Map<String, dynamic> data) {
     final rawLinks = data['links'];
     if (rawLinks == null) {
       return null;
@@ -381,8 +381,8 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<ResourceCreationResult<DigitalOceanVolume>> createVolume({
-    required final int gb,
-    required final String region,
+    required int gb,
+    required String region,
   }) async {
     DigitalOceanVolume? volume;
     String? volumeId;
@@ -439,9 +439,9 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<GenericResult<bool>> attachVolume({
-    required final String uuid,
-    required final int serverId,
-    required final String region,
+    required String uuid,
+    required int serverId,
+    required String region,
   }) async {
     bool success = false;
 
@@ -469,9 +469,9 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<GenericResult<bool>> detachVolume({
-    required final String uuid,
-    required final int serverId,
-    required final String region,
+    required String uuid,
+    required int serverId,
+    required String region,
   }) async {
     bool success = false;
 
@@ -493,7 +493,7 @@ class DigitalOceanApi extends RestApiMap {
     return GenericResult(data: success, success: true);
   }
 
-  Future<GenericResult<void>> deleteVolume(final String uuid) async {
+  Future<GenericResult<void>> deleteVolume(String uuid) async {
     final Dio client = await getClient();
     try {
       await client.delete('/volumes/$uuid');
@@ -513,9 +513,9 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<GenericResult<bool>> resizeVolume({
-    required final String uuid,
-    required final int gb,
-    required final String region,
+    required String uuid,
+    required int gb,
+    required String region,
   }) async {
     bool success = false;
 
@@ -538,9 +538,9 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<GenericResult<List>> getMetricsCpu(
-    final int serverId,
-    final DateTime start,
-    final DateTime end,
+    int serverId,
+    DateTime start,
+    DateTime end,
   ) async {
     List metrics = [];
 
@@ -565,10 +565,10 @@ class DigitalOceanApi extends RestApiMap {
   }
 
   Future<GenericResult<List>> getMetricsBandwidth({
-    required final int serverId,
-    required final DateTime start,
-    required final DateTime end,
-    required final bool isInbound,
+    required int serverId,
+    required DateTime start,
+    required DateTime end,
+    required bool isInbound,
   }) async {
     List metrics = [];
 

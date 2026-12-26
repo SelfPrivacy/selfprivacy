@@ -16,14 +16,14 @@ part 'services_state.dart';
 
 class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
   ServicesBloc({
-    required final Stream<CachedValue<List<Service>>?> services,
-    required final Future<void> Function() refresh,
-    required final Future<ServerMutationResult<void>?> Function(String) restart,
-    required final Future<List<ServerMutationResult<ServerJob>>?> Function(
+    required Stream<CachedValue<List<Service>>?> services,
+    required Future<void> Function() refresh,
+    required Future<ServerMutationResult<void>?> Function(String) restart,
+    required Future<List<ServerMutationResult<ServerJob>>?> Function(
       Map<String, String>,
     )
     move,
-    required final void Function(String) showMessage,
+    required void Function(String) showMessage,
   }) : _refresh = refresh,
        _restart = restart,
        _move = move,
@@ -33,7 +33,7 @@ class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
     on<ServicesReload>(_act, transformer: droppable());
     on<ServiceRestart>(_act, transformer: sequential());
     on<ServicesMove>(_act, transformer: sequential());
-    _subscription = services.listen((final observation) {
+    _subscription = services.listen((observation) {
       _latest = observation;
       add(_ServicesObserved(observation));
     });
@@ -49,10 +49,7 @@ class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
   late final StreamSubscription<CachedValue<List<Service>>?> _subscription;
   CachedValue<List<Service>>? _latest;
 
-  void _observe(
-    final _ServicesObserved event,
-    final Emitter<ServicesState> emit,
-  ) {
+  void _observe(_ServicesObserved event, Emitter<ServicesState> emit) {
     final locks = state._lockedServices;
     final value = event.observation;
     if (value == null) {
@@ -70,10 +67,7 @@ class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
 
   bool get _isActive => !isClosed && _latest != null;
 
-  Future<void> _act(
-    final ServicesEvent action,
-    final Emitter<ServicesState> emit,
-  ) async {
+  Future<void> _act(ServicesEvent action, Emitter<ServicesState> emit) async {
     if (!_isActive) {
       return;
     }
@@ -103,7 +97,7 @@ class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
           emit(
             state.copyWith(
               lockedServices: state._lockedServices
-                  .where((final lock) => lock.serviceId != service.id)
+                  .where((lock) => lock.serviceId != service.id)
                   .toList(),
             ),
           );
@@ -129,7 +123,7 @@ class ServicesBloc extends Bloc<ServicesEvent, ServicesState> {
     }
   }
 
-  void _report<T>(final ServerMutationResult<T>? result) => _showMessage(
+  void _report<T>(ServerMutationResult<T>? result) => _showMessage(
     result == null
         ? OperationStatus.notSent.translationKey.tr()
         : serverMutationMessage(result),

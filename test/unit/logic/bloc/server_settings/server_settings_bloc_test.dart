@@ -259,18 +259,14 @@ void main() {
 
   test('unavailable settings recover when one domain loads', () async {
     final api = _Api();
-    when(
-      api.getSystemSettings,
-    ).thenAnswer((_) async => throw StateError('offline'));
-    when(
-      api.getUpdateChannels,
-    ).thenAnswer((_) async => throw StateError('offline'));
-    when(
-      api.getCredentialPolicy,
-    ).thenAnswer((_) async => throw StateError('offline'));
-    when(
-      api.getTelemetrySettings,
-    ).thenAnswer((_) async => throw StateError('offline'));
+    when(api.getSystemSettings)
+        .thenAnswer((_) async => throw StateError('offline'));
+    when(api.getUpdateChannels)
+        .thenAnswer((_) async => throw StateError('offline'));
+    when(api.getCredentialPolicy)
+        .thenAnswer((_) async => throw StateError('offline'));
+    when(api.getTelemetrySettings)
+        .thenAnswer((_) async => throw StateError('offline'));
     final connection = ServerConnection(
       api: api,
       serverId: 'server',

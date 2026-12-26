@@ -37,7 +37,7 @@ void main() {
 
   testWidgets(
     'one admitted operation finishes on its credential while rotation waits for dispatch and persistence',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         final resources = _Resources();
@@ -49,17 +49,15 @@ void main() {
         final requests = <(String, String?)>[];
         final responses = loadJsonFixture('graphql/mutation_results.json');
         when(() => resources.servers).thenAnswer((_) => [stored]);
-        when(
-          () => resources.statusStream,
-        ).thenAnswer((_) => const Stream.empty());
-        when(() => resources.updateServerByUuid(any())).thenAnswer((
-          final call,
-        ) async {
-          saving.complete();
-          await saved.future;
-          stored = call.positionalArguments.single as Server;
-        });
-        final client = MockClient((final request) async {
+        when(() => resources.statusStream)
+            .thenAnswer((_) => const Stream.empty());
+        when(() => resources.updateServerByUuid(any()))
+            .thenAnswer((call) async {
+              saving.complete();
+              await saved.future;
+              stored = call.positionalArguments.single as Server;
+            });
+        final client = MockClient((request) async {
           final body = jsonDecode(request.body) as Map<String, dynamic>;
           final operation =
               (body['operationName'] as String?) ??
@@ -88,18 +86,17 @@ void main() {
         ).thenReturn(client);
         final hub = ServerConnectionHub(
           resourcesModel: resources,
-          createApi: (final binding, final onEvent, final beforeRequest) =>
-              ServerApi(
-                transport: GraphQLTransport(
-                  domainProvider: () => binding.domain,
-                  tokenProvider: () => binding.token ?? '',
-                  localeProvider: () => 'en',
-                  tlsContext: tls,
-                  consoleLog: (_) {},
-                  onEvent: onEvent,
-                  beforeRequest: beforeRequest,
-                ),
-              ),
+          createApi: (binding, onEvent, beforeRequest) => ServerApi(
+            transport: GraphQLTransport(
+              domainProvider: () => binding.domain,
+              tokenProvider: () => binding.token ?? '',
+              localeProvider: () => 'en',
+              tlsContext: tls,
+              consoleLog: (_) {},
+              onEvent: onEvent,
+              beforeRequest: beforeRequest,
+            ),
+          ),
         );
         hub.active!.cache.setVersion(Version(3, 6, 0));
         final cubit = createJobsCubit(
@@ -118,29 +115,27 @@ void main() {
           final rotation = hub.active!.rotateToken();
           final queued = hub.active!.submit(
             OperationKind.rebootServer,
-            (final owner) => owner.volumes.reboot(),
+            (owner) => owner.volumes.reboot(),
           );
           await pumpEventQueue();
           expect(hub.active!.rotation.status, RotationStatus.waiting);
-          expect(requests.map((final request) => request.$1), [
-            'ChangeTimezone',
-          ]);
+          expect(requests.map((request) => request.$1), ['ChangeTimezone']);
           releaseFirst.complete();
           await applying;
           await saving.future.timeout(const Duration(seconds: 5));
-          expect(requests.map((final request) => request.$1), [
+          expect(requests.map((request) => request.$1), [
             'ChangeTimezone',
             'ChangeSshSettings',
             'RunSystemRebuild',
             'RefreshDeviceApiToken',
           ]);
           expect(
-            requests.map((final request) => request.$2),
+            requests.map((request) => request.$2),
             everyElement('Bearer api-token'),
           );
           expect(
             hub.active!.operations.history.where(
-              (final operation) => operation.kind == OperationKind.applyChanges,
+              (operation) => operation.kind == OperationKind.applyChanges,
             ),
             hasLength(1),
           );

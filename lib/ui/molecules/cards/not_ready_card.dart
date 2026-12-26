@@ -8,7 +8,7 @@ class NotReadyCard extends StatelessWidget {
   const NotReadyCard({super.key});
 
   @override
-  Widget build(final BuildContext context) => FilledCard(
+  Widget build(BuildContext context) => FilledCard(
     tertiary: true,
     child: ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),

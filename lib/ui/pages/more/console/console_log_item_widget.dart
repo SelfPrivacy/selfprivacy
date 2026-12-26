@@ -3,7 +3,7 @@ import 'package:selfprivacy/logic/models/console_log.dart';
 import 'package:selfprivacy/ui/pages/more/console/console_log_item_dialog.dart';
 
 extension on ConsoleLog {
-  Color resolveColor(final BuildContext context) => isError
+  Color resolveColor(BuildContext context) => isError
       ? Theme.of(context).colorScheme.error
       : switch (this) {
           (final RestApiRequestConsoleLog _) => Theme.of(
@@ -36,7 +36,7 @@ class ConsoleLogItemWidget extends StatelessWidget {
   final ConsoleLog log;
 
   @override
-  Widget build(final BuildContext context) => Padding(
+  Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.symmetric(horizontal: 12),
     child: ListTile(
       dense: true,
@@ -62,7 +62,7 @@ class ConsoleLogItemWidget extends StatelessWidget {
       iconColor: log.resolveColor(context),
       onTap: () => showDialog(
         context: context,
-        builder: (final BuildContext context) => ConsoleItemDialog(log: log),
+        builder: (BuildContext context) => ConsoleItemDialog(log: log),
       ),
     ),
   );

@@ -24,7 +24,7 @@ class _NewSshKeyModalState extends State<NewSshKeyModal> {
   late final JobsCubit _jobsCubit = context.read<JobsCubit>();
   late final SshKeyForm form = SshKeyForm(
     existingKeys: _existingKeys(),
-    onSubmit: (final key) async {
+    onSubmit: (key) async {
       _jobsCubit.addJob(CreateSSHKeyJob(user: widget.user, publicKey: key));
       if (mounted) {
         Navigator.pop(context);
@@ -52,7 +52,7 @@ class _NewSshKeyModalState extends State<NewSshKeyModal> {
   }
 
   @override
-  Widget build(final BuildContext context) => ListView(
+  Widget build(BuildContext context) => ListView(
     controller: widget.scrollController,
     padding: const EdgeInsets.all(16),
     children: [

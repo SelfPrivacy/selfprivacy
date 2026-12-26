@@ -9,7 +9,7 @@ class IconStatusMask extends StatelessWidget {
   final StateType status;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     late List<Color> colors;
     switch (status) {
       case StateType.uninitialized:
@@ -28,7 +28,7 @@ class IconStatusMask extends StatelessWidget {
         ];
     }
     return ShaderMask(
-      shaderCallback: (final bounds) => LinearGradient(
+      shaderCallback: (bounds) => LinearGradient(
         begin: const Alignment(-1, -0.8),
         end: const Alignment(0.9, 0.9),
         colors: colors,

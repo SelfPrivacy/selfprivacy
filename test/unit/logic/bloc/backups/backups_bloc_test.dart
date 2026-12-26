@@ -51,7 +51,7 @@ void main() {
     await setUpWidgetTestHarness();
     registerFallbackValue(_Input());
     registerFallbackValue(aBackblazeBucket());
-    registerFallbackValue((final BackblazeBucket? _) => true);
+    registerFallbackValue((BackblazeBucket? _) => true);
     registerFallbackValue(aBackupConfiguration().autobackupQuotas);
     registerFallbackValue((
       kind: ProviderCredentialKind.backups,
@@ -75,7 +75,7 @@ void main() {
     canSave: any(named: 'canSave'),
   );
 
-  Future<bool> removeBucket([final String? serverId]) =>
+  Future<bool> removeBucket([String? serverId]) =>
       resources.removeBackblazeBucket(
         serverId ?? connection.serverId,
         canRemove: any(named: 'canRemove'),
@@ -113,10 +113,9 @@ void main() {
         Future<void>.value,
       ),
     );
-    when(
-      () => resources.backblazeBucketFor(connection.serverId),
-    ).thenAnswer((_) => bucket);
-    when(saveBucket).thenAnswer((final call) async {
+    when(() => resources.backblazeBucketFor(connection.serverId))
+        .thenAnswer((_) => bucket);
+    when(saveBucket).thenAnswer((call) async {
       bucket = call.positionalArguments[1] as BackblazeBucket;
       return true;
     });
@@ -139,9 +138,8 @@ void main() {
 
   test('background backup removal only clears its server bucket', () async {
     final secondBucket = aBackblazeBucket().copyWith(bucketId: 'second-bucket');
-    when(
-      () => resources.servers,
-    ).thenReturn([aServer(), aServer(uuid: 'second')]);
+    when(() => resources.servers)
+        .thenReturn([aServer(), aServer(uuid: 'second')]);
     when(() => resources.statusStream).thenAnswer((_) => const Stream.empty());
     when(() => resources.backblazeBucketFor('second')).thenReturn(secondBucket);
     final local = ServerConnectionHub(
@@ -180,10 +178,7 @@ void main() {
     expect(resources.backblazeBucketFor('second'), same(secondBucket));
   });
 
-  Future<void> ready({
-    final bool initialized = true,
-    final bool jobsLoaded = true,
-  }) async {
+  Future<void> ready({bool initialized = true, bool jobsLoaded = true}) async {
     if (jobsLoaded) {
       connection.jobs.store.push(const []);
     }
@@ -222,9 +217,8 @@ void main() {
   test('backup initialization is not repeated by a replacement UI', () async {
     await ready(initialized: false);
     final response = Completer<ServerMutationResult<BackupConfiguration>>();
-    when(
-      () => api.initializeRepository(any()),
-    ).thenAnswer((_) => response.future);
+    when(() => api.initializeRepository(any()))
+        .thenAnswer((_) => response.future);
     bloc.add(InitializeBackupsRepository(aBackupsCredential()));
     await pumpEventQueue();
     final closing = bloc.close();
@@ -250,7 +244,7 @@ void main() {
   });
 
   testWidgets('an open backup period draft cannot cross a reset', (
-    final tester,
+    tester,
   ) async {
     final controller = ScrollController();
     addTearDown(controller.dispose);
@@ -275,14 +269,13 @@ void main() {
       expect(bloc.state, isA<BackupsInitial>());
     });
     await tester.pump();
-    when(
-      () => api.setAutobackupPeriod(period: any(named: 'period')),
-    ).thenAnswer(
-      (_) async => ServerMutationResult(
-        outcome: ServerMutationOutcome.confirmed,
-        payload: ServerMutationPayload.available(aBackupConfiguration()),
-      ),
-    );
+    when(() => api.setAutobackupPeriod(period: any(named: 'period')))
+        .thenAnswer(
+          (_) async => ServerMutationResult(
+            outcome: ServerMutationOutcome.confirmed,
+            payload: ServerMutationPayload.available(aBackupConfiguration()),
+          ),
+        );
     await tester.runAsync(() async {
       await tester.tap(find.byType(FilledButton));
       await pumpEventQueue();
@@ -291,9 +284,9 @@ void main() {
     verifyNever(() => api.setAutobackupPeriod(period: any(named: 'period')));
   });
 
-  Future<void> dispatch(final BackupsEvent event) async {
+  Future<void> dispatch(BackupsEvent event) async {
     final settled = bloc.stream.firstWhere(
-      (final state) => state is! BackupsBusy && state is! BackupsInitializing,
+      (state) => state is! BackupsBusy && state is! BackupsInitializing,
     );
     bloc.add(event);
     await settled;
@@ -302,7 +295,7 @@ void main() {
 
   testWidgets(
     'failed bucket persistence settles initialization without configuring the server',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         bucket = null;
@@ -327,7 +320,7 @@ void main() {
 
   testWidgets(
     'a failed Hive flush retries the prepared bucket after reopening the page',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         await bloc.close();
@@ -336,7 +329,7 @@ void main() {
         final real = await Hive.openBox(BNames.resourcesBox);
         final box = _Box();
         when(() => box.put(any(), any())).thenAnswer(
-          (final call) => real.put(
+          (call) => real.put(
             call.positionalArguments.first,
             call.positionalArguments.last,
           ),
@@ -396,7 +389,7 @@ void main() {
   );
 
   testWidgets('removal clears the previous bucket before the next setup', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
@@ -443,14 +436,13 @@ void main() {
 
   testWidgets(
     'a restricted key stops setup before creating an application key',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         bucket = null;
         await ready(initialized: false);
-        when(
-          () => provider.createStorage(any()),
-        ).thenAnswer((_) async => InsufficientPermissions(data: ''));
+        when(() => provider.createStorage(any()))
+            .thenAnswer((_) async => InsufficientPermissions(data: ''));
         await dispatch(InitializeBackupsRepository(aBackupsCredential()));
         expect(bloc.state, isA<BackupsUninitialized>());
         expect(messages, contains('tokens.provider_access_denied'.tr()));
@@ -463,7 +455,7 @@ void main() {
   for (final retryFails in [false, true]) {
     testWidgets(
       'initialization retry persists its retained bucket before configuring, retryFails=$retryFails',
-      (final tester) async {
+      (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         await tester.runAsync(() async {
           bucket = null;
@@ -477,7 +469,7 @@ void main() {
           );
           final persisted = Completer<void>();
           var writes = 0;
-          when(saveBucket).thenAnswer((final call) async {
+          when(saveBucket).thenAnswer((call) async {
             if (++writes == 1) {
               throw StateError('Persistence failed');
             }
@@ -521,9 +513,9 @@ void main() {
             expect(bloc.state, isA<BackupsUninitialized>());
           } else {
             final input =
-                verify(
-                      () => api.initializeRepository(captureAny()),
-                    ).captured.single
+                verify(() => api.initializeRepository(captureAny()))
+                        .captured
+                        .single
                     as InitializeRepositoryInput;
             expect(input.locationId, 'bucket-id');
             expect(input.password, aBackupsApplicationKey().applicationKey);
@@ -535,15 +527,14 @@ void main() {
   }
 
   testWidgets('closing the presentation suppresses late mutation feedback', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
       await ready();
       final pending = Completer<ServerMutationResult<BackupConfiguration>>();
-      when(
-        () => api.setAutobackupPeriod(period: 15),
-      ).thenAnswer((_) => pending.future);
+      when(() => api.setAutobackupPeriod(period: 15))
+          .thenAnswer((_) => pending.future);
       bloc.add(const SetAutobackupPeriod(Duration(minutes: 15)));
       await pumpEventQueue();
       final closing = bloc.close();
@@ -559,7 +550,7 @@ void main() {
   });
 
   testWidgets('shows the server encryption key without rewriting the bucket', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
@@ -604,7 +595,7 @@ void main() {
 
   testWidgets(
     'initialization survives UI closure while waiting for local storage',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         bucket = null;
@@ -617,7 +608,7 @@ void main() {
               GenericResult(success: true, data: aBackupsApplicationKey()),
         );
         final persisted = Completer<void>();
-        when(saveBucket).thenAnswer((final call) async {
+        when(saveBucket).thenAnswer((call) async {
           await persisted.future;
           bucket = call.positionalArguments[1] as BackblazeBucket;
           return true;
@@ -632,12 +623,12 @@ void main() {
         await pumpEventQueue();
         expect(bloc.state, isA<BackupsInitializing>());
         final steps = connection.operations.pending.single.steps;
-        expect(steps.map((final step) => step.id), [
+        expect(steps.map((step) => step.id), [
           'storage',
           'credentials',
           'persist',
         ]);
-        expect(steps.map((final step) => step.status), [
+        expect(steps.map((step) => step.status), [
           OperationStatus.succeeded,
           OperationStatus.succeeded,
           OperationStatus.running,
@@ -649,9 +640,7 @@ void main() {
         await pumpEventQueue();
         expect(connection.backups.configValue.data?.isInitialized, isTrue);
         expect(
-          connection.operations.history.single.steps.map(
-            (final step) => step.status,
-          ),
+          connection.operations.history.single.steps.map((step) => step.status),
           everyElement(OperationStatus.succeeded),
         );
         final input =
@@ -665,15 +654,14 @@ void main() {
 
   testWidgets(
     'reset after creating storage stops before creating its application key',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         bucket = null;
         await ready(initialized: false);
         final created = Completer<GenericResult<String>>();
-        when(
-          () => provider.createStorage(any()),
-        ).thenAnswer((_) => created.future);
+        when(() => provider.createStorage(any()))
+            .thenAnswer((_) => created.future);
         bloc.add(InitializeBackupsRepository(aBackupsCredential()));
         await pumpEventQueue();
         hub.clear();
@@ -690,7 +678,7 @@ void main() {
   for (final rejected in [false, true]) {
     testWidgets(
       'unusable backup application key never reaches the server, rejected=$rejected',
-      (final tester) async {
+      (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         await tester.runAsync(() async {
           bucket = null;
@@ -724,7 +712,7 @@ void main() {
   }
 
   testWidgets('repository removal finishes local cleanup after UI closure', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
@@ -752,7 +740,7 @@ void main() {
     for (final outcome in ServerMutationOutcome.values) {
       for (final missing in [false, true]) {
         testWidgets('$operation ${outcome.name}, missing=$missing', (
-          final tester,
+          tester,
         ) async {
           await pumpForTest(tester, const SizedBox.shrink());
           await tester.runAsync(() async {
@@ -773,15 +761,12 @@ void main() {
                   : ServerMutationPayload.available(returned),
               message: 'secret-sentinel',
             );
-            when(
-              () => api.setAutobackupPeriod(period: any(named: 'period')),
-            ).thenAnswer((_) async => result);
-            when(
-              () => api.setAutobackupQuotas(any()),
-            ).thenAnswer((_) async => result);
-            when(
-              () => api.initializeRepository(any()),
-            ).thenAnswer((_) async => result);
+            when(() => api.setAutobackupPeriod(period: any(named: 'period')))
+                .thenAnswer((_) async => result);
+            when(() => api.setAutobackupQuotas(any()))
+                .thenAnswer((_) async => result);
+            when(() => api.initializeRepository(any()))
+                .thenAnswer((_) async => result);
             when(api.removeRepository).thenAnswer((_) async => result);
             final event = switch (operation) {
               'period' => const SetAutobackupPeriod(Duration(minutes: 15)),
@@ -822,7 +807,7 @@ void main() {
                   : 'server_mutation.payload_unavailable';
               expect(key.tr(), isNot(key));
               expect(
-                messages.where((final message) => message == key.tr()),
+                messages.where((message) => message == key.tr()),
                 hasLength(1),
               );
             }
@@ -834,7 +819,7 @@ void main() {
   }
 
   testWidgets('confirmed disabled schedule replaces the previous period', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
@@ -849,9 +834,10 @@ void main() {
       (mutation['configuration'] as Map<String, dynamic>)['autobackupPeriod'] =
           null;
       final returned = BackupConfiguration.fromGraphQL(
-        Mutation$SetAutobackupPeriod.fromJson(
-          fixture,
-        ).backup.setAutobackupPeriod.configuration!,
+        Mutation$SetAutobackupPeriod.fromJson(fixture)
+            .backup
+            .setAutobackupPeriod
+            .configuration!,
       );
       when(() => api.setAutobackupPeriod(period: null)).thenAnswer(
         (_) async => ServerMutationResult(
@@ -866,27 +852,20 @@ void main() {
   });
 
   for (final outcome in ServerMutationOutcome.values) {
-    testWidgets('snapshot removal waits for ${outcome.name}', (
-      final tester,
-    ) async {
+    testWidgets('snapshot removal waits for ${outcome.name}', (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         await ready();
         final original = List<Backup>.of(connection.backups.value.data!);
         final snapshotId = original.first.id;
         final pending = Completer<ServerMutationResult<void>>();
-        when(
-          () => api.forgetSnapshot(snapshotId),
-        ).thenAnswer((_) => pending.future);
-        final busy = bloc.stream.firstWhere(
-          (final state) => state is BackupsBusy,
-        );
+        when(() => api.forgetSnapshot(snapshotId))
+            .thenAnswer((_) => pending.future);
+        final busy = bloc.stream.firstWhere((state) => state is BackupsBusy);
         bloc.add(ForgetSnapshot(snapshotId));
         await busy;
         expect(connection.backups.value.data, original);
-        final done = bloc.stream.firstWhere(
-          (final state) => state is! BackupsBusy,
-        );
+        final done = bloc.stream.firstWhere((state) => state is! BackupsBusy);
         pending.complete(
           ServerMutationResult(
             outcome: outcome,
@@ -898,7 +877,7 @@ void main() {
         expect(
           connection.backups.value.data,
           outcome == ServerMutationOutcome.confirmed
-              ? original.where((final item) => item.id != snapshotId).toList()
+              ? original.where((item) => item.id != snapshotId).toList()
               : original,
         );
         expect(bloc.state, isNot(isA<BackupsBusy>()));
@@ -907,7 +886,7 @@ void main() {
 
     if (outcome == ServerMutationOutcome.confirmed) {
       testWidgets('force reload requests snapshot reconciliation', (
-        final tester,
+        tester,
       ) async {
         await pumpForTest(tester, const SizedBox.shrink());
         await tester.runAsync(() async {
@@ -927,7 +906,7 @@ void main() {
 
   testWidgets(
     'a backup batch tracks both jobs and retains an earlier failure',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         await ready();
@@ -993,7 +972,7 @@ void main() {
     for (final outcome in ServerMutationOutcome.values) {
       for (final missing in [false, true]) {
         testWidgets('job restore=$restore ${outcome.name}, missing=$missing', (
-          final tester,
+          tester,
         ) async {
           await pumpForTest(tester, const SizedBox.shrink());
           await tester.runAsync(() async {
@@ -1040,7 +1019,7 @@ void main() {
   for (final missingList in [false, true]) {
     testWidgets(
       'returned jobs are retained and deduplicated, missing list=$missingList',
-      (final tester) async {
+      (tester) async {
         await pumpForTest(tester, const SizedBox.shrink());
         await tester.runAsync(() async {
           await ready(jobsLoaded: !missingList);
@@ -1065,7 +1044,7 @@ void main() {
   }
   testWidgets(
     'initialization can retry with its existing bucket after rejection',
-    (final tester) async {
+    (tester) async {
       await pumpForTest(tester, const SizedBox.shrink());
       await tester.runAsync(() async {
         await ready(initialized: false);
@@ -1089,12 +1068,12 @@ void main() {
         expect(bloc.state, isA<BackupsInitialized>());
         verifyNever(() => provider.createStorage(any()));
         verifyNever(() => resources.reserveProviderCredential(any(), any()));
-        final inputs = verify(
-          () => api.initializeRepository(captureAny()),
-        ).captured.cast<InitializeRepositoryInput>();
+        final inputs = verify(() => api.initializeRepository(captureAny()))
+            .captured
+            .cast<InitializeRepositoryInput>();
         expect(inputs, hasLength(2));
         expect(
-          inputs.map((final input) => input.locationId),
+          inputs.map((input) => input.locationId),
           everyElement(aBackblazeBucket().bucketId),
         );
       });
@@ -1102,7 +1081,7 @@ void main() {
   );
 
   testWidgets('initialization needs an encryption key before calling the API', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
@@ -1125,7 +1104,7 @@ void main() {
   });
 
   testWidgets('mutation events do nothing before backup state loads', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
@@ -1150,15 +1129,14 @@ void main() {
   });
 
   testWidgets('configuration completion does not restore a removed snapshot', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
       await ready();
       final pending = Completer<ServerMutationResult<BackupConfiguration>>();
-      when(
-        () => api.setAutobackupPeriod(period: 15),
-      ).thenAnswer((_) => pending.future);
+      when(() => api.setAutobackupPeriod(period: 15))
+          .thenAnswer((_) => pending.future);
       final id = connection.backups.value.data!.first.id;
       when(() => api.forgetSnapshot(id)).thenAnswer(
         (_) async => ServerMutationResult<void>(
@@ -1177,22 +1155,21 @@ void main() {
       );
       await pumpEventQueue();
       expect(
-        bloc.state.backups.map((final backup) => backup.id),
+        bloc.state.backups.map((backup) => backup.id),
         isNot(contains(id)),
       );
     });
   });
 
   testWidgets('reset stops a backup batch at its original connection', (
-    final tester,
+    tester,
   ) async {
     await pumpForTest(tester, const SizedBox.shrink());
     await tester.runAsync(() async {
       await ready();
       final first = Completer<ServerMutationResult<ServerJob>>();
-      when(
-        () => api.startBackup(services.first.id),
-      ).thenAnswer((_) => first.future);
+      when(() => api.startBackup(services.first.id))
+          .thenAnswer((_) => first.future);
       bloc.add(CreateBackups(services));
       await pumpEventQueue();
       hub

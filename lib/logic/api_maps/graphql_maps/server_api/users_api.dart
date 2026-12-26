@@ -14,12 +14,12 @@ mixin UsersApi on GraphQLApiMap {
 
   Future<List<String>> getAllGroups() async {
     final client = await getClient();
-    return requireServerApiData(
-      await client.query$AllGroups(),
-    ).groups.allGroups.map((final group) => group.name).toList();
+    return requireServerApiData(await client.query$AllGroups()).groups.allGroups
+        .map((group) => group.name)
+        .toList();
   }
 
-  Future<User?> getUser(final String login) async {
+  Future<User?> getUser(String login) async {
     QueryResult<Query$GetUser> response;
     try {
       final GraphQLClient client = await getClient();
@@ -36,9 +36,9 @@ mixin UsersApi on GraphQLApiMap {
   }
 
   Future<ServerMutationResult<User>> createUser(
-    final String username,
-    final String? displayName,
-    final List<String>? directMemberOf,
+    String username,
+    String? displayName,
+    List<String>? directMemberOf,
   ) async {
     final client = await getClient();
     final response = await client.mutate$CreateUser(
@@ -56,16 +56,16 @@ mixin UsersApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.users.createUser,
-      decodePayload: (final mutation) =>
+      select: (data) => data.users.createUser,
+      decodePayload: (mutation) =>
           mutation.user == null ? null : User.fromGraphQL(mutation.user!),
     );
   }
 
   Future<ServerMutationResult<User>> updateUser(
-    final String username,
-    final String? displayName,
-    final List<String>? directMemberOf,
+    String username,
+    String? displayName,
+    List<String>? directMemberOf,
   ) async {
     final client = await getClient();
     final response = await client.mutate$UpdateUser(
@@ -83,13 +83,13 @@ mixin UsersApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.users.updateUser,
-      decodePayload: (final mutation) =>
+      select: (data) => data.users.updateUser,
+      decodePayload: (mutation) =>
           mutation.user == null ? null : User.fromGraphQL(mutation.user!),
     );
   }
 
-  Future<ServerMutationResult<void>> deleteUser(final String username) async {
+  Future<ServerMutationResult<void>> deleteUser(String username) async {
     final client = await getClient();
     final response = await client.mutate$DeleteUser(
       Options$Mutation$DeleteUser(
@@ -100,13 +100,13 @@ mixin UsersApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.users.deleteUser,
+      select: (data) => data.users.deleteUser,
     );
   }
 
   Future<ServerMutationResult<User>> addSshKey(
-    final String username,
-    final String sshKey,
+    String username,
+    String sshKey,
   ) async {
     final client = await getClient();
     final response = await client.mutate$AddSshKey(
@@ -120,15 +120,15 @@ mixin UsersApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.users.addSshKey,
-      decodePayload: (final mutation) =>
+      select: (data) => data.users.addSshKey,
+      decodePayload: (mutation) =>
           mutation.user == null ? null : User.fromGraphQL(mutation.user!),
     );
   }
 
   Future<ServerMutationResult<User>> removeSshKey(
-    final String username,
-    final String sshKey,
+    String username,
+    String sshKey,
   ) async {
     final client = await getClient();
     final response = await client.mutate$RemoveSshKey(
@@ -142,14 +142,14 @@ mixin UsersApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.users.removeSshKey,
-      decodePayload: (final mutation) =>
+      select: (data) => data.users.removeSshKey,
+      decodePayload: (mutation) =>
           mutation.user == null ? null : User.fromGraphQL(mutation.user!),
     );
   }
 
   Future<ServerMutationResult<String>> generatePasswordResetLink(
-    final String username,
+    String username,
   ) async {
     final client = await getClient();
     final response = await client.mutate$GeneratePasswordResetLink(
@@ -164,15 +164,14 @@ mixin UsersApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) => data.users.generatePasswordResetLink,
-      decodePayload: (final mutation) =>
-          nonEmptySecret(mutation.passwordResetLink),
+      select: (data) => data.users.generatePasswordResetLink,
+      decodePayload: (mutation) => nonEmptySecret(mutation.passwordResetLink),
     );
   }
 
   Future<ServerMutationResult<void>> deleteEmailPassword(
-    final String username,
-    final String uuid,
+    String username,
+    String uuid,
   ) async {
     final client = await getClient();
     final response = await client.mutate$DeleteEmailPassword(
@@ -187,8 +186,7 @@ mixin UsersApi on GraphQLApiMap {
     );
     return decodeServerMutation(
       response,
-      select: (final data) =>
-          data.emailPasswordMetadataMutations.deleteEmailPassword,
+      select: (data) => data.emailPasswordMetadataMutations.deleteEmailPassword,
     );
   }
 }

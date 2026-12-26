@@ -9,7 +9,7 @@ class SnapshotIdTile extends StatelessWidget {
   final String snapshotId;
 
   @override
-  Widget build(final BuildContext context) => ListTile(
+  Widget build(BuildContext context) => ListTile(
     onLongPress: () async {
       await PlatformAdapter.setClipboard(snapshotId);
       getIt<NavigationService>().showSnackBar('basis.copied_to_clipboard'.tr());

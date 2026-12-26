@@ -19,7 +19,7 @@ class UserFormView extends StatelessWidget {
   final Widget groupsSelector;
 
   @override
-  Widget build(final BuildContext context) => legacy.reactiveForm(
+  Widget build(BuildContext context) => legacy.reactiveForm(
     formGroup: userForm.form,
     child: Column(
       children: [
@@ -60,23 +60,19 @@ class UserFormView extends StatelessWidget {
         const Gap(24),
         ValueListenableBuilder<bool>(
           valueListenable: userForm.isSubmitting,
-          builder: (final context, final isSubmitting, final _) =>
-              BrandButton.filled(
-                onPressed: isSubmitting ? null : userForm.submit,
-                title: userForm.isEdit
-                    ? context.tr('basis.apply')
-                    : context.tr('basis.create'),
-              ),
+          builder: (context, isSubmitting, _) => BrandButton.filled(
+            onPressed: isSubmitting ? null : userForm.submit,
+            title: userForm.isEdit
+                ? context.tr('basis.apply')
+                : context.tr('basis.create'),
+          ),
         ),
         const SizedBox(height: 24),
       ],
     ),
   );
 
-  static String _maxLengthMessage(
-    final BuildContext context,
-    final Object? error,
-  ) {
+  static String _maxLengthMessage(BuildContext context, Object? error) {
     final details = error! as Map<String, dynamic>;
     return context.tr(
       'validations.length_longer',
@@ -88,15 +84,12 @@ class UserFormView extends StatelessWidget {
   }
 
   static Map<String, String Function(Object?)> _validationMessages(
-    final BuildContext context,
+    BuildContext context,
   ) => {
-    ValidationMessage.required: (final _) => context.tr('validations.required'),
-    ValidationMessage.maxLength: (final error) =>
-        _maxLengthMessage(context, error),
-    ValidationMessage.pattern: (final _) =>
-        context.tr('validations.invalid_format'),
-    UserForm.errReservedLogin: (final _) => context.tr('validations.root_name'),
-    UserForm.errLoginTaken: (final _) =>
-        context.tr('validations.already_exist'),
+    ValidationMessage.required: (_) => context.tr('validations.required'),
+    ValidationMessage.maxLength: (error) => _maxLengthMessage(context, error),
+    ValidationMessage.pattern: (_) => context.tr('validations.invalid_format'),
+    UserForm.errReservedLogin: (_) => context.tr('validations.root_name'),
+    UserForm.errLoginTaken: (_) => context.tr('validations.already_exist'),
   };
 }

@@ -12,7 +12,7 @@ class ServerLogEntry extends Equatable {
     required this.timestamp,
   });
 
-  ServerLogEntry.fromGraphQL(final Fragment$LogEntry log)
+  ServerLogEntry.fromGraphQL(Fragment$LogEntry log)
     : this(
         message: log.message,
         cursor: log.cursor,
@@ -32,7 +32,7 @@ class ServerLogEntry extends Equatable {
   static final DateFormat _formatter = DateFormat('HH:mm:ss');
   String get utcTimeString => _formatter.format(timestamp);
   String get localTimeString => _formatter.format(timestamp.toLocal());
-  String localDateString(final String locale) =>
+  String localDateString(String locale) =>
       DateFormat.yMMMMEEEEd(locale).format(timestamp.toLocal());
   String get fullUTCString => timestamp.toUtc().toIso8601String();
 
@@ -50,7 +50,7 @@ class ServerLogEntry extends Equatable {
 class ServerLogsPageMeta extends Equatable {
   const ServerLogsPageMeta({required this.downCursor, required this.upCursor});
 
-  ServerLogsPageMeta.fromGraphQL(final Query$Logs$logs$paginated$pageMeta meta)
+  ServerLogsPageMeta.fromGraphQL(Query$Logs$logs$paginated$pageMeta meta)
     : this(downCursor: meta.downCursor, upCursor: meta.upCursor);
 
   final String? downCursor;

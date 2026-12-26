@@ -30,10 +30,10 @@ class PreferencesRepository {
   Future<bool> getDarkThemeModeFlag() async =>
       (await dataSource.getDarkThemeModeFlag()) ?? false;
 
-  Future<void> setDarkThemeModeFlag({required final bool useDark}) =>
+  Future<void> setDarkThemeModeFlag({required bool useDark}) =>
       dataSource.setDarkThemeModeFlag(useDark: useDark);
 
-  Future<void> setSystemThemeModeFlag({required final bool useSystem}) =>
+  Future<void> setSystemThemeModeFlag({required bool useSystem}) =>
       dataSource.setSystemThemeModeFlag(useSystem: useSystem);
 
   Future<List<Locale>> supportedLocales() async => getSupportedLocales();
@@ -49,7 +49,7 @@ class PreferencesRepository {
     return chosenLocale ?? Localization.systemLocale;
   }
 
-  Future<void> setActiveLocale(final Locale newLocale) async {
+  Future<void> setActiveLocale(Locale newLocale) async {
     await dataSource.setLocale(newLocale.toString());
   }
 
@@ -61,6 +61,6 @@ class PreferencesRepository {
   Future<bool> getShouldShowOnboarding() => dataSource.getOnboardingFlag();
 
   /// true when we need to show onboarding
-  Future<void> setShouldShowOnboarding({required final bool shouldOnboard}) =>
+  Future<void> setShouldShowOnboarding({required bool shouldOnboard}) =>
       dataSource.setOnboardingFlag(shouldOnboard: shouldOnboard);
 }

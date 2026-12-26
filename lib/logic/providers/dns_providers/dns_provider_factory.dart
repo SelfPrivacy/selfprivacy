@@ -14,8 +14,8 @@ class UnknownProviderException implements Exception {
 
 class DnsProviderFactory {
   static DnsProvider createDnsProviderInterface(
-    final DnsProviderSettings settings, {
-    final RestApiClientFactory? clientFactory,
+    DnsProviderSettings settings, {
+    RestApiClientFactory? clientFactory,
   }) {
     switch (settings.provider) {
       case DnsProviderType.cloudflare:

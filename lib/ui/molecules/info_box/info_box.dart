@@ -7,7 +7,7 @@ class InfoBox extends StatelessWidget {
   final bool isWarning;
 
   @override
-  Widget build(final BuildContext context) => Wrap(
+  Widget build(BuildContext context) => Wrap(
     spacing: 8,
     runSpacing: 16,
     crossAxisAlignment: WrapCrossAlignment.center,
@@ -19,9 +19,8 @@ class InfoBox extends StatelessWidget {
       ),
       Text(
         text,
-        style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-          color: Theme.of(context).colorScheme.onSurface,
-        ),
+        style: Theme.of(context).textTheme.bodyMedium!
+            .copyWith(color: Theme.of(context).colorScheme.onSurface),
       ),
     ],
   );

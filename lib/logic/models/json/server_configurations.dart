@@ -10,7 +10,7 @@ class AutoUpgradeConfigurations extends Equatable {
     required this.allowReboot,
   });
 
-  factory AutoUpgradeConfigurations.fromJson(final Map<String, dynamic> json) =>
+  factory AutoUpgradeConfigurations.fromJson(Map<String, dynamic> json) =>
       _$AutoUpgradeConfigurationsFromJson(json);
 
   final bool enable;

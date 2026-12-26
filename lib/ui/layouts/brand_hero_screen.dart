@@ -52,7 +52,7 @@ class BrandHeroScreen extends StatelessWidget {
   final bool hasSupportDrawer;
 
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final Widget heroIconWidget =
         this.heroIconWidget ??
         Icon(
@@ -97,9 +97,9 @@ class BrandHeroScreen extends StatelessWidget {
                               heroSubtitle!,
                               style: Theme.of(context).textTheme.bodyMedium!
                                   .copyWith(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.onSurface,
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .onSurface,
                                   ),
                               textAlign: TextAlign.center,
                             ),
@@ -157,7 +157,7 @@ class HeroSliverAppBar extends StatefulWidget {
 class _HeroSliverAppBarState extends State<HeroSliverAppBar> {
   Size _size = Size.zero;
   @override
-  Widget build(final BuildContext context) {
+  Widget build(BuildContext context) {
     final isMobile =
         widget.ignoreBreakpoints || Breakpoints.small.isActive(context);
     final isJobsListEmpty =
@@ -201,10 +201,10 @@ class _HeroSliverAppBarState extends State<HeroSliverAppBar> {
           ? null
           : FlexibleSpaceBar(
               title: LayoutBuilder(
-                builder: (final context, final constraints) => SizedBox(
+                builder: (context, constraints) => SizedBox(
                   width: constraints.maxWidth - 72.0,
                   child: WidgetSize(
-                    onChange: (final Size size) => setState(() => _size = size),
+                    onChange: (Size size) => setState(() => _size = size),
                     child: Text(
                       widget.heroTitle,
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(

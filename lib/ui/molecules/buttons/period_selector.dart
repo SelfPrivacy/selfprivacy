@@ -14,13 +14,13 @@ class PeriodSelector extends StatelessWidget {
   final Function(Period) onChange;
 
   @override
-  Widget build(final BuildContext context) => SegmentedButtons(
+  Widget build(BuildContext context) => SegmentedButtons(
     isSelected: [
       period == Period.month,
       period == Period.day,
       period == Period.hour,
     ],
-    onPressed: (final index) {
+    onPressed: (index) {
       switch (index) {
         case 0:
           onChange(Period.month);

@@ -48,8 +48,8 @@ class AppController with ChangeNotifier {
 
   Future<void> init({
     // required final AppPreferencesRepository repo,
-    required final ThemeData lightThemeData,
-    required final ThemeData darkThemeData,
+    required ThemeData lightThemeData,
+    required ThemeData darkThemeData,
   }) async {
     // _repo = repo;
 
@@ -89,9 +89,7 @@ class AppController with ChangeNotifier {
   }
 
   // updateRepoReference
-  Future<void> setShouldShowOnboarding({
-    required final bool shouldOnboard,
-  }) async {
+  Future<void> setShouldShowOnboarding({required bool shouldOnboard}) async {
     // Do not perform any work if new and old flag values are identical
     if (shouldOnboard == shouldShowOnboarding) {
       return;
@@ -105,7 +103,7 @@ class AppController with ChangeNotifier {
     await _repo.setShouldShowOnboarding(shouldOnboard: shouldOnboard);
   }
 
-  Future<void> setSystemThemeModeFlag({required final bool useSystem}) async {
+  Future<void> setSystemThemeModeFlag({required bool useSystem}) async {
     // Do not perform any work if new and old ThemeMode are identical
     if (systemThemeModeActive == useSystem) {
       return;
@@ -121,7 +119,7 @@ class AppController with ChangeNotifier {
     await _repo.setSystemThemeModeFlag(useSystem: useSystem);
   }
 
-  Future<void> setDarkThemeModeFlag({required final bool useDark}) async {
+  Future<void> setDarkThemeModeFlag({required bool useDark}) async {
     // Do not perform any work if new and old ThemeMode are identical
     if (darkThemeModeActive == useDark) {
       return;
@@ -137,7 +135,7 @@ class AppController with ChangeNotifier {
     await _repo.setDarkThemeModeFlag(useDark: useDark);
   }
 
-  Future<void> setLocale(final Locale newLocale) async {
+  Future<void> setLocale(Locale newLocale) async {
     // Do not perform any work if new and old Locales are identical
     if (newLocale == _locale) {
       return;

@@ -80,10 +80,23 @@ class HiveConfig {
     // load encrypted boxes into memory
     final HiveAesCipher cipher = await getCipher();
 
-    await Hive.openBox(BNames.serverInstallationBox, encryptionCipher: cipher);
-    await Hive.openBox(BNames.resourcesBox, encryptionCipher: cipher);
-    await Hive.openBox(BNames.wizardDataBox, encryptionCipher: cipher);
-    await Hive.openBox(BNames.wizardRunsBox, encryptionCipher: cipher);
+    try {
+      await Hive.openBox(
+        BNames.serverInstallationBox,
+        encryptionCipher: cipher,
+      );
+      await Hive.openBox(BNames.resourcesBox, encryptionCipher: cipher);
+      await Hive.openBox(BNames.wizardDataBox, encryptionCipher: cipher);
+      await Hive.openBox(BNames.wizardRunsBox, encryptionCipher: cipher);
+    } on HiveError {
+      await Hive.close();
+      throw PlatformException(
+        code: 'hive_box_unreadable',
+        message:
+            'Could not open encrypted data. The key may be incorrect or the '
+            'data may be damaged.',
+      );
+    }
   }
 
   // migrations

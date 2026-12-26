@@ -1,11 +1,12 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class SecureStorage {
   static const FlutterSecureStorage secureStorage = FlutterSecureStorage(
-    aOptions: AndroidOptions(resetOnError: false),
+    // Keep a recoverable copy during Android migrations from pre-v10 stores.
+    aOptions: AndroidOptions(resetOnError: false, migrateWithBackup: true),
   );
   static String keyName = 'key';
 
@@ -16,7 +17,20 @@ class SecureStorage {
     }
     final String? string = await secureStorage.read(key: keyName);
 
-    return base64Url.decode(string!);
+    if (string != null) {
+      try {
+        final key = base64Url.decode(string);
+        if (key.length == 32) {
+          return key;
+        }
+      } on FormatException {
+        // The decoder's error includes the input. Never display it.
+      }
+    }
+    throw PlatformException(
+      code: 'hive_key_invalid',
+      message: 'Secure storage returned an invalid encryption key.',
+    );
   }
 
   static Future<void> setKey(final List<int> key) async {

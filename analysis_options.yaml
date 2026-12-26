@@ -12,6 +12,7 @@ include: package:flutter_lints/flutter.yaml
 analyzer:
   exclude:
     - flatpak-build/**
+    - lib/generated/brand_icons/brand_icons.dart
     - lib/generated_plugin_registrant.dart
     - lib/**.g.dart
     - lib/**.graphql.dart

@@ -5,7 +5,7 @@ import 'package:flutter/widgets.dart' as flutter;
 
 /// Constant [flutter.IconData] values backed by the BrandIcons font.
 @flutter.staticIconProvider
-abstract final class BrandIcons() {
+abstract final class BrandIcons {
   static const String _fontFamily = 'BrandIcons';
   static const String? _fontPackage = null;
 

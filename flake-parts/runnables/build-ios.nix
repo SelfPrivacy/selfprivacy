@@ -6,6 +6,15 @@
 }:
 
 let
+  # Native assets use the iPhoneOS SDK and flat frameworks without Versions/Current.
+  xcrun = pkgs.writeShellScriptBin "xcrun" ''
+    if [[ "$1" == codesign ]]; then
+      shift
+      exec /usr/bin/codesign "$@"
+    fi
+    exec /usr/bin/xcrun "$@"
+  '';
+
   iosBuildScript = pkgs.writeShellApplication {
     name = "ios-build-script";
 
@@ -92,6 +101,7 @@ pkgs.stdenvNoCC.mkDerivation rec {
     wrapProgram $out/bin/${name} \
       --set DEVELOPER_DIR "${sp.ourXcode}/Contents/Developer" \
       --prefix PATH : "${sp.ourXcode}/Contents/Developer/usr/bin/" \
-      --prefix PATH : "${lib.makeBinPath sp.buildTools}"
+      --prefix PATH : "${lib.makeBinPath sp.buildTools}" \
+      --prefix PATH : "${xcrun}/bin"
   '';
 }

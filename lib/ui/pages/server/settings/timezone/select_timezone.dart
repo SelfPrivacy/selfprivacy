@@ -122,6 +122,16 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
     final pending = state.pending<ChangeServerTimezoneJob>();
     final locations =
         timeZoneDatabase.locations.values
+            // Keep regional names and the server's current ID, but avoid
+            // listing legacy abbreviations and duplicate Etc/* entries.
+            .where(
+              (final location) =>
+                  location.name == state.timezone ||
+                  location.name == 'UTC' ||
+                  location.name == 'GMT' ||
+                  (location.name.contains('/') &&
+                      !location.name.startsWith('Etc/')),
+            )
             .where(
               (final location) =>
                   location.name
@@ -131,11 +141,11 @@ class _SelectTimezonePageState extends State<SelectTimezonePage> {
                   location.name.toLowerCase().contains(_filter) ||
                   (_zoneNames[location.name]?.toLowerCase().contains(_filter) ??
                       false) ||
-                  Duration(
-                    milliseconds: location
-                        .timeZone(_now.millisecondsSinceEpoch)
-                        .offset,
-                  ).toTimezoneOffsetFormat().contains(_filter),
+                  location
+                      .timeZone(_now.millisecondsSinceEpoch)
+                      .offset
+                      .toTimezoneOffsetFormat()
+                      .contains(_filter),
             )
             .toList()
           ..sort((final a, final b) {

@@ -51,7 +51,7 @@ import 'package:selfprivacy/ui/pages/setup/recovering/recovery_routing.dart';
 import 'package:selfprivacy/ui/pages/users/users.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
-import 'package:timezone/data/latest.dart';
+import 'package:timezone/data/latest_all.dart';
 
 import '../fakes/hive/in_memory_hive.dart';
 import '../helpers/fixtures/credential_fixtures.dart';

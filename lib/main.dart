@@ -14,7 +14,8 @@ import 'package:selfprivacy/config/preferences_repository/datasources/preference
 import 'package:selfprivacy/config/preferences_repository/inherited_preferences_repository.dart';
 import 'package:selfprivacy/ui/pages/errors/failed_to_init_secure_storage.dart';
 import 'package:selfprivacy/ui/router/router.dart';
-import 'package:timezone/data/latest.dart' as tz;
+import 'package:skeletonizer/skeletonizer.dart';
+import 'package:timezone/data/latest_all.dart' as tz;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -137,6 +138,9 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
     }
     ErrorWidget.builder = (final FlutterErrorDetails errorDetails) => error;
 
-    return widget ?? error;
+    return SkeletonizerConfig(
+      data: SkeletonizerConfigData(brightness: Theme.of(context).brightness),
+      child: widget ?? error,
+    );
   }
 }

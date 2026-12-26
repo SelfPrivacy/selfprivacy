@@ -85,6 +85,16 @@
       "hash": "sha256-HkJ1ffCAQfMMYjbKtI8pVShpEN60zzOhR/4qAdxzlew="
     }
   },
+  "androidx.annotation:annotation:1.10.0": {
+    "annotation-1.10.0.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.10.0/annotation-1.10.0.module",
+      "hash": "sha256-Wy1Dh/OE5ZE6SuyXmiDs4Tu1zpkryQqWLeof7qf6iek="
+    },
+    "annotation-1.10.0.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.10.0/annotation-1.10.0.pom",
+      "hash": "sha256-iA979LNdBgdGy+8xnUoFK0vYJrtxtAUA5VMZch/6TnY="
+    }
+  },
   "androidx.annotation:annotation:1.9.1": {
     "annotation-1.9.1.module": {
       "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.9.1/annotation-1.9.1.module",
@@ -147,6 +157,20 @@
     "annotation-experimental-1.0.0.pom": {
       "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-experimental/1.0.0/annotation-experimental-1.0.0.pom",
       "hash": "sha256-a3P/Zgj0sdbLq2ILZXCKOC0LOZAc9Oaw0W+EobBNdzI="
+    }
+  },
+  "androidx.annotation:annotation-jvm:1.10.0": {
+    "annotation-jvm-1.10.0.jar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.10.0/annotation-jvm-1.10.0.jar",
+      "hash": "sha256-3dBy3btVMXjiBVF853ey8Fqp5BKYLZ7LTu3HTxIS9pc="
+    },
+    "annotation-jvm-1.10.0.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.10.0/annotation-jvm-1.10.0.module",
+      "hash": "sha256-Qq/KN0GUJz5AZ7k3z8RHvTyMT9RB9B1E+VQFDf1hBt0="
+    },
+    "annotation-jvm-1.10.0.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.10.0/annotation-jvm-1.10.0.pom",
+      "hash": "sha256-XuzgkDtIEKodqFQU3EwnRgRth4pUOqEt1PH+dBcfdQY="
     }
   },
   "androidx.annotation:annotation-jvm:1.9.1": {
@@ -711,192 +735,152 @@
       "hash": "sha256-T47oIrC1dQe67enHJu1QgFiPubdE9cgNTFXdaLaGvbw="
     }
   },
-  "androidx.datastore:datastore:1.1.7": {
-    "datastore-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.1.7/datastore-1.1.7.module",
-      "hash": "sha256-cFRQ1eDQqEwVma4UIamWnjqnBLw5ZA681nHkZD0vyPg="
+  "androidx.datastore:datastore:1.2.1": {
+    "datastore-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.2.1/datastore-1.2.1.module",
+      "hash": "sha256-D6hSbHgraHNy74xUNaYfJ5XsAh82zoGFTmQVPfVDExM="
     },
-    "datastore-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.1.7/datastore-1.1.7.pom",
-      "hash": "sha256-H33IP+S8ltn70rAOEF1BpvANmlMCAo7dMOLe9CQQB3A="
+    "datastore-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.2.1/datastore-1.2.1.pom",
+      "hash": "sha256-52HVFfSyXthce63NiGnG/BSuHmaeLF+g9sn+iSgfXQM="
     }
   },
-  "androidx.datastore:datastore-android:1.1.7": {
-    "datastore-android-1.1.7.aar": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.1.7/datastore-android-1.1.7.aar",
-      "hash": "sha256-JsEsZBfn5M/TY4aqjMK5g5/oemeS+CCAWCe95NJ/nm4="
+  "androidx.datastore:datastore-android:1.2.1": {
+    "datastore-android-1.2.1.aar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.2.1/datastore-android-1.2.1.aar",
+      "hash": "sha256-xMwCKYbM50OnDvbQtviQTI/KtI7Tpf94QgJ4hADg9nk="
     },
-    "datastore-android-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.1.7/datastore-android-1.1.7.module",
-      "hash": "sha256-Zp8mla3Vm6tgTcUJCoeeQWPd/1UO91oSmMTsIlDIN/k="
+    "datastore-android-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.2.1/datastore-android-1.2.1.module",
+      "hash": "sha256-ehlWviKfrhVFIWDOru4Xzbs9T5S6iatgg5zYXZRcy4w="
     },
-    "datastore-android-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.1.7/datastore-android-1.1.7.pom",
-      "hash": "sha256-MKB3rsV+2JMb59l9hCP2q2VHJkM5xQjoWVgWXS81u3c="
+    "datastore-android-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.2.1/datastore-android-1.2.1.pom",
+      "hash": "sha256-QrV9fJmP5Rk6t+0rKCbmp1cjF1WTXWCnX8lhtPl79Oo="
     }
   },
-  "androidx.datastore:datastore-core:1.1.7": {
-    "datastore-core-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.1.7/datastore-core-1.1.7.module",
-      "hash": "sha256-SCE5cznjJy+VE55AiYW8kThK2jymbkJO2K9ldwcN5Ik="
+  "androidx.datastore:datastore-core:1.2.1": {
+    "datastore-core-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.2.1/datastore-core-1.2.1.module",
+      "hash": "sha256-PsuQuyXi5OZ09U4VSWSZINGzHPOcjKLCyREV6Pivje0="
     },
-    "datastore-core-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.1.7/datastore-core-1.1.7.pom",
-      "hash": "sha256-sihFZMJPTRvKnxqrqjKeO6Rf8dfinnu+7jfKkfyt6/o="
+    "datastore-core-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.2.1/datastore-core-1.2.1.pom",
+      "hash": "sha256-xQ8uSECCuGNRBn74OB07ApFTWjzbnlIgiRBZMPhNI7M="
     }
   },
-  "androidx.datastore:datastore-core-android:1.1.7": {
-    "datastore-core-android-1.1.7.aar": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.1.7/datastore-core-android-1.1.7.aar",
-      "hash": "sha256-rcodfN5zQG/MoqDuq6xjRZrcnR/iAbeboIcR+i4zGYQ="
+  "androidx.datastore:datastore-core-android:1.2.1": {
+    "datastore-core-android-1.2.1.aar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.2.1/datastore-core-android-1.2.1.aar",
+      "hash": "sha256-Q17a17yx+7GipG3nvk1trymUebMyjr91fr3+AoEMvdg="
     },
-    "datastore-core-android-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.1.7/datastore-core-android-1.1.7.module",
-      "hash": "sha256-o4vrTtqeL5LAaELbuneq6STl7iLDblM8aWDxsFQxO90="
+    "datastore-core-android-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.2.1/datastore-core-android-1.2.1.module",
+      "hash": "sha256-bQdjAukJZcxR2STEtnplqfqRvd59EHvFeco6IhVQhtU="
     },
-    "datastore-core-android-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.1.7/datastore-core-android-1.1.7.pom",
-      "hash": "sha256-yF++EiojbIKiur5o4+qGLEm3s42zNsGSnKg1LskCVkY="
+    "datastore-core-android-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.2.1/datastore-core-android-1.2.1.pom",
+      "hash": "sha256-w/79rLpSc2DXs1Zane9mZ1MANJbOkOOYrasWfNfGME8="
     }
   },
-  "androidx.datastore:datastore-core-jvm:1.1.7": {
-    "datastore-core-jvm-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-jvm/1.1.7/datastore-core-jvm-1.1.7.module",
-      "hash": "sha256-WAIcdnCvlpdFVtdf9OQYwJnNEhF5zpL4NH38rcZ7ADI="
+  "androidx.datastore:datastore-core-okio:1.2.1": {
+    "datastore-core-okio-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.2.1/datastore-core-okio-1.2.1.module",
+      "hash": "sha256-Uio4O9pYJQuWCKnOZ2L8oPVL6aOPlEay0uJhwsnOsqg="
     },
-    "datastore-core-jvm-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-jvm/1.1.7/datastore-core-jvm-1.1.7.pom",
-      "hash": "sha256-nT60dKFPiuTgaP/MHJGij/2u0vC2Mhb6UWI2z7pq7i0="
+    "datastore-core-okio-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.2.1/datastore-core-okio-1.2.1.pom",
+      "hash": "sha256-l6IMy9DxVBo743GsqYmHKPZS/hpYg/9SuUg8YSvS5yg="
     }
   },
-  "androidx.datastore:datastore-core-okio:1.1.7": {
-    "datastore-core-okio-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.1.7/datastore-core-okio-1.1.7.module",
-      "hash": "sha256-R/rbjK/1mCrCnMwf841CBu4p7LlH+gbUBwwOvBCGp+s="
+  "androidx.datastore:datastore-core-okio-jvm:1.2.1": {
+    "datastore-core-okio-jvm-1.2.1.jar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.2.1/datastore-core-okio-jvm-1.2.1.jar",
+      "hash": "sha256-et5iOaZ2dINPVyRCjncsQXYintML4lOsflIIKikH7gU="
     },
-    "datastore-core-okio-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.1.7/datastore-core-okio-1.1.7.pom",
-      "hash": "sha256-sHWzazlcGSRjcPhvDYZfkZFL6GGedgg9yFXqjOHHZ80="
+    "datastore-core-okio-jvm-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.2.1/datastore-core-okio-jvm-1.2.1.module",
+      "hash": "sha256-h1PfOHGdyVNabVODRmi5E30+EWcQghuya3h6hcn8v8o="
+    },
+    "datastore-core-okio-jvm-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.2.1/datastore-core-okio-jvm-1.2.1.pom",
+      "hash": "sha256-9jvfHz3Gn4wQi57GB8QznRIVm9lbamqtNKNAriG1N+s="
     }
   },
-  "androidx.datastore:datastore-core-okio-jvm:1.1.7": {
-    "datastore-core-okio-jvm-1.1.7.jar": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.1.7/datastore-core-okio-jvm-1.1.7.jar",
-      "hash": "sha256-KRUGtPzjmCSXk+MnIHY1vU3yUYHZU5gI1xgaSr0IdfU="
+  "androidx.datastore:datastore-preferences:1.2.1": {
+    "datastore-preferences-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.2.1/datastore-preferences-1.2.1.module",
+      "hash": "sha256-PUNQ7Xp1zd4+Mgos0/swi6pmXssWO5ERdx2skVoAOAM="
     },
-    "datastore-core-okio-jvm-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.1.7/datastore-core-okio-jvm-1.1.7.module",
-      "hash": "sha256-BbIQj/Vl6ysar7a55NUfg0p7+qwvTfx6gbOZLX5r7SE="
-    },
-    "datastore-core-okio-jvm-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.1.7/datastore-core-okio-jvm-1.1.7.pom",
-      "hash": "sha256-Cc6ynT7lRix24t0/rGV6scTFA3ON7Mw0dtz6j+lNTX8="
+    "datastore-preferences-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.2.1/datastore-preferences-1.2.1.pom",
+      "hash": "sha256-W7cH+HuxAtYYXH82X7a2Ms6Nk6HgdEJ036iplkNQLoU="
     }
   },
-  "androidx.datastore:datastore-jvm:1.1.7": {
-    "datastore-jvm-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-jvm/1.1.7/datastore-jvm-1.1.7.module",
-      "hash": "sha256-Mzw3HdEuwXTn0xv/+qncg5b/ubFriJcet1fAgXqvueU="
+  "androidx.datastore:datastore-preferences-android:1.2.1": {
+    "datastore-preferences-android-1.2.1.aar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.2.1/datastore-preferences-android-1.2.1.aar",
+      "hash": "sha256-3hkImTNmAlabM6Mbf6thakV3R6gPwB78GwyfcijYAmA="
     },
-    "datastore-jvm-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-jvm/1.1.7/datastore-jvm-1.1.7.pom",
-      "hash": "sha256-ujYRvGXOKy6BBTYANL47t4i1K9eTpk0ozgHruGSYZtY="
+    "datastore-preferences-android-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.2.1/datastore-preferences-android-1.2.1.module",
+      "hash": "sha256-akQqqpZj+YnbWBE/gFkZ2VFAJSweJ5L2Kjo82L+ADj8="
+    },
+    "datastore-preferences-android-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.2.1/datastore-preferences-android-1.2.1.pom",
+      "hash": "sha256-sp6seCIC2ch4oHYKlUdmsR+IhwFN+Rd1dWRDVcesglg="
     }
   },
-  "androidx.datastore:datastore-preferences:1.1.7": {
-    "datastore-preferences-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.1.7/datastore-preferences-1.1.7.module",
-      "hash": "sha256-JPaGZgXtAnxuExWMoYRk0qGvG6il8M4/8iJLdgT+Cis="
+  "androidx.datastore:datastore-preferences-core:1.2.1": {
+    "datastore-preferences-core-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.2.1/datastore-preferences-core-1.2.1.module",
+      "hash": "sha256-RhuLV+aHzDFW7/tPrayde7XadyMm7mo0hE61nrCR2Yw="
     },
-    "datastore-preferences-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.1.7/datastore-preferences-1.1.7.pom",
-      "hash": "sha256-zjGYjzrXPf/srVs50YVx/9n03fK537Uru1bDL49qKzY="
+    "datastore-preferences-core-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.2.1/datastore-preferences-core-1.2.1.pom",
+      "hash": "sha256-lGmC5zev6Fn5A5+6GFdcodTx520Yghu3M9O0C0LeCvk="
     }
   },
-  "androidx.datastore:datastore-preferences-android:1.1.7": {
-    "datastore-preferences-android-1.1.7.aar": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.1.7/datastore-preferences-android-1.1.7.aar",
-      "hash": "sha256-Gz1wOrx2W2BRczSwTFtSDm4lFoovLXPVsM2XXSAFT40="
+  "androidx.datastore:datastore-preferences-core-android:1.2.1": {
+    "datastore-preferences-core-android-1.2.1.aar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.2.1/datastore-preferences-core-android-1.2.1.aar",
+      "hash": "sha256-SMIjXldvsBX4YXJuee6UdJSON9ox0siHwW6+tGgXBZ8="
     },
-    "datastore-preferences-android-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.1.7/datastore-preferences-android-1.1.7.module",
-      "hash": "sha256-SdBVrmYRrXcPbj0i7saHW19as6c5iEHPhMrhjVyJ06I="
+    "datastore-preferences-core-android-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.2.1/datastore-preferences-core-android-1.2.1.module",
+      "hash": "sha256-HjuwBxdFtHOiaOJLoiPE2vhn0OQJQGiRFvy4h3DKnZ8="
     },
-    "datastore-preferences-android-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.1.7/datastore-preferences-android-1.1.7.pom",
-      "hash": "sha256-onloi4UgJL6N0ay+Wa5aY6KZp9oWpDtgsD6vADoxZ/4="
+    "datastore-preferences-core-android-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.2.1/datastore-preferences-core-android-1.2.1.pom",
+      "hash": "sha256-Y7r+U4pEUmkdWtfcZ4MYeegV5Ml822vzzHr8mBSpYbc="
     }
   },
-  "androidx.datastore:datastore-preferences-core:1.1.7": {
-    "datastore-preferences-core-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.1.7/datastore-preferences-core-1.1.7.module",
-      "hash": "sha256-EJ3EkRRRnyZy+zF43gH7U5U+lVm+gzlNwllERVDK7Zk="
+  "androidx.datastore:datastore-preferences-external-protobuf:1.2.1": {
+    "datastore-preferences-external-protobuf-1.2.1.jar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.2.1/datastore-preferences-external-protobuf-1.2.1.jar",
+      "hash": "sha256-Twm6f8oqBzpcVSeptjdYK5PiYsK2qJl3xYTSjOqDjrw="
     },
-    "datastore-preferences-core-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.1.7/datastore-preferences-core-1.1.7.pom",
-      "hash": "sha256-UoHvr/AXp+oWVbrRvTzk9kZFzsds+93gKB921s7OsIk="
+    "datastore-preferences-external-protobuf-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.2.1/datastore-preferences-external-protobuf-1.2.1.module",
+      "hash": "sha256-AJRV3Ob24zyLPvmkSFn3u+o51JBKUjqibFtmYOAyZrI="
+    },
+    "datastore-preferences-external-protobuf-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.2.1/datastore-preferences-external-protobuf-1.2.1.pom",
+      "hash": "sha256-f3iN+Yvsc2EbIW+0vqYl2RMwBUIit4nnYmoUb4b7Iyc="
     }
   },
-  "androidx.datastore:datastore-preferences-core-android:1.1.7": {
-    "datastore-preferences-core-android-1.1.7.aar": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.1.7/datastore-preferences-core-android-1.1.7.aar",
-      "hash": "sha256-Mc6/RESx31eHbmlRCaCmPJqT/wXfUD0no5J7hq8M+sA="
+  "androidx.datastore:datastore-preferences-proto:1.2.1": {
+    "datastore-preferences-proto-1.2.1.jar": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.2.1/datastore-preferences-proto-1.2.1.jar",
+      "hash": "sha256-2bvZT3jppskzCO7Sa4p+1GsfEooZwoL+NvloBOnXwYQ="
     },
-    "datastore-preferences-core-android-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.1.7/datastore-preferences-core-android-1.1.7.module",
-      "hash": "sha256-qnblkxDZqjie+8QXk0UzzMNWOu0/kRGG4W33h8QP+wA="
+    "datastore-preferences-proto-1.2.1.module": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.2.1/datastore-preferences-proto-1.2.1.module",
+      "hash": "sha256-XrEsUlySObPJ6F2WsXea3Qy4ZrD7AC+MBvWyh6DvkbQ="
     },
-    "datastore-preferences-core-android-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.1.7/datastore-preferences-core-android-1.1.7.pom",
-      "hash": "sha256-SU0VZFgA0nnc5/AHUL7R2bUOgRV4ex5D2bYDo+b4Lnc="
-    }
-  },
-  "androidx.datastore:datastore-preferences-core-jvm:1.1.7": {
-    "datastore-preferences-core-jvm-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-jvm/1.1.7/datastore-preferences-core-jvm-1.1.7.module",
-      "hash": "sha256-LF6BqumkhRgBrmYmzyy6US/SRglW8PfE0M8QHbNwWRw="
-    },
-    "datastore-preferences-core-jvm-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-jvm/1.1.7/datastore-preferences-core-jvm-1.1.7.pom",
-      "hash": "sha256-6azqluIYx84bW0zKSqiVEKQVBgZknUQV1Ovl/4FtKTk="
-    }
-  },
-  "androidx.datastore:datastore-preferences-external-protobuf:1.1.7": {
-    "datastore-preferences-external-protobuf-1.1.7.jar": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.1.7/datastore-preferences-external-protobuf-1.1.7.jar",
-      "hash": "sha256-/LPzc890NCbIXrsNPMZErvrybzm3+lW7kCONQbaJ7Kc="
-    },
-    "datastore-preferences-external-protobuf-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.1.7/datastore-preferences-external-protobuf-1.1.7.module",
-      "hash": "sha256-h4Y+a5OkFtwA+FdxPt9oORS2SsbrzyIOWCbjNqhBv6U="
-    },
-    "datastore-preferences-external-protobuf-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.1.7/datastore-preferences-external-protobuf-1.1.7.pom",
-      "hash": "sha256-XuV9K6llm+6e0aUaKFGIAWGx2RkX7EGXNRSh0LEmbNk="
-    }
-  },
-  "androidx.datastore:datastore-preferences-jvm:1.1.7": {
-    "datastore-preferences-jvm-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-jvm/1.1.7/datastore-preferences-jvm-1.1.7.module",
-      "hash": "sha256-RZBefsnVGNVT0XcqTKsZHtHdO63/k3OwkN2oNqHLBVY="
-    },
-    "datastore-preferences-jvm-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-jvm/1.1.7/datastore-preferences-jvm-1.1.7.pom",
-      "hash": "sha256-q6DBXi+GIE4Cyhj3j5iLxabLIhhEgUZaj0nBM0/ma3E="
-    }
-  },
-  "androidx.datastore:datastore-preferences-proto:1.1.7": {
-    "datastore-preferences-proto-1.1.7.jar": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.1.7/datastore-preferences-proto-1.1.7.jar",
-      "hash": "sha256-Y2hqYS85uMpgO+vjN21V+2ye4opKUXPvpJyJy8yooSc="
-    },
-    "datastore-preferences-proto-1.1.7.module": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.1.7/datastore-preferences-proto-1.1.7.module",
-      "hash": "sha256-PaAbb7h1HDkjcgK4/maMVTR8DjWWDbbXd2vUgvLm7z4="
-    },
-    "datastore-preferences-proto-1.1.7.pom": {
-      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.1.7/datastore-preferences-proto-1.1.7.pom",
-      "hash": "sha256-pnzPOzCuR02nMtN7Gd6smpwekaatuRrxXWMU9xOr7tU="
+    "datastore-preferences-proto-1.2.1.pom": {
+      "url": "https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.2.1/datastore-preferences-proto-1.2.1.pom",
+      "hash": "sha256-4vhhHTXgwleKQzM84/5eHLXlFo3XNDgQ0QrLZIhWbQY="
     }
   },
   "androidx.documentfile:documentfile:1.0.0": {
@@ -4053,28 +4037,28 @@
       "hash": "sha256-4avX8RFs9eDFmUdpPiGJII7JQpayozlMlZ41EdOZp7A="
     }
   },
-  "com.squareup.okio:okio:3.4.0": {
-    "okio-3.4.0.module": {
-      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.4.0/okio-3.4.0.module",
-      "hash": "sha256-aRc2CEF6IRPm+mr+t7RUCyDfcM/aP6Fsc6qk+nAv+tM="
+  "com.squareup.okio:okio:3.9.1": {
+    "okio-3.9.1.module": {
+      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.9.1/okio-3.9.1.module",
+      "hash": "sha256-m5C0J0pa1gLdV01tS0iQNmOy3ppgufw0AiSCk9hD4SE="
     },
-    "okio-3.4.0.pom": {
-      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.4.0/okio-3.4.0.pom",
-      "hash": "sha256-QOr9s+epasxcFR3pzL7BKFDy37XL53Ph90zrU2JVggM="
+    "okio-3.9.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.9.1/okio-3.9.1.pom",
+      "hash": "sha256-06DDd+epr8zbsCqrXgUNwhL/2pQNvUcOo5cSpDQt8I4="
     }
   },
-  "com.squareup.okio:okio-jvm:3.4.0": {
-    "okio-jvm-3.4.0.jar": {
-      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.4.0/okio-jvm-3.4.0.jar",
-      "hash": "sha256-ATnselBtu9VMrWIpGwGcuFBTS+CXyMZsEADV++jt7z4="
+  "com.squareup.okio:okio-jvm:3.9.1": {
+    "okio-jvm-3.9.1.jar": {
+      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.9.1/okio-jvm-3.9.1.jar",
+      "hash": "sha256-/m/pE3j5v6ewjDhkgozkGABc8orMoS6IR+tlxWXDdQA="
     },
-    "okio-jvm-3.4.0.module": {
-      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.4.0/okio-jvm-3.4.0.module",
-      "hash": "sha256-b+wTzzNhYANkv8xoAEr3x2DOrx/Bu8yVh0KuTWHbFRI="
+    "okio-jvm-3.9.1.module": {
+      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.9.1/okio-jvm-3.9.1.module",
+      "hash": "sha256-sK+pGSxC18Rj3jjWMlk2xpAdnjtxSXNf/RihHfMQNKs="
     },
-    "okio-jvm-3.4.0.pom": {
-      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.4.0/okio-jvm-3.4.0.pom",
-      "hash": "sha256-ZqiFeYHqbD7IuGE6QJvxLxR5Ze+UmMt6jzcXKMTi2k0="
+    "okio-jvm-3.9.1.pom": {
+      "url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.9.1/okio-jvm-3.9.1.pom",
+      "hash": "sha256-VXZInO8kBTNoAPxt6VhUU18zVxpO/lpa0OybmwkNIdU="
     }
   },
   "com.sun.activation:all:1.2.1": {
@@ -5423,16 +5407,6 @@
       "hash": "sha256-OybP06p2BdzXpE1RuQ7N1KOFuxKnLe7t3M6kC1MxeYM="
     }
   },
-  "org.jetbrains.kotlin:kotlin-android-extensions-runtime:1.9.22": {
-    "kotlin-android-extensions-runtime-1.9.22.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-android-extensions-runtime/1.9.22/kotlin-android-extensions-runtime-1.9.22.jar",
-      "hash": "sha256-8AU3xwI+YEkz9qlWOxuzuD5h+/0sw9DpkA1ha6toYqQ="
-    },
-    "kotlin-android-extensions-runtime-1.9.22.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-android-extensions-runtime/1.9.22/kotlin-android-extensions-runtime-1.9.22.pom",
-      "hash": "sha256-c7yIE3Aa/so3BtVeJkzg7kElzPs439gqDPwF91w5UM4="
-    }
-  },
   "org.jetbrains.kotlin:kotlin-annotation-processing-gradle:1.7.10": {
     "kotlin-annotation-processing-gradle-1.7.10.jar": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-annotation-processing-gradle/1.7.10/kotlin-annotation-processing-gradle-1.7.10.jar",
@@ -6259,16 +6233,6 @@
       "hash": "sha256-0uRRb3Q3kGs7MIHF1U5Xjbsm66q+Plutvo9Y71aFLgs="
     }
   },
-  "org.jetbrains.kotlin:kotlin-parcelize-runtime:1.9.22": {
-    "kotlin-parcelize-runtime-1.9.22.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-parcelize-runtime/1.9.22/kotlin-parcelize-runtime-1.9.22.jar",
-      "hash": "sha256-8Ad/NeyCjhSKyS0MaqFBpzK163pKORZ5ru+ln6mhpcw="
-    },
-    "kotlin-parcelize-runtime-1.9.22.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-parcelize-runtime/1.9.22/kotlin-parcelize-runtime-1.9.22.pom",
-      "hash": "sha256-q4/ECLSnKqXjaHu81azd6EyEzBgovP5OpccehnH6lLQ="
-    }
-  },
   "org.jetbrains.kotlin:kotlin-project-model:1.7.10": {
     "kotlin-project-model-1.7.10.jar": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-project-model/1.7.10/kotlin-project-model-1.7.10.jar",
@@ -6553,12 +6517,6 @@
       "hash": "sha256-AG6dbnsq+nfK5w4W2Ak1yeaqv1r/WUOClXrgcV8tNoc="
     }
   },
-  "org.jetbrains.kotlin:kotlin-stdlib-common:1.8.20": {
-    "kotlin-stdlib-common-1.8.20.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.8.20/kotlin-stdlib-common-1.8.20.pom",
-      "hash": "sha256-YFWRuJs3ISfmspxpMl+i9qjEb0aMRdCUEOeOtZ/IChc="
-    }
-  },
   "org.jetbrains.kotlin:kotlin-stdlib-common:1.5.31": {
     "kotlin-stdlib-common-1.5.31.jar": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-common/1.5.31/kotlin-stdlib-common-1.5.31.jar",
@@ -6607,16 +6565,6 @@
     "kotlin-stdlib-jdk7-1.8.20.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.20/kotlin-stdlib-jdk7-1.8.20.pom",
       "hash": "sha256-NiLRBleM3cwKnsIPjOgV9/Sf9UL2QCKNIUH8r4BhawY="
-    }
-  },
-  "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0": {
-    "kotlin-stdlib-jdk7-1.8.0.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.0/kotlin-stdlib-jdk7-1.8.0.jar",
-      "hash": "sha256-TIidHZgD9fLrbBWSprfmI2msdmDJ7uFauhb+wFkWNmY="
-    },
-    "kotlin-stdlib-jdk7-1.8.0.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/1.8.0/kotlin-stdlib-jdk7-1.8.0.pom",
-      "hash": "sha256-36lkSmrluJjuR1ux9X6DC6H3cK7mycFfgRKqOBGAGEo="
     }
   },
   "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.5.31": {
@@ -6670,10 +6618,6 @@
     }
   },
   "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0": {
-    "kotlin-stdlib-jdk8-1.8.0.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.0/kotlin-stdlib-jdk8-1.8.0.jar",
-      "hash": "sha256-BbYoBEQbDJoZILa31c9zKaTiS2JYR44ysfBGygGQCUY="
-    },
     "kotlin-stdlib-jdk8-1.8.0.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.0/kotlin-stdlib-jdk8-1.8.0.pom",
       "hash": "sha256-K7bHVRuXx7oCn5hmWC56oZ1jq/1M1T2j/AxGLzq1/CY="
@@ -6937,20 +6881,6 @@
       "hash": "sha256-iOjH7eTSm4AnotpuqePOVQxVakITYz+PbeKLufsgHJA="
     }
   },
-  "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3": {
-    "kotlinx-coroutines-android-1.7.3.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.7.3/kotlinx-coroutines-android-1.7.3.jar",
-      "hash": "sha256-Wf/7Jr7hLDLa3PpdQgwqfbhdMlNRgSixcO/acmYTJW0="
-    },
-    "kotlinx-coroutines-android-1.7.3.module": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.7.3/kotlinx-coroutines-android-1.7.3.module",
-      "hash": "sha256-SN/YE57e5UgbzIsl4k11hqymFfDR7SvrJC3HR47UzuA="
-    },
-    "kotlinx-coroutines-android-1.7.3.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.7.3/kotlinx-coroutines-android-1.7.3.pom",
-      "hash": "sha256-AgUVJG0Z4XbVYm6xGPgPl/eHbRrM2M7BWxpBWSV9UFQ="
-    }
-  },
   "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.1": {
     "kotlinx-coroutines-android-1.7.1.jar": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.7.1/kotlinx-coroutines-android-1.7.1.jar",
@@ -6989,12 +6919,6 @@
       "hash": "sha256-Ejnp2+E5fNWXE0KVayURvDrOe2QYQuQ3KgiNz6i5rVU="
     }
   },
-  "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.7.3": {
-    "kotlinx-coroutines-bom-1.7.3.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.7.3/kotlinx-coroutines-bom-1.7.3.pom",
-      "hash": "sha256-Tl0ZAOY3nvP1lw0EqPMFKa3IL4WejMEHwhzoFJ72ZsQ="
-    }
-  },
   "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.7.1": {
     "kotlinx-coroutines-bom-1.7.1.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.7.1/kotlinx-coroutines-bom-1.7.1.pom",
@@ -7029,16 +6953,6 @@
     "kotlinx-coroutines-core-1.8.1.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.8.1/kotlinx-coroutines-core-1.8.1.pom",
       "hash": "sha256-+IkY2/qHh8TRcasCVToUrR3viqmwxcLCDMmUVdMkHiI="
-    }
-  },
-  "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3": {
-    "kotlinx-coroutines-core-1.7.3.module": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.7.3/kotlinx-coroutines-core-1.7.3.module",
-      "hash": "sha256-f7FiOWWU7CjhtqRBG0V5SadnD14SAZF2d04f1rlHG78="
-    },
-    "kotlinx-coroutines-core-1.7.3.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.7.3/kotlinx-coroutines-core-1.7.3.pom",
-      "hash": "sha256-7W6wOYcXA14p8cHWCk4927iYWPPbnge1etdZ03Ta6Ck="
     }
   },
   "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.1": {
@@ -7107,20 +7021,6 @@
       "hash": "sha256-pWM6vVNGfOuRYi2B8umCCAh3FF4LduG3V4hxVDSIXQs="
     }
   },
-  "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3": {
-    "kotlinx-coroutines-core-jvm-1.7.3.jar": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.7.3/kotlinx-coroutines-core-jvm-1.7.3.jar",
-      "hash": "sha256-GrOsw48+c1XE+dHsYhB6RvpzyJnzBw0FXl1Dc9/mfhI="
-    },
-    "kotlinx-coroutines-core-jvm-1.7.3.module": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.7.3/kotlinx-coroutines-core-jvm-1.7.3.module",
-      "hash": "sha256-NNbumbdqwGK1FVW0pwvhg0n+VWbaeaGQYU8XHIC2U44="
-    },
-    "kotlinx-coroutines-core-jvm-1.7.3.pom": {
-      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.7.3/kotlinx-coroutines-core-jvm-1.7.3.pom",
-      "hash": "sha256-dThYdT3su7I5c0PiuHHwYvaXgS6UIuQcnuRqZrk+7jA="
-    }
-  },
   "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.1": {
     "kotlinx-coroutines-core-jvm-1.7.1.jar": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.7.1/kotlinx-coroutines-core-jvm-1.7.1.jar",
@@ -7155,6 +7055,12 @@
       "hash": "sha256-O+IhttqG3NpRysbEskBLielasJzI0GoFaJvi7zZzXew="
     }
   },
+  "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3": {
+    "kotlinx-serialization-bom-1.7.3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.7.3/kotlinx-serialization-bom-1.7.3.pom",
+      "hash": "sha256-QiakkcW1nOkJ9ztlqpiUQZHI3Kw4JWN8a+EGnmtYmkY="
+    }
+  },
   "org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0": {
     "kotlinx-serialization-core-1.11.0.module": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.11.0/kotlinx-serialization-core-1.11.0.module",
@@ -7163,6 +7069,16 @@
     "kotlinx-serialization-core-1.11.0.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.11.0/kotlinx-serialization-core-1.11.0.pom",
       "hash": "sha256-MTN3P7z5gip/Ol6FqxmUHme9KJv1/DGC2dtNHKuG6yI="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3": {
+    "kotlinx-serialization-core-1.7.3.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.7.3/kotlinx-serialization-core-1.7.3.module",
+      "hash": "sha256-OdCabgLfKzJVhECmTGKPnGBfroxPYJAyF5gzTIIXfmQ="
+    },
+    "kotlinx-serialization-core-1.7.3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.7.3/kotlinx-serialization-core-1.7.3.pom",
+      "hash": "sha256-MdERd2ua93fKFnED8tYfvuqjLa5t1mNZBrdtgni6VzA="
     }
   },
   "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.11.0": {
@@ -7179,6 +7095,20 @@
       "hash": "sha256-gwOThZdv3ElCQfRXJVihNueyERbXJ5sm2vM1R4v6y1c="
     }
   },
+  "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3": {
+    "kotlinx-serialization-core-jvm-1.7.3.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.jar",
+      "hash": "sha256-8K3eRYZBREdThc9Kp+C3/rJ/Yfz5RyZl7ZjMlxsGses="
+    },
+    "kotlinx-serialization-core-jvm-1.7.3.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.module",
+      "hash": "sha256-c7tMAnk/h8Ke9kvqS6AlgHb01Mlj/NpjPRJI7yS0tO8="
+    },
+    "kotlinx-serialization-core-jvm-1.7.3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.pom",
+      "hash": "sha256-c09fdJII3QvvPZjKpZTPkiKv3w/uW2hDNHqP5k4kBCc="
+    }
+  },
   "org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0": {
     "kotlinx-serialization-json-1.11.0.module": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.11.0/kotlinx-serialization-json-1.11.0.module",
@@ -7187,6 +7117,16 @@
     "kotlinx-serialization-json-1.11.0.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.11.0/kotlinx-serialization-json-1.11.0.pom",
       "hash": "sha256-K9jF550v7oGDpF7YaQJOHXRXGTaWCxgSXWA7Bxj1NuM="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3": {
+    "kotlinx-serialization-json-1.7.3.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.7.3/kotlinx-serialization-json-1.7.3.module",
+      "hash": "sha256-HPAiijWIcx1rrzvLvbCKMiUB9wQg1Q4pKrUB5V2Mz08="
+    },
+    "kotlinx-serialization-json-1.7.3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json/1.7.3/kotlinx-serialization-json-1.7.3.pom",
+      "hash": "sha256-BaiftqSvoKHUB51YgsrTSaF/4IqYv5a30A0GplUh3H0="
     }
   },
   "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.11.0": {
@@ -7201,6 +7141,20 @@
     "kotlinx-serialization-json-jvm-1.11.0.pom": {
       "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.11.0/kotlinx-serialization-json-jvm-1.11.0.pom",
       "hash": "sha256-3G/845DzKNm8p0CmO5EJKv0J9Ec6HyqA131ks8W1BdM="
+    }
+  },
+  "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3": {
+    "kotlinx-serialization-json-jvm-1.7.3.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.7.3/kotlinx-serialization-json-jvm-1.7.3.jar",
+      "hash": "sha256-sekThJntjSA3Xt2j8rHJXzEDoljv9q+e3F6gcQDyspw="
+    },
+    "kotlinx-serialization-json-jvm-1.7.3.module": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.7.3/kotlinx-serialization-json-jvm-1.7.3.module",
+      "hash": "sha256-D/cOITHypldYIvdhHAXig8SuCBczA/QQSUy0Eom9PvY="
+    },
+    "kotlinx-serialization-json-jvm-1.7.3.pom": {
+      "url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-json-jvm/1.7.3/kotlinx-serialization-json-jvm-1.7.3.pom",
+      "hash": "sha256-0zRdKAgXvgfpwnrNYHPUleF73/VxxHADTglmQgeGp90="
     }
   },
   "org.json:json:20180813": {

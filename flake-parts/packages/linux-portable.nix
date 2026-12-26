@@ -40,6 +40,7 @@ pkgs.stdenvNoCC.mkDerivation {
             'export HOME=$(mktemp -d) && export XDG_CONFIG_HOME=$HOME/.config && export DESTDIR=/opt/dest && \
             cd /opt && pixi-unpack ${sp.buildrootDeps}/deps.tar && source /opt/activate.sh && \
             ln -sr /opt/env/bin/clang-22 /opt/env/bin/clang && ln -sr /opt/env/bin/clang++-22 /opt/env/bin/clang++ && \
+            ln -sr "$(command -v "$LD")" "$CONDA_PREFIX/bin/ld" && ln -sr "$(command -v "$AR")" "$CONDA_PREFIX/bin/ar" && \
             cd /opt/src && export PUB_CACHE=/opt/pubcache && export FLUTTER_ROOT=/opt/flutter && export FLUTTER_NO_ANALYTICS=1 && \
             export CI=true && flutter config --no-analytics && flutter config --enable-linux-desktop && \
             flutter pub get --offline --enforce-lockfile && flutter build linux --release --no-pub && \

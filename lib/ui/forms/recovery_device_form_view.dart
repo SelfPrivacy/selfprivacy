@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/forms/recovery_device_form.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
 class RecoveryDeviceFormView extends StatelessWidget {
   const RecoveryDeviceFormView({required this.recoveryDeviceForm, super.key});
@@ -11,7 +12,7 @@ class RecoveryDeviceFormView extends StatelessWidget {
   final RecoveryDeviceForm recoveryDeviceForm;
 
   @override
-  Widget build(final BuildContext context) => ReactiveForm(
+  Widget build(final BuildContext context) => legacy.reactiveForm(
     formGroup: recoveryDeviceForm.form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -20,8 +21,8 @@ class RecoveryDeviceFormView extends StatelessWidget {
         ReactiveTextField<String>(
           formControlName: RecoveryDeviceForm.tokenControlName,
           autofocus: true,
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
+          decoration: legacy.InputDecoration(
+            border: const legacy.OutlineInputBorder(),
             labelText: switch (recoveryDeviceForm.tokenType) {
               RecoveryDeviceTokenType.recoveryKey => context.tr(
                 'recovery_key.key_main_header',

@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/brand_colors.dart';
 import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/theming/app_theme_factory.dart';
@@ -77,7 +77,9 @@ class CatalogApp extends StatelessWidget {
     initialRoute: initialRoute,
     appBuilder: (final context, final child) => child,
     addons: [
-      MaterialThemeAddon(
+      ThemeAddon<ThemeData>(
+        themeBuilder: (final context, final theme, final child) =>
+            Theme(data: theme, child: child),
         themes: [
           WidgetbookTheme(name: 'Light', data: catalogTheme(Brightness.light)),
           WidgetbookTheme(name: 'Dark', data: catalogTheme(Brightness.dark)),

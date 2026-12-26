@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:selfprivacy/config/brand_theme.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:selfprivacy/config/localization.dart';
 import 'package:widgetbook/widgetbook.dart';
 import '../../test/helpers/preview_router.dart';
 import 'fixtures.dart';
@@ -190,17 +191,14 @@ class _CatalogCaseState extends State<CatalogCase> {
           scaffoldMessengerKey: navigation.scaffoldMessengerKey,
           locale: context.locale,
           supportedLocales: context.supportedLocales,
-          localizationsDelegates: context.localizationDelegates,
+          localizationsDelegates: Localization.delegates(context),
           builder: (final context, final child) => LayoutBuilder(
             builder: (final context, final constraints) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
                 textScaler: media.textScaler,
                 size: constraints.biggest,
               ),
-              child: SkeletonizerConfig(
-                data: SkeletonizerConfigData(brightness: theme.brightness),
-                child: router.wrap(child!),
-              ),
+              child: wrapWithAppTheme(context, router.wrap(child!)),
             ),
           ),
           home: Builder(

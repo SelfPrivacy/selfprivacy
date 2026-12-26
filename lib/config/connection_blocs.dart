@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:selfprivacy/config/connection_observation.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/graphql_transport.dart';

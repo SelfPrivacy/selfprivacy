@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/buttons/flash_fab.dart';
 import 'package:selfprivacy/ui/organisms/drawers/support_drawer.dart';
 import 'package:selfprivacy/ui/router/root_destinations.dart';

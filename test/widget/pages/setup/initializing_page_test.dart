@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
+import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/cubit/support_system/support_system_cubit.dart';
 import 'package:selfprivacy/ui/pages/setup/initializing/initializing.dart';
@@ -78,7 +79,7 @@ void main() {
           ],
           child: Builder(
             builder: (final context) => MaterialApp(
-              localizationsDelegates: context.localizationDelegates,
+              localizationsDelegates: Localization.delegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,
               home: const InitializingPage(),

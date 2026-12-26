@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Color stringToColor(final String string) {
   final int number = string.codeUnits.reduce(

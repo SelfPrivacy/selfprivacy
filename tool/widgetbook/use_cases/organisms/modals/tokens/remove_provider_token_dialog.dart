@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/organisms/modals/tokens/remove_provider_token_dialog.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 

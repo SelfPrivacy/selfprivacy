@@ -1,11 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/app_controller/inherited_app_controller.dart';
 import 'package:selfprivacy/config/bloc_config.dart';
 import 'package:selfprivacy/config/bloc_observer.dart';
 import 'package:selfprivacy/config/brand_colors.dart';
+import 'package:selfprivacy/config/brand_theme.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/hive_config.dart';
 import 'package:selfprivacy/config/licenses.dart';
@@ -14,7 +15,6 @@ import 'package:selfprivacy/config/preferences_repository/datasources/preference
 import 'package:selfprivacy/config/preferences_repository/inherited_preferences_repository.dart';
 import 'package:selfprivacy/ui/pages/errors/failed_to_init_secure_storage.dart';
 import 'package:selfprivacy/ui/router/router.dart';
-import 'package:skeletonizer/skeletonizer.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 
 void main() async {
@@ -116,7 +116,7 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
         // localization settings
         locale: context.locale,
         supportedLocales: context.supportedLocales,
-        localizationsDelegates: context.localizationDelegates,
+        localizationsDelegates: Localization.delegates(context),
         // theme settings
         themeMode: appController.themeMode,
         theme: appController.lightTheme,
@@ -138,9 +138,6 @@ class _SelfprivacyAppState extends State<SelfprivacyApp> {
     }
     ErrorWidget.builder = (final FlutterErrorDetails errorDetails) => error;
 
-    return SkeletonizerConfig(
-      data: SkeletonizerConfigData(brightness: Theme.of(context).brightness),
-      child: widget ?? error,
-    );
+    return wrapWithAppTheme(context, widget ?? error);
   }
 }

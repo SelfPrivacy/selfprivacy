@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/atoms/chart_elements/legend.dart';
 import 'package:selfprivacy/ui/molecules/cards/chart_card.dart';
 import 'package:selfprivacy/ui/molecules/charts/cpu_chart.dart';

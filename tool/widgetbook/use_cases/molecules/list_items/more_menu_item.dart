@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/list_items/more_menu_item.dart';
 import 'package:selfprivacy/ui/router/router.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';

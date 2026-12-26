@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/cards/server_text_details_card.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';
 

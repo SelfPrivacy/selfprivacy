@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart';
 import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
 import 'package:selfprivacy/logic/models/telemetry_settings.dart';
 import 'package:selfprivacy/ui/atoms/not_applied_label.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 import 'package:selfprivacy/ui/molecules/cards/status_card.dart';
 import 'package:selfprivacy/ui/pages/server/settings/telemetry/telemetry.dart';
 
@@ -25,7 +26,7 @@ void main() {
               widget.formControlName == 'value',
         )
         .first,
-    matching: find.byType(TextField),
+    matching: find.byType(legacy.TextField),
   );
   final removeHeader = find
       .widgetWithIcon(IconButton, Icons.delete_outline)
@@ -102,7 +103,7 @@ void main() {
       expect(find.text('Telemetry'), findsOneWidget);
       expect(find.byIcon(Icons.monitor_heart_outlined), findsOneWidget);
       final switches = tester
-          .widgetList<SwitchListTile>(find.byType(SwitchListTile))
+          .widgetList<legacy.SwitchListTile>(find.byType(legacy.SwitchListTile))
           .toList();
       expect(switches.first.onChanged, isNotNull);
       expect(
@@ -110,7 +111,9 @@ void main() {
         true,
       );
       expect(
-        tester.widget<TextField>(find.byType(TextField).first).enabled,
+        tester
+            .widget<legacy.TextField>(find.byType(legacy.TextField).first)
+            .enabled,
         false,
       );
       expect(
@@ -160,7 +163,7 @@ void main() {
       await tester.ensureVisible(secret);
       await tester.enterText(secret, ' header-secret ');
       await tester.pump();
-      expect(tester.widget<TextField>(secret).obscureText, true);
+      expect(tester.widget<legacy.TextField>(secret).obscureText, true);
       await tester.ensureVisible(queueChange);
       await tester.tap(queueChange);
       await tester.pump();
@@ -186,7 +189,10 @@ void main() {
     await tester.tap(undo);
     await tester.pump();
     expect(undo, findsNothing);
-    expect(tester.widget<TextField>(secret).controller!.text, 'replacement');
+    expect(
+      tester.widget<legacy.TextField>(secret).controller!.text,
+      'replacement',
+    );
     await tester.ensureVisible(remove);
     await tester.tap(remove);
     await tester.pump();

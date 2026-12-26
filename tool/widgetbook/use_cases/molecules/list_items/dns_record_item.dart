@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/api_maps/rest_maps/dns_providers/desired_dns_record.dart';
 import 'package:selfprivacy/ui/molecules/list_items/dns_record_item.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';

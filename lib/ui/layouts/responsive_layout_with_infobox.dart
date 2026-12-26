@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/utils/breakpoints.dart';
 
 class ResponsiveLayoutWithInfobox extends StatelessWidget {

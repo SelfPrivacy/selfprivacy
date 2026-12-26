@@ -1,11 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_check_state.dart';
 import 'package:selfprivacy/logic/forms/server_provider_form.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/credential_check_error.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
 class ServerProviderFormView extends StatelessWidget {
   const ServerProviderFormView({
@@ -25,7 +26,7 @@ class ServerProviderFormView extends StatelessWidget {
   final VoidCallback? onChanged;
 
   @override
-  Widget build(final BuildContext context) => ReactiveForm(
+  Widget build(final BuildContext context) => legacy.reactiveForm(
     formGroup: serverProviderForm.form,
     child: checkState != null
         ? _fields(context, checkState!)
@@ -48,8 +49,8 @@ class ServerProviderFormView extends StatelessWidget {
         formControlName: ServerProviderForm.apiKeyControlName,
         autofocus: true,
         scrollPadding: const EdgeInsets.only(bottom: 70),
-        decoration: InputDecoration(
-          border: const OutlineInputBorder(),
+        decoration: legacy.InputDecoration(
+          border: const legacy.OutlineInputBorder(),
           labelText: fieldLabel,
         ),
         validationMessages: {

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/forms/recovery_domain_form.dart';
 import 'package:selfprivacy/ui/forms/recovery_domain_form_view.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';

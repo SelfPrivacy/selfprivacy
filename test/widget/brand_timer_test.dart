@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/ui/atoms/timer/brand_timer.dart';
 
 import '../helpers/widget_harness.dart';
@@ -28,7 +29,7 @@ void main() {
           saveLocale: false,
           child: Builder(
             builder: (final context) => MaterialApp(
-              localizationsDelegates: context.localizationDelegates,
+              localizationsDelegates: Localization.delegates(context),
               supportedLocales: context.supportedLocales,
               locale: context.locale,
               home: Scaffold(body: timer),

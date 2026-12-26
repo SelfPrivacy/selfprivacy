@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -7,6 +6,7 @@ import 'package:selfprivacy/logic/api_maps/graphql_maps/server_api/server_api.da
 import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart';
 import 'package:selfprivacy/logic/connection/server_connection.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 import 'package:selfprivacy/ui/pages/server/settings/telemetry/telemetry.dart';
 
 import '../../../helpers/fixtures/telemetry_fixtures.dart';
@@ -76,7 +76,11 @@ void main() {
     await tester.pump();
     await show(tester);
     expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile).first).value,
+      tester
+          .widget<legacy.SwitchListTile>(
+            find.byType(legacy.SwitchListTile).first,
+          )
+          .value,
       true,
     );
     expect(find.text('Not applied'), findsOneWidget);
@@ -85,7 +89,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(bloc.state.pending<ChangeTelemetrySettingsJob>(), isNull);
     expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile).first).value,
+      tester
+          .widget<legacy.SwitchListTile>(
+            find.byType(legacy.SwitchListTile).first,
+          )
+          .value,
       false,
     );
     expect(find.text('Not applied'), findsNothing);

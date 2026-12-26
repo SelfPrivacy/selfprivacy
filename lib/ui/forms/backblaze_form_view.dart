@@ -1,11 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/forms/backblaze_form.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_check_state.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
 import 'package:selfprivacy/ui/forms/credential_check_error.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
 class BackblazeFormView extends StatelessWidget {
   const BackblazeFormView({
@@ -23,7 +24,7 @@ class BackblazeFormView extends StatelessWidget {
   final VoidCallback? onChanged;
 
   @override
-  Widget build(final BuildContext context) => ReactiveForm(
+  Widget build(final BuildContext context) => legacy.reactiveForm(
     formGroup: backblazeForm.form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,8 +35,8 @@ class BackblazeFormView extends StatelessWidget {
           formControlName: BackblazeForm.keyIdControlName,
           autofocus: true,
           scrollPadding: const EdgeInsets.only(bottom: 70),
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
+          decoration: const legacy.InputDecoration(
+            border: legacy.OutlineInputBorder(),
             labelText: 'Key ID',
           ),
           validationMessages: {
@@ -49,8 +50,8 @@ class BackblazeFormView extends StatelessWidget {
           onChanged: (final _) => onChanged?.call(),
           formControlName: BackblazeForm.applicationKeyControlName,
           scrollPadding: const EdgeInsets.only(bottom: 70),
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
+          decoration: const legacy.InputDecoration(
+            border: legacy.OutlineInputBorder(),
             labelText: 'Master Application Key',
           ),
           validationMessages: {

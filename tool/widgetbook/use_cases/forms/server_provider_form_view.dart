@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/forms/server_provider_form.dart';
 import 'package:selfprivacy/ui/forms/server_provider_form_view.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';

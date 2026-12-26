@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/json/server_job.dart';
 
 IconData getJobIcon(final JobStatusEnum status) {

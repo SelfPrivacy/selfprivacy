@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/forms/recovery_domain_form.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
 class RecoveryDomainFormView extends StatelessWidget {
   const RecoveryDomainFormView({required this.recoveryDomainForm, super.key});
@@ -11,7 +12,7 @@ class RecoveryDomainFormView extends StatelessWidget {
   final RecoveryDomainForm recoveryDomainForm;
 
   @override
-  Widget build(final BuildContext context) => ReactiveForm(
+  Widget build(final BuildContext context) => legacy.reactiveForm(
     formGroup: recoveryDomainForm.form,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -20,8 +21,8 @@ class RecoveryDomainFormView extends StatelessWidget {
         ReactiveTextField<String>(
           formControlName: RecoveryDomainForm.domainControlName,
           autofocus: true,
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
+          decoration: legacy.InputDecoration(
+            border: const legacy.OutlineInputBorder(),
             labelText: context.tr('recovering.domain_recover_placeholder'),
           ),
           onChanged: (final _) => recoveryDomainForm.clearDomainNotFoundError(),

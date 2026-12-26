@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:reactive_forms/reactive_forms.dart';
+import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
 import 'package:selfprivacy/logic/models/hive/user.dart';
 import 'package:selfprivacy/logic/models/job_draft.dart';
@@ -39,7 +40,7 @@ Future<void> _pumpModal(
         saveLocale: false,
         child: Builder(
           builder: (final context) => MaterialApp(
-            localizationsDelegates: context.localizationDelegates,
+            localizationsDelegates: Localization.delegates(context),
             supportedLocales: context.supportedLocales,
             locale: context.locale,
             home: Scaffold(

@@ -2,9 +2,9 @@ import 'dart:ui' as ui;
 
 import 'package:bip39_mnemonic/bip39_mnemonic.dart' show Language, Mnemonic;
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
@@ -19,6 +19,7 @@ import '../../tool/widgetbook/platform.dart';
 import '../../tool/widgetbook/use_cases/molecules/config_item_fields/basic_bool_config_item.dart';
 import '../../tool/widgetbook/use_cases/organisms/modals/backups/snapshot_modal.dart';
 import '../../tool/widgetbook/use_cases/organisms/modals/tokens/remove_provider_token_dialog.dart';
+import '../helpers/widget_harness.dart' show waitForContent;
 
 class _Context extends Mock implements BuildContext {}
 
@@ -292,10 +293,11 @@ void main() {
     await tester.pumpWidget(
       const CatalogApp(initialRoute: '/?path=atoms/buttons/brandbutton/filled'),
     );
-    await tester.runAsync(() async {
-      await tester.pump();
-    });
-    await tester.pump();
+    await waitForContent(
+      tester,
+      () => find.text('Continue').evaluate().isNotEmpty,
+      'Widgetbook must load the localized button preview',
+    );
     expect(find.byType(CatalogCase), findsOneWidget);
     expect(find.text('Continue'), findsOneWidget);
     expect(tester.takeException(), isNull);

@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/forms/user_form.dart';
 import 'package:selfprivacy/ui/atoms/buttons/brand_button.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 
 class UserFormView extends StatelessWidget {
   const UserFormView({
@@ -18,7 +19,7 @@ class UserFormView extends StatelessWidget {
   final Widget groupsSelector;
 
   @override
-  Widget build(final BuildContext context) => ReactiveForm(
+  Widget build(final BuildContext context) => legacy.reactiveForm(
     formGroup: userForm.form,
     child: Column(
       children: [
@@ -31,10 +32,10 @@ class UserFormView extends StatelessWidget {
                   ? Theme.of(context).colorScheme.onSurface.withAlpha(97)
                   : Theme.of(context).colorScheme.onSurface,
             ),
-            decoration: InputDecoration(
+            decoration: legacy.InputDecoration(
               labelText: context.tr('users.login'),
               suffixText: '@$domainName',
-              border: const OutlineInputBorder(
+              border: const legacy.OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
             ),
@@ -45,9 +46,9 @@ class UserFormView extends StatelessWidget {
         IntrinsicHeight(
           child: ReactiveTextField<String>(
             formControlName: UserForm.displayNameControlName,
-            decoration: InputDecoration(
+            decoration: legacy.InputDecoration(
               labelText: context.tr('users.display_name'),
-              border: const OutlineInputBorder(
+              border: const legacy.OutlineInputBorder(
                 borderRadius: BorderRadius.all(Radius.circular(8)),
               ),
             ),

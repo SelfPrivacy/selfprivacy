@@ -1,11 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/logic/forms/checks/credential_check_state.dart';
 import 'package:selfprivacy/logic/forms/user_form.dart';
 import 'package:selfprivacy/ui/forms/credential_check_error.dart';
 import 'package:selfprivacy/ui/forms/dns_provider_form_view.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 import 'package:selfprivacy/ui/forms/recovery_device_form_view.dart';
 import 'package:selfprivacy/ui/forms/server_provider_form_view.dart';
 import 'package:selfprivacy/ui/forms/user_form_view.dart';
@@ -66,7 +67,7 @@ void main() {
         serverProviderFormViewRejected(_Context()) as CatalogCase,
       );
       expect(find.byType(CredentialCheckError), findsOneWidget);
-      await tester.enterText(find.byType(TextField), 'edited-token');
+      await tester.enterText(find.byType(legacy.TextField), 'edited-token');
       await tester.pump();
       expect(find.byType(CredentialCheckError), findsNothing);
       await pumpCase(

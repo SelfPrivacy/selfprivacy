@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/logic/models/console_log.dart';
 
 class ConsoleModel extends ChangeNotifier {

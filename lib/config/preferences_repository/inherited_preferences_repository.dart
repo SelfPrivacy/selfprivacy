@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/config/preferences_repository/datasources/preferences_datasource.dart';
 import 'package:selfprivacy/config/preferences_repository/preferences_repository.dart';
 

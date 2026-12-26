@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/cards/not_ready_card.dart';
 
 class EmptyPagePlaceholder extends StatelessWidget {

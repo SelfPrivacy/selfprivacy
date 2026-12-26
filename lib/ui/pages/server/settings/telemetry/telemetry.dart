@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:reactive_forms/reactive_forms.dart';
 import 'package:selfprivacy/logic/bloc/server_settings/server_settings_bloc.dart';
 import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
@@ -13,6 +13,7 @@ import 'package:selfprivacy/logic/models/telemetry_settings.dart';
 import 'package:selfprivacy/ui/atoms/cards/filled_card.dart';
 import 'package:selfprivacy/ui/atoms/list_tiles/section_title.dart';
 import 'package:selfprivacy/ui/atoms/not_applied_label.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 import 'package:selfprivacy/ui/molecules/cards/status_card.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
@@ -115,7 +116,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
                       child: NotAppliedLabel(),
                     ),
                   if (_form case final form?)
-                    ReactiveForm(
+                    legacy.reactiveForm(
                       key: ObjectKey(form),
                       formGroup: form.form,
                       child: ReactiveFormConsumer(
@@ -266,8 +267,8 @@ class _TelemetryPageState extends State<TelemetryPage> {
           autocorrect: false,
           enableSuggestions: false,
           keyboardType: TextInputType.url,
-          decoration: InputDecoration(
-            border: const OutlineInputBorder(),
+          decoration: legacy.InputDecoration(
+            border: const legacy.OutlineInputBorder(),
             labelText: context.tr('server.telemetry.fields.endpoint'),
             helperText: context.tr('server.telemetry.fields.endpoint_hint'),
             helperMaxLines: 3,
@@ -332,7 +333,7 @@ class _TelemetryPageState extends State<TelemetryPage> {
     final header = form.headers[index];
     final existing = header.control('existing').value == true;
     final removed = header.control('removed').value == true;
-    return ReactiveForm(
+    return legacy.reactiveForm(
       key: ObjectKey(header),
       formGroup: header,
       child: FilledCard(
@@ -362,8 +363,8 @@ class _TelemetryPageState extends State<TelemetryPage> {
                             formControlName: 'name',
                             autocorrect: false,
                             enableSuggestions: false,
-                            decoration: InputDecoration(
-                              border: const OutlineInputBorder(),
+                            decoration: legacy.InputDecoration(
+                              border: const legacy.OutlineInputBorder(),
                               labelText: context.tr(
                                 'server.telemetry.headers.name',
                               ),
@@ -402,10 +403,10 @@ class _TelemetryPageState extends State<TelemetryPage> {
                   obscureText: true,
                   autocorrect: false,
                   enableSuggestions: false,
-                  decoration: InputDecoration(
-                    border: const OutlineInputBorder(),
+                  decoration: legacy.InputDecoration(
+                    border: const legacy.OutlineInputBorder(),
                     labelText: context.tr('server.telemetry.headers.value'),
-                    floatingLabelBehavior: FloatingLabelBehavior.always,
+                    floatingLabelBehavior: legacy.FloatingLabelBehavior.always,
                     hintText: existing
                         ? context.tr('server.telemetry.headers.keep')
                         : null,

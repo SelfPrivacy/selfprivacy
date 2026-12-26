@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/hive_config.dart';
@@ -28,6 +28,7 @@ import 'package:selfprivacy/logic/models/server_basic_info.dart';
 import 'package:selfprivacy/logic/providers/server_providers/server_provider.dart';
 import 'package:selfprivacy/ui/atoms/icons/provider_logo.dart';
 import 'package:selfprivacy/ui/forms/backblaze_form_view.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 import 'package:selfprivacy/ui/molecules/cards/provider_selection_card.dart';
 import 'package:selfprivacy/ui/pages/more/tokens/add_provider_token.dart';
 import 'package:selfprivacy/ui/pages/more/tokens/add_server_provider_token.dart';
@@ -280,7 +281,7 @@ void main() {
       ),
     );
 
-    await tester.enterText(find.byType(TextField), 'entered-key');
+    await tester.enterText(find.byType(legacy.TextField), 'entered-key');
     await tester.pumpAndSettle();
     await tester.runAsync(() async {
       final button = find.widgetWithText(FilledButton, 'Continue');
@@ -827,7 +828,7 @@ void main() {
       );
       await tester.tap(find.widgetWithText(FilledButton, 'Select'));
       await tester.pumpAndSettle();
-      final fields = find.byType(TextField);
+      final fields = find.byType(legacy.TextField);
       await tester.enterText(fields.first, 'synthetic-key-id');
       await tester.enterText(fields.last, 'synthetic-key-a');
       await tester.pumpAndSettle();
@@ -880,7 +881,7 @@ void main() {
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Select'));
     await tester.pumpAndSettle();
-    final fields = find.byType(TextField);
+    final fields = find.byType(legacy.TextField);
     await tester.enterText(fields.first, 'synthetic-key-id');
     await tester.enterText(fields.last, 'synthetic-key');
     await tester.pumpAndSettle();
@@ -909,7 +910,7 @@ void main() {
     );
     await tester.tap(find.widgetWithText(FilledButton, 'Select'));
     await tester.pumpAndSettle();
-    final inputs = find.byType(TextField);
+    final inputs = find.byType(legacy.TextField);
     await tester.enterText(inputs.first, credential.keyId);
     await tester.enterText(inputs.last, credential.applicationKey);
     await tester.pumpAndSettle();
@@ -1001,17 +1002,20 @@ void main() {
         case ProviderCredentialKind.hosting:
           await select('Digital Ocean');
           await tester.enterText(
-            find.byType(TextField),
+            find.byType(legacy.TextField),
             'synthetic-hosting-token',
           );
         case ProviderCredentialKind.dns:
           await select('Digital Ocean');
-          await tester.enterText(find.byType(TextField), 'synthetic-dns-token');
+          await tester.enterText(
+            find.byType(legacy.TextField),
+            'synthetic-dns-token',
+          );
         case ProviderCredentialKind.backups:
           expect(find.byType(ProviderSelectionCard), findsOneWidget);
           expect(find.byType(BackblazeFormView), findsNothing);
           await select('Backblaze');
-          final inputs = find.byType(TextField);
+          final inputs = find.byType(legacy.TextField);
           await tester.enterText(inputs.first, 'synthetic-key-id');
           await tester.enterText(inputs.last, 'synthetic-backup-token');
       }

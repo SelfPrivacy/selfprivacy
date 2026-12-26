@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/pages/onboarding/views/onboarding_view.dart';
 
 class OnboardingSecondView extends StatelessWidget {

@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/ui/router/root_destinations.dart';
 
 class LayoutRouterPreview extends StatefulWidget {
@@ -48,7 +49,7 @@ class _LayoutRouterPreviewState extends State<LayoutRouterPreview> {
     theme: Theme.of(context),
     locale: context.locale,
     supportedLocales: context.supportedLocales,
-    localizationsDelegates: context.localizationDelegates,
+    localizationsDelegates: Localization.delegates(context),
     routerConfig: config,
     builder: (final context, final child) => LayoutBuilder(
       builder: (final context, final constraints) => MediaQuery(

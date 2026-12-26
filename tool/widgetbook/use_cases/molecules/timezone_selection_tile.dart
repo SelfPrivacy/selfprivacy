@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:selfprivacy/ui/molecules/timezone_selection_tile.dart';
 import 'package:timezone/data/latest.dart';
 import 'package:timezone/timezone.dart';

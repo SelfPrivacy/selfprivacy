@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pub_semver/pub_semver.dart';
@@ -13,6 +13,7 @@ import 'package:selfprivacy/config/app_controller/inherited_app_controller.dart'
 import 'package:selfprivacy/config/bloc_config.dart';
 import 'package:selfprivacy/config/get_it_config.dart';
 import 'package:selfprivacy/config/hive_config.dart';
+import 'package:selfprivacy/config/localization.dart';
 import 'package:selfprivacy/config/preferences_repository/datasources/preferences_hive_datasource.dart';
 import 'package:selfprivacy/config/preferences_repository/inherited_preferences_repository.dart';
 import 'package:selfprivacy/logic/api_maps/graphql_maps/schema/server_api.graphql.dart';
@@ -35,6 +36,7 @@ import 'package:selfprivacy/logic/models/provider_credential_reference.dart';
 import 'package:selfprivacy/logic/models/system_settings.dart';
 import 'package:selfprivacy/logic/models/update_channels.dart';
 import 'package:selfprivacy/logic/providers/providers_controller.dart';
+import 'package:selfprivacy/ui/forms/legacy_material.dart' as legacy;
 import 'package:selfprivacy/ui/molecules/cards/radio_selection_card.dart';
 import 'package:selfprivacy/ui/organisms/jobs/jobs_content.dart';
 import 'package:selfprivacy/ui/pages/more/about_application.dart';
@@ -153,7 +155,7 @@ void main() {
                       theme: app.lightTheme,
                       darkTheme: app.darkTheme,
                       themeMode: app.themeMode,
-                      localizationsDelegates: context.localizationDelegates,
+                      localizationsDelegates: Localization.delegates(context),
                       supportedLocales: context.supportedLocales,
                       locale: context.locale,
                       routerConfig: router.config(
@@ -638,7 +640,10 @@ void main() {
       unawaited(serverRouter.push(const TelemetryRoute()));
       await tester.pumpAndSettle();
       expect(find.text('Not applied'), findsOneWidget);
-      final endpoint = find.widgetWithText(TextField, 'Collector endpoint');
+      final endpoint = find.widgetWithText(
+        legacy.TextField,
+        'Collector endpoint',
+      );
       await tester.ensureVisible(endpoint);
       await tester.enterText(endpoint, 'https://edited.example.org:443');
       connection.cache.telemetry.push(
@@ -646,14 +651,14 @@ void main() {
       );
       await tester.pump();
       expect(
-        tester.widget<TextField>(endpoint).controller!.text,
+        tester.widget<legacy.TextField>(endpoint).controller!.text,
         'https://edited.example.org:443',
       );
       connection.changeDraft.remove(connection.changeDraft.value.single.id);
       await tester.pump();
       expect(find.text('Not applied'), findsNothing);
       expect(
-        tester.widget<TextField>(endpoint).controller!.text,
+        tester.widget<legacy.TextField>(endpoint).controller!.text,
         'https://edited.example.org:443',
       );
 

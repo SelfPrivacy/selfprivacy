@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SectionTitle extends StatelessWidget {
   const SectionTitle({required this.title, this.error = false, super.key});

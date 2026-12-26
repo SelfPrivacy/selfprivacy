@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// For some reason original [SegmentedButton] does not have animations.
 ///

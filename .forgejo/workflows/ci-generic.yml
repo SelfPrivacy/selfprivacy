@@ -34,6 +34,8 @@ jobs:
   tests-and-sonar:
     runs-on:
       - x64
+    outputs:
+      ce-task-id: ${{ steps.scan.outputs.ce-task-id }}
 
     steps:
       - name: Checkout repository (full clone)
@@ -56,6 +58,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload results to SonarQube
+        id: scan
         env:
           SONAR_TOKEN: ${{ secrets.SONARQUBE_TOKEN }}
         run: |
@@ -67,6 +70,9 @@ jobs:
             export SONAR_BRANCH_NAME="${{ github.ref_name }}"
           fi
           nix run .#scan-sonarqube
+          task_id=$(sed -n 's/^ceTaskId=//p' .scannerwork/report-task.txt)
+          test -n "$task_id" || { echo "Missing SonarQube task ID"; exit 1; }
+          echo "ce-task-id=$task_id" >> "$GITHUB_OUTPUT"
 
   sonar-quality-gate:
     runs-on:
@@ -75,23 +81,36 @@ jobs:
       - tests-and-sonar
     if: ${{ github.event_name == 'pull_request' }}
     steps:
-      - name: Wait for SonarQube analysis
-        run: sleep 10
-
       - name: Check Quality Gate and report issues
         env:
           SONAR_TOKEN: ${{ secrets.SONARQUBE_TOKEN }}
+          CE_TASK_ID: ${{ needs.tests-and-sonar.outputs.ce-task-id }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           SONAR_URL="https://analyzer.selfprivacy.org"
           PROJECT_KEY="SelfPrivacy-Flutter-App"
           PR_KEY="${PR_NUMBER}"
 
-          echo "Checking quality gate for PR #${PR_NUMBER}..."
+          echo "Waiting for SonarQube task ${CE_TASK_ID:?Missing task ID} for PR #$PR_NUMBER..."
+          deadline=$(( $(date +%s) + 300 ))
+          while :; do
+            task=$(curl -fsS --max-time 20 -u "$SONAR_TOKEN:" "$SONAR_URL/api/ce/task?id=$CE_TASK_ID")
+            status=$(echo "$task" | jq -er '.task.status')
+            case "$status" in
+              SUCCESS) break ;;
+              PENDING|IN_PROGRESS) ;;
+              *) echo "SonarQube task $CE_TASK_ID ended with $status"; exit 1 ;;
+            esac
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "Timed out waiting for SonarQube task $CE_TASK_ID ($status)"
+              exit 1
+            fi
+            sleep 5
+          done
 
-
-          QG_DETAILS=$(curl -s -u "$SONAR_TOKEN:" "$SONAR_URL/api/qualitygates/project_status?projectKey=$PROJECT_KEY&pullRequest=$PR_KEY")
-          QG_STATUS=$(echo "$QG_DETAILS" | jq -r '.projectStatus.status // "UNKNOWN"')
+          analysis_id=$(echo "$task" | jq -er '.task.analysisId')
+          QG_DETAILS=$(curl -fsS --max-time 20 -u "$SONAR_TOKEN:" "$SONAR_URL/api/qualitygates/project_status?analysisId=$analysis_id")
+          QG_STATUS=$(echo "$QG_DETAILS" | jq -er '.projectStatus.status')
           echo "[DEBUG] Quality Gate Status: $QG_STATUS" >&2
 
           echo "[DEBUG] Fetching issues for PR..." >&2

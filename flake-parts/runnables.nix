@@ -134,7 +134,7 @@
           text = ''
             : "''${SONAR_TOKEN:?SONAR_TOKEN env var required}"
 
-            EXCLUSIONS="lib/**/*.g.dart,lib/**/*.graphql.dart,lib/**/router.gr.dart,lib/**/hive_registrar.g.dart"
+            EXCLUSIONS="lib/**/*.g.dart,lib/**/*.graphql.dart,lib/**/router.gr.dart,lib/**/hive_registrar.g.dart,lib/generated/brand_icons/brand_icons.dart"
 
             SONAR_PARAMS="-Dsonar.projectKey=SelfPrivacy-Flutter-App"
             SONAR_PARAMS="$SONAR_PARAMS -Dsonar.sources=lib"
@@ -142,6 +142,7 @@
             SONAR_PARAMS="$SONAR_PARAMS -Dsonar.host.url=https://analyzer.selfprivacy.org"
             SONAR_PARAMS="$SONAR_PARAMS -Dsonar.token=$SONAR_TOKEN"
             SONAR_PARAMS="$SONAR_PARAMS -Dsonar.dart.lcov.reportPaths=coverage/lcov.info"
+            SONAR_PARAMS="$SONAR_PARAMS -Dsonar.dart.analyzer.options.override=false"
             SONAR_PARAMS="$SONAR_PARAMS -Dsonar.exclusions=$EXCLUSIONS"
             SONAR_PARAMS="$SONAR_PARAMS -Dsonar.coverage.exclusions=$EXCLUSIONS"
 

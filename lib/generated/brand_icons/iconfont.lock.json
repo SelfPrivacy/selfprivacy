@@ -22,6 +22,32 @@
       }
     },
     {
+      "source": "flash-outline.svg",
+      "name": "flashOutline",
+      "codepoint": "0xE006",
+      "sourceSha256": "2dd2673fc9037d28a7e60ec7ec9ffe089d4d03f0cd14027c3e32ceed263601eb",
+      "matchTextDirection": false,
+      "geometrySha256": "1512f062f6ca6beeee20085f74ceff8da5b34509e0085b9f00cc022e9bdc0024",
+      "metadata": {
+        "author": "Ionic",
+        "license": "MIT",
+        "sourceUrl": "https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash-outline.svg"
+      }
+    },
+    {
+      "source": "flash.svg",
+      "name": "flash",
+      "codepoint": "0xE007",
+      "sourceSha256": "e880f75d76c3a90cbacd5ed6dd94c1f9fc41100b787ec85837b83d879fe4e165",
+      "matchTextDirection": false,
+      "geometrySha256": "5e3627b8bbdcbec7e81c2485593192ba0a2f807f91a6262d42c8684f21cc4998",
+      "metadata": {
+        "author": "Ionic",
+        "license": "MIT",
+        "sourceUrl": "https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash.svg"
+      }
+    },
+    {
       "source": "globe.svg",
       "name": "globe",
       "codepoint": "0xE001",

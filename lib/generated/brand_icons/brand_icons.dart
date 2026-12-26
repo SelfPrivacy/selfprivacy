@@ -62,4 +62,22 @@ abstract final class BrandIcons {
     fontFamily: _fontFamily,
     fontPackage: _fontPackage,
   );
+
+  /// Source: flash-outline.svg
+  /// License: MIT
+  /// Upstream: https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash-outline.svg
+  static const flutter.IconData flashOutline = flutter.IconData(
+    0xE006,
+    fontFamily: _fontFamily,
+    fontPackage: _fontPackage,
+  );
+
+  /// Source: flash.svg
+  /// License: MIT
+  /// Upstream: https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash.svg
+  static const flutter.IconData flash = flutter.IconData(
+    0xE007,
+    fontFamily: _fontFamily,
+    fontPackage: _fontPackage,
+  );
 }

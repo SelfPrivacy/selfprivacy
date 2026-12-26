@@ -44,7 +44,6 @@ dependencies:
   hive_ce_flutter: ^2.3.4
   http: ^1.6.0
   intl: ^0.20.2
-  ionicons: ^0.2.2
   json_annotation: ^4.12.0
   material_color_utilities: ^0.13.0
   modal_bottom_sheet: ^3.0.0-pre
@@ -107,6 +106,7 @@ flutter:
     - assets/translations/
     - assets/markdown/
     - assets/icons/brand/LICENSE
+    - assets/icons/brand/LICENSE-Ionicons
     - lib/generated/brand_icons/ATTRIBUTION.md
   fonts:
     - family: BrandIcons

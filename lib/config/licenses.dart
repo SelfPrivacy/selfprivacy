@@ -10,5 +10,9 @@ void registerAppLicenses() {
     yield LicenseEntryWithLineBreaks([
       'Unicons Outline',
     ], '$license\n\n$attribution');
+    final ioniconsLicense = await rootBundle.loadString(
+      'assets/icons/brand/LICENSE-Ionicons',
+    );
+    yield LicenseEntryWithLineBreaks(['Ionicons'], ioniconsLicense);
   });
 }

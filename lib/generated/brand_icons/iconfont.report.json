@@ -8,23 +8,23 @@
     "lossy": "error",
     "unrepresentable": "error"
   },
-  "discoveredIconCount": 6,
-  "glyphCount": 6,
-  "losslessGlyphCount": 6,
+  "discoveredIconCount": 8,
+  "glyphCount": 8,
+  "losslessGlyphCount": 8,
   "approximatedGlyphCount": 0,
   "skippedIconCount": 0,
   "issueCount": 0,
   "issues": [],
   "retiredCodepointCount": 0,
-  "codepointsRemaining": 6394,
-  "rangeUtilization": 0.0009375,
+  "codepointsRemaining": 6392,
+  "rangeUtilization": 0.00125,
   "textFonts": [],
   "font": {
     "family": "BrandIcons",
     "format": "OpenType/CFF",
     "file": "fonts/BrandIcons.otf",
-    "sha256": "f6d46dd0a8ab1693fb764c59427298e58578e6be1f0ea613d56e3b54daf47050",
-    "bytes": 2840,
+    "sha256": "7da33c4c1dbc48b39b839f29a381c4eb5c5eb7e2e4e2704327acfd1f809edf98",
+    "bytes": 3432,
     "unitsPerEm": 1000,
     "ascent": 1000,
     "descent": 0,
@@ -233,6 +233,68 @@
         "author": "IconScout / Chamestudio Private Limited",
         "license": "Apache-2.0",
         "sourceUrl": "https://github.com/Iconscout/unicons/blob/d0859416ab8d8e60dcfa1c0b50716874fcf11778/svg/line/users-alt.svg"
+      }
+    },
+    {
+      "source": "flash-outline.svg",
+      "name": "flashOutline",
+      "codepoint": "0xE006",
+      "sourceSha256": "2dd2673fc9037d28a7e60ec7ec9ffe089d4d03f0cd14027c3e32ceed263601eb",
+      "geometrySha256": "1512f062f6ca6beeee20085f74ceff8da5b34509e0085b9f00cc022e9bdc0024",
+      "sourceBytes": 364,
+      "sourceShapes": 1,
+      "pathCommands": 40,
+      "viewBox": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "fontBounds": [
+        155.888889,
+        31.0,
+        844.111111,
+        969.0
+      ],
+      "advance": 1000,
+      "matchTextDirection": false,
+      "conversion": "lossless",
+      "issues": [],
+      "metadata": {
+        "author": "Ionic",
+        "license": "MIT",
+        "sourceUrl": "https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash-outline.svg"
+      }
+    },
+    {
+      "source": "flash.svg",
+      "name": "flash",
+      "codepoint": "0xE007",
+      "sourceSha256": "e880f75d76c3a90cbacd5ed6dd94c1f9fc41100b787ec85837b83d879fe4e165",
+      "geometrySha256": "5e3627b8bbdcbec7e81c2485593192ba0a2f807f91a6262d42c8684f21cc4998",
+      "sourceBytes": 327,
+      "sourceShapes": 1,
+      "pathCommands": 15,
+      "viewBox": [
+        0.0,
+        0.0,
+        512.0,
+        512.0
+      ],
+      "fontBounds": [
+        156.222539,
+        31.0,
+        843.777461,
+        968.727626
+      ],
+      "advance": 1000,
+      "matchTextDirection": false,
+      "conversion": "lossless",
+      "issues": [],
+      "metadata": {
+        "author": "Ionic",
+        "license": "MIT",
+        "sourceUrl": "https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash.svg"
       }
     }
   ],

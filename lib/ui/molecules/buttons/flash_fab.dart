@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ionicons/ionicons.dart';
+import 'package:selfprivacy/generated/brand_icons/brand_icons.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
 import 'package:selfprivacy/utils/show_jobs_modal.dart';
 
@@ -59,7 +59,7 @@ class _BrandFabState extends State<BrandFab>
         return Transform.scale(
           scale: 1 + (v < 0.5 ? v : 1 - v) * 2,
           child: Icon(
-            v > 0.5 ? Ionicons.flash : Ionicons.flash_outline,
+            v > 0.5 ? BrandIcons.flash : BrandIcons.flashOutline,
             color: _colorTween.value,
           ),
         );

@@ -5,8 +5,8 @@ The compiler does not verify artwork ownership or license compatibility. Before
 shipping, confirm that every source license permits font embedding and subsetting
 and preserve any attribution its license requires.
 
-Icons in font: 6
-Icons with declared metadata: 6
+Icons in font: 8
+Icons with declared metadata: 8
 Icons without declared metadata: 0
 
 ## box
@@ -15,6 +15,20 @@ Icons without declared metadata: 0
 - Author: IconScout / Chamestudio Private Limited
 - License: Apache-2.0
 - Upstream source: https://github.com/Iconscout/unicons/blob/d0859416ab8d8e60dcfa1c0b50716874fcf11778/svg/line/cube.svg
+
+## flashOutline
+
+- Source file: `flash-outline.svg`
+- Author: Ionic
+- License: MIT
+- Upstream source: https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash-outline.svg
+
+## flash
+
+- Source file: `flash.svg`
+- Author: Ionic
+- License: MIT
+- Upstream source: https://github.com/ionic-team/ionicons/blob/f1794e755a95516ce53ed654a14626b26a969017/src/svg/flash.svg
 
 ## globe
 

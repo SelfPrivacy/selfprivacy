@@ -6,8 +6,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ionicons/ionicons.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:selfprivacy/generated/brand_icons/brand_icons.dart';
 import 'package:selfprivacy/logic/cubit/client_jobs/client_jobs_cubit.dart';
 import 'package:selfprivacy/ui/atoms/markdown/brand_md.dart';
 import 'package:selfprivacy/ui/molecules/buttons/flash_fab.dart';
@@ -139,13 +139,13 @@ void main() {
             },
       ),
     );
-    expect(find.byIcon(Ionicons.flash_outline), findsOneWidget);
+    expect(find.byIcon(BrandIcons.flashOutline), findsOneWidget);
     states.add(JobsStateWithJobs(const []));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Ionicons.flash), findsOneWidget);
+    expect(find.byIcon(BrandIcons.flash), findsOneWidget);
     states.add(JobsStateEmpty());
     await tester.pumpAndSettle();
-    expect(find.byIcon(Ionicons.flash_outline), findsOneWidget);
+    expect(find.byIcon(BrandIcons.flashOutline), findsOneWidget);
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     expect(find.byType(JobsContent), findsOneWidget);

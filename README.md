@@ -106,7 +106,7 @@ Hard shadows are expected test artifacts. With FVM, use `TZ=UTC fvm flutter test
 
 ## Custom icons
 
-BrandIcons SVGs live in `assets/icons/brand/` (Unicons Outline 3.0.6, Apache-2.0; see the bundled `LICENSE`). Add or edit an SVG there and set its public Dart `name` and provenance under `icons` in `brand_icons.json`. To remove an icon, remove its consumers, SVG and config entry.
+BrandIcons SVGs live in `assets/icons/brand/`. The directory includes Unicons Outline 3.0.6 (Apache-2.0, `LICENSE`) and the two flash icons from Ionicons 7.4.0 (MIT, `LICENSE-Ionicons`). Add or edit an SVG there and set its public Dart `name` and provenance under `icons` in `brand_icons.json`. To remove an icon, remove its consumers, SVG and config entry.
 
 ```console
 nix run .#generate-icons

@@ -9,7 +9,6 @@ import 'package:selfprivacy/ui/forms/recovery_device_form_view.dart';
 import 'package:selfprivacy/ui/layouts/brand_hero_screen.dart';
 
 class RecoverByOldTokenInstruction extends StatelessWidget {
-  @override
   const RecoverByOldTokenInstruction({
     required this.instructionFilename,
     super.key,

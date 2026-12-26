@@ -163,7 +163,41 @@
         # Named dependencies
         ourJava = pkgs.openjdk17_headless;
         ourXcode = pkgs.darwin.xcode_27_2;
-        ourFlutter = pkgs.flutter341;
+        # nixpkgs 26.11 ships 3.44.4. Reuse its Dart SDK, tool dependencies
+        # and patches until flutter344 includes our patch release.
+        ourFlutter =
+          let
+            base = lib.importJSON (pkgs.path + "/pkgs/development/compilers/flutter/versions/3_44/data.json");
+          in
+          pkgs.flutterPackages.wrapFlutter (
+            pkgs.flutterPackages.mkFlutter {
+              inherit (base)
+                channel
+                dartVersion
+                dartHash
+                pubspecLock
+                ;
+              inherit (pkgs.flutter344.unwrapped) patches;
+              version = "3.44.9";
+              engineVersion = "5a2a6a42cce67f965cf540fcecf616faca624aa1";
+              flutterHash = "sha256-XLOyEkCUHSWR30hCsRnV5kZV+XdyFqvQUUDoGL/papk=";
+              artifactHashes = {
+                android.aarch64-darwin = "sha256-wPrcae3sB5XqC/Qd3jXDaaMstRYYQtseMCXIm1QIk3w=";
+                android.x86_64-linux = "sha256-OaTSrKgldgpnW0MhmzzVZyIrSeAXOIiBjgvan0RLPzM=";
+                ios.aarch64-darwin = "sha256-ASrBTIV7E9G61J3mKTlYunTQtuJoz9l91+uBSKgYC4o=";
+                linux.aarch64-linux = "sha256-x+gVY1wtHo5ppVJp5Q0Bj147gjeCwVjwBFxKEicKKR0=";
+                linux.aarch64-darwin = "sha256-x+gVY1wtHo5ppVJp5Q0Bj147gjeCwVjwBFxKEicKKR0=";
+                linux.x86_64-linux = "sha256-WSEuT4l4E9NxduKl7PxcMHIS+bPdeio2r9dZ4kxSFnU=";
+                macos.aarch64-darwin = "sha256-+JwIvB/bbWS8N9DYDtvorqkom2MIwSkgqdxvN/uHKao=";
+                universal.aarch64-darwin = "sha256-wwyYss+FJHBgoyyc6o+2dCwM3H/F3ISncbpiEjM1uEY=";
+                universal.aarch64-linux = "sha256-mgEckimQIZxsq5ZhS+OaRrUFVpAAi9HFj84LbVyPZ/Q=";
+                universal.x86_64-linux = "sha256-oyueHEoGptZu5W6mA22SlYb+G20C0ITfBy5qg4BGpk4=";
+                web = lib.genAttrs [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (
+                  _: "sha256-iihWTghbJXWiGQqSV0qWu6bTdCFl0+KUZ8LfEMLfgXA="
+                );
+              };
+            }
+          );
         ourAndroidSDK = pkgs.androidenv.composeAndroidPackages {
           platformToolsVersion = "37.0.3";
           buildToolsVersions = [

@@ -74,7 +74,7 @@ let
       ${sp.setupCocoaPods "ios"}
 
       mkdir ios/scripts
-      cp ${sp.cocoaLipoScript} ios/scripts/lipo
+      install -m755 ${sp.cocoaLipoScript} ios/scripts/lipo
       patch -p1 < ${sp.cocoaIosLipoPatch}
 
       flutter build "$1" --"$2" --no-codesign --no-pub

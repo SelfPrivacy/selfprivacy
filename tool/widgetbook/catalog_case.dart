@@ -225,7 +225,7 @@ class _CatalogCaseState extends State<CatalogCase> {
                     ? SingleChildScrollView(
                         child: RepaintBoundary(
                           key: catalogContentKey,
-                          child: ColoredBox(
+                          child: Material(
                             color: theme.scaffoldBackgroundColor,
                             child: Padding(
                               padding: const EdgeInsets.symmetric(

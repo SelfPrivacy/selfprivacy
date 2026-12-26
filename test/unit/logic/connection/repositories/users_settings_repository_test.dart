@@ -16,7 +16,7 @@ import 'package:selfprivacy/logic/models/system_settings.dart';
 import '../../../../helpers/fixtures/domain_mutation_fixtures.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
 void main() {
   setUpAll(() {
@@ -358,7 +358,7 @@ void main() {
     ]) {
       test('${call.key} never applies a $outcome payload', () async {
         final user = aMutationUser(call.key);
-        final response = Future.value(
+        final response = Future.syncValue(
           ServerMutationResult<User>(
             outcome: outcome,
             payload: ServerMutationPayload.available(user),

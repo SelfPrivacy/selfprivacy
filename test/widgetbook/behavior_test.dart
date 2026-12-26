@@ -21,9 +21,9 @@ import '../../tool/widgetbook/use_cases/organisms/modals/backups/snapshot_modal.
 import '../../tool/widgetbook/use_cases/organisms/modals/tokens/remove_provider_token_dialog.dart';
 import '../helpers/widget_harness.dart' show waitForContent;
 
-class _Context extends Mock implements BuildContext {}
+class _Context extends Mock implements BuildContext;
 
-class _Messenger extends Mock implements BinaryMessenger {}
+class _Messenger extends Mock implements BinaryMessenger;
 
 Future<void> pumpCase(
   WidgetTester tester,

@@ -261,7 +261,7 @@ class ServerConnection {
   RotationState get rotation =>
       _session?.rotation ?? const RotationState(RotationStatus.idle);
   Future<RotationOutcome> rotateToken() =>
-      _session?.rotateToken() ?? Future.value(RotationOutcome.detached);
+      _session?.rotateToken() ?? Future.syncValue(RotationOutcome.detached);
   bool cancelRotation() => _session?.cancelRotation() ?? false;
 
   void start({

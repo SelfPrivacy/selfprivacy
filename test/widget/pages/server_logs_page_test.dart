@@ -14,9 +14,9 @@ import 'package:selfprivacy/ui/pages/server/logs.dart';
 import '../../helpers/operation_fixture.dart';
 import '../../helpers/widget_harness.dart';
 
-class _MockServerLogsBloc extends Mock implements ServerLogsBloc {}
+class _MockServerLogsBloc extends Mock implements ServerLogsBloc;
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

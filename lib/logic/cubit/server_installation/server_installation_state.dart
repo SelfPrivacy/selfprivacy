@@ -1,4 +1,4 @@
-part of '../server_installation/server_installation_cubit.dart';
+part of 'server_installation_cubit.dart';
 
 abstract class ServerInstallationState extends Equatable {
   const ServerInstallationState({

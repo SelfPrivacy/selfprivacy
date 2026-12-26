@@ -13,7 +13,7 @@ import 'package:selfprivacy/logic/models/json/device_token.dart';
 
 import '../../../helpers/fixtures/json_fixture.dart';
 
-class _TlsContext extends Mock implements TlsContext {}
+class _TlsContext extends Mock implements TlsContext;
 
 void main() {
   setUpAll(() => registerFallbackValue(TlsPolicy.strict));

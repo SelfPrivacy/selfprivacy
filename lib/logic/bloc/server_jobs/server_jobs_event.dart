@@ -26,4 +26,4 @@ class RemoveServerJob extends ServerJobsEvent {
   List<Object?> get props => [uid, result];
 }
 
-class RemoveAllFinishedJobs extends ServerJobsEvent {}
+class RemoveAllFinishedJobs extends ServerJobsEvent;

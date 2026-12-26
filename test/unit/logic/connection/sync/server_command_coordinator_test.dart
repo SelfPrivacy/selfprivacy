@@ -8,7 +8,7 @@ import 'package:selfprivacy/logic/connection/cache/cached_value.dart';
 import 'package:selfprivacy/logic/connection/cache/domain_store.dart';
 import 'package:selfprivacy/logic/connection/sync/server_command_coordinator.dart';
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
 ServerMutationResult<int> result({
   ServerMutationOutcome outcome = .confirmed,

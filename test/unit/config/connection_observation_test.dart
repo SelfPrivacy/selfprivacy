@@ -23,9 +23,9 @@ import '../../helpers/fixtures/domain_mutation_fixtures.dart';
 import '../../helpers/fixtures/server_fixtures.dart';
 import '../../helpers/fixtures/service_fixtures.dart';
 
-class _Resources extends Mock implements ResourcesModel {}
+class _Resources extends Mock implements ResourcesModel;
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
 void main() {
   late Server? selected;
@@ -159,7 +159,7 @@ void main() {
           calls.add(id);
           return id == 'gitea'
               ? pending.future
-              : Future.value(
+              : Future.syncValue(
                   ServerMutationResult(
                     outcome: .confirmed,
                     payload: ServerMutationPayload.available(

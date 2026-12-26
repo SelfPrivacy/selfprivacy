@@ -41,7 +41,7 @@ class UsersRepository {
         knownUsers.any(
           (current) => current.login == user.login && current.isFoundOnServer,
         )
-        ? Future.value(_rejected<User>('users.user_already_exists'))
+        ? Future.syncValue(_rejected<User>('users.user_already_exists'))
         : api.createUser(user.login, user.displayName, user.directmemberof),
   );
 
@@ -86,7 +86,7 @@ class UsersRepository {
   Future<ServerMutationResult<void>> deleteUser(User user) => commands.mutate(
     domains: [store],
     send: (api) => user.type == UserType.root
-        ? Future.value(_rejected<void>('users.user_delete_protected'))
+        ? Future.syncValue(_rejected<void>('users.user_delete_protected'))
         : api.deleteUser(user.login),
     applyConfirmed: (_) {
       _clearReconciled();
@@ -137,7 +137,7 @@ class UsersRepository {
       commands.mutate(
         domains: [store],
         send: (api) => user.type == UserType.root
-            ? Future.value(_rejected<String>('users.user_modify_protected'))
+            ? Future.syncValue(_rejected<String>('users.user_modify_protected'))
             : api.generatePasswordResetLink(user.login),
         applyConfirmed: (_) => [store],
       );

@@ -9,7 +9,7 @@ class _Network implements NetworkConnectivitySource {
   Future<NetworkConnectivity>? initial;
   @override
   Future<NetworkConnectivity> check() =>
-      initial ?? Future.value(NetworkConnectivity.available);
+      initial ?? Future.syncValue(NetworkConnectivity.available);
   @override
   Stream<NetworkConnectivity> get changes => events.stream;
 }
@@ -118,7 +118,7 @@ void main() {
   testReachability('offline gates requests and reconnect probes immediately', (
     tester,
   ) async {
-    network.initial = Future.value(NetworkConnectivity.offline);
+    network.initial = Future.syncValue(NetworkConnectivity.offline);
     reachability.start();
     await tester.pump();
     expect(reachability.current, ReachabilityStatus.noLocalNetwork);
@@ -165,7 +165,7 @@ void main() {
   testReachability('real success overrides offline until a newer OS event', (
     tester,
   ) async {
-    network.initial = Future.value(NetworkConnectivity.offline);
+    network.initial = Future.syncValue(NetworkConnectivity.offline);
     reachability.start();
     await tester.pump();
     reachability.reportSuccess();
@@ -400,13 +400,13 @@ void main() {
     reachability.start();
     await tester.pump();
     reachability.pause();
-    network.initial = Future.value(NetworkConnectivity.offline);
+    network.initial = Future.syncValue(NetworkConnectivity.offline);
     reachability.resume();
     await tester.pump();
     expect(calls, 1);
     expect(reachability.current, ReachabilityStatus.noLocalNetwork);
     reachability.pause();
-    network.initial = Future.value(NetworkConnectivity.available);
+    network.initial = Future.syncValue(NetworkConnectivity.available);
     reachability.resume();
     await tester.pump();
     expect(calls, 2);
@@ -448,7 +448,7 @@ void main() {
     resumed.complete(NetworkConnectivity.available);
     await tester.pump();
     expect(calls, 0);
-    network.initial = Future.value(NetworkConnectivity.available);
+    network.initial = Future.syncValue(NetworkConnectivity.available);
     reachability.resume();
     await tester.pump();
     expect(calls, 1);

@@ -44,7 +44,9 @@ void main() {
       access: access.stream,
       loadMetrics: (period) => ++calls == 1
           ? pending.future
-          : Future.value(MetricsStateUpdate(MetricsUnsupported(period), 60)),
+          : Future.syncValue(
+              MetricsStateUpdate(MetricsUnsupported(period), 60),
+            ),
     );
     addTearDown(() async {
       await cubit.close();
@@ -69,7 +71,9 @@ void main() {
         access: access.stream,
         loadMetrics: (period) => period == Period.day
             ? poll.future
-            : Future.value(MetricsStateUpdate(MetricsUnsupported(period), 60)),
+            : Future.syncValue(
+                MetricsStateUpdate(MetricsUnsupported(period), 60),
+              ),
       );
       addTearDown(() async {
         await cubit.close();

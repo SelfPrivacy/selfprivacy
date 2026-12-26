@@ -41,11 +41,11 @@ import '../../../../helpers/fixtures/server_fixtures.dart';
 import '../../../../helpers/preview_router.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _MockTokensBloc extends Mock implements TokensBloc {}
+class _MockTokensBloc extends Mock implements TokensBloc;
 
-class _Box extends Mock implements Box {}
+class _Box extends Mock implements Box;
 
-class _MockServerProvider extends Mock implements ServerProvider {}
+class _MockServerProvider extends Mock implements ServerProvider;
 
 void main() {
   setUpAll(() async {
@@ -500,7 +500,7 @@ void main() {
           uuid: credential.uuid,
         ),
         loadDetails: (_) => ProviderCredentialDetails(
-          resources: Future.value(
+          resources: Future.syncValue(
             GenericResult(success: true, data: ['my-backup-bucket']),
           ),
         ),
@@ -554,7 +554,7 @@ void main() {
           uuid: credential.uuid,
         ),
         loadDetails: (_) => ProviderCredentialDetails(
-          resources: Future.value(GenericResult(success: true, data: [])),
+          resources: Future.syncValue(GenericResult(success: true, data: [])),
         ),
       ),
     );
@@ -611,10 +611,10 @@ void main() {
           uuid: credential.uuid,
         ),
         loadDetails: (_) => ProviderCredentialDetails(
-          accounts: Future.value(
+          accounts: Future.syncValue(
             GenericResult(success: false, code: 403, data: []),
           ),
-          resources: Future.value(
+          resources: Future.syncValue(
             GenericResult(success: true, data: ['remote-server']),
           ),
         ),
@@ -660,10 +660,10 @@ void main() {
         ),
         loadDetails: (_) => ++requests == 1
             ? ProviderCredentialDetails(
-                accounts: Future.value(
+                accounts: Future.syncValue(
                   GenericResult(success: false, code: 403, data: []),
                 ),
-                resources: Future.value(
+                resources: Future.syncValue(
                   GenericResult(success: true, data: ['remote-server']),
                 ),
               )
@@ -714,12 +714,14 @@ void main() {
             uuid: credential.uuid,
           ),
           loadDetails: (_) => ProviderCredentialDetails(
-            accounts: Future.value(
+            accounts: Future.syncValue(
               GenericResult(success: true, data: ['Example account']),
             ),
             resources: ++requests == 1
                 ? pending.future
-                : Future.value(GenericResult(success: true, data: ['server'])),
+                : Future.syncValue(
+                    GenericResult(success: true, data: ['server']),
+                  ),
           ),
         );
         addTearDown(bloc.close);

@@ -235,7 +235,7 @@ class SyncScheduler {
       if (!entry.store.isDisposed && !_disposed) {
         entry.store.requestReconciliation();
       }
-      return Future.value(result);
+      return Future.syncValue(result);
     }
     if (entry.request case final request?) {
       return request.completion.future;

@@ -84,19 +84,19 @@ class DomainStore<T extends Object> {
     bool Function()? acceptResult,
   }) {
     if (_disposed) {
-      return Future.value(RefreshResult.disposed);
+      return Future.syncValue(RefreshResult.disposed);
     }
     if (_value.support != DomainSupport.supported) {
-      return Future.value(RefreshResult.unsupported);
+      return Future.syncValue(RefreshResult.unsupported);
     }
     final current = _refresh;
     if (current != null) {
       return _refreshRevision == _revision
           ? current.future
-          : Future.value(RefreshResult.superseded);
+          : Future.syncValue(RefreshResult.superseded);
     }
     if (!force && !isDue) {
-      return Future.value(RefreshResult.current);
+      return Future.syncValue(RefreshResult.current);
     }
     final completion = Completer<RefreshResult>();
     _refresh = completion;

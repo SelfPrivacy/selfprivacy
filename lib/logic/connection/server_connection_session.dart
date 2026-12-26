@@ -111,10 +111,10 @@ class _Session {
       return pending.completion.future;
     }
     if (!connection.isAttached) {
-      return Future.value(RotationOutcome.detached);
+      return Future.syncValue(RotationOutcome.detached);
     }
     if (rotation.status == RotationStatus.suppressed) {
-      return Future.value(RotationOutcome.suppressed);
+      return Future.syncValue(RotationOutcome.suppressed);
     }
     final queue = connection.operations..pause();
     history.lastAttempt = (binding.token, now());

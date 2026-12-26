@@ -8,7 +8,7 @@ import 'package:selfprivacy/ui/pages/setup/initializing/stalled_certificate_card
 
 import '../../helpers/widget_harness.dart';
 
-class _Hub extends Mock implements ServerConnectionHub {}
+class _Hub extends Mock implements ServerConnectionHub;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

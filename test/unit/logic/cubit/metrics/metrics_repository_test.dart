@@ -13,9 +13,9 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider.dar
 
 import '../../../../helpers/fixtures/metrics_fixtures.dart';
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
-class _Provider extends Mock implements ServerProvider {}
+class _Provider extends Mock implements ServerProvider;
 
 void main() {
   setUpAll(() => registerFallbackValue(DateTime.utc(2026)));

@@ -212,7 +212,9 @@ JobsCubit createJobsCubit(
     Future<void> Function(ApplyChangesOperation) action,
   ) {
     if (connection.operations.hasPendingConfiguration) {
-      return Future.value(const OperationResult<void>(OperationStatus.notSent));
+      return Future.syncValue(
+        const OperationResult<void>(OperationStatus.notSent),
+      );
     }
     return connection.submit<void>(kind, (owner) {
       final server = resources.servers
@@ -455,7 +457,7 @@ VolumesBloc createVolumesBloc(
     if (connection.operations.pending.any(
       (operation) => operation.kind == OperationKind.resizeVolume,
     )) {
-      return Future.value(
+      return Future.syncValue(
         const OperationResult<ServerMutationResult<void>?>(
           OperationStatus.notSent,
         ),

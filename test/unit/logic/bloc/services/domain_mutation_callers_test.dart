@@ -25,9 +25,9 @@ import '../../../../helpers/fixtures/domain_mutation_fixtures.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
-class _Navigation extends Mock implements NavigationService {}
+class _Navigation extends Mock implements NavigationService;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

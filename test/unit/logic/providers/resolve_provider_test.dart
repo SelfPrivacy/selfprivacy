@@ -9,7 +9,7 @@ import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/json_fixture.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _Resources extends Mock implements ResourcesModel {}
+class _Resources extends Mock implements ResourcesModel;
 
 void main() {
   late _Resources resources;

@@ -35,7 +35,7 @@ import 'package:selfprivacy/utils/server_mutation_feedback.dart';
 
 export 'package:provider/provider.dart';
 
-part '../server_installation/server_installation_state.dart';
+part 'server_installation_state.dart';
 
 class ServerInstallationCubit extends Cubit<ServerInstallationState> {
   ServerInstallationCubit({
@@ -329,13 +329,15 @@ class ServerInstallationCubit extends Cubit<ServerInstallationState> {
               },
               onRetry: () {
                 if (!_isCurrentProvisioning(request)) {
-                  return Future.value(GenericResult(success: true, data: null));
+                  return Future.syncValue(
+                    GenericResult(success: true, data: null),
+                  );
                 }
                 return attempt();
               },
               deleteResource: (resource) {
                 if (!_isCurrentProvisioning(request)) {
-                  return Future.value(
+                  return Future.syncValue(
                     GenericResult(success: false, data: null),
                   );
                 }

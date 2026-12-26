@@ -77,11 +77,11 @@ class ServicesInitial extends ServicesState {
   }) => ServicesInitial();
 }
 
-class ServicesLoading extends ServicesInitial {}
+class ServicesLoading extends ServicesInitial;
 
-class ServicesUnsupported extends ServicesInitial {}
+class ServicesUnsupported extends ServicesInitial;
 
-class ServicesError extends ServicesInitial {}
+class ServicesError extends ServicesInitial;
 
 class ServicesLoaded extends ServicesState {
   ServicesLoaded({

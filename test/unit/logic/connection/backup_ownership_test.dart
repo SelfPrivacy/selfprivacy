@@ -20,11 +20,11 @@ import '../../../helpers/fixtures/backup_fixtures.dart';
 import '../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../helpers/fixtures/server_fixtures.dart';
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
-class _Provider extends Mock implements BackupsProvider {}
+class _Provider extends Mock implements BackupsProvider;
 
-class _Input extends Fake implements InitializeRepositoryInput {}
+class _Input extends Fake implements InitializeRepositoryInput;
 
 void main() {
   setUpAll(() => registerFallbackValue(_Input()));

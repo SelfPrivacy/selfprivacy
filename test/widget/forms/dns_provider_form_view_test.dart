@@ -104,7 +104,7 @@ DnsProviderForm _form(
   providerType: providerType,
   validateCredential: (credential) =>
       validateCredential?.call(credential) ??
-      Future.value(const CredentialValidationValid()),
+      Future.syncValue(const CredentialValidationValid()),
   onSubmit: (_) async {},
 );
 

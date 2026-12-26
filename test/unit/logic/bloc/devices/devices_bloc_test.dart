@@ -20,9 +20,9 @@ import '../../../../helpers/fixtures/json_fixture.dart';
 import '../../../../helpers/operation_fixture.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _MockApi extends Mock implements ServerApi {}
+class _MockApi extends Mock implements ServerApi;
 
-class _MockNavigation extends Mock implements NavigationService {}
+class _MockNavigation extends Mock implements NavigationService;
 
 void main() {
   late _MockApi api;

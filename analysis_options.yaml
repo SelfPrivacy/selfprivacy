@@ -95,11 +95,13 @@ linter:
     document_ignores: false
     empty_catches: true
     empty_constructor_bodies: true
+    empty_container_bodies: true
     empty_statements: true
     eol_at_end_of_file: true
     exhaustive_cases: true
     file_names: true
     flutter_style_todos: true
+    future_sync_value: true
     hash_and_equals: true
     implementation_imports: true
     implicit_call_tearoffs: true
@@ -174,6 +176,8 @@ linter:
     recursive_getters: true
     require_trailing_commas: true
     secure_pubspec_urls: true
+    simple_directive_paths: true
+    simplify_variable_pattern: true
     sized_box_for_whitespace: true
     sized_box_shrink_expand: true
     slash_for_doc_comments: true
@@ -191,6 +195,7 @@ linter:
     unnecessary_brace_in_string_interps: true
     unnecessary_breaks: true
     unnecessary_const: true
+    unnecessary_const_in_enum_constructor: true
     unnecessary_constructor_name: true
     unnecessary_getters_setters: true
     unnecessary_ignore: true

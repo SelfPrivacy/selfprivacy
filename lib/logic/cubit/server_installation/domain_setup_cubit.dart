@@ -44,11 +44,11 @@ class DomainSetupCubit extends Cubit<DomainSetupState> {
   }
 }
 
-abstract class DomainSetupState {}
+abstract class DomainSetupState;
 
-class Initial extends DomainSetupState {}
+class Initial extends DomainSetupState;
 
-class Empty extends DomainSetupState {}
+class Empty extends DomainSetupState;
 
 class MoreThenOne extends DomainSetupState {
   MoreThenOne(this.domains);
@@ -67,7 +67,7 @@ class Loaded extends DomainSetupState {
   final String domain;
 }
 
-class DomainSet extends DomainSetupState {}
+class DomainSet extends DomainSetupState;
 
 class DomainAccessDenied extends DomainSetupState {
   DomainAccessDenied(this.domainName);

@@ -15,7 +15,7 @@ import '../../tool/widgetbook/main.dart';
 import '../../tool/widgetbook/main.directories.g.dart';
 import '../helpers/widget_harness.dart' show waitForContent;
 
-class _Context extends Mock implements BuildContext {}
+class _Context extends Mock implements BuildContext;
 
 Iterable<WidgetbookUseCase> cases(List<WidgetbookNode> nodes) sync* {
   for (final node in nodes) {

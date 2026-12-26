@@ -16,15 +16,15 @@ import 'package:selfprivacy/logic/providers/server_providers/server_provider.dar
 import '../../../../helpers/fixtures/credential_fixtures.dart';
 import '../../../../helpers/fixtures/server_fixtures.dart';
 
-class _Navigation extends Mock implements NavigationService {}
+class _Navigation extends Mock implements NavigationService;
 
-class _MockRepository extends Mock implements ServerInstallationRepository {}
+class _MockRepository extends Mock implements ServerInstallationRepository;
 
-class _ServerProvider extends Mock implements ServerProvider {}
+class _ServerProvider extends Mock implements ServerProvider;
 
-class _DnsProvider extends Mock implements DnsProvider {}
+class _DnsProvider extends Mock implements DnsProvider;
 
-class _ConnectionHub extends Mock implements ServerConnectionHub {}
+class _ConnectionHub extends Mock implements ServerConnectionHub;
 
 ServerInstallationNotFinished _stateAfterServerStarted({
   bool isCertificateVerified = false,

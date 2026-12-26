@@ -12,7 +12,7 @@ import 'package:selfprivacy/ui/pages/server/settings/telemetry/telemetry.dart';
 import '../../../helpers/fixtures/telemetry_fixtures.dart';
 import '../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
 void main() {
   setUpAll(setUpWidgetTestHarness);

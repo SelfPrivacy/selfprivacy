@@ -25,7 +25,7 @@ class CatalogMessenger extends BinaryMessenger {
               ? 'Copy to clipboard (preview)'
               : 'Read clipboard (preview)',
         );
-        return Future.value(
+        return Future.syncValue(
           codec.encodeSuccessEnvelope(
             call.method == 'Clipboard.getData'
                 ? <String, String>{'text': ''}
@@ -39,7 +39,7 @@ class CatalogMessenger extends BinaryMessenger {
       catalogActions.record(
         'External link (preview): ${message == null ? '' : codec.decodeMessage(message)}',
       );
-      return Future.value(
+      return Future.syncValue(
         codec.encodeMessage([
           if (channel.contains('canLaunchUrl')) true else null,
         ]),

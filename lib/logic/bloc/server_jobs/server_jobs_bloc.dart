@@ -108,7 +108,7 @@ class ServerJobsBloc extends Bloc<ServerJobsEvent, ServerJobsState> {
 
   Future<bool> remove(String uid) {
     if (isClosed) {
-      return Future.value(false);
+      return Future.syncValue(false);
     }
     return _pendingRemovals.putIfAbsent(uid, () {
       final result = Completer<bool>();

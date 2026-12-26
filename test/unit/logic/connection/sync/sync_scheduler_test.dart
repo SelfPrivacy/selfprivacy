@@ -17,9 +17,9 @@ import 'package:selfprivacy/logic/connection/sync/sync_scheduler.dart';
 import '../../../../fakes/graphql/link_transport.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
 
-class _Network extends Mock implements NetworkConnectivitySource {}
+class _Network extends Mock implements NetworkConnectivitySource;
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
 void main() {
   late SyncScheduler scheduler;

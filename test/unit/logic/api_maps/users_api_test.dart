@@ -9,7 +9,7 @@ class _UsersApi extends GraphQLApiMap with UsersApi {
   _UsersApi(super.transport);
 }
 
-class _MockGraphQLTransport extends Mock implements GraphQLTransport {}
+class _MockGraphQLTransport extends Mock implements GraphQLTransport;
 
 GraphQLClient _clientReturning(Map<String, dynamic> data) => GraphQLClient(
   cache: GraphQLCache(),

@@ -17,7 +17,7 @@ const _validKey =
 
 final _user = User.fake(login: 'alice', sshKeys: const []);
 
-class MockJobsCubit extends Mock implements JobsCubit {}
+class MockJobsCubit extends Mock implements JobsCubit;
 
 FilledButton _submitButton(WidgetTester tester) => tester.widget<FilledButton>(
   find.widgetWithText(FilledButton, 'Add an SSH key'),

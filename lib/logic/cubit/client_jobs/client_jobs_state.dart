@@ -9,7 +9,7 @@ sealed class JobsState extends Equatable {
 JobsState _draftState(List<JobDraft> changes) =>
     changes.isEmpty ? JobsStateEmpty() : JobsStateWithJobs(changes);
 
-class JobsStateEmpty extends JobsState {}
+class JobsStateEmpty extends JobsState;
 
 class JobsStateWithJobs extends JobsState {
   JobsStateWithJobs(List<JobDraft> changes)

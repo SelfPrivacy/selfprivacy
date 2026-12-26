@@ -29,9 +29,9 @@ import '../../../../helpers/fixtures/dns_txt_values.dart';
 import '../../../../helpers/fixtures/json_fixture.dart';
 import '../../../../helpers/fixtures/server_fixtures.dart';
 
-class _MockServerApi extends Mock implements ServerApi {}
+class _MockServerApi extends Mock implements ServerApi;
 
-class _MockDnsProvider extends Mock implements DnsProvider {}
+class _MockDnsProvider extends Mock implements DnsProvider;
 
 class _FixedIpRepository extends ServerInstallationRepository {
   _FixedIpRepository({

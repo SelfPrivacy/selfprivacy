@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:selfprivacy/logic/connection/lifecycle/app_lifecycle.dart';
 
-class _Binding extends Mock implements WidgetsBinding {}
+class _Binding extends Mock implements WidgetsBinding;
 
 void main() {
   test('unknown initial visibility does not permit background work', () {

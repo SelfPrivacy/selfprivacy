@@ -66,7 +66,7 @@ class ServerJobsListWithJobsState extends ServerJobsState {
   });
 }
 
-class ServerJobsUnsupportedState extends ServerJobsState {}
+class ServerJobsUnsupportedState extends ServerJobsState;
 
 class ServerJobsErrorState extends ServerJobsState {
   ServerJobsErrorState() : super(hasError: true);

@@ -16,7 +16,7 @@ import '../../tool/widgetbook/use_cases/layouts/root_scaffold_with_subroute_sele
 import '../helpers/widget_harness.dart' show waitForContent;
 import 'behavior_test.dart' show pumpCase;
 
-class _Context extends Mock implements BuildContext {}
+class _Context extends Mock implements BuildContext;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

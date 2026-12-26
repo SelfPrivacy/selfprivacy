@@ -18,15 +18,15 @@ import '../../helpers/fixtures/server_fixtures.dart';
 import '../../helpers/preview_router.dart';
 import '../../helpers/widget_harness.dart';
 
-class _Backups extends Mock implements BackupsBloc {}
+class _Backups extends Mock implements BackupsBloc;
 
-class _ServerJobs extends Mock implements ServerJobsBloc {}
+class _ServerJobs extends Mock implements ServerJobsBloc;
 
-class _Services extends Mock implements ServicesBloc {}
+class _Services extends Mock implements ServicesBloc;
 
-class _Tokens extends Mock implements TokensBloc {}
+class _Tokens extends Mock implements TokensBloc;
 
-class _Readiness extends Mock implements AppReadinessCubit {}
+class _Readiness extends Mock implements AppReadinessCubit;
 
 void main() {
   late _Backups backups;

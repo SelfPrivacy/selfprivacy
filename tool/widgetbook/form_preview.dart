@@ -37,13 +37,13 @@ class FormPreviewScope {
       'Checking' => hold<CredentialValidationResult>(
         const CredentialValidationValid(),
       ),
-      'Rejected' => Future.value(const CredentialValidationRejected()),
-      'Unavailable' => Future.value(
+      'Rejected' => Future.syncValue(const CredentialValidationRejected()),
+      'Unavailable' => Future.syncValue(
         const CredentialValidationUnavailable(
           providerMessage: 'The provider is temporarily unavailable.',
         ),
       ),
-      _ => Future.value(const CredentialValidationValid()),
+      _ => Future.syncValue(const CredentialValidationValid()),
     };
   }
 

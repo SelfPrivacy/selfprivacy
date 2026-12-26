@@ -36,15 +36,15 @@ import '../../../../helpers/fixtures/server_fixtures.dart';
 import '../../../../helpers/operation_fixture.dart';
 import '../../../../helpers/widget_harness.dart';
 
-class _Api extends Mock implements ServerApi {}
+class _Api extends Mock implements ServerApi;
 
-class _Box extends Mock implements Box {}
+class _Box extends Mock implements Box;
 
-class _Resources extends Mock implements ResourcesModel {}
+class _Resources extends Mock implements ResourcesModel;
 
-class _Provider extends Mock implements BackupsProvider {}
+class _Provider extends Mock implements BackupsProvider;
 
-class _Input extends Fake implements InitializeRepositoryInput {}
+class _Input extends Fake implements InitializeRepositoryInput;
 
 void main() {
   setUpAll(() async {

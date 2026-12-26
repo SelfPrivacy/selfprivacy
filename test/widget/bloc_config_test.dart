@@ -241,6 +241,67 @@ void main() {
     }
   });
 
+  testWidgets(
+    'predictive back restores More navigation after console and settings',
+    (final tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final router = RootRouter(getIt<NavigationService>().navigatorKey);
+
+      Future<void> gesture(
+        final String method, [
+        final double? progress,
+      ]) async {
+        const channel = SystemChannels.backGesture;
+        final event = progress == null
+            ? null
+            : {
+                'touchOffset': [5.0 + 300 * progress, 300.0],
+                'progress': progress,
+                'swipeEdge': 0,
+              };
+        await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+          channel.name,
+          channel.codec.encodeMethodCall(MethodCall(method, event)),
+          (_) {},
+        );
+        await tester.pump();
+      }
+
+      try {
+        await pumpApp(tester, router, initialPath: '/');
+        await tester.tap(find.text('More'));
+        await tester.pumpAndSettle();
+        final bar = find.byType(NavigationBar).hitTestable();
+        for (final (title, page) in [
+          ('Console', ConsolePage),
+          ('Application settings', AppSettingsPage),
+        ]) {
+          await tester.ensureVisible(find.text(title));
+          await tester.tap(find.text(title));
+          await tester.pumpAndSettle();
+          final navigator = Navigator.of(tester.element(find.byType(page)));
+          expect(bar, findsNothing);
+          await gesture('startBackGesture', 0);
+          expect(navigator.userGestureInProgress, isTrue);
+          for (final progress in [0.1, 0.3, 0.5, 0.7, 0.9]) {
+            await tester.pump(const Duration(milliseconds: 100));
+            await gesture('updateBackGestureProgress', progress);
+          }
+          await gesture('commitBackGesture');
+          await tester.pumpAndSettle();
+          expect(find.byType(MorePage), findsOneWidget);
+          expect(bar, findsOneWidget, reason: title);
+        }
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        router.dispose();
+      }
+    },
+  );
+
   for (final width in [720.0, 1200.0]) {
     testWidgets(
       'desktop panel stays mounted during More transitions at $width',

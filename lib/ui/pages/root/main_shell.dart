@@ -34,7 +34,7 @@ class _MainShellPageState extends State<MainShellPage> {
       return StreamBuilder<void>(
         stream: hub.changes,
         builder: (final context, _) => ListenableBuilder(
-          listenable: shell.root,
+          listenable: Listenable.merge([shell.root, shell.navigationHistory]),
           builder: (final context, _) {
             final server = shell.innerRouterOf<StackRouter>(RootRoute.name);
             final isServerPage = shell.current.name == RootRoute.name;

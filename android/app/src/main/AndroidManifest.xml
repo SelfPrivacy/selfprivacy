@@ -8,6 +8,7 @@
          FlutterApplication and put your custom class here. -->
     <application
         android:name="${applicationName}"
+        android:enableOnBackInvokedCallback="true"
         android:label="SelfPrivacy"
         android:icon="@mipmap/launcher_icon">
         <activity

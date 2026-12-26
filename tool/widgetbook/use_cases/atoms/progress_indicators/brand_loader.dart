@@ -1,4 +1,3 @@
-// ignore_for_file: deprecated_member_use_from_same_package
 import 'package:flutter/material.dart';
 import 'package:selfprivacy/ui/atoms/progress_indicators/brand_loader.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart';

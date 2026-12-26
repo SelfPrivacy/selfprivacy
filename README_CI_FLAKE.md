@@ -172,7 +172,7 @@ Write down these commits in `flake-parts/packages/linux-flatpak-sdk.nix` and bum
 
 ### Updating Android Gradle Lockfile
 
-Keep the Gradle wrapper and the Gradle pin in `flake-parts/shared.nix` in sync. The app uses AGP 8.13.2 with Gradle 8.14.5 and Kotlin 2.3.21. Flutter 3.38.10 also needs AGP 8.11.1 to compile its own Gradle plugin, so both versions appear in `android/gradle.lock`.
+Keep the Gradle wrapper and the Gradle pin in `flake-parts/shared.nix` in sync. The app uses AGP 8.13.2 with Gradle 8.14.5 and Kotlin 2.3.21. Flutter 3.41.9 also needs AGP 8.11.1 to compile its own Gradle plugin, so both versions appear in `android/gradle.lock`.
 
 Run `flutter pub get` first. In the Android dev shell, check that `flutter.sdk` in `android/local.properties` points to a writable SDK of the pinned version. Gradle writes build state under `packages/flutter_tools/gradle`. For a Nix SDK, use a writable directory tree as in `flake-parts/packages/android.nix`.
 
@@ -272,7 +272,7 @@ AD_HOC_CODE_SIGNING_ALLOWED=NO
 EOF
 ```
 
-The macOS build uses `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.38.10 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
+The macOS build uses `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.41.9 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
 
 ### iOS Signing
 

@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:selfprivacy/config/app_controller/inherited_app_controller.dart';
-import 'package:selfprivacy/config/preferences_repository/datasources/preferences_datasource.dart';
-import 'package:selfprivacy/config/preferences_repository/inherited_preferences_repository.dart';
 import 'package:selfprivacy/illustrations/stray_deer.dart';
 import 'package:selfprivacy/logic/cubit/server_installation/server_installation_cubit.dart';
 import 'package:selfprivacy/logic/models/server_provider_location.dart';
@@ -13,9 +10,6 @@ import '../../../helpers/widget_harness.dart';
 
 class _MockServerInstallationCubit extends Mock
     implements ServerInstallationCubit {}
-
-class _MockPreferencesDataSource extends Mock
-    implements PreferencesDataSource {}
 
 void main() {
   setUpAll(setUpWidgetTestHarness);
@@ -27,12 +21,6 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-
-    final preferences = _MockPreferencesDataSource();
-    when(preferences.getLocale).thenAnswer((_) async => null);
-    when(preferences.getDarkThemeModeFlag).thenAnswer((_) async => null);
-    when(preferences.getSystemThemeModeFlag).thenAnswer((_) async => null);
-    when(preferences.getOnboardingFlag).thenAnswer((_) async => false);
 
     final location = ServerProviderLocation(
       title: 'Falkenstein',
@@ -50,23 +38,13 @@ void main() {
     var returnedToLocations = false;
     await pumpForTest(
       tester,
-      InheritedPreferencesRepository(
-        dataSource: preferences,
-        child: InheritedAppController(
-          child: Builder(
-            builder: (final context) =>
-                InheritedAppController.of(context).loaded
-                ? SingleChildScrollView(
-                    child: SelectTypePage(
-                      location: location,
-                      serverInstallationCubit: cubit,
-                      backToLocationPickingCallback: () {
-                        returnedToLocations = true;
-                      },
-                    ),
-                  )
-                : const SizedBox.shrink(),
-          ),
+      SingleChildScrollView(
+        child: SelectTypePage(
+          location: location,
+          serverInstallationCubit: cubit,
+          backToLocationPickingCallback: () {
+            returnedToLocations = true;
+          },
         ),
       ),
     );

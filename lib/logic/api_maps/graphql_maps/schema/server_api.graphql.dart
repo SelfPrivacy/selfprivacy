@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:selfprivacy/utils/scalars.dart';
+
 import 'schema.graphql.dart';
 
 class Fragment$basicMutationReturnFields {
@@ -3703,8 +3705,10 @@ const documentNodeQueryGetApiVersion = DocumentNode(
 );
 Query$GetApiVersion _parserFn$Query$GetApiVersion(Map<String, dynamic> data) =>
     Query$GetApiVersion.fromJson(data);
-typedef OnQueryComplete$Query$GetApiVersion =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetApiVersion?);
+typedef OnQueryComplete$Query$GetApiVersion = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetApiVersion?,
+);
 
 class Options$Query$GetApiVersion
     extends graphql.QueryOptions<Query$GetApiVersion> {
@@ -4097,8 +4101,10 @@ const documentNodeQueryGetApiJobs = DocumentNode(
 );
 Query$GetApiJobs _parserFn$Query$GetApiJobs(Map<String, dynamic> data) =>
     Query$GetApiJobs.fromJson(data);
-typedef OnQueryComplete$Query$GetApiJobs =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetApiJobs?);
+typedef OnQueryComplete$Query$GetApiJobs = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetApiJobs?,
+);
 
 class Options$Query$GetApiJobs extends graphql.QueryOptions<Query$GetApiJobs> {
   Options$Query$GetApiJobs({
@@ -4630,8 +4636,10 @@ const documentNodeQueryGetApiJob = DocumentNode(
 );
 Query$GetApiJob _parserFn$Query$GetApiJob(Map<String, dynamic> data) =>
     Query$GetApiJob.fromJson(data);
-typedef OnQueryComplete$Query$GetApiJob =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetApiJob?);
+typedef OnQueryComplete$Query$GetApiJob = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetApiJob?,
+);
 
 class Options$Query$GetApiJob extends graphql.QueryOptions<Query$GetApiJob> {
   Options$Query$GetApiJob({
@@ -5393,8 +5401,10 @@ const documentNodeMutationRemoveJob = DocumentNode(
 );
 Mutation$RemoveJob _parserFn$Mutation$RemoveJob(Map<String, dynamic> data) =>
     Mutation$RemoveJob.fromJson(data);
-typedef OnMutationCompleted$Mutation$RemoveJob =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RemoveJob?);
+typedef OnMutationCompleted$Mutation$RemoveJob = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RemoveJob?,
+);
 
 class Options$Mutation$RemoveJob
     extends graphql.MutationOptions<Mutation$RemoveJob> {
@@ -5963,8 +5973,10 @@ const documentNodeMutationRunSystemRebuild = DocumentNode(
 Mutation$RunSystemRebuild _parserFn$Mutation$RunSystemRebuild(
   Map<String, dynamic> data,
 ) => Mutation$RunSystemRebuild.fromJson(data);
-typedef OnMutationCompleted$Mutation$RunSystemRebuild =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RunSystemRebuild?);
+typedef OnMutationCompleted$Mutation$RunSystemRebuild = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RunSystemRebuild?,
+);
 
 class Options$Mutation$RunSystemRebuild
     extends graphql.MutationOptions<Mutation$RunSystemRebuild> {
@@ -7792,8 +7804,10 @@ const documentNodeMutationRunSystemUpgrade = DocumentNode(
 Mutation$RunSystemUpgrade _parserFn$Mutation$RunSystemUpgrade(
   Map<String, dynamic> data,
 ) => Mutation$RunSystemUpgrade.fromJson(data);
-typedef OnMutationCompleted$Mutation$RunSystemUpgrade =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RunSystemUpgrade?);
+typedef OnMutationCompleted$Mutation$RunSystemUpgrade = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RunSystemUpgrade?,
+);
 
 class Options$Mutation$RunSystemUpgrade
     extends graphql.MutationOptions<Mutation$RunSystemUpgrade> {
@@ -10270,8 +10284,10 @@ const documentNodeMutationRebootSystem = DocumentNode(
 Mutation$RebootSystem _parserFn$Mutation$RebootSystem(
   Map<String, dynamic> data,
 ) => Mutation$RebootSystem.fromJson(data);
-typedef OnMutationCompleted$Mutation$RebootSystem =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RebootSystem?);
+typedef OnMutationCompleted$Mutation$RebootSystem = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RebootSystem?,
+);
 
 class Options$Mutation$RebootSystem
     extends graphql.MutationOptions<Mutation$RebootSystem> {
@@ -10827,8 +10843,10 @@ const documentNodeQuerySystemServerProvider = DocumentNode(
 Query$SystemServerProvider _parserFn$Query$SystemServerProvider(
   Map<String, dynamic> data,
 ) => Query$SystemServerProvider.fromJson(data);
-typedef OnQueryComplete$Query$SystemServerProvider =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$SystemServerProvider?);
+typedef OnQueryComplete$Query$SystemServerProvider = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$SystemServerProvider?,
+);
 
 class Options$Query$SystemServerProvider
     extends graphql.QueryOptions<Query$SystemServerProvider> {
@@ -11387,8 +11405,10 @@ const documentNodeQuerySystemDnsProvider = DocumentNode(
 Query$SystemDnsProvider _parserFn$Query$SystemDnsProvider(
   Map<String, dynamic> data,
 ) => Query$SystemDnsProvider.fromJson(data);
-typedef OnQueryComplete$Query$SystemDnsProvider =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$SystemDnsProvider?);
+typedef OnQueryComplete$Query$SystemDnsProvider = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$SystemDnsProvider?,
+);
 
 class Options$Query$SystemDnsProvider
     extends graphql.QueryOptions<Query$SystemDnsProvider> {
@@ -11950,8 +11970,10 @@ const documentNodeQueryGetApiTokens = DocumentNode(
 );
 Query$GetApiTokens _parserFn$Query$GetApiTokens(Map<String, dynamic> data) =>
     Query$GetApiTokens.fromJson(data);
-typedef OnQueryComplete$Query$GetApiTokens =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetApiTokens?);
+typedef OnQueryComplete$Query$GetApiTokens = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetApiTokens?,
+);
 
 class Options$Query$GetApiTokens
     extends graphql.QueryOptions<Query$GetApiTokens> {
@@ -12570,8 +12592,10 @@ const documentNodeQueryRecoveryKey = DocumentNode(
 );
 Query$RecoveryKey _parserFn$Query$RecoveryKey(Map<String, dynamic> data) =>
     Query$RecoveryKey.fromJson(data);
-typedef OnQueryComplete$Query$RecoveryKey =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$RecoveryKey?);
+typedef OnQueryComplete$Query$RecoveryKey = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$RecoveryKey?,
+);
 
 class Options$Query$RecoveryKey
     extends graphql.QueryOptions<Query$RecoveryKey> {

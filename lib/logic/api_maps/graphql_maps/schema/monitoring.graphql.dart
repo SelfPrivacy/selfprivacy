@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:selfprivacy/utils/scalars.dart';
@@ -4499,8 +4500,10 @@ const documentNodeQueryGetMemoryMetrics = DocumentNode(
 Query$GetMemoryMetrics _parserFn$Query$GetMemoryMetrics(
   Map<String, dynamic> data,
 ) => Query$GetMemoryMetrics.fromJson(data);
-typedef OnQueryComplete$Query$GetMemoryMetrics =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetMemoryMetrics?);
+typedef OnQueryComplete$Query$GetMemoryMetrics = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetMemoryMetrics?,
+);
 
 class Options$Query$GetMemoryMetrics
     extends graphql.QueryOptions<Query$GetMemoryMetrics> {
@@ -8879,8 +8882,10 @@ const documentNodeQueryGetDiskMetrics = DocumentNode(
 Query$GetDiskMetrics _parserFn$Query$GetDiskMetrics(
   Map<String, dynamic> data,
 ) => Query$GetDiskMetrics.fromJson(data);
-typedef OnQueryComplete$Query$GetDiskMetrics =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetDiskMetrics?);
+typedef OnQueryComplete$Query$GetDiskMetrics = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetDiskMetrics?,
+);
 
 class Options$Query$GetDiskMetrics
     extends graphql.QueryOptions<Query$GetDiskMetrics> {

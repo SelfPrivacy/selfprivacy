@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
+
 import 'schema.graphql.dart';
 import 'server_api.graphql.dart';
 
@@ -330,8 +332,10 @@ const documentNodeQueryGetServerDiskVolumes = DocumentNode(
 Query$GetServerDiskVolumes _parserFn$Query$GetServerDiskVolumes(
   Map<String, dynamic> data,
 ) => Query$GetServerDiskVolumes.fromJson(data);
-typedef OnQueryComplete$Query$GetServerDiskVolumes =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetServerDiskVolumes?);
+typedef OnQueryComplete$Query$GetServerDiskVolumes = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetServerDiskVolumes?,
+);
 
 class Options$Query$GetServerDiskVolumes
     extends graphql.QueryOptions<Query$GetServerDiskVolumes> {
@@ -1837,8 +1841,10 @@ const documentNodeMutationMountVolume = DocumentNode(
 Mutation$MountVolume _parserFn$Mutation$MountVolume(
   Map<String, dynamic> data,
 ) => Mutation$MountVolume.fromJson(data);
-typedef OnMutationCompleted$Mutation$MountVolume =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$MountVolume?);
+typedef OnMutationCompleted$Mutation$MountVolume = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$MountVolume?,
+);
 
 class Options$Mutation$MountVolume
     extends graphql.MutationOptions<Mutation$MountVolume> {
@@ -2492,8 +2498,10 @@ const documentNodeMutationResizeVolume = DocumentNode(
 Mutation$ResizeVolume _parserFn$Mutation$ResizeVolume(
   Map<String, dynamic> data,
 ) => Mutation$ResizeVolume.fromJson(data);
-typedef OnMutationCompleted$Mutation$ResizeVolume =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$ResizeVolume?);
+typedef OnMutationCompleted$Mutation$ResizeVolume = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ResizeVolume?,
+);
 
 class Options$Mutation$ResizeVolume
     extends graphql.MutationOptions<Mutation$ResizeVolume> {
@@ -3150,8 +3158,10 @@ const documentNodeMutationUnmountVolume = DocumentNode(
 Mutation$UnmountVolume _parserFn$Mutation$UnmountVolume(
   Map<String, dynamic> data,
 ) => Mutation$UnmountVolume.fromJson(data);
-typedef OnMutationCompleted$Mutation$UnmountVolume =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$UnmountVolume?);
+typedef OnMutationCompleted$Mutation$UnmountVolume = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$UnmountVolume?,
+);
 
 class Options$Mutation$UnmountVolume
     extends graphql.MutationOptions<Mutation$UnmountVolume> {
@@ -3842,8 +3852,10 @@ const documentNodeMutationMigrateToBinds = DocumentNode(
 Mutation$MigrateToBinds _parserFn$Mutation$MigrateToBinds(
   Map<String, dynamic> data,
 ) => Mutation$MigrateToBinds.fromJson(data);
-typedef OnMutationCompleted$Mutation$MigrateToBinds =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$MigrateToBinds?);
+typedef OnMutationCompleted$Mutation$MigrateToBinds = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$MigrateToBinds?,
+);
 
 class Options$Mutation$MigrateToBinds
     extends graphql.MutationOptions<Mutation$MigrateToBinds> {

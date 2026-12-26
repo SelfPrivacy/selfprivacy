@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
+
 import 'schema.graphql.dart';
 import 'server_api.graphql.dart';
 
@@ -1155,8 +1157,10 @@ const documentNodeQuerySystemSettings = DocumentNode(
 Query$SystemSettings _parserFn$Query$SystemSettings(
   Map<String, dynamic> data,
 ) => Query$SystemSettings.fromJson(data);
-typedef OnQueryComplete$Query$SystemSettings =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$SystemSettings?);
+typedef OnQueryComplete$Query$SystemSettings = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$SystemSettings?,
+);
 
 class Options$Query$SystemSettings
     extends graphql.QueryOptions<Query$SystemSettings> {
@@ -2028,8 +2032,10 @@ const documentNodeQuerySystemIsUsingBinds = DocumentNode(
 Query$SystemIsUsingBinds _parserFn$Query$SystemIsUsingBinds(
   Map<String, dynamic> data,
 ) => Query$SystemIsUsingBinds.fromJson(data);
-typedef OnQueryComplete$Query$SystemIsUsingBinds =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$SystemIsUsingBinds?);
+typedef OnQueryComplete$Query$SystemIsUsingBinds = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$SystemIsUsingBinds?,
+);
 
 class Options$Query$SystemIsUsingBinds
     extends graphql.QueryOptions<Query$SystemIsUsingBinds> {
@@ -2610,8 +2616,10 @@ const documentNodeQueryGetDnsRecords = DocumentNode(
 );
 Query$GetDnsRecords _parserFn$Query$GetDnsRecords(Map<String, dynamic> data) =>
     Query$GetDnsRecords.fromJson(data);
-typedef OnQueryComplete$Query$GetDnsRecords =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetDnsRecords?);
+typedef OnQueryComplete$Query$GetDnsRecords = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetDnsRecords?,
+);
 
 class Options$Query$GetDnsRecords
     extends graphql.QueryOptions<Query$GetDnsRecords> {
@@ -3380,8 +3388,10 @@ const documentNodeMutationChangeTimezone = DocumentNode(
 Mutation$ChangeTimezone _parserFn$Mutation$ChangeTimezone(
   Map<String, dynamic> data,
 ) => Mutation$ChangeTimezone.fromJson(data);
-typedef OnMutationCompleted$Mutation$ChangeTimezone =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$ChangeTimezone?);
+typedef OnMutationCompleted$Mutation$ChangeTimezone = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ChangeTimezone?,
+);
 
 class Options$Mutation$ChangeTimezone
     extends graphql.MutationOptions<Mutation$ChangeTimezone> {
@@ -5568,8 +5578,10 @@ const documentNodeQueryGetUpdateChannels = DocumentNode(
 Query$GetUpdateChannels _parserFn$Query$GetUpdateChannels(
   Map<String, dynamic> data,
 ) => Query$GetUpdateChannels.fromJson(data);
-typedef OnQueryComplete$Query$GetUpdateChannels =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetUpdateChannels?);
+typedef OnQueryComplete$Query$GetUpdateChannels = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetUpdateChannels?,
+);
 
 class Options$Query$GetUpdateChannels
     extends graphql.QueryOptions<Query$GetUpdateChannels> {
@@ -6312,8 +6324,10 @@ const documentNodeMutationSetUpdateChannel = DocumentNode(
 Mutation$SetUpdateChannel _parserFn$Mutation$SetUpdateChannel(
   Map<String, dynamic> data,
 ) => Mutation$SetUpdateChannel.fromJson(data);
-typedef OnMutationCompleted$Mutation$SetUpdateChannel =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$SetUpdateChannel?);
+typedef OnMutationCompleted$Mutation$SetUpdateChannel = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$SetUpdateChannel?,
+);
 
 class Options$Mutation$SetUpdateChannel
     extends graphql.MutationOptions<Mutation$SetUpdateChannel> {
@@ -6870,8 +6884,10 @@ const documentNodeQueryGetCredentialPolicy = DocumentNode(
 Query$GetCredentialPolicy _parserFn$Query$GetCredentialPolicy(
   Map<String, dynamic> data,
 ) => Query$GetCredentialPolicy.fromJson(data);
-typedef OnQueryComplete$Query$GetCredentialPolicy =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetCredentialPolicy?);
+typedef OnQueryComplete$Query$GetCredentialPolicy = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetCredentialPolicy?,
+);
 
 class Options$Query$GetCredentialPolicy
     extends graphql.QueryOptions<Query$GetCredentialPolicy> {
@@ -7322,8 +7338,10 @@ const documentNodeQueryGetTelemetrySettings = DocumentNode(
 Query$GetTelemetrySettings _parserFn$Query$GetTelemetrySettings(
   Map<String, dynamic> data,
 ) => Query$GetTelemetrySettings.fromJson(data);
-typedef OnQueryComplete$Query$GetTelemetrySettings =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetTelemetrySettings?);
+typedef OnQueryComplete$Query$GetTelemetrySettings = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetTelemetrySettings?,
+);
 
 class Options$Query$GetTelemetrySettings
     extends graphql.QueryOptions<Query$GetTelemetrySettings> {

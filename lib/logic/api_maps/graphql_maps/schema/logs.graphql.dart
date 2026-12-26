@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:selfprivacy/utils/scalars.dart';
@@ -815,8 +816,10 @@ const documentNodeQueryLogs = DocumentNode(
 );
 Query$Logs _parserFn$Query$Logs(Map<String, dynamic> data) =>
     Query$Logs.fromJson(data);
-typedef OnQueryComplete$Query$Logs =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$Logs?);
+typedef OnQueryComplete$Query$Logs = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$Logs?,
+);
 
 class Options$Query$Logs extends graphql.QueryOptions<Query$Logs> {
   Options$Query$Logs({

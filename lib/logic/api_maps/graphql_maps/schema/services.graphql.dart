@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
+
 import 'schema.graphql.dart';
 import 'server_api.graphql.dart';
 import 'server_settings.graphql.dart';
@@ -1496,8 +1498,10 @@ const documentNodeQueryAllServices = DocumentNode(
 );
 Query$AllServices _parserFn$Query$AllServices(Map<String, dynamic> data) =>
     Query$AllServices.fromJson(data);
-typedef OnQueryComplete$Query$AllServices =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$AllServices?);
+typedef OnQueryComplete$Query$AllServices = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$AllServices?,
+);
 
 class Options$Query$AllServices
     extends graphql.QueryOptions<Query$AllServices> {
@@ -4370,8 +4374,10 @@ const documentNodeMutationEnableService = DocumentNode(
 Mutation$EnableService _parserFn$Mutation$EnableService(
   Map<String, dynamic> data,
 ) => Mutation$EnableService.fromJson(data);
-typedef OnMutationCompleted$Mutation$EnableService =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$EnableService?);
+typedef OnMutationCompleted$Mutation$EnableService = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$EnableService?,
+);
 
 class Options$Mutation$EnableService
     extends graphql.MutationOptions<Mutation$EnableService> {
@@ -5038,8 +5044,10 @@ const documentNodeMutationDisableService = DocumentNode(
 Mutation$DisableService _parserFn$Mutation$DisableService(
   Map<String, dynamic> data,
 ) => Mutation$DisableService.fromJson(data);
-typedef OnMutationCompleted$Mutation$DisableService =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$DisableService?);
+typedef OnMutationCompleted$Mutation$DisableService = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$DisableService?,
+);
 
 class Options$Mutation$DisableService
     extends graphql.MutationOptions<Mutation$DisableService> {
@@ -5700,8 +5708,10 @@ const documentNodeMutationStopService = DocumentNode(
 Mutation$StopService _parserFn$Mutation$StopService(
   Map<String, dynamic> data,
 ) => Mutation$StopService.fromJson(data);
-typedef OnMutationCompleted$Mutation$StopService =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$StopService?);
+typedef OnMutationCompleted$Mutation$StopService = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$StopService?,
+);
 
 class Options$Mutation$StopService
     extends graphql.MutationOptions<Mutation$StopService> {
@@ -6361,8 +6371,10 @@ const documentNodeMutationStartService = DocumentNode(
 Mutation$StartService _parserFn$Mutation$StartService(
   Map<String, dynamic> data,
 ) => Mutation$StartService.fromJson(data);
-typedef OnMutationCompleted$Mutation$StartService =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$StartService?);
+typedef OnMutationCompleted$Mutation$StartService = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$StartService?,
+);
 
 class Options$Mutation$StartService
     extends graphql.MutationOptions<Mutation$StartService> {
@@ -7025,8 +7037,10 @@ const documentNodeMutationRestartService = DocumentNode(
 Mutation$RestartService _parserFn$Mutation$RestartService(
   Map<String, dynamic> data,
 ) => Mutation$RestartService.fromJson(data);
-typedef OnMutationCompleted$Mutation$RestartService =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RestartService?);
+typedef OnMutationCompleted$Mutation$RestartService = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RestartService?,
+);
 
 class Options$Mutation$RestartService
     extends graphql.MutationOptions<Mutation$RestartService> {
@@ -7716,8 +7730,10 @@ const documentNodeMutationMoveService = DocumentNode(
 Mutation$MoveService _parserFn$Mutation$MoveService(
   Map<String, dynamic> data,
 ) => Mutation$MoveService.fromJson(data);
-typedef OnMutationCompleted$Mutation$MoveService =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$MoveService?);
+typedef OnMutationCompleted$Mutation$MoveService = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$MoveService?,
+);
 
 class Options$Mutation$MoveService
     extends graphql.MutationOptions<Mutation$MoveService> {

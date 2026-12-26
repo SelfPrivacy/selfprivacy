@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:selfprivacy/utils/scalars.dart';
+
 import 'schema.graphql.dart';
 import 'server_api.graphql.dart';
 
@@ -1116,8 +1118,10 @@ const documentNodeQueryBackupConfiguration = DocumentNode(
 Query$BackupConfiguration _parserFn$Query$BackupConfiguration(
   Map<String, dynamic> data,
 ) => Query$BackupConfiguration.fromJson(data);
-typedef OnQueryComplete$Query$BackupConfiguration =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$BackupConfiguration?);
+typedef OnQueryComplete$Query$BackupConfiguration = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$BackupConfiguration?,
+);
 
 class Options$Query$BackupConfiguration
     extends graphql.QueryOptions<Query$BackupConfiguration> {
@@ -1603,8 +1607,10 @@ const documentNodeQueryAllBackupSnapshots = DocumentNode(
 Query$AllBackupSnapshots _parserFn$Query$AllBackupSnapshots(
   Map<String, dynamic> data,
 ) => Query$AllBackupSnapshots.fromJson(data);
-typedef OnQueryComplete$Query$AllBackupSnapshots =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$AllBackupSnapshots?);
+typedef OnQueryComplete$Query$AllBackupSnapshots = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$AllBackupSnapshots?,
+);
 
 class Options$Query$AllBackupSnapshots
     extends graphql.QueryOptions<Query$AllBackupSnapshots> {
@@ -3153,8 +3159,10 @@ const documentNodeMutationStartBackup = DocumentNode(
 Mutation$StartBackup _parserFn$Mutation$StartBackup(
   Map<String, dynamic> data,
 ) => Mutation$StartBackup.fromJson(data);
-typedef OnMutationCompleted$Mutation$StartBackup =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$StartBackup?);
+typedef OnMutationCompleted$Mutation$StartBackup = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$StartBackup?,
+);
 
 class Options$Mutation$StartBackup
     extends graphql.MutationOptions<Mutation$StartBackup> {
@@ -4840,8 +4848,10 @@ const documentNodeMutationRemoveRepository = DocumentNode(
 Mutation$RemoveRepository _parserFn$Mutation$RemoveRepository(
   Map<String, dynamic> data,
 ) => Mutation$RemoveRepository.fromJson(data);
-typedef OnMutationCompleted$Mutation$RemoveRepository =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RemoveRepository?);
+typedef OnMutationCompleted$Mutation$RemoveRepository = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RemoveRepository?,
+);
 
 class Options$Mutation$RemoveRepository
     extends graphql.MutationOptions<Mutation$RemoveRepository> {
@@ -5966,8 +5976,10 @@ const documentNodeMutationRestoreBackup = DocumentNode(
 Mutation$RestoreBackup _parserFn$Mutation$RestoreBackup(
   Map<String, dynamic> data,
 ) => Mutation$RestoreBackup.fromJson(data);
-typedef OnMutationCompleted$Mutation$RestoreBackup =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RestoreBackup?);
+typedef OnMutationCompleted$Mutation$RestoreBackup = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RestoreBackup?,
+);
 
 class Options$Mutation$RestoreBackup
     extends graphql.MutationOptions<Mutation$RestoreBackup> {
@@ -6671,8 +6683,10 @@ const documentNodeMutationForgetSnapshot = DocumentNode(
 Mutation$ForgetSnapshot _parserFn$Mutation$ForgetSnapshot(
   Map<String, dynamic> data,
 ) => Mutation$ForgetSnapshot.fromJson(data);
-typedef OnMutationCompleted$Mutation$ForgetSnapshot =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$ForgetSnapshot?);
+typedef OnMutationCompleted$Mutation$ForgetSnapshot = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$ForgetSnapshot?,
+);
 
 class Options$Mutation$ForgetSnapshot
     extends graphql.MutationOptions<Mutation$ForgetSnapshot> {

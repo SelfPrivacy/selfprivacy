@@ -1,7 +1,9 @@
 import 'dart:async';
+
 import 'package:gql/ast.dart';
 import 'package:graphql/client.dart' as graphql;
 import 'package:selfprivacy/utils/scalars.dart';
+
 import 'schema.graphql.dart';
 import 'server_api.graphql.dart';
 
@@ -927,8 +929,10 @@ const documentNodeQueryAllUsers = DocumentNode(
 );
 Query$AllUsers _parserFn$Query$AllUsers(Map<String, dynamic> data) =>
     Query$AllUsers.fromJson(data);
-typedef OnQueryComplete$Query$AllUsers =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$AllUsers?);
+typedef OnQueryComplete$Query$AllUsers = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$AllUsers?,
+);
 
 class Options$Query$AllUsers extends graphql.QueryOptions<Query$AllUsers> {
   Options$Query$AllUsers({
@@ -1401,8 +1405,10 @@ const documentNodeQueryAllGroups = DocumentNode(
 );
 Query$AllGroups _parserFn$Query$AllGroups(Map<String, dynamic> data) =>
     Query$AllGroups.fromJson(data);
-typedef OnQueryComplete$Query$AllGroups =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$AllGroups?);
+typedef OnQueryComplete$Query$AllGroups = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$AllGroups?,
+);
 
 class Options$Query$AllGroups extends graphql.QueryOptions<Query$AllGroups> {
   Options$Query$AllGroups({
@@ -2056,8 +2062,10 @@ const documentNodeQueryGetUser = DocumentNode(
 );
 Query$GetUser _parserFn$Query$GetUser(Map<String, dynamic> data) =>
     Query$GetUser.fromJson(data);
-typedef OnQueryComplete$Query$GetUser =
-    FutureOr<void> Function(Map<String, dynamic>?, Query$GetUser?);
+typedef OnQueryComplete$Query$GetUser = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Query$GetUser?,
+);
 
 class Options$Query$GetUser extends graphql.QueryOptions<Query$GetUser> {
   Options$Query$GetUser({
@@ -2611,8 +2619,10 @@ const documentNodeMutationCreateUser = DocumentNode(
 );
 Mutation$CreateUser _parserFn$Mutation$CreateUser(Map<String, dynamic> data) =>
     Mutation$CreateUser.fromJson(data);
-typedef OnMutationCompleted$Mutation$CreateUser =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$CreateUser?);
+typedef OnMutationCompleted$Mutation$CreateUser = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$CreateUser?,
+);
 
 class Options$Mutation$CreateUser
     extends graphql.MutationOptions<Mutation$CreateUser> {
@@ -3312,8 +3322,10 @@ const documentNodeMutationDeleteUser = DocumentNode(
 );
 Mutation$DeleteUser _parserFn$Mutation$DeleteUser(Map<String, dynamic> data) =>
     Mutation$DeleteUser.fromJson(data);
-typedef OnMutationCompleted$Mutation$DeleteUser =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$DeleteUser?);
+typedef OnMutationCompleted$Mutation$DeleteUser = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$DeleteUser?,
+);
 
 class Options$Mutation$DeleteUser
     extends graphql.MutationOptions<Mutation$DeleteUser> {
@@ -3995,8 +4007,10 @@ const documentNodeMutationUpdateUser = DocumentNode(
 );
 Mutation$UpdateUser _parserFn$Mutation$UpdateUser(Map<String, dynamic> data) =>
     Mutation$UpdateUser.fromJson(data);
-typedef OnMutationCompleted$Mutation$UpdateUser =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$UpdateUser?);
+typedef OnMutationCompleted$Mutation$UpdateUser = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$UpdateUser?,
+);
 
 class Options$Mutation$UpdateUser
     extends graphql.MutationOptions<Mutation$UpdateUser> {
@@ -4725,8 +4739,10 @@ const documentNodeMutationAddSshKey = DocumentNode(
 );
 Mutation$AddSshKey _parserFn$Mutation$AddSshKey(Map<String, dynamic> data) =>
     Mutation$AddSshKey.fromJson(data);
-typedef OnMutationCompleted$Mutation$AddSshKey =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$AddSshKey?);
+typedef OnMutationCompleted$Mutation$AddSshKey = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$AddSshKey?,
+);
 
 class Options$Mutation$AddSshKey
     extends graphql.MutationOptions<Mutation$AddSshKey> {
@@ -5451,8 +5467,10 @@ const documentNodeMutationRemoveSshKey = DocumentNode(
 Mutation$RemoveSshKey _parserFn$Mutation$RemoveSshKey(
   Map<String, dynamic> data,
 ) => Mutation$RemoveSshKey.fromJson(data);
-typedef OnMutationCompleted$Mutation$RemoveSshKey =
-    FutureOr<void> Function(Map<String, dynamic>?, Mutation$RemoveSshKey?);
+typedef OnMutationCompleted$Mutation$RemoveSshKey = FutureOr<void> Function(
+  Map<String, dynamic>?,
+  Mutation$RemoveSshKey?,
+);
 
 class Options$Mutation$RemoveSshKey
     extends graphql.MutationOptions<Mutation$RemoveSshKey> {

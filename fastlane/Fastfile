@@ -1,5 +1,8 @@
 require 'etc'
+require 'fileutils'
+require 'plist'
 require 'securerandom'
+require 'tmpdir'
 
 default_platform(:android)
 
@@ -58,21 +61,25 @@ platform :ios do
         sh('codesign', '--force', '--sign', '-', framework)
       end
 
-      build_app(
-        workspace: File.expand_path('../ios/Runner.xcworkspace', __dir__),
-        scheme: 'Runner',
-        skip_build_archive: true,
-        archive_path: ENV.fetch('XCARCHIVE_PATH'),
-        export_method: 'app-store',
-        export_team_id: ENV.fetch('sigh_org.selfprivacy.app_appstore_team-id'),
-        export_options: {
-          signingStyle: 'manual',
-          signingCertificate: 'Apple Distribution',
-          provisioningProfiles: lane_context[SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING]
-        },
-        output_directory: ENV.fetch('IPA_OUTPUT_DIR'),
-        output_name: 'selfprivacy-ios-signed'
-      )
+      # build_app inspects the workspace even when skipping the build. Its
+      # generated Swift package only exists in build-ios's temporary directory.
+      export_options = {
+        'method' => 'app-store-connect',
+        'teamID' => ENV.fetch('sigh_org.selfprivacy.app_appstore_team-id'),
+        'signingStyle' => 'manual',
+        'signingCertificate' => 'Apple Distribution',
+        'provisioningProfiles' => lane_context.fetch(SharedValues::MATCH_PROVISIONING_PROFILE_MAPPING)
+      }
+      Dir.mktmpdir('selfprivacy-export-') do |dir|
+        plist = File.join(dir, 'ExportOptions.plist')
+        File.write(plist, Plist::Emit.dump(export_options))
+        sh('xcrun', 'xcodebuild', '-exportArchive',
+           '-archivePath', ENV.fetch('XCARCHIVE_PATH'),
+           '-exportOptionsPlist', plist, '-exportPath', dir)
+        ipas = Dir.glob(File.join(dir, '*.ipa'))
+        UI.user_error!("Expected one exported IPA, found #{ipas.size}") unless ipas.one?
+        FileUtils.mv(ipas.first, File.join(ENV.fetch('IPA_OUTPUT_DIR'), 'selfprivacy-ios-signed.ipa'))
+      end
     ensure
       begin
         sh('security', 'delete-keychain', keychain_path)

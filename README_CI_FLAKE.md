@@ -275,7 +275,7 @@ EOF
 
 ### iOS Signing
 
-The archive is built unsigned (`CODE_SIGNING_ALLOWED=NO`) and signed afterwards by the `ios sign_release` fastlane lane, which keeps Apple credentials out of the build environment entirely. Two quirks the lane works around:
+The archive is built unsigned (`CODE_SIGNING_ALLOWED=NO`) and signed afterwards by the `ios sign_release` fastlane lane. The lane calls `xcodebuild -exportArchive` directly with the team and profiles supplied by match. Fastlane's `build_app` inspects the workspace even with `skip_build_archive`. The generated Swift package exists only in the temporary build directory, which has already been removed by the time signing starts.
 
 - The linker still puts ad-hoc signatures on embedded frameworks, with the code signature identifier set to the bare binary name (`App`, `Flutter`) instead of the bundle identifier. `xcodebuild -exportArchive` preserves existing identifiers when re-signing, and App Store Connect then rejects the upload with "Invalid Code Signature Identifier". So the lane ad-hoc re-signs every framework *bundle* first, which re-derives the identifier from its `Info.plist`.
 - Signing identities are imported into a throwaway keychain created for the run and deleted afterwards, so CI runs don't accumulate state in (or depend on) the runner's login keychain. The keychain must be added to the search list, otherwise `codesign` won't find the identity.

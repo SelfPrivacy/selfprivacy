@@ -93,10 +93,6 @@
 
         androidGradleDeps = self'.packages.android-gradle-deps;
 
-        macosLipoPatch = ../ci/darwin/project.pbxproj.macos.patch;
-        iosLipoPatch = ../ci/darwin/project.pbxproj.ios.patch;
-        darwinLipoScript = ../ci/darwin/lipo;
-
         flatpakManifestFile = ../ci/flatpak/flatpak-nix.yml;
         flatpakSDK = self'.packages.linux-flatpak-sdk;
 

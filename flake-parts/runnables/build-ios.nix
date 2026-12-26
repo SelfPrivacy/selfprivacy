@@ -71,10 +71,6 @@ let
       flutter config --enable-ios
       flutter pub get --offline --enforce-lockfile
 
-      mkdir ios/scripts
-      install -m755 ${sp.darwinLipoScript} ios/scripts/lipo
-      patch -p1 < ${sp.iosLipoPatch}
-
       flutter build "$1" --"$2" --no-codesign --no-pub
       cp -r build/ios/archive/Runner.xcarchive "$OLDDIR/"
       echo "Created artifact at $OLDDIR/Runner.xcarchive"

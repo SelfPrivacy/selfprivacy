@@ -273,8 +273,6 @@ AD_HOC_CODE_SIGNING_ALLOWED=NO
 EOF
 ```
 
-Both Darwin builds use `ci/darwin/lipo` to make Flutter frameworks copied from the Nix store writable. Flutter 3.44.9 asks `lipo` to verify multiple architectures in one call. The wrapper checks each architecture separately with Xcode 27.2 and forwards other operations unchanged.
-
 ### iOS Signing
 
 The archive is built unsigned (`CODE_SIGNING_ALLOWED=NO`) and signed afterwards by the `ios sign_release` fastlane lane, which keeps Apple credentials out of the build environment entirely. Two quirks the lane works around:

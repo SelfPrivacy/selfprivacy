@@ -35,7 +35,8 @@ pkgs.stdenvNoCC.mkDerivation {
     export LANG="en_US.UTF-8"
 
     export DEVELOPER_DIR="${sp.ourXcode}/Contents/Developer"
-    export PATH="${xcrun}/bin:$DEVELOPER_DIR/usr/bin:$PATH"
+    # Flutter invokes lipo by name when unpacking the engine.
+    export PATH="${xcrun}/bin:$DEVELOPER_DIR/usr/bin:$PATH:$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/bin"
 
     export FLUTTER_BUILD_DIRECTORY="$HOME/deriveddata"
     export FLUTTER_NO_ANALYTICS="1"
@@ -53,14 +54,6 @@ pkgs.stdenvNoCC.mkDerivation {
     flutter config --no-analytics
     flutter config --enable-macos-desktop
     flutter pub get --offline --enforce-lockfile
-
-    mkdir macos/scripts
-    install -m755 ${sp.darwinLipoScript} macos/scripts/lipo
-    patch -p1 < ${sp.macosLipoPatch}
-    # SwiftPM prepares the framework before the Xcode build phases run.
-    substituteInPlace macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme \
-      --replace-fail 'scriptText = "&quot;$FLUTTER_ROOT&quot;/packages/flutter_tools/bin/macos_assemble.sh prepare' \
-                     'scriptText = "export PATH=&quot;$PROJECT_DIR/scripts:$PATH&quot;&#10;&quot;$FLUTTER_ROOT&quot;/packages/flutter_tools/bin/macos_assemble.sh prepare'
 
     # Build without signing (thus, without relying on /usr/bin/codesign)
     cat >> macos/Runner/Configs/Release.xcconfig << EOF
